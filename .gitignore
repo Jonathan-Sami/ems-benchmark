@@ -7,3 +7,4 @@ tmp/
 .DS_Store
 assets/logo/preview.html
 scripts_deploy.py
+results/
