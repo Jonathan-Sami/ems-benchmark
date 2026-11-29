@@ -16,6 +16,7 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from benchmark import userconfig
+from benchmark import ha as _ha
 
 _LOCK = threading.Lock()
 _RUN_STATE = {"running": False, "log": [], "started": None}
@@ -33,13 +34,13 @@ LOGO = ('<svg viewBox="0 0 512 512" fill="none" stroke-linecap="round" '
 CSS = """
 :root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f4f6f9;--card:#ffffff;
 --green:#10b981;--orange:#f97316;--red:#ef4444;--amber:#f59e0b;
---c-price:#94a3b8;--c-soc:#86efac;--c-pv:#f59e0b;--c-base:#ef4444;--c-hp:#e11d48;
+--c-price:#94a3b8;--c-soc:#86efac;--c-pv:#f59e0b;--c-base:#ef4444;--c-hp:#ec4899;
 --c-wb:#8b5cf6;--c-bc:#65a30d;--c-bd:#22c55e;--c-imp:#0ea5e9;--c-exp:#14b8a6;
 --seg:#eef1f6;--seg-on:#ffffff;--hover:#f8fafc;--kpi1:#ffffff;--kpi2:#fbfcfe;
 --btn-bg:var(--ink);--btn-fg:#fff;--btn-bd:transparent;--input-bg:#fff;--grid:#eef1f6;--tip-bg:#0f172a;--tip-fg:#fff;
 --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.12)}
 @media (prefers-color-scheme: dark){:root:not(.light){--ink:#dce3ea;--mut:#94a1b0;--line:#2a333f;--bg:#0f141a;--card:#171e27;
---c-price:#5b6675;--c-soc:#5ecf92;--c-pv:#d9a441;--c-base:#d97b7b;--c-hp:#d95c78;
+--c-price:#5b6675;--c-soc:#5ecf92;--c-pv:#d9a441;--c-base:#d97b7b;--c-hp:#e07aa8;
 --c-wb:#a78bda;--c-bc:#84a95c;--c-bd:#5fbf7a;--c-imp:#5aa9d6;--c-exp:#4fb3a5;
 --seg:#1d2530;--seg-on:#2a3441;--hover:#1d2530;--kpi1:#1a222c;--kpi2:#141b23;
 --btn-bg:#1d2530;--btn-fg:#dce3ea;--btn-bd:#33404f;--input-bg:#121922;--grid:#232d39;--tip-bg:#2a3441;--tip-fg:#dce3ea;
@@ -48,7 +49,7 @@ CSS = """
 :root:not(.light) .idx.mid{background:#3a2b0d;color:#fbbf24}
 :root:not(.light) .idx.bad{background:#3a1214;color:#f87171}}
 html.dark{--ink:#dce3ea;--mut:#94a1b0;--line:#2a333f;--bg:#0f141a;--card:#171e27;
---c-price:#5b6675;--c-soc:#5ecf92;--c-pv:#d9a441;--c-base:#d97b7b;--c-hp:#d95c78;
+--c-price:#5b6675;--c-soc:#5ecf92;--c-pv:#d9a441;--c-base:#d97b7b;--c-hp:#e07aa8;
 --c-wb:#a78bda;--c-bc:#84a95c;--c-bd:#5fbf7a;--c-imp:#5aa9d6;--c-exp:#4fb3a5;
 --seg:#1d2530;--seg-on:#2a3441;--hover:#1d2530;--kpi1:#1a222c;--kpi2:#141b23;
 --btn-bg:#1d2530;--btn-fg:#dce3ea;--btn-bd:#33404f;--input-bg:#121922;--grid:#232d39;--tip-bg:#2a3441;--tip-fg:#dce3ea;
@@ -92,24 +93,28 @@ padding:7px 16px;border-radius:99px;cursor:pointer;transition:all .2s}
 .seg button:not(.on):hover,.dseg button:not(.on):hover{color:var(--ink)}
 select.dsel{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;
 padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer}
-.dsave{margin-left:auto;font-weight:700;font-size:13.5px;color:var(--green);border:1px solid var(--green);
+.dhead{margin-left:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.dstat{font-weight:700;font-size:13.5px;color:var(--ink);white-space:nowrap}
+.dstat span{color:var(--mut);font-weight:600;margin-right:6px}
+.dsave{font-weight:700;font-size:13.5px;color:var(--green);border:1px solid var(--green);
  border-radius:99px;padding:5px 14px;white-space:nowrap}
+.warnbar{display:none;border:1px solid var(--red);color:var(--red);border-radius:12px;
+ padding:9px 14px;margin:12px 0 0;font-size:13px;font-weight:600}
 .dwrap{position:relative;height:400px;touch-action:pan-y;
  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px;
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:7px;margin-top:12px;
  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.rc{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);
- display:flex;flex-direction:column;gap:2px;animation:rise .5s both;transition:opacity .2s}
-.rc .t{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--mut);
- text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden}
-.rc .t i{width:9px;height:9px;border-radius:3px;flex:none}
-.rc b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rc .sub{font-size:11px;color:var(--mut);font-style:normal}
+.rc{border:1px solid var(--line);border-radius:11px;padding:6px 10px;background:var(--bg);
+ display:flex;flex-direction:column;gap:1px;animation:rise .5s both;transition:opacity .2s}
+.rc .t{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--mut);
+ text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden}
+.rc .t i{width:8px;height:8px;border-radius:3px;flex:none}
+.rc b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc .sub{font-size:10.5px;color:var(--mut);font-style:normal}
 .rc.click{cursor:pointer}
 .rc.off{opacity:.38}
-.rc.na b{font-size:12px;color:var(--mut)}
+.rc.na b{font-size:11px;color:var(--mut)}
 .rc.time b{color:var(--ink)}
-.rc.kpi b{color:var(--ink)}
 input[type=date]{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--input-bg);color:var(--ink)}
 .note{color:var(--mut);font-size:12.5px}
 .bad{color:var(--red)}
@@ -168,6 +173,7 @@ HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8">
  <button class="themebtn" id="tbtn" title="Hell/Dunkel" onclick="window.__themeToggle&&__themeToggle()"></button></span>
 </header>
 <div class="sub">__SUB__</div>
+<div class="warnbar" id="entwarn"></div>
 
 <div class="card">
  <div class="controls">
@@ -175,6 +181,7 @@ HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8">
   <select class="dsel" id="dsel"></select>
   <span class="dseg"><button id="mreal" class="on">Real</button><button id="mopt">Optimum</button></span>
   <span class="note" id="dnote"></span>
+  <span class="dhead" id="dhead"></span>
   <span class="dsave" id="dsave"></span>
  </div>
  <div class="dwrap"><canvas id="dayc"></canvas></div>
@@ -355,7 +362,7 @@ const DEFS=[
  {k:'soc',lab:'Ladezustand (%)',v:'--c-soc',axis:'y1',fill:1,soft:1,sub:'Endstand'},
  {k:'pv',lab:'PV-Leistung',v:'--c-pv',axis:'y'},
  {k:'base',lab:'Hausverbrauch',v:'--c-base',axis:'y'},
- {k:'hp',lab:'Wärmepumpe',v:'--c-hp',axis:'y',dash:1},
+ {k:'hp',lab:'Wärmepumpe',v:'--c-hp',axis:'y'},
  {k:'wb',lab:'Wallbox',v:'--c-wb',axis:'y'},
  {k:'bc',lab:'Speicher laden',v:'--c-bc',axis:'y'},
  {k:'bd',lab:'Speicher entladen',v:'--c-bd',axis:'y'},
@@ -375,32 +382,30 @@ function defVal(i){const d=DEFS[i];
  return kfmt(LEGTOT[i])}
 function valAt(i){return DAYIDX==null?defVal(i):vfmt(DEFS[i].k,arrOf(DEFS[i].k)[DAYIDX])}
 function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER.error)return;
- const M=SER.kpi[DMODE],mn=DMODE==='real'?'Real':'Optimum';let i=0;
- const kpi=(lab,v)=>`<div class="rc kpi" data-k="${lab}" style="animation-delay:${i++*45}ms"><span class="t">${lab}</span><b>${v}</b><i class="sub">${mn}</i></div>`;
- let h=`<div class="rc time" style="animation-delay:0ms"><span class="t">Zeit</span><b>${DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX])}</b><i class="sub">&nbsp;</i></div>`
-  +kpi('Kosten',money(M.cost))+kpi('Autarkie',p1(M.autarky))
-  +kpi('Eigenverbrauch',p1(M.eigen))+kpi('Netzbezug',kfmt(M.imp_kwh));
+ let h=`<div class="rc time"><span class="t">Zeit</span><b>${DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX])}</b></div>`;
  h+=DEFS.map((d,di)=>{
-  if(isNA(d.k))return `<div class="rc na" style="animation-delay:${i++*45}ms"><span class="t"><i style="background:var(--line)"></i>${d.lab}</span><b>nicht konfiguriert</b></div>`;
+  if(isNA(d.k))return `<div class="rc na"><span class="t"><i style="background:var(--line)"></i>${d.lab}</span><b>nicht konfiguriert</b></div>`;
   const off=(DAYCH&&!DAYCH.isDatasetVisible(di))?' off':'';
-  return `<div class="rc click${off}" data-i="${di}" style="animation-delay:${i++*45}ms"><span class="t"><i style="background:${cssv(d.v)}"></i>${d.lab}</span><b>${valAt(di)}</b><i class="sub">${d.sub||'Tagessumme'}</i></div>`}).join('');
+  return `<div class="rc click${off}" data-i="${di}"><span class="t"><i style="background:${cssv(d.v)}"></i>${d.lab}</span><b>${valAt(di)}</b></div>`}).join('');
  el.innerHTML=h;
  el.querySelectorAll('.rc[data-i]').forEach(s=>{s.onclick=()=>{const di=+s.dataset.i;
   DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.draw();
-  s.classList.toggle('off')}})}
+  s.classList.toggle('off')}});
+ updateVals()}
 function updateVals(){const el=document.getElementById('dgrid');if(!el||!SER||SER.error)return;
  const tm=el.querySelector('.rc.time b');if(tm)tm.textContent=DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX]);
- const M=SER.kpi[DMODE],mn=DMODE==='real'?'Real':'Optimum';
- const kv={'Kosten':money(M.cost),'Autarkie':p1(M.autarky),'Eigenverbrauch':p1(M.eigen),'Netzbezug':kfmt(M.imp_kwh)};
- el.querySelectorAll('.rc.kpi').forEach(s=>{s.querySelector('b').textContent=kv[s.dataset.k];
-  s.querySelector('.sub').textContent=mn});
  el.querySelectorAll('.rc[data-i]').forEach(s=>{const i=+s.dataset.i;
-  s.querySelector('b').textContent=valAt(i)})}
+  s.querySelector('b').textContent=valAt(i)});
+ const M=SER.kpi[DMODE],hd=document.getElementById('dhead');
+ if(hd)hd.innerHTML=[['Kosten',money(M.cost)],['Autarkie',p1(M.autarky)],
+  ['Eigenverbrauch',p1(M.eigen)],['Netzbezug',kfmt(M.imp_kwh)]]
+  .map(x=>`<span class="dstat"><span>${x[0]}</span>${x[1]}</span>`).join('')}
 function drawDay(rebuild){
  const note=document.getElementById('dnote'),save=document.getElementById('dsave');
  if(!SER||SER.error){if(DAYCH){DAYCH.destroy();DAYCH=null}
   note.textContent=SER&&SER.error?SER.error:'Keine Zeitreihen.';save.textContent='';
-  const el=document.getElementById('dgrid');if(el)el.innerHTML='';return}
+ const hd=document.getElementById('dhead');if(hd)hd.innerHTML='';
+ const el=document.getElementById('dgrid');if(el)el.innerHTML='';return}
  note.textContent='';
  const dtH=SER.res_sec/3600;
  const kwh=a=>a.reduce((x,y)=>x+y,0)*dtH;
@@ -432,7 +437,9 @@ function drawDay(rebuild){
         grid:{drawOnChartArea:false},ticks:{color:tick}},
     yP:{display:false,min:0,max:(Math.max(...SER.price)||0.01)*3.2}}}});
  buildGrid()}
-function clearHover(){if(DAYIDX!==null){DAYIDX=null;updateVals();if(DAYCH)DAYCH.draw()}}
+function clearHover(){if(DAYIDX!==null){DAYIDX=null;
+ if(DAYCH){DAYCH.setActiveElements([]);DAYCH.tooltip.setActiveElements([],{x:0,y:0});DAYCH.draw()}
+ updateVals()}}
 document.getElementById('dayc').addEventListener('mouseleave',clearHover);
 // Touch: Tipp outside the chart ends the hover readout immediately
 document.addEventListener('pointerdown',e=>{
@@ -449,6 +456,12 @@ else document.getElementById('dnote').textContent='Noch keine bewerteten Tage.';
 dsel.onchange=()=>loadDay(dsel.value);
 new MutationObserver(()=>{if(SER&&!SER.error)drawDay(true)})
  .observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+fetch('api/entity-check').then(r=>r.json()).then(d=>{
+ const bad=(d.items||[]).filter(i=>!i.ok);
+ if(bad.length){const el=document.getElementById('entwarn');
+  el.style.display='block';
+  el.textContent='In HA nicht gefunden: '+bad.map(b=>b.label+' ('+b.entity+')').join(' · ')
+   +' — bitte Sensornamen im Konfigurationsreiter prüfen.'}}).catch(()=>{});
 render();
 </script></body></html>"""
 
@@ -470,6 +483,60 @@ def _days(db_path):
             cov = ""
         out.append({"d": d, "r": r, "o": o, "q": q, "th": th, "cov": cov})
     return out
+
+
+_ENT_CACHE = {"t": 0.0, "res": []}
+
+
+def entity_check():
+    """Konfigurierte Sensoren gegen die reale HA-Instanz pruefen.
+
+    Gibt [{label, entity, ok}] zurueck; 60 s gecacht, damit jeder
+    Seitenaufruf nicht die ganze HA-States-Liste zieht.
+    """
+    import time as _time
+    now = _time.time()
+    if now - _ENT_CACHE["t"] < 60:
+        return _ENT_CACHE["res"]
+    opts = userconfig.load(_DATA_DIR, _OPTIONS_FILE)
+
+    def s(v):
+        return str(v or "").strip()
+
+    h = opts.get("HEMS") or {}
+    zh = opts.get("Zähler") or opts.get("Zaehler") or {}
+    wr = opts.get("Wechselrichter") or {}
+    sp = opts.get("Speicher") or {}
+    wp = opts.get("Wärmepumpe") or opts.get("Waermepumpe") or {}
+    wb = opts.get("Wallbox") or {}
+    tf = opts.get("Tarif") or {}
+    want = [
+        ("PV-Leistung", s(wr.get("PV Leistung") or h.get("PV Leistung"))),
+        ("Netz gesamt", s(zh.get("Netz gesamt (negativ = Einspeisung)")
+                          or h.get("Netz gesamt (negativ = Einspeisung)"))),
+        ("Netz Bezug", s(zh.get("Netz Bezug (nur bei getrennten Sensoren)"))),
+        ("Netz Einspeisung", s(zh.get("Netz Einspeisung (nur bei getrennten Sensoren)"))),
+        ("Hausverbrauch", s(zh.get("Hausverbrauch") or h.get("Hausverbrauch"))),
+        ("Ladezustand", s(sp.get("Ladezustand in % (Sensor)"))),
+        ("Wärmepumpe", s(wp.get("Sensor"))),
+        ("Wallbox", s(wb.get("Sensor"))),
+        ("Wallbox verbunden", s(wb.get("Auto anwesend (Binärsensor)"))),
+        ("Preis Bezug", s(tf.get("Preis Bezug (Sensor)"))),
+        ("Preis Einspeisung", s(tf.get("Sensor Einspeisung (nur bei Direktvermarktung)"))),
+    ]
+    want = [(lab, ent) for lab, ent in want if ent]
+    res = []
+    try:
+        token = os.environ.get("SUPERVISOR_TOKEN", "")
+        states = _ha.fetch_states(
+            os.environ.get("BENCH_HA_URL", "http://supervisor/core/api"), token)
+        res = [{"label": lab, "entity": ent, "ok": ent in states}
+               for lab, ent in want]
+    except Exception:
+        res = []  # HA nicht erreichbar: keine Meldung statt Fehlalarm
+    _ENT_CACHE["t"] = now
+    _ENT_CACHE["res"] = res
+    return res
 
 
 def render(db_path, version):
@@ -571,6 +638,8 @@ def start_server(port, db_path, version, tz):
                                             "log": _RUN_STATE["log"][-10:]})
             if p == "/api/days":
                 return self._send(200, {"days": _days(db_path)})
+            if p == "/api/entity-check":
+                return self._send(200, {"items": entity_check()})
             if p == "/run":
                 if _RUN_STATE["running"]:
                     return self._send(409, {"msg": "Lauf bereits aktiv"})

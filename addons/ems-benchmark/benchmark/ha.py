@@ -25,6 +25,12 @@ def _api_base(ha_url):
     return base if base.endswith("/api") else base + "/api"
 
 
+def fetch_states(ha_url, token):
+    """Menge aller aktuell in HA existierenden entity_ids."""
+    data = _get(_api_base(ha_url) + "/states", token)
+    return {e.get("entity_id") for e in data if e.get("entity_id")}
+
+
 def fetch_history(ha_url, token, entity_ids, day_start: dtm.datetime,
                   day_end: dtm.datetime):
     """Return {entity: [(datetime, float|None), ...]} state-change lists."""
