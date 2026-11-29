@@ -21,7 +21,9 @@ from benchmark import ha, quality, store, push, userconfig, series
 from benchmark.manufacturers import MANUFACTURERS
 from benchmark.model import BenchConfig, BatteryConfig, DeviceLimits, DayData, run_day
 
-BENCHMARK_VERSION = "0.11.1"
+BENCHMARK_VERSION = "0.12.0"
+# Opt-in-Schalter (native Supervisor-Option): ohne Zustimmung wird nichts gesendet.
+SHARE_KEY = "Teile einen Index pro Tag, mach den Vergleich für alle genauer"
 DATA_DIR = os.environ.get("BENCH_DATA", "/data")
 OPTIONS_FILE = os.environ.get("BENCH_OPTIONS", "/data/options.json")
 
@@ -85,6 +87,7 @@ def _run_opts_v6(raw: dict) -> dict:
     return {
         "resolution_sec": max(10, min(int(res), 600)),
         "mqtt": bool(raw.get("MQTT Sensoren", False)),
+        "share": bool(raw.get(SHARE_KEY, False)),
         "min_coverage": MIN_COVERAGE,
         "kappa": KAPPA_EUR_PER_KWH,
         "price_exp_fixed": ("" if modus == "Direktvermarktung"
@@ -188,6 +191,7 @@ def run_opts(raw: dict) -> dict:
 
     return {
         "resolution_sec": res,
+        "share": False,  # Alt-Installation ohne Opt-in: es wird nichts geteilt
         "min_coverage": MIN_COVERAGE,
         "kappa": KAPPA_EUR_PER_KWH,
         "price_exp_fixed": e_fix,
@@ -321,7 +325,15 @@ def run_one_day(con, o: dict, day: dtm.date, tz):
 
 def push_pending(con, hhid, o):
     """Alle noch nicht gemeldeten Tage senden. Payload fest zusammengestellt:
-    NUR Index + validierte Hersteller + feste App-Version (Datenschutz)."""
+    NUR Index + validierte Hersteller + feste App-Version (Datenschutz).
+    Ohne Opt-in („Daten teilen“) wird nichts übertragen; Tage bleiben lokal."""
+    if not o.get("share"):
+        pend = store.pending(con)
+        if pend:
+            store.mark_pushed(con, [r[0] for r in pend])
+            print(f"Daten teilen ist deaktiviert — {len(pend)} Tag(e) bleiben "
+                  f"lokal, nichts wird übertragen")
+        return
     for r in store.pending(con):
         (date, ver, res, oc, rc, q, thr, rel, fl) = r
         dev = o["devices"]

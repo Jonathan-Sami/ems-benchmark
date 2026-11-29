@@ -20,7 +20,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 M = json.load(open(BASE / "server/manufacturers.json"))
 
-VER = "0.11.1"
+VER = "0.12.0"
 
 # Kais Geräteangaben exakt gegen die Listen normalisieren
 def exact(lst, want):
@@ -128,6 +128,7 @@ L.append("    Einspeisung: list(Direktvermarktung|Einspeisevergütung)")
 L.append("    Sensor Einspeisung (nur bei Direktvermarktung): str?")
 L.append("    Feste Vergütung in €/kWh (nur bei Einspeisevergütung): float?")
 L.append("  MQTT Sensoren: bool")
+L.append("  Teile einen Index pro Tag, mach den Vergleich für alle genauer: bool?  # Opt-in-Datenteilung")
 L.append("")
 # Release-Defaults: bewusst leer/nutral. Die Supervisor-Optionen überleben
 # Updates — wer etwas einstellt, behält es. Kais eigene Werte stehen NUR in
@@ -163,6 +164,7 @@ L.append('    Einspeisung: "Einspeisevergütung"')
 L.append('    Sensor Einspeisung (nur bei Direktvermarktung): ""')
 L.append("    Feste Vergütung in €/kWh (nur bei Einspeisevergütung): 0.124")
 L.append("  MQTT Sensoren: false")
+L.append("  Teile einen Index pro Tag, mach den Vergleich für alle genauer: false")
 L.append("")
 
 out = "\n".join(L)
@@ -172,6 +174,7 @@ print(f"geschrieben: addons/ems-benchmark/configuration.yaml + config.yaml ({len
 
 # Schema-konforme Optionen fürs POST an den Supervisor (Kais Anlage)
 opts = {"options": {"MQTT Sensoren": True,
+    "Teile einen Index pro Tag, mach den Vergleich für alle genauer": True,
     "Auflösung": "1 Minute",
     "HEMS": {"Hersteller": KAIS["HEMS"]},
     "Zähler": {
