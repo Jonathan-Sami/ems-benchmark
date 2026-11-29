@@ -386,6 +386,15 @@ function defVal(i){const d=DEFS[i];
  if(d.k==='soc'){const a=arrOf('soc');return vfmt('soc',a[a.length-1])}
  return kfmt(LEGTOT[i])}
 function valAt(i){return DAYIDX==null?defVal(i):vfmt(DEFS[i].k,arrOf(DEFS[i].k)[DAYIDX])}
+let HILITE=null;
+function hilite(i){ // Kachel-Hover: Serie hervorheben, Rest zuruecktreten lassen
+ if(!DAYCH||(i!=null&&HILITE===i))return;
+ HILITE=i;
+ DAYCH.data.datasets.forEach((s,k)=>{
+  if(i==null){s.borderColor=s._c;s.borderWidth=s._bw;s.backgroundColor=s._bg;s.order=0}
+  else if(k===i){s.borderColor=s._c;s.borderWidth=3.4;s.backgroundColor=s._c+(s.fill?'66':'');s.order=-1}
+  else{s.borderColor=s._c+'2e';s.borderWidth=1;s.backgroundColor=s._c+'12';s.order=0}});
+ DAYCH.update('none')}
 function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER.error)return;
  let h=`<div class="rc time"><b>${DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX])}</b></div>`;
  h+=DEFS.map((d,di)=>{
@@ -393,9 +402,11 @@ function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER
   const off=(DAYCH&&!DAYCH.isDatasetVisible(di))?' off':'';
   return `<div class="rc click${off}" data-i="${di}"><span class="t"><i style="background:${cssv(d.v)}"></i>${d.lab}</span><b>${valAt(di)}</b></div>`}).join('');
  el.innerHTML=h;
- el.querySelectorAll('.rc[data-i]').forEach(s=>{s.onclick=()=>{const di=+s.dataset.i;
-  DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
-  s.classList.toggle('off')}});
+ el.querySelectorAll('.rc[data-i]').forEach(s=>{const di=+s.dataset.i;
+  s.onclick=()=>{DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
+   s.classList.toggle('off')};
+  s.onmouseenter=()=>hilite(di);
+  s.onmouseleave=()=>hilite(null)});
  updateVals()}
 function updateVals(){const el=document.getElementById('dgrid');if(!el||!SER||SER.error)return;
  const tm=el.querySelector('.rc.time b');if(tm)tm.textContent=DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX]);
@@ -417,9 +428,10 @@ function drawDay(rebuild){
  const ds=DEFS.map(d=>{const col=cssv(d.v)||'#888',arr=arrOf(d.k);return{
   label:d.lab,data:arr,borderColor:col,hidden:isNA(d.k),
   yAxisID:d.axis,fill:!!d.fill,stepped:!!d.step,pointRadius:0,borderWidth:d.step?1.2:1.7,
-  borderDash:d.dash?[6,3]:[],backgroundColor:col+(d.soft?'26':(d.fill?'40':'')),tension:.25}});
+  borderDash:d.dash?[6,3]:[],backgroundColor:col+(d.soft?'26':(d.fill?'40':'')),tension:.25,
+  _c:col,_bw:(d.step?1.2:1.7),_bg:col+(d.soft?'26':(d.fill?'40':''))}});
  LEGTOT=DEFS.map(d=>(d.k==='price'||d.k==='soc')?null:kwh(arrOf(d.k)));
- DAYIDX=null;
+ DAYIDX=null;HILITE=null;
  const R=SER.kpi.real,O=SER.kpi.opt;
  save.textContent='Sparpotential '+((R.cost!=null&&O.cost!=null)?money(Math.max(0,R.cost-O.cost)):'–');
  if(DAYCH&&!rebuild&&DAYCH.data.datasets.length===ds.length){
