@@ -105,7 +105,7 @@ padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:7px;margin-top:12px;
  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rc{border:1px solid var(--line);border-radius:11px;padding:6px 10px;background:var(--bg);
- display:flex;flex-direction:column;gap:1px;animation:rise .5s both;transition:opacity .2s}
+ display:flex;flex-direction:column;gap:1px;transition:transform .15s,border-color .15s,box-shadow .15s,opacity .2s}
 .rc .t{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--mut);
  text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden}
 .rc .t i{width:8px;height:8px;border-radius:3px;flex:none}
@@ -354,7 +354,7 @@ function dfmt(m){const h=Math.floor(m/60),mi=m%60;return (h<10?'0':'')+h+':'+(mi
 function p1(v){return v==null?'–':String(v.toFixed(1)).replace('.',',')+' %'}
 function kfmt(v){return v.toFixed(2).replace('.',',')+' kWh'}
 async function loadDay(d){
- const note=document.getElementById('dnote');note.textContent='lädt…';
+ const note=document.getElementById('dnote');
  try{const r=await fetch('api/day-series?date='+encodeURIComponent(d));SER=await r.json()}
  catch(e){SER=null}
  if(SER&&SER.error)SER.error='Für '+d+' liegen keine Zeitreihen vor (Tag wurde vor v0.9.0 bewertet).';
@@ -403,10 +403,14 @@ function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER
   return `<div class="rc click${off}" data-i="${di}"><span class="t"><i style="background:${cssv(d.v)}"></i>${d.lab}</span><b>${valAt(di)}</b></div>`}).join('');
  el.innerHTML=h;
  el.querySelectorAll('.rc[data-i]').forEach(s=>{const di=+s.dataset.i;
-  s.onclick=()=>{DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
-   s.classList.toggle('off')};
   s.onmouseenter=()=>hilite(di);
-  s.onmouseleave=()=>hilite(null)});
+  // Klick auf den WERT blendet die Serie aus/ein, Klick sonstwo in die Kachel hebt nur hervor
+  s.onclick=()=>hilite(di);
+  s.querySelector('b').onclick=(e)=>{e.stopPropagation();
+   DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
+   s.classList.toggle('off')}});
+ // Hervorhebung bleibt, solange man sich innerhalb des Feldbereichs bewegt (keine Zwischenframes in den Lücken)
+ el.onmouseleave=()=>hilite(null);
  updateVals()}
 function updateVals(){const el=document.getElementById('dgrid');if(!el||!SER||SER.error)return;
  const tm=el.querySelector('.rc.time b');if(tm)tm.textContent=DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX]);
