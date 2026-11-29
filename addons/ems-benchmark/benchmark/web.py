@@ -109,7 +109,9 @@ padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer}
 .rc .t{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--mut);
  text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden}
 .rc .t i{width:8px;height:8px;border-radius:3px;flex:none}
-.rc b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;
+ padding:4px 6px;margin:-4px -6px;border-radius:7px;cursor:pointer;transition:background .15s}
+.rc b:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .rc .sub{font-size:10.5px;color:var(--mut);font-style:normal}
 .rc.click{cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s,opacity .2s}
 .rc.click:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 3px 10px rgba(15,23,42,.12)}
@@ -402,20 +404,15 @@ function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER
   const off=(DAYCH&&!DAYCH.isDatasetVisible(di))?' off':'';
   return `<div class="rc click${off}" data-i="${di}"><span class="t"><i style="background:${cssv(d.v)}"></i>${d.lab}</span><b>${valAt(di)}</b></div>`}).join('');
  el.innerHTML=h;
- // Eingabeart unabhängig vom Ereignis-Typ merken (Safari liefert kein pointerType im click):
- // touchsetzt vor jedem Tipp, mousemove vor jedem Mausklick.
- if(!window.__TOUCH){window.__TOUCH=false;
-  addEventListener('touchstart',()=>{window.__TOUCH=true},true);
-  addEventListener('mousemove',()=>{window.__TOUCH=false},true)}
  el.querySelectorAll('.rc[data-i]').forEach(s=>{const di=+s.dataset.i;
   s.onmouseenter=()=>hilite(di);
+  // Einheitlich für Maus und Finger: Klick auf den WERT blendet aus/ein,
+  // Klick sonstwo in die Kachel hebt die Serie im Graph nur hervor.
   s.onclick=(e)=>{
-   const onValue=e.target&&e.target.closest&&e.target.closest('b');
-   const touch=window.__TOUCH||e.pointerType==='touch';
-   if(onValue||!touch){ // Wert: immer Toggle. Leere Fläche mit Maus: auch Toggle.
+   if(e.target&&e.target.closest&&e.target.closest('b')){
     DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
     s.classList.toggle('off');
-   } else hilite(di);   // Leere Fläche mit Finger: nur hervorheben
+   } else hilite(di);
   }});
  // Hervorhebung bleibt, solange man sich innerhalb des Feldbereichs bewegt (keine Zwischenframes in den Lücken)
  el.onmouseleave=()=>hilite(null);
