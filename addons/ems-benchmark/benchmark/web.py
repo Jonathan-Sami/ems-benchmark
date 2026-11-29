@@ -354,7 +354,7 @@ const DEFS=[
  {k:'price',lab:'Strompreis (€/kWh)',v:'--c-price',axis:'yP',fill:1,step:1,sub:'Ø Preis'},
  {k:'soc',lab:'Ladezustand (%)',v:'--c-soc',axis:'y1',fill:1,soft:1,sub:'Endstand'},
  {k:'pv',lab:'PV-Leistung',v:'--c-pv',axis:'y'},
- {k:'base',lab:'Hausverbrauch (Grundlast)',v:'--c-base',axis:'y'},
+ {k:'base',lab:'Hausverbrauch',v:'--c-base',axis:'y'},
  {k:'hp',lab:'Wärmepumpe',v:'--c-hp',axis:'y',dash:1},
  {k:'wb',lab:'Wallbox',v:'--c-wb',axis:'y'},
  {k:'bc',lab:'Speicher laden',v:'--c-bc',axis:'y'},
@@ -377,7 +377,7 @@ function valAt(i){return DAYIDX==null?defVal(i):vfmt(DEFS[i].k,arrOf(DEFS[i].k)[
 function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER.error)return;
  const M=SER.kpi[DMODE],mn=DMODE==='real'?'Real':'Optimum';let i=0;
  const kpi=(lab,v)=>`<div class="rc kpi" data-k="${lab}" style="animation-delay:${i++*45}ms"><span class="t">${lab}</span><b>${v}</b><i class="sub">${mn}</i></div>`;
- let h=`<div class="rc time" style="animation-delay:0ms"><span class="t">Zeit</span><b>${DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX])}</b><i class="sub">über Graph fahren</i></div>`
+ let h=`<div class="rc time" style="animation-delay:0ms"><span class="t">Zeit</span><b>${DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX])}</b><i class="sub">&nbsp;</i></div>`
   +kpi('Kosten',money(M.cost))+kpi('Autarkie',p1(M.autarky))
   +kpi('Eigenverbrauch',p1(M.eigen))+kpi('Netzbezug',kfmt(M.imp_kwh));
  h+=DEFS.map((d,di)=>{
