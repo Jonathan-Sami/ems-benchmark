@@ -109,15 +109,19 @@ padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer}
 .rc .t{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--mut);
  text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden}
 .rc .t i{width:8px;height:8px;border-radius:3px;flex:none}
-.rc b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;
- padding:4px 6px;margin:-4px -6px;border-radius:7px;cursor:pointer;transition:background .15s}
-.rc b:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.rc .vb{font-size:14px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap;
+ background:none;border:0;padding:4px 6px;margin:-4px -6px;border-radius:7px;cursor:pointer;
+ -webkit-appearance:none;appearance:none;text-align:left;font-family:inherit;
+ -webkit-tap-highlight-color:transparent;transition:background .15s}
+.rc .vb:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.rc .vb:focus{outline:none}
+.rc.time b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 .rc .sub{font-size:10.5px;color:var(--mut);font-style:normal}
 .rc.click{cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s,opacity .2s}
 .rc.click:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 3px 10px rgba(15,23,42,.12)}
 .rc.click:active{transform:translateY(0) scale(.97)}
 .rc.off{opacity:.32}
-.rc.off b{text-decoration:line-through}
+.rc.off .vb{text-decoration:line-through}
 .rc.time{grid-row:span 2;border:0;background:transparent;padding-left:0}
 .rc.time b{font-size:15px}
 .rc.na b{font-size:11px;color:var(--mut)}
@@ -402,28 +406,25 @@ function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER
  h+=DEFS.map((d,di)=>{
   if(isNA(d.k))return `<div class="rc na"><span class="t"><i style="background:var(--line)"></i>${d.lab}</span><b>nicht konfiguriert</b></div>`;
   const off=(DAYCH&&!DAYCH.isDatasetVisible(di))?' off':'';
-  return `<div class="rc click${off}" data-i="${di}"><span class="t"><i style="background:${cssv(d.v)}"></i>${d.lab}</span><b>${valAt(di)}</b></div>`}).join('');
+  return `<div class="rc click${off}" data-i="${di}"><span class="t"><i style="background:${cssv(d.v)}"></i>${d.lab}</span><button type="button" class="vb">${valAt(di)}</button></div>`}).join('');
  el.innerHTML=h;
  el.querySelectorAll('.rc[data-i]').forEach(s=>{const di=+s.dataset.i;
   s.onmouseenter=()=>hilite(di);
-  // Treffer-Test rein über Koordinaten: Klick innerhalb des WERT-Rechtecks blendet
-  // aus/ein, sonstwo in die Kachel hebt die Serie nur hervor. Bewusst ohne
-  // event.target und ohne Eingabe-Erkennung — manche Browser melden ein anderes
-  // Klick-Ziel oder kein pointerType; Koordinaten stimmen immer.
-  s.onclick=(e)=>{
-   const r=s.querySelector('b').getBoundingClientRect();
-   if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){
-    DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
-    s.classList.toggle('off');
-   } else hilite(di);
-  }});
+  // Der Wert ist ein echter <button>: nur Klick/Tipp auf IHN blendet aus/ein.
+  // Native Buttons werden in jedem Browser präzise getroffen — kein Retargeting,
+  // keine Koordinatenrechnung, keine Eingabe-Erkennung nötig.
+  s.querySelector('.vb').onclick=(e)=>{e.stopPropagation();
+   DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
+   s.classList.toggle('off')};
+  // Alles sonstwo in der Kachel hebt die Serie im Graph nur hervor
+  s.onclick=()=>hilite(di)});
  // Hervorhebung bleibt, solange man sich innerhalb des Feldbereichs bewegt (keine Zwischenframes in den Lücken)
  el.onmouseleave=()=>hilite(null);
  updateVals()}
 function updateVals(){const el=document.getElementById('dgrid');if(!el||!SER||SER.error)return;
  const tm=el.querySelector('.rc.time b');if(tm)tm.textContent=DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX]);
  el.querySelectorAll('.rc[data-i]').forEach(s=>{const i=+s.dataset.i;
-  s.querySelector('b').textContent=valAt(i)});
+  s.querySelector('.vb').textContent=valAt(i)});
  const M=SER.kpi[DMODE],hd=document.getElementById('dhead');
  if(hd)hd.innerHTML=[['Kosten',money(M.cost)],['Autarkie',p1(M.autarky)],
   ['Eigenverbrauch',p1(M.eigen)]]
