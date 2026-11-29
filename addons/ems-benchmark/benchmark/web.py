@@ -112,7 +112,8 @@ padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer}
 .rc .vb{font-size:14px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap;
  background:none;border:0;padding:4px 6px;margin:-4px -6px;border-radius:7px;cursor:pointer;
  -webkit-appearance:none;appearance:none;text-align:left;font-family:inherit;
- -webkit-tap-highlight-color:transparent;transition:background .15s}
+ -webkit-tap-highlight-color:transparent;transition:background .15s;
+ align-self:flex-start;touch-action:manipulation}
 .rc .vb:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .rc .vb:focus{outline:none}
 .rc.time b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -409,15 +410,20 @@ function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER
   return `<div class="rc click${off}" data-i="${di}"><span class="t"><i style="background:${cssv(d.v)}"></i>${d.lab}</span><button type="button" class="vb">${valAt(di)}</button></div>`}).join('');
  el.innerHTML=h;
  el.querySelectorAll('.rc[data-i]').forEach(s=>{const di=+s.dataset.i;
+  const vb=s.querySelector('.vb');
   s.onmouseenter=()=>hilite(di);
-  // Der Wert ist ein echter <button>: nur Klick/Tipp auf IHN blendet aus/ein.
-  // Native Buttons werden in jedem Browser präzise getroffen — kein Retargeting,
-  // keine Koordinatenrechnung, keine Eingabe-Erkennung nötig.
-  s.querySelector('.vb').onclick=(e)=>{e.stopPropagation();
-   DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
-   s.classList.toggle('off')};
-  // Alles sonstwo in der Kachel hebt die Serie im Graph nur hervor
-  s.onclick=()=>hilite(di)});
+  const toggle=()=>{DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));
+   DAYCH.update('none');s.classList.toggle('off')};
+  // Weg 1: echter Klick/Tipp auf den Button (align-self:flex-start — er darf
+  // nicht über die Kachelbreite gedehnt werden, sonst ist "Feld" == "Wert")
+  vb.onclick=(e)=>{e.stopPropagation();toggle()};
+  // Weg 2: fängt Browser ab, die den Klick vom Button an die Kachel umleiten —
+  // dann entscheidet die Geometrie des Wert-Rechtecks
+  s.onclick=(e)=>{
+   const r=vb.getBoundingClientRect();
+   if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)toggle();
+   else hilite(di)};
+ });
  // Hervorhebung bleibt, solange man sich innerhalb des Feldbereichs bewegt (keine Zwischenframes in den Lücken)
  el.onmouseleave=()=>hilite(null);
  updateVals()}
