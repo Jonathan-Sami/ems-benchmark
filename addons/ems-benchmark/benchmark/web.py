@@ -102,7 +102,7 @@ padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer}
  padding:9px 14px;margin:12px 0 0;font-size:13px;font-weight:600}
 .dwrap{position:relative;height:400px;touch-action:pan-y;
  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:7px;margin-top:12px;
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:7px;margin-top:12px;
  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rc{border:1px solid var(--line);border-radius:11px;padding:6px 10px;background:var(--bg);
  display:flex;flex-direction:column;gap:1px;animation:rise .5s both;transition:opacity .2s}
@@ -116,7 +116,8 @@ padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer}
 .rc.click:active{transform:translateY(0) scale(.97)}
 .rc.off{opacity:.32}
 .rc.off b{text-decoration:line-through}
-.rc.time{grid-row:span 2}
+.rc.time{grid-row:span 2;border:0;background:transparent;padding-left:0}
+.rc.time b{font-size:15px}
 .rc.na b{font-size:11px;color:var(--mut)}
 .rc.time b{color:var(--ink)}
 input[type=date]{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--input-bg);color:var(--ink)}
@@ -386,7 +387,7 @@ function defVal(i){const d=DEFS[i];
  return kfmt(LEGTOT[i])}
 function valAt(i){return DAYIDX==null?defVal(i):vfmt(DEFS[i].k,arrOf(DEFS[i].k)[DAYIDX])}
 function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER.error)return;
- let h=`<div class="rc time"><span class="t">Zeit</span><b>${DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX])}</b></div>`;
+ let h=`<div class="rc time"><b>${DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX])}</b></div>`;
  h+=DEFS.map((d,di)=>{
   if(isNA(d.k))return `<div class="rc na"><span class="t"><i style="background:var(--line)"></i>${d.lab}</span><b>nicht konfiguriert</b></div>`;
   const off=(DAYCH&&!DAYCH.isDatasetVisible(di))?' off':'';
