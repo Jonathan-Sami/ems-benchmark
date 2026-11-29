@@ -402,14 +402,21 @@ function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER
   const off=(DAYCH&&!DAYCH.isDatasetVisible(di))?' off':'';
   return `<div class="rc click${off}" data-i="${di}"><span class="t"><i style="background:${cssv(d.v)}"></i>${d.lab}</span><b>${valAt(di)}</b></div>`}).join('');
  el.innerHTML=h;
+ // Eingabeart unabhängig vom Ereignis-Typ merken (Safari liefert kein pointerType im click):
+ // touchsetzt vor jedem Tipp, mousemove vor jedem Mausklick.
+ if(!window.__TOUCH){window.__TOUCH=false;
+  addEventListener('touchstart',()=>{window.__TOUCH=true},true);
+  addEventListener('mousemove',()=>{window.__TOUCH=false},true)}
  el.querySelectorAll('.rc[data-i]').forEach(s=>{const di=+s.dataset.i;
-  const toggle=()=>{DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
-   s.classList.toggle('off')};
   s.onmouseenter=()=>hilite(di);
-  // Maus: Klick irgendwo in die Kachel blendet aus/ein. Finger: nur der Wert toggelt,
-  // sonstwo in die Kachel hebt nur hervor (sonst wäre jede Berührung ein Verstecken).
-  s.onclick=(e)=>{if(e.pointerType==='touch')hilite(di);else toggle()};
-  s.querySelector('b').onclick=(e)=>{e.stopPropagation();toggle()}});
+  s.onclick=(e)=>{
+   const onValue=e.target&&e.target.closest&&e.target.closest('b');
+   const touch=window.__TOUCH||e.pointerType==='touch';
+   if(onValue||!touch){ // Wert: immer Toggle. Leere Fläche mit Maus: auch Toggle.
+    DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
+    s.classList.toggle('off');
+   } else hilite(di);   // Leere Fläche mit Finger: nur hervorheben
+  }});
  // Hervorhebung bleibt, solange man sich innerhalb des Feldbereichs bewegt (keine Zwischenframes in den Lücken)
  el.onmouseleave=()=>hilite(null);
  updateVals()}
