@@ -406,10 +406,13 @@ function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER
  el.innerHTML=h;
  el.querySelectorAll('.rc[data-i]').forEach(s=>{const di=+s.dataset.i;
   s.onmouseenter=()=>hilite(di);
-  // Einheitlich für Maus und Finger: Klick auf den WERT blendet aus/ein,
-  // Klick sonstwo in die Kachel hebt die Serie im Graph nur hervor.
+  // Treffer-Test rein über Koordinaten: Klick innerhalb des WERT-Rechtecks blendet
+  // aus/ein, sonstwo in die Kachel hebt die Serie nur hervor. Bewusst ohne
+  // event.target und ohne Eingabe-Erkennung — manche Browser melden ein anderes
+  // Klick-Ziel oder kein pointerType; Koordinaten stimmen immer.
   s.onclick=(e)=>{
-   if(e.target&&e.target.closest&&e.target.closest('b')){
+   const r=s.querySelector('b').getBoundingClientRect();
+   if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){
     DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
     s.classList.toggle('off');
    } else hilite(di);
