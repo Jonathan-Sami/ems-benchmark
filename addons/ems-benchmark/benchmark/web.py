@@ -403,12 +403,13 @@ function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER
   return `<div class="rc click${off}" data-i="${di}"><span class="t"><i style="background:${cssv(d.v)}"></i>${d.lab}</span><b>${valAt(di)}</b></div>`}).join('');
  el.innerHTML=h;
  el.querySelectorAll('.rc[data-i]').forEach(s=>{const di=+s.dataset.i;
+  const toggle=()=>{DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
+   s.classList.toggle('off')};
   s.onmouseenter=()=>hilite(di);
-  // Klick auf den WERT blendet die Serie aus/ein, Klick sonstwo in die Kachel hebt nur hervor
-  s.onclick=()=>hilite(di);
-  s.querySelector('b').onclick=(e)=>{e.stopPropagation();
-   DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
-   s.classList.toggle('off')}});
+  // Maus: Klick irgendwo in die Kachel blendet aus/ein. Finger: nur der Wert toggelt,
+  // sonstwo in die Kachel hebt nur hervor (sonst wäre jede Berührung ein Verstecken).
+  s.onclick=(e)=>{if(e.pointerType==='touch')hilite(di);else toggle()};
+  s.querySelector('b').onclick=(e)=>{e.stopPropagation();toggle()}});
  // Hervorhebung bleibt, solange man sich innerhalb des Feldbereichs bewegt (keine Zwischenframes in den Lücken)
  el.onmouseleave=()=>hilite(null);
  updateVals()}
