@@ -111,8 +111,12 @@ padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer}
 .rc .t i{width:8px;height:8px;border-radius:3px;flex:none}
 .rc b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rc .sub{font-size:10.5px;color:var(--mut);font-style:normal}
-.rc.click{cursor:pointer}
-.rc.off{opacity:.38}
+.rc.click{cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s,opacity .2s}
+.rc.click:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 3px 10px rgba(15,23,42,.12)}
+.rc.click:active{transform:translateY(0) scale(.97)}
+.rc.off{opacity:.32}
+.rc.off b{text-decoration:line-through}
+.rc.time{grid-row:span 2}
 .rc.na b{font-size:11px;color:var(--mut)}
 .rc.time b{color:var(--ink)}
 input[type=date]{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--input-bg);color:var(--ink)}
@@ -358,8 +362,8 @@ let DAYIDX=null,LEGTOT=[];
 const HP_ON=__HP_ON__,WB_ON=__WB_ON__;
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const DEFS=[
- {k:'price',lab:'Strompreis (€/kWh)',v:'--c-price',axis:'yP',fill:1,step:1,sub:'Ø Preis'},
- {k:'soc',lab:'Ladezustand (%)',v:'--c-soc',axis:'y1',fill:1,soft:1,sub:'Endstand'},
+ {k:'price',lab:'Strompreis',v:'--c-price',axis:'yP',fill:1,step:1,sub:'Ø Preis'},
+ {k:'soc',lab:'Ladezustand',v:'--c-soc',axis:'y1',fill:1,soft:1,sub:'Endstand'},
  {k:'pv',lab:'PV-Leistung',v:'--c-pv',axis:'y'},
  {k:'base',lab:'Hausverbrauch',v:'--c-base',axis:'y'},
  {k:'hp',lab:'Wärmepumpe',v:'--c-hp',axis:'y'},
@@ -389,7 +393,7 @@ function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER
   return `<div class="rc click${off}" data-i="${di}"><span class="t"><i style="background:${cssv(d.v)}"></i>${d.lab}</span><b>${valAt(di)}</b></div>`}).join('');
  el.innerHTML=h;
  el.querySelectorAll('.rc[data-i]').forEach(s=>{s.onclick=()=>{const di=+s.dataset.i;
-  DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.draw();
+  DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.update('none');
   s.classList.toggle('off')}});
  updateVals()}
 function updateVals(){const el=document.getElementById('dgrid');if(!el||!SER||SER.error)return;
@@ -398,7 +402,7 @@ function updateVals(){const el=document.getElementById('dgrid');if(!el||!SER||SE
   s.querySelector('b').textContent=valAt(i)});
  const M=SER.kpi[DMODE],hd=document.getElementById('dhead');
  if(hd)hd.innerHTML=[['Kosten',money(M.cost)],['Autarkie',p1(M.autarky)],
-  ['Eigenverbrauch',p1(M.eigen)],['Netzbezug',kfmt(M.imp_kwh)]]
+  ['Eigenverbrauch',p1(M.eigen)]]
   .map(x=>`<span class="dstat"><span>${x[0]}</span>${x[1]}</span>`).join('')}
 function drawDay(rebuild){
  const note=document.getElementById('dnote'),save=document.getElementById('dsave');
@@ -437,9 +441,9 @@ function drawDay(rebuild){
         grid:{drawOnChartArea:false},ticks:{color:tick}},
     yP:{display:false,min:0,max:(Math.max(...SER.price)||0.01)*3.2}}}});
  buildGrid()}
-function clearHover(){if(DAYIDX!==null){DAYIDX=null;
- if(DAYCH){DAYCH.setActiveElements([]);DAYCH.tooltip.setActiveElements([],{x:0,y:0});DAYCH.draw()}
- updateVals()}}
+function clearHover(){DAYIDX=null;
+ if(DAYCH){DAYCH.setActiveElements([]);DAYCH.tooltip.setActiveElements([],{x:0,y:0});DAYCH.update('none')}
+ updateVals()}
 document.getElementById('dayc').addEventListener('mouseleave',clearHover);
 // Touch: Tipp outside the chart ends the hover readout immediately
 document.addEventListener('pointerdown',e=>{
