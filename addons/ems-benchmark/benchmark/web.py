@@ -414,15 +414,20 @@ function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER
   s.onmouseenter=()=>hilite(di);
   const toggle=()=>{DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));
    DAYCH.update('none');s.classList.toggle('off')};
-  // Weg 1: echter Klick/Tipp auf den Button (align-self:flex-start — er darf
-  // nicht über die Kachelbreite gedehnt werden, sonst ist "Feld" == "Wert")
-  vb.onclick=(e)=>{e.stopPropagation();toggle()};
-  // Weg 2: fängt Browser ab, die den Klick vom Button an die Kachel umleiten —
-  // dann entscheidet die Geometrie des Wert-Rechtecks
-  s.onclick=(e)=>{
-   const r=vb.getBoundingClientRect();
-   if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)toggle();
-   else hilite(di)};
+  const inVal=(x,y)=>{const r=vb.getBoundingClientRect();
+   return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
+  // Kein click-Ereignis: manche Browser unterdrücken es auf Text (zB. bei 1-2 px
+  // Bewegung zwischen Drücken und Loslassen). pointerup mit Koordinaten-Check
+  // funktioniert überall — es zählt nur, WO losgelassen wurde.
+  let px=-1e4,py=-1e4;
+  s.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY},{passive:true});
+  s.addEventListener('pointerup',e=>{
+   if(e.button&&e.button!==0)return;
+   if(Math.abs(e.clientX-px)>12||Math.abs(e.clientY-py)>12)return; // Scroll-Wisch ignorieren
+   if(inVal(e.clientX,e.clientY))toggle(); else hilite(di);
+  });
+  // Tastatur-Aktivierung (Enter/Leer) hat kein pointerup — detail 0 erkennt sie
+  vb.onclick=(e)=>{if(e.detail===0)toggle()};
  });
  // Hervorhebung bleibt, solange man sich innerhalb des Feldbereichs bewegt (keine Zwischenframes in den Lücken)
  el.onmouseleave=()=>hilite(null);
