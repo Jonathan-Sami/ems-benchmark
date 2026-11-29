@@ -13,7 +13,7 @@ def build_series(day, res_sec, tr, dd, result, o):
     step = max(1, round(300 / res_sec))  # Anzeige: 5-Minuten-Punkte
     dt_slot = dd.dt_h * step
     m = max(1, n // step)
-    opt = result.oracle_plan
+    opt = result.optimum_plan
     b = o["battery"]
     cap = float(b.get("capacity_kwh") or 0) or 1.0
     eta = float(b.get("eta") or 1.0) or 1.0
@@ -64,4 +64,4 @@ def build_series(day, res_sec, tr, dd, result, o):
             "real": real, "opt": optd,
             "kpi": {"real": kpi(tr["imp"], tr["exp"], result.real_cost),
                     "opt": kpi(np.asarray(opt["g"]), np.asarray(opt["e"]),
-                               result.oracle_cost)}}
+                               result.optimum_cost)}}

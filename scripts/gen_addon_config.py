@@ -20,7 +20,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 M = json.load(open(BASE / "server/manufacturers.json"))
 
-VER = "0.10.11"
+VER = "0.11.0"
 
 # Kais Geräteangaben exakt gegen die Listen normalisieren
 def exact(lst, want):
@@ -113,13 +113,13 @@ L.append("    Wirkungsgrad in %: int(1,100)")
 L.append('    Ladezustand in % (Sensor): str')
 L.append("  Wärmepumpe:")
 L.append("    Hersteller: " + listtype(LISTMAP["Wärmepumpe"]) + "?")
-L.append("    Sensor: str")
+L.append("    Sensor: str?")
 L.append("    Mindestleistung in kW: float")
 L.append("    Höchstleistung in kW: float")
 L.append("  Wallbox:")
 L.append("    Hersteller: " + listtype(LISTMAP["Wallbox"]) + "?")
-L.append("    Sensor: str")
-L.append("    Auto anwesend (Binärsensor): str")
+L.append("    Sensor: str?")
+L.append("    Auto anwesend (Binärsensor): str?")
 L.append("    Mindestleistung in kW: float")
 L.append("    Höchstleistung in kW: float")
 L.append("  Tarif:")

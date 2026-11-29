@@ -87,7 +87,7 @@ def period_sums(con):
     for name, lo in [("tag", d), ("woche", d - dtm.timedelta(days=d.weekday())),
                      ("monat", d.replace(day=1)), ("jahr", d.replace(month=1, day=1))]:
         r = con.execute(
-            "SELECT SUM(real_cost), SUM(oracle_cost) FROM days "
+            "SELECT SUM(real_cost), SUM(optimum_cost) FROM days "
             "WHERE date BETWEEN ? AND ? AND quotient IS NOT NULL",
             (lo.isoformat(), d.isoformat())).fetchone()
         imp = cons = exp = pv = 0.0

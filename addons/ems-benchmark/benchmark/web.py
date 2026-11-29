@@ -92,20 +92,24 @@ padding:7px 16px;border-radius:99px;cursor:pointer;transition:all .2s}
 .seg button:not(.on):hover,.dseg button:not(.on):hover{color:var(--ink)}
 select.dsel{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;
 padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer}
-.dkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
-.dkpi{border:1px solid var(--line);border-radius:12px;padding:9px 13px;display:flex;flex-direction:column;gap:1px;
-background:var(--bg);animation:fadeup .5s both}
-.dkpi span{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em}
-.dkpi b{font-size:17px}.dkpi i{font-size:12px;color:var(--mut);font-style:normal}
-.dkpi.save{border-color:var(--green)}
-.dkpi.save b{color:var(--green)}
-.dwrap{position:relative;height:400px}
-.dlegend{display:flex;flex-wrap:wrap;gap:7px 18px;font-size:12.5px;color:var(--mut);margin:12px 2px 2px}
-.dlegend .li{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;transition:opacity .2s}
-.dlegend .li i{width:10px;height:10px;border-radius:3px;flex:none}
-.dlegend .li b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.dlegend .li.off{opacity:.38}
-.dlegend .li.time{cursor:default;color:var(--ink);font-weight:700;min-width:92px}
+.dsave{margin-left:auto;font-weight:700;font-size:13.5px;color:var(--green);border:1px solid var(--green);
+ border-radius:99px;padding:5px 14px;white-space:nowrap}
+.dwrap{position:relative;height:400px;touch-action:pan-y;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rc{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);
+ display:flex;flex-direction:column;gap:2px;animation:rise .5s both;transition:opacity .2s}
+.rc .t{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--mut);
+ text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden}
+.rc .t i{width:9px;height:9px;border-radius:3px;flex:none}
+.rc b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc .sub{font-size:11px;color:var(--mut);font-style:normal}
+.rc.click{cursor:pointer}
+.rc.off{opacity:.38}
+.rc.na b{font-size:12px;color:var(--mut)}
+.rc.time b{color:var(--ink)}
+.rc.kpi b{color:var(--ink)}
 input[type=date]{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--input-bg);color:var(--ink)}
 .note{color:var(--mut);font-size:12.5px}
 .bad{color:var(--red)}
@@ -171,10 +175,10 @@ HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8">
   <select class="dsel" id="dsel"></select>
   <span class="dseg"><button id="mreal" class="on">Real</button><button id="mopt">Optimum</button></span>
   <span class="note" id="dnote"></span>
+  <span class="dsave" id="dsave"></span>
  </div>
  <div class="dwrap"><canvas id="dayc"></canvas></div>
- <div class="dlegend" id="dlegend"></div>
- <div class="dkpis" id="dkpis"></div>
+ <div class="dgrid" id="dgrid"></div>
 </div>
 
 <div class="card">
@@ -203,9 +207,6 @@ HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8">
  <div class="tscroll"><table><tr><th>Datum</th><th>Real</th><th>Optimum</th><th>Sparpotential</th><th>Index</th><th>Speicher-kWh</th><th>Abdeckung</th></tr>
  <tbody id="tb"></tbody></table></div>
 </div>
-
-<div class="foot">Konfiguration im nativen Konfigurationsreiter von Home Assistant ·
- Kennzahl: Index = Optimum ÷ Real (100 % = bereits kostenoptimal)</div>
 </div>
 <div class="tip" id="tip"></div>
 <script src="chart.js"></script>
@@ -347,10 +348,11 @@ async function loadDay(d){
  if(SER&&SER.error)SER.error='Für '+d+' liegen keine Zeitreihen vor (Tag wurde vor v0.9.0 bewertet).';
  drawDay()}
 let DAYIDX=null,LEGTOT=[];
+const HP_ON=__HP_ON__,WB_ON=__WB_ON__;
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const DEFS=[
- {k:'price',lab:'Strompreis (€/kWh)',v:'--c-price',axis:'yP',fill:1,step:1},
- {k:'soc',lab:'Ladezustand (%)',v:'--c-soc',axis:'y1',fill:1,soft:1},
+ {k:'price',lab:'Strompreis (€/kWh)',v:'--c-price',axis:'yP',fill:1,step:1,sub:'Ø Preis'},
+ {k:'soc',lab:'Ladezustand (%)',v:'--c-soc',axis:'y1',fill:1,soft:1,sub:'Endstand'},
  {k:'pv',lab:'PV-Leistung',v:'--c-pv',axis:'y'},
  {k:'base',lab:'Hausverbrauch (Grundlast)',v:'--c-base',axis:'y'},
  {k:'hp',lab:'Wärmepumpe',v:'--c-hp',axis:'y',dash:1},
@@ -359,6 +361,7 @@ const DEFS=[
  {k:'bd',lab:'Speicher entladen',v:'--c-bd',axis:'y'},
  {k:'imp',lab:'Netzbezug',v:'--c-imp',axis:'y'},
  {k:'exp',lab:'Netzeinspeisung',v:'--c-exp',axis:'y'}];
+const isNA=k=>(k==='hp'&&!HP_ON)||(k==='wb'&&!WB_ON);
 function vfmt(k,v){if(v==null)return'–';const d=k==='price'?3:(k==='soc'?1:2);
  return v.toFixed(d).replace('.',',')+(k==='price'?' €/kWh':(k==='soc'?' %':' kW'))}
 const crosshair={id:'crosshair',afterDatasetsDraw(c){if(DAYIDX==null)return;
@@ -366,37 +369,52 @@ const crosshair={id:'crosshair',afterDatasetsDraw(c){if(DAYIDX==null)return;
  g.save();g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.lineWidth=1;g.setLineDash([4,4]);
  g.strokeStyle=cssv('--mut')||'#888';g.stroke();g.restore()}};
 function arrOf(k){return k==='price'?SER.price:SER[DMODE][k]}
-function buildLegend(){const el=document.getElementById('dlegend');if(!el||!SER||SER.error)return;
- el.innerHTML='<span class="li time" id="dtime">Tagessummen</span>'+DEFS.map((d,i)=>{
-  const t=LEGTOT[i];
-  return '<span class="li'+(DAYCH&&!DAYCH.isDatasetVisible(i)?' off':'')+'" data-i="'+i+
-   '"><i style="background:'+cssv(d.v)+'"></i>'+d.lab+' <b>'+
-   (t==null?'':t.toFixed(1).replace('.',',')+' kWh')+'</b></span>'}).join('');
- el.querySelectorAll('.li[data-i]').forEach(s=>{s.onclick=()=>{const i=+s.dataset.i;
-  DAYCH.setDatasetVisibility(i,!DAYCH.isDatasetVisible(i));DAYCH.update();s.classList.toggle('off')}})}
-function updateLegendVals(){const el=document.getElementById('dlegend');if(!el||!SER||SER.error)return;
- el.querySelectorAll('.li[data-i]').forEach(s=>{const i=+s.dataset.i;
-  s.querySelector('b').textContent=DAYIDX==null
-   ?(LEGTOT[i]==null?'':LEGTOT[i].toFixed(1).replace('.',',')+' kWh')
-   :vfmt(DEFS[i].k,arrOf(DEFS[i].k)[DAYIDX])});
- const tm=document.getElementById('dtime');
- if(tm)tm.textContent=DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX])}
+function defVal(i){const d=DEFS[i];
+ if(d.k==='price')return vfmt('price',SER.price.reduce((a,b)=>a+b,0)/SER.price.length);
+ if(d.k==='soc'){const a=arrOf('soc');return vfmt('soc',a[a.length-1])}
+ return kfmt(LEGTOT[i])}
+function valAt(i){return DAYIDX==null?defVal(i):vfmt(DEFS[i].k,arrOf(DEFS[i].k)[DAYIDX])}
+function buildGrid(){const el=document.getElementById('dgrid');if(!el||!SER||SER.error)return;
+ const M=SER.kpi[DMODE],mn=DMODE==='real'?'Real':'Optimum';let i=0;
+ const kpi=(lab,v)=>`<div class="rc kpi" data-k="${lab}" style="animation-delay:${i++*45}ms"><span class="t">${lab}</span><b>${v}</b><i class="sub">${mn}</i></div>`;
+ let h=`<div class="rc time" style="animation-delay:0ms"><span class="t">Zeit</span><b>${DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX])}</b><i class="sub">über Graph fahren</i></div>`
+  +kpi('Kosten',money(M.cost))+kpi('Autarkie',p1(M.autarky))
+  +kpi('Eigenverbrauch',p1(M.eigen))+kpi('Netzbezug',kfmt(M.imp_kwh));
+ h+=DEFS.map((d,di)=>{
+  if(isNA(d.k))return `<div class="rc na" style="animation-delay:${i++*45}ms"><span class="t"><i style="background:var(--line)"></i>${d.lab}</span><b>nicht konfiguriert</b></div>`;
+  const off=(DAYCH&&!DAYCH.isDatasetVisible(di))?' off':'';
+  return `<div class="rc click${off}" data-i="${di}" style="animation-delay:${i++*45}ms"><span class="t"><i style="background:${cssv(d.v)}"></i>${d.lab}</span><b>${valAt(di)}</b><i class="sub">${d.sub||'Tagessumme'}</i></div>`}).join('');
+ el.innerHTML=h;
+ el.querySelectorAll('.rc[data-i]').forEach(s=>{s.onclick=()=>{const di=+s.dataset.i;
+  DAYCH.setDatasetVisibility(di,!DAYCH.isDatasetVisible(di));DAYCH.draw();
+  s.classList.toggle('off')}})}
+function updateVals(){const el=document.getElementById('dgrid');if(!el||!SER||SER.error)return;
+ const tm=el.querySelector('.rc.time b');if(tm)tm.textContent=DAYIDX==null?'Tagessummen':dfmt(SER.t[DAYIDX]);
+ const M=SER.kpi[DMODE],mn=DMODE==='real'?'Real':'Optimum';
+ const kv={'Kosten':money(M.cost),'Autarkie':p1(M.autarky),'Eigenverbrauch':p1(M.eigen),'Netzbezug':kfmt(M.imp_kwh)};
+ el.querySelectorAll('.rc.kpi').forEach(s=>{s.querySelector('b').textContent=kv[s.dataset.k];
+  s.querySelector('.sub').textContent=mn});
+ el.querySelectorAll('.rc[data-i]').forEach(s=>{const i=+s.dataset.i;
+  s.querySelector('b').textContent=valAt(i)})}
 function drawDay(rebuild){
- const note=document.getElementById('dnote'),k=document.getElementById('dkpis');
+ const note=document.getElementById('dnote'),save=document.getElementById('dsave');
  if(!SER||SER.error){if(DAYCH){DAYCH.destroy();DAYCH=null}
-  note.textContent=SER&&SER.error?SER.error:'Keine Zeitreihen.';k.innerHTML='';
-  const el=document.getElementById('dlegend');if(el)el.innerHTML='';return}
+  note.textContent=SER&&SER.error?SER.error:'Keine Zeitreihen.';save.textContent='';
+  const el=document.getElementById('dgrid');if(el)el.innerHTML='';return}
+ note.textContent='';
  const dtH=SER.res_sec/3600;
  const kwh=a=>a.reduce((x,y)=>x+y,0)*dtH;
  const ds=DEFS.map(d=>{const col=cssv(d.v)||'#888',arr=arrOf(d.k);return{
-  label:d.lab,data:arr,borderColor:col,
+  label:d.lab,data:arr,borderColor:col,hidden:isNA(d.k),
   yAxisID:d.axis,fill:!!d.fill,stepped:!!d.step,pointRadius:0,borderWidth:d.step?1.2:1.7,
   borderDash:d.dash?[6,3]:[],backgroundColor:col+(d.soft?'26':(d.fill?'40':'')),tension:.25}});
  LEGTOT=DEFS.map(d=>(d.k==='price'||d.k==='soc')?null:kwh(arrOf(d.k)));
  DAYIDX=null;
+ const R=SER.kpi.real,O=SER.kpi.opt;
+ save.textContent='Sparpotential '+((R.cost!=null&&O.cost!=null)?money(Math.max(0,R.cost-O.cost)):'–');
  if(DAYCH&&!rebuild&&DAYCH.data.datasets.length===ds.length){
   DAYCH.data.datasets.forEach((s,i)=>{s.data=ds[i].data});
-  DAYCH.update();buildLegend();drawKpis();return}
+  DAYCH.update();buildGrid();return}
  const grid=cssv('--grid')||'#e2e8f0',tick=cssv('--mut')||'#64748b';
  if(DAYCH)DAYCH.destroy();
  DAYCH=new Chart(document.getElementById('dayc'),{type:'line',plugins:[crosshair],
@@ -406,29 +424,19 @@ function drawDay(rebuild){
     delay:ctx=>ctx.type==='data'&&ctx.mode==='default'?ctx.datasetIndex*60:0},
    interaction:{mode:'index',intersect:false},
    onHover:(e,els,ch)=>{const i=els.length?els[0].index:null;
-    if(i!==DAYIDX){DAYIDX=i;updateLegendVals();ch.draw()}},
+    if(i!==DAYIDX){DAYIDX=i;updateVals();ch.draw()}},
    plugins:{legend:{display:false},tooltip:{enabled:false}},
    scales:{x:{ticks:{color:tick,maxTicksLimit:13},grid:{color:grid}},
     y:{position:'left',title:{display:true,text:'kW',color:tick},grid:{color:grid},ticks:{color:tick}},
     y1:{position:'right',min:0,max:100,title:{display:true,text:'%',color:tick},
         grid:{drawOnChartArea:false},ticks:{color:tick}},
     yP:{display:false,min:0,max:(Math.max(...SER.price)||0.01)*3.2}}}});
- buildLegend();
- note.textContent='Auflösung '+SER.res_sec+' s · Hover zeigt Werte · Klick auf Legende blendet aus';
- drawKpis()}
-document.getElementById('dayc').addEventListener('mouseleave',()=>{
- if(DAYIDX!==null){DAYIDX=null;updateLegendVals();if(DAYCH)DAYCH.draw()}});
-function drawKpis(){const k=document.getElementById('dkpis'),R=SER.kpi.real,O=SER.kpi.opt;
- let i=0;
- const row=(lab,rv,ov)=>`<div class="dkpi" style="animation-delay:${i++*70}ms"><span>${lab}</span><b>${rv}</b><i>Optimum: ${ov}</i></div>`;
- const solo=(lab,v,sub)=>`<div class="dkpi" style="animation-delay:${i++*70}ms"><span>${lab}</span><b>${v}</b><i>${sub}</i></div>`;
- const sp=(R.cost!=null&&O.cost!=null)?money(Math.max(0,R.cost-O.cost)):'–';
- k.innerHTML=row('Kosten',money(R.cost),money(O.cost))
-  +`<div class="dkpi save" style="animation-delay:${i++*70}ms"><span>Sparpotential</span><b>${sp}</b><i>Kosten Real − Optimum</i></div>`
-  +row('Autarkie',p1(R.autarky),p1(O.autarky))
-  +row('Eigenverbrauch',p1(R.eigen),p1(O.eigen))
-  +row('Netzbezug',kfmt(R.imp_kwh),kfmt(O.imp_kwh))
-  +solo('PV-Erzeugung',kfmt(R.pv_kwh),'wetterbedingt · nicht optimierbar')}
+ buildGrid()}
+function clearHover(){if(DAYIDX!==null){DAYIDX=null;updateVals();if(DAYCH)DAYCH.draw()}}
+document.getElementById('dayc').addEventListener('mouseleave',clearHover);
+// Touch: Tipp outside the chart ends the hover readout immediately
+document.addEventListener('pointerdown',e=>{
+ if(!(e.target&&e.target.closest&&e.target.closest('.dwrap')))clearHover()},true);
 function setMode(m){DMODE=m;document.getElementById('mreal').classList.toggle('on',m==='real');
  document.getElementById('mopt').classList.toggle('on',m==='opt');drawDay()}
 document.getElementById('mreal').onclick=()=>setMode('real');
@@ -451,7 +459,7 @@ def _esc_json(obj):
 
 def _days(db_path):
     con = sqlite3.connect(db_path)
-    rows = con.execute("SELECT date,real_cost,oracle_cost,quotient,"
+    rows = con.execute("SELECT date,real_cost,optimum_cost,quotient,"
                        "battery_throughput_kwh,quality_flags FROM days ORDER BY date").fetchall()
     con.close()
     out = []
@@ -493,12 +501,16 @@ def render(db_path, version):
         hhid = str(opts.get("household_id", ""))
     sub = (f"HEMS: {hems_name} · Speicher: {batt_name} · Auflösung {res_txt}"
            f" · Haushalt {hhid[:8] or '–'}")
+    hp_on = bool(((opts.get("Wärmepumpe") or {}).get("Sensor") or "").strip())
+    wb_on = bool(((opts.get("Wallbox") or {}).get("Sensor") or "").strip())
     html = (HTML
             .replace("__CSS__", CSS)
             .replace("__LOGO__", LOGO)
             .replace("__SITE__", SITE_URL)
             .replace("__VER__", version)
             .replace("__SUB__", sub)
+            .replace("__HP_ON__", "true" if hp_on else "false")
+            .replace("__WB_ON__", "true" if wb_on else "false")
             .replace("__DATA__", _esc_json(days)))
     return html.encode("utf-8")
 

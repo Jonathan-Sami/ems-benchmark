@@ -7,7 +7,7 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS days (
   date TEXT PRIMARY KEY,
   benchmark_version TEXT, resolution_min INTEGER,
-  oracle_cost REAL, real_cost REAL, quotient REAL,
+  optimum_cost REAL, real_cost REAL, quotient REAL,
   battery_throughput_kwh REAL, relaxed INTEGER,
   quality_flags TEXT, pushed INTEGER DEFAULT 0,
   created_at REAL
@@ -21,6 +21,11 @@ CREATE TABLE IF NOT EXISTS day_series (
 def store(path):
     con = sqlite3.connect(path)
     con.executescript(SCHEMA)
+    # Migration: Spalte oracle_cost -> optimum_cost (Umbenennung v0.11)
+    cols = [r[1] for r in con.execute("PRAGMA table_info(days)")]
+    if "oracle_cost" in cols and "optimum_cost" not in cols:
+        con.execute("ALTER TABLE days RENAME COLUMN oracle_cost TO optimum_cost")
+        con.commit()
     return con
 
 
@@ -28,7 +33,7 @@ def save_day(con, date, version, resolution_sec, result, flags):
     con.execute(
         "INSERT OR REPLACE INTO days VALUES (?,?,?,?,?,?,?,?,?,?,?)",
         (date, version, resolution_sec,
-         result.oracle_cost, result.real_cost, result.quotient,
+         result.optimum_cost, result.real_cost, result.quotient,
          result.battery_throughput_kwh, int(result.relaxed),
          json.dumps(flags), 0, time.time()))
     con.commit()
@@ -58,15 +63,15 @@ def get_series(con, date):
 
 
 def day_row(con, date):
-    """(oracle_cost, real_cost, quotient) fuer den Tag, None wenn kein Eintrag."""
+    """(optimum_cost, real_cost, quotient) fuer den Tag, None wenn kein Eintrag."""
     return con.execute(
-        "SELECT oracle_cost, real_cost, quotient FROM days WHERE date=?",
+        "SELECT optimum_cost, real_cost, quotient FROM days WHERE date=?",
         (date,)).fetchone()
 
 
 def pending(con):
     return con.execute(
-        "SELECT date, benchmark_version, resolution_min, oracle_cost, real_cost,"
+        "SELECT date, benchmark_version, resolution_min, optimum_cost, real_cost,"
         " quotient, battery_throughput_kwh, relaxed, quality_flags"
         " FROM days WHERE pushed=0 ORDER BY date").fetchall()
 

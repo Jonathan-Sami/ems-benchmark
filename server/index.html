@@ -127,6 +127,7 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
 <button data-t="bench" class="on">Benchmark</button>
 <button data-t="meth">Methodik</button>
 <button data-t="mit">Mitmachen</button>
+<button data-t="dsg">Datenschutz</button>
 <button data-t="imp">Impressum</button>
 </nav>
 </div></header>
@@ -280,12 +281,60 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
   <a class="myha" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FJonathan-Sami%2Fems-benchmark" target="_blank" rel="noopener">
     <img src="https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg" alt="Add app repository to My Home Assistant" style="height:56px;width:auto;border-radius:28px;display:block"></a>
   </div>
+  <p style="margin-top:14px;font-size:14px">Welche Daten das Add-on teilt — und welche nicht — steht im <a href="#" onclick="goTab('dsg');return false" style="color:var(--accent)">Datenschutz</a>.</p>
+</section>
+
+<!-- ================= DATENSCHUTZ ================= -->
+<section id="s-dsg" class="imp wrap">
+  <h1>Datenschutzerklärung</h1>
+
+  <h3>1. Verantwortlich</h3>
+  <p>Jonathan Sami, Am Siechenrasen 23, 34560 Fritzlar, ems-benchmark@gmx.de, 015679 843492.</p>
+
+  <h3>2. Was das Add-on an den Benchmark-Server sendet</h3>
+  <p>Teilnahme ist freiwillig und erfolgt nur nach ausdrücklicher Aktivierung („Daten teilen“) in der
+  Add-on-Konfiguration. Pro gewertetem Tag wird genau ein Datensatz übertragen:</p>
+  <ul>
+    <li>einen beim ersten Start zufällig erzeugten Haushalts-Identifier (Hash, nicht aus personenbezogenen
+    Daten abgeleitet und nicht umkehrbar),</li>
+    <li>das Datum des gewerteten Tages,</li>
+    <li>den Index (eine Zahl zwischen 0 und 1, Verhältnis erzielte Kosten zu optimalem Kostenminimum),</li>
+    <li>die Herstellerangaben von HEMS, Wechselrichter, Speicher, Wallbox und Wärmepumpe,</li>
+    <li>die Benchmark-Version.</li>
+  </ul>
+  <p><b>Nicht übertragen werden</b> ausdrücklich: Kosten- und Preisdaten, Leistungs- oder Zeitreihenwerte,
+  Sensorwerte, Standortangaben, Name, E-Mail-Adresse oder sonstige personenbezogene Angaben. Die
+  vollständige Auswertung bleibt lokal in deinem Home Assistant.</p>
+
+  <h3>3. Verarbeitung, Zweck und Rechtsgrundlage</h3>
+  <p>Die Daten werden ausschließlich verarbeitet, um das öffentliche Benchmark-Leaderboard je HEMS-Produkt
+  zu berechnen (Rechtsgrundlage: deine Einwilligung, Art. 6 Abs. 1 lit. a DSGVO). Veröffentlicht werden nur
+  Aggregatwerte je Produkt (Durchschnitt, Spanne, Anzahl Haushalte und Tage) — einzelne Haushalte werden
+  namentlich nicht veröffentlicht. Bei der Verbindung zum Server werden technisch bedingt IP-Adresse und
+  Zeitpunkt der Anfrage in kurzlebigen Dienst-Protokollen geführt; sie werden keiner Person zugeordnet und
+  nicht mit den Messdaten zusammengeführt.</p>
+
+  <h3>4. Speicherdauer und Löschung</h3>
+  <p>Die aggregierten Tageswerte werden zur Fortschreibung des Benchmarks gespeichert, bis ihre Löschung
+  verlangt wird. Da der Haushalts-Identifier im Add-on-Dashboard sichtbar ist, genügt eine formlose E-Mail
+  mit diesem Identifier an ems-benchmark@gmx.de, um die vollständige Löschung aller zugehörigen Daten zu
+  verlangen (mindestens jährlich; auf Wunsch auch früher).</p>
+
+  <h3>5. Hosting</h3>
+  <p>Der Benchmark-Server wird bei Hostinger UAB betrieben, Rechenzentrum innerhalb der Europäischen
+  Union. Eine Weitergabe an Dritte findet nicht statt. Automatisierte Entscheidungsfindung findet nicht statt.</p>
+
+  <h3>6. Deine Rechte</h3>
+  <p>Du hast jederzeit Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+  Datenübertragbarkeit und Widerruf der Einwilligung (formlos per E-Mail an die oben genannte Adresse),
+  sowie ein Beschwerderecht bei der zuständigen Aufsichtsbehörde (Der Der Beauftragte für Datenschutz und
+  Informationsfreiheit Hessen, Gustav-Stresemann-Ring 1, 65189 Wiesbaden).</p>
 </section>
 
 <!-- ================= IMPRESSUM ================= -->
 <section id="s-imp" class="imp wrap">
   <h1>Impressum</h1>
-  <p>Jonathan Sami<br>Anschrift: wird nachgereicht (c/o-Adresse in Vorbereitung)<br>
+  <p>Jonathan Sami<br>Am Siechenrasen 23, 34560 Fritzlar<br>
   E-Mail: ems-benchmark@gmx.de<br>Telefon: 015679 843492</p>
   <p style="color:#9aa1ac;font-size:13px">Diese Seite befindet sich in der Testphase und ist
   vorübergehend nur im lokalen Netzwerk erreichbar.</p>

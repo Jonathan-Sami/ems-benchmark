@@ -21,7 +21,7 @@ from benchmark import ha, quality, store, push, userconfig, series
 from benchmark.manufacturers import MANUFACTURERS
 from benchmark.model import BenchConfig, BatteryConfig, DeviceLimits, DayData, run_day
 
-BENCHMARK_VERSION = "0.10.11"
+BENCHMARK_VERSION = "0.11.0"
 DATA_DIR = os.environ.get("BENCH_DATA", "/data")
 OPTIONS_FILE = os.environ.get("BENCH_OPTIONS", "/data/options.json")
 
@@ -116,6 +116,9 @@ def _run_opts_v6(raw: dict) -> dict:
                "p_max": float(wp.get("Höchstleistung in kW", 2.0) or 2.0)},
         "wallbox": {"p_min": float(wb.get("Mindestleistung in kW", 1.0) or 1.0),
                     "p_max": float(wb.get("Höchstleistung in kW", 11.0) or 11.0)},
+        # Gerät ohne Sensor => existiert für das Optimum nicht (Grenzen 0)
+        "_devices_on": {"hp": bool(s(wp.get("Sensor"))),
+                        "wb": bool(s(wb.get("Sensor")))},
         "devices": {
             "ems_product": norm_hems(s(h.get("Hersteller"))),
             "battery_brand": s(sp.get("Hersteller")),
@@ -282,6 +285,7 @@ def run_one_day(con, o: dict, day: dtm.date, tz):
         grid_import=tr["imp"], grid_export=tr["exp"], dt_h=dt_h,
         real_battery_throughput_kwh=real_thr)
     b = o["battery"]
+    on = o.get("_devices_on", {"hp": True, "wb": True})
     cfg = BenchConfig(
         battery=BatteryConfig(
             capacity_kwh=float(b["capacity_kwh"]),
@@ -289,13 +293,15 @@ def run_one_day(con, o: dict, day: dtm.date, tz):
             p_discharge_max=float(b["p_discharge_max"]),
             eta=float(b.get("eta", 1.0)),
             soc_start_frac=soc_sf, soc_end_frac=soc_ef),
-        hp=DeviceLimits(p_min=o["hp"]["p_min"], p_max=o["hp"]["p_max"]),
-        wb=DeviceLimits(p_min=o["wallbox"]["p_min"], p_max=o["wallbox"]["p_max"]),
+        hp=DeviceLimits(p_min=o["hp"]["p_min"] if on["hp"] else 0.0,
+                        p_max=o["hp"]["p_max"] if on["hp"] else 0.0),
+        wb=DeviceLimits(p_min=o["wallbox"]["p_min"] if on["wb"] else 0.0,
+                        p_max=o["wallbox"]["p_max"] if on["wb"] else 0.0),
         kappa=o["kappa"])
 
     t0 = time.time()
     result = run_day(dd, cfg)
-    print(f"{day}: optimum={result.oracle_cost:.2f}€ real={result.real_cost:.2f}€ "
+    print(f"{day}: optimum={result.optimum_cost:.2f}€ real={result.real_cost:.2f}€ "
           f"index={result.quotient:.3f} relaxed={result.relaxed} "
           f"({time.time()-t0:.1f}s) {flags}")
     store.save_day(con, day.isoformat(), BENCHMARK_VERSION, res_sec, result, flags)

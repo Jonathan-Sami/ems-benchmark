@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS daily_results (
   date TEXT NOT NULL,
   resolution_min INTEGER,
   quotient REAL,
-  oracle_cost REAL,
+  optimum_cost REAL,
   real_cost REAL,
   battery_throughput_kwh REAL,
   relaxed INTEGER,
@@ -66,6 +66,11 @@ CREATE TABLE IF NOT EXISTS push_log (
 def con():
     c = sqlite3.connect(DB)
     c.executescript(SCHEMA)
+    # Migration: Spalte oracle_cost -> optimum_cost (Umbenennung v0.11)
+    cols = [r[1] for r in c.execute("PRAGMA table_info(daily_results)")]
+    if "oracle_cost" in cols and "optimum_cost" not in cols:
+        c.execute("ALTER TABLE daily_results RENAME COLUMN oracle_cost TO optimum_cost")
+        c.commit()
     return c
 
 
@@ -166,14 +171,11 @@ class Handler(BaseHTTPRequestHandler):
                 c.execute(
                     """INSERT OR REPLACE INTO daily_results
                        (received_at, benchmark_version, household_id, date,
-                        resolution_min, quotient, oracle_cost, real_cost,
-                        battery_throughput_kwh, relaxed, quality, devices)
-                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
+                        resolution_min, quotient, devices)
+                       VALUES (?,?,?,?,?,?,?)""",
                     (time.time(), p["benchmark_version"], p["household_id"],
                      p["date"], p.get("resolution_min"), p["quotient"],
-                     p.get("oracle_cost"), p.get("real_cost"),
-                     p.get("battery_throughput_kwh"), int(bool(p.get("relaxed"))),
-                     json.dumps(p.get("quality", {})), json.dumps(slim)))
+                     json.dumps(slim)))
             return self._send(200, {"ok": True, "stored": p["date"]})
         except Exception as e:
             return self._send(500, {"error": str(e)})
