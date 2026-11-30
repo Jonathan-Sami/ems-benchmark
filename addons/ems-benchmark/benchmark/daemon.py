@@ -11,7 +11,9 @@ import datetime as dtm
 import os
 import random
 import re
+import subprocess
 import sys
+import threading
 import time
 
 import numpy as np
@@ -21,7 +23,7 @@ from benchmark import ha, quality, store, push, userconfig, series
 from benchmark.manufacturers import MANUFACTURERS
 from benchmark.model import BenchConfig, BatteryConfig, DeviceLimits, DayData, run_day
 
-BENCHMARK_VERSION = "0.12.13"
+BENCHMARK_VERSION = "0.13.2"
 # Opt-in-Schalter (native Supervisor-Option): ohne Zustimmung wird nichts gesendet.
 SHARE_KEY = "Teile einen Index pro Tag, mach den Vergleich für alle genauer"
 DATA_DIR = os.environ.get("BENCH_DATA", "/data")
@@ -238,7 +240,12 @@ def get_or_create_household_id():
     return hid
 
 
-def run_one_day(con, o: dict, day: dtm.date, tz):
+def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
+    """Führt die Bewertung für einen Tag aus und speichert das Ergebnis.
+
+    quiet_empty=True (Erststart-Backfill): Tage ohne Messdaten werden still
+    übersprungen, ohne eine Verworfen-Zeile zu hinterlassen.
+    """
     res_sec = o["resolution_sec"]
     n = 24 * 3600 // res_sec
     dt_h = res_sec / 3600.0
@@ -262,6 +269,9 @@ def run_one_day(con, o: dict, day: dtm.date, tz):
     ok, flags = quality.quality_check(tr, dt_h, min_coverage=o["min_coverage"])
     if not ok:
         print(f"{day}: SKIPPED by quality gate {flags}")
+        if quiet_empty and float(flags.get("coverage", 1.0)) <= 0.0:
+            print(f"{day}: Backfill — keine Messdaten, ohne Eintrag übersprungen")
+            return None
         store.save_skipped(con, day.isoformat(), BENCHMARK_VERSION, res_sec, flags)
         return None
 
@@ -274,6 +284,9 @@ def run_one_day(con, o: dict, day: dtm.date, tz):
     soc = tr.get("soc")
     if soc is None or not np.any(np.isfinite(soc)):
         print(f"{day}: SKIPPED — Ladezustand-Sensor fehlt oder ohne Daten")
+        if quiet_empty:
+            print(f"{day}: Backfill — ohne Eintrag übersprungen")
+            return None
         store.save_skipped(con, day.isoformat(), BENCHMARK_VERSION, res_sec,
                            {"coverage": 0.0, "reason": "Ladezustand-Sensor fehlt"})
         return None
@@ -364,7 +377,13 @@ def main():
     con = store.store(os.path.join(DATA_DIR, "bench.db"))
     hhid = get_or_create_household_id()
 
-    if len(sys.argv) > 1:
+    if len(sys.argv) > 1 and sys.argv[1] == "backfill5":
+        # Erststart-Backfill: die letzten 5 Tage (außer Gestern — der läuft
+        # ohnehin im Hauptdurchlauf), Tage ohne Daten bleiben ohne Eintrag.
+        days = [dtm.datetime.now(tz).date() - dtm.timedelta(days=i)
+                for i in range(5, 1, -1)]
+        loop = False
+    elif len(sys.argv) > 1:
         days = [dtm.date.fromisoformat(sys.argv[1])]
         loop = False
     else:
@@ -376,6 +395,26 @@ def main():
         web.start_server(DASHBOARD_PORT,
                          os.path.join(DATA_DIR, "bench.db"),
                          BENCHMARK_VERSION, tz)
+        # Erststart-Backfill genau einmal: Marker liegt in bench.db auf /data
+        # und überlebt Updates — nach einem Add-on-Update läuft nichts erneut.
+        if store.meta_get(con, "backfill5") is None:
+            def _first_backfill():
+                try:
+                    p = subprocess.run(
+                        [sys.executable, os.path.abspath(__file__), "backfill5"],
+                        capture_output=True, text=True, timeout=3600)
+                    if p.returncode == 0:
+                        c2 = store.store(os.path.join(DATA_DIR, "bench.db"))
+                        store.meta_set(c2, "backfill5",
+                                       dtm.datetime.now(tz).isoformat())
+                        c2.close()
+                        print("Erststart-Backfill: abgeschlossen")
+                    else:
+                        print(f"Erststart-Backfill: Fehler rc={p.returncode} "
+                              f"{(p.stderr or '')[-200:]}")
+                except Exception as e:
+                    print(f"Erststart-Backfill: {e}")
+            threading.Thread(target=_first_backfill, daemon=True).start()
 
     while True:
         # Im Dauerbetrieb den Vortag JEDEN Durchlauf neu bestimmen —
@@ -384,9 +423,18 @@ def main():
             days = [dtm.datetime.now(tz).date() - dtm.timedelta(days=1)]
         for day in days:
             try:
+                # Backfill füllt nur Lücken: ein Tag mit vorhandenem Ergebnis
+                # wird nie neu berechnet — sonst könnte knappe Recorder-Historie
+                # ein gutes Ergebnis durch eine Verworfen-Zeile ersetzen.
+                if not loop and len(days) > 1:
+                    row = store.day_row(con, day.isoformat())
+                    if row is not None and row[2] is not None:
+                        print(f"{day}: bereits bewertet — übersprungen")
+                        continue
                 # Konfiguration pro Tag frisch: Dashboard-Aenderungen wirken
                 # ohne Daemon-Neustart.
-                run_one_day(con, run_opts(load_options()), day, tz)
+                run_one_day(con, run_opts(load_options()), day, tz,
+                            quiet_empty=(not loop and len(days) > 1))
             except Exception as e:
                 print(f"{day}: ERROR {e}")
 

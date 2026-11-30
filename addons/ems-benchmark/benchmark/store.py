@@ -19,14 +19,27 @@ CREATE TABLE IF NOT EXISTS day_series (
 
 
 def store(path):
-    con = sqlite3.connect(path)
+    con = sqlite3.connect(path, timeout=30)
     con.executescript(SCHEMA)
     # Migration: Spalte oracle_cost -> optimum_cost (Umbenennung v0.11)
     cols = [r[1] for r in con.execute("PRAGMA table_info(days)")]
     if "oracle_cost" in cols and "optimum_cost" not in cols:
         con.execute("ALTER TABLE days RENAME COLUMN oracle_cost TO optimum_cost")
         con.commit()
+    con.execute("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT)")
+    con.commit()
     return con
+
+
+def meta_get(con, key):
+    """Dauerhafter Marker (überlebt Updates, liegt in bench.db auf /data)."""
+    row = con.execute("SELECT v FROM meta WHERE k=?", (key,)).fetchone()
+    return row[0] if row else None
+
+
+def meta_set(con, key, value):
+    con.execute("INSERT OR REPLACE INTO meta VALUES (?,?)", (key, value))
+    con.commit()
 
 
 def save_day(con, date, version, resolution_sec, result, flags):

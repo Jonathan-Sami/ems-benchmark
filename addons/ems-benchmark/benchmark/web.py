@@ -1,6 +1,6 @@
 """Lokales Dashboard des EMS-Benchmark-Add-ons (Port 8091, auch via Ingress).
 
-Zeigt die bewerteten Tage: KPIs, Säulendiagramm, Tabelle und Aktions-Buttons.
+Zeigt die bewerteten Tage: KPIs, Säulendiagramm und Tabelle.
 Konfiguration passiert ausschliesslich im nativen HA-Konfigurationsreiter —
 dieses Dashboard ist reine Anzeige. Helles Design im Stil der Community-
 Website (Ink #0F172A, Akzent #10B981), mit Animationen.
@@ -96,8 +96,9 @@ padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer}
 .dhead{margin-left:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .dstat{font-weight:700;font-size:13.5px;color:var(--ink);white-space:nowrap}
 .dstat span{color:var(--mut);font-weight:600;margin-right:6px}
-.dsave{font-weight:700;font-size:13.5px;color:var(--green);border:1px solid var(--green);
- border-radius:99px;padding:5px 14px;white-space:nowrap}
+.dsave{font-weight:700;font-size:13.5px;color:var(--green);border:1px solid var(--green); border-radius:99px;padding:5px 14px;white-space:nowrap}
+.dpills{display:inline-flex;gap:8px;flex:none}
+.didx{color:var(--ink);border-color:var(--line)}
 .warnbar{display:none;border:1px solid var(--red);color:var(--red);border-radius:12px;
  padding:9px 14px;margin:12px 0 0;font-size:13px;font-weight:600}
 .dwrap{position:relative;height:400px;touch-action:pan-y;
@@ -130,13 +131,9 @@ padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer}
 input[type=date]{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--input-bg);color:var(--ink)}
 .note{color:var(--mut);font-size:12.5px}
 .bad{color:var(--red)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
-.kpi{background:linear-gradient(180deg,var(--kpi1),var(--kpi2));border:1px solid var(--line);border-radius:14px;
-padding:14px 16px;transition:transform .2s,box-shadow .2s}
-.kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.kpi .v{font-size:24px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
-.kpi .l{font-size:12px;color:var(--mut);margin-top:2px}
-.v.good{color:var(--green)}.v.mid{color:var(--amber)}.v.bad{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:7px;margin-bottom:18px}
+.kpi b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi b.good{color:var(--green)}.kpi b.mid{color:var(--amber)}.kpi b.bad{color:var(--red)}
 h3{margin:0 0 12px;font-size:15.5px}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px;
@@ -148,19 +145,6 @@ tbody tr:last-child td{border-bottom:0}
 .tscroll{overflow-x:auto}
 .idx{display:inline-block;min-width:56px;text-align:center;font-weight:700;border-radius:99px;padding:2px 9px;font-size:12.5px}
 .idx.good{background:#d1fae5;color:#065f46}.idx.mid{background:#fef3c7;color:#92400e}.idx.bad{background:#fee2e2;color:#991b1b}
-button.act{border:0;font:inherit;font-weight:700;font-size:14px;border-radius:12px;padding:11px 20px;cursor:pointer;
-transition:transform .2s,box-shadow .2s,opacity .2s}
-button.act.primary{background:var(--green);color:#fff;box-shadow:0 8px 20px -8px rgba(16,185,129,.55)}
-button.act.primary:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(16,185,129,.6)}
-button.act.sec{background:var(--seg);color:var(--ink)}
-button.act.sec:hover{transform:translateY(-2px);background:var(--line)}
-button.act:disabled{opacity:.45;cursor:wait;transform:none}
-#runlog{margin-top:12px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cbd5e1;background:#0f172a;
-border-radius:12px;padding:12px 14px;white-space:pre-wrap;display:none}
-#runlog.show{display:block;animation:rise .3s both}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;
-border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:7px}
-@keyframes sp{to{transform:rotate(360deg)}}
 .legend{display:flex;gap:18px;font-size:12.5px;color:var(--mut);margin:4px 2px 8px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .bar{transform-box:fill-box;transform-origin:bottom;animation:grow .7s cubic-bezier(.16,1,.3,1) both}
@@ -171,7 +155,6 @@ svg text{font-size:10.5px;fill:var(--mut)}
 .tip{position:fixed;z-index:9;background:var(--tip-bg);color:var(--tip-fg);font-size:12px;line-height:1.45;border-radius:9px;
 padding:7px 11px;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap;box-shadow:0 8px 24px -8px rgba(15,23,42,.5)}
 .foot{color:var(--mut);font-size:12.5px;text-align:center;margin-top:26px}
-@media(max-width:640px){.kpis{grid-template-columns:1fr 1fr}}
 """
 
 HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8">
@@ -194,7 +177,7 @@ HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8">
   <span class="dseg"><button id="mreal" class="on">Real</button><button id="mopt">Optimum</button></span>
   <span class="note" id="dnote"></span>
   <span class="dhead" id="dhead"></span>
-  <span class="dsave" id="dsave"></span>
+  <span class="dpills"><span class="dsave" id="dsave"></span><span class="dsave didx" id="didx"></span></span>
  </div>
  <div class="dwrap"><canvas id="dayc"></canvas></div>
  <div class="dgrid" id="dgrid"></div>
@@ -211,14 +194,6 @@ HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8">
  <div class="kpis" id="kpis"></div>
  <div class="legend"><span><i style="background:var(--orange)"></i>Real</span><span><i style="background:var(--green)"></i>Optimum (theoretisch)</span></div>
  <div id="chart"></div>
-</div>
-
-<div class="card">
- <h3>Aktionen</h3>
- <button class="act primary" id="b1" onclick="run('yesterday')">Gestern bewerten</button>
- <button class="act sec" id="b2" onclick="run('backfill7')">Letzte 7 Tage nachholen</button>
- <span class="note">Automatisch: täglich gegen 00:05 wird der Vortag bewertet.</span>
- <div id="runlog"></div>
 </div>
 
 <div class="card">
@@ -268,9 +243,9 @@ function win(){const a=anchorEl.value||dates[dates.length-1];
  return DAYS.filter(d=>d.d.slice(0,4)===a.slice(0,4))}
 function kwnum(iso){const d=new Date(iso+'T12:00:00');const t=new Date(d.getFullYear(),0,1);
  return Math.ceil(((d-t)/864e5+t.getDay()+1)/7)}
-function kpi(v,l,c){return `<div class="kpi"><div class="v ${c||''}">${v}</div><div class="l">${l}</div></div>`}
+function kpi(v,l,c){return `<div class="rc kpi"><span class="t">${l}</span><b class="${c||''}">${v}</b></div>`}
 // KPI-Zahlen animiert hochzaehlen lassen
-function countUp(){document.querySelectorAll('.kpi .v').forEach(el=>{
+function countUp(){document.querySelectorAll('.kpi b').forEach(el=>{
  const m=el.textContent.match(/^([\\d.,]+)(.*)$/);if(!m)return;
  const target=parseFloat(m[1].replace(',','.'));if(isNaN(target))return;
  const suf=m[2],dec=(m[1].split(',')[1]||'').length,t0=performance.now(),D=650;
@@ -347,14 +322,6 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on'));
  b.classList.add('on');period=b.dataset.p;render()});
 anchorEl.onchange=render;
-async function run(what){document.getElementById('b1').disabled=true;document.getElementById('b2').disabled=true;
-try{const r=await fetch('run?what='+what);const d=await r.json();log(d.msg||'gestartet');poll();}
-catch(e){log('Fehler: '+e);document.getElementById('b1').disabled=false;document.getElementById('b2').disabled=false;}}
-function log(t){const el=document.getElementById('runlog');el.classList.add('show');el.textContent=t}
-function poll(){fetch('api/run-status').then(r=>r.json()).then(d=>{const el=document.getElementById('runlog');
- el.classList.add('show');el.textContent=(d.log||[]).join('\\n');
- if(d.running){document.getElementById('b1').innerHTML='<span class="spin"></span>Läuft…';setTimeout(poll,2000)}
- else{document.getElementById('b1').textContent='Gestern bewerten';document.getElementById('b1').disabled=false;document.getElementById('b2').disabled=false;setTimeout(()=>location.reload(),1200)}})}
 // ---- Tagesverlauf: Real vs. Optimum ----
 let SER=null,DMODE='real',DAYCH=null;
 function dfmt(m){const h=Math.floor(m/60),mi=m%60;return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi}
@@ -441,9 +408,11 @@ function updateVals(){const el=document.getElementById('dgrid');if(!el||!SER||SE
   ['Eigenverbrauch',p1(M.eigen)]]
   .map(x=>`<span class="dstat"><span>${x[0]}</span>${x[1]}</span>`).join('')}
 function drawDay(rebuild){
- const note=document.getElementById('dnote'),save=document.getElementById('dsave');
+ const note=document.getElementById('dnote'),save=document.getElementById('dsave'),
+  didx=document.getElementById('didx');
  if(!SER||SER.error){if(DAYCH){DAYCH.destroy();DAYCH=null}
   note.textContent=SER&&SER.error?SER.error:'Keine Zeitreihen.';save.textContent='';
+  if(didx)didx.textContent='';
  const hd=document.getElementById('dhead');if(hd)hd.innerHTML='';
  const el=document.getElementById('dgrid');if(el)el.innerHTML='';return}
  note.textContent='';
@@ -458,6 +427,7 @@ function drawDay(rebuild){
  DAYIDX=null;HILITE=null;
  const R=SER.kpi.real,O=SER.kpi.opt;
  save.textContent='Sparpotential '+((R.cost!=null&&O.cost!=null)?money(Math.max(0,R.cost-O.cost)):'–');
+ if(didx)didx.textContent='Index '+((R.cost!=null&&O.cost!=null&&R.cost>0.005)?pct(O.cost/R.cost):'–');
  if(DAYCH&&!rebuild&&DAYCH.data.datasets.length===ds.length){
   DAYCH.data.datasets.forEach((s,i)=>{s.data=ds[i].data});
   DAYCH.update();buildGrid();return}
