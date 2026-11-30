@@ -467,8 +467,9 @@ function clearHover(){DAYIDX=null;
  updateVals()}
 document.getElementById('dayc').addEventListener('mouseleave',clearHover);
 // Touch: Tipp outside the chart ends the hover readout immediately
+// (bei Touch feuert kein mouseleave — ohne hilite(null) bliebe die Serien-Hervorhebung stehen)
 document.addEventListener('pointerdown',e=>{
- if(!(e.target&&e.target.closest&&e.target.closest('.dwrap')))clearHover()},true);
+ if(!(e.target&&e.target.closest&&e.target.closest('.dwrap'))){clearHover();hilite(null)}},true);
 function setMode(m){DMODE=m;document.getElementById('mreal').classList.toggle('on',m==='real');
  document.getElementById('mopt').classList.toggle('on',m==='opt');drawDay()}
 document.getElementById('mreal').onclick=()=>setMode('real');
