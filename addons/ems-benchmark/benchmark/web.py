@@ -98,7 +98,6 @@ padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer}
 .dstat span{color:var(--mut);font-weight:600;margin-right:6px}
 .dsave{font-weight:700;font-size:13.5px;color:var(--green);border:1px solid var(--green); border-radius:99px;padding:5px 14px;white-space:nowrap}
 .dpills{display:inline-flex;gap:8px;flex:none}
-.didx{color:var(--ink);border-color:var(--line)}
 .warnbar{display:none;border:1px solid var(--red);color:var(--red);border-radius:12px;
  padding:9px 14px;margin:12px 0 0;font-size:13px;font-weight:600}
 .dwrap{position:relative;height:400px;touch-action:pan-y;
@@ -131,9 +130,13 @@ padding:7px 10px;font:inherit;font-size:13.5px;cursor:pointer}
 input[type=date]{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--input-bg);color:var(--ink)}
 .note{color:var(--mut);font-size:12.5px}
 .bad{color:var(--red)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:7px;margin-bottom:18px}
-.kpi b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:7px;margin-bottom:18px}
+.kpi{transition:transform .15s,border-color .15s,box-shadow .15s}
+.kpi:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 3px 10px rgba(15,23,42,.12)}
+.kpi b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
 .kpi b.good{color:var(--green)}.kpi b.mid{color:var(--amber)}.kpi b.bad{color:var(--red)}
+#chart.hl-r .bar[fill="var(--green)"],#chart.hl-o .bar[fill="var(--orange)"]{opacity:.2}
+#chart.hl-r .bar[fill="var(--orange)"],#chart.hl-o .bar[fill="var(--green)"]{filter:brightness(1.12)}
 h3{margin:0 0 12px;font-size:15.5px}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px;
@@ -243,7 +246,7 @@ function win(){const a=anchorEl.value||dates[dates.length-1];
  return DAYS.filter(d=>d.d.slice(0,4)===a.slice(0,4))}
 function kwnum(iso){const d=new Date(iso+'T12:00:00');const t=new Date(d.getFullYear(),0,1);
  return Math.ceil(((d-t)/864e5+t.getDay()+1)/7)}
-function kpi(v,l,c){return `<div class="rc kpi"><span class="t">${l}</span><b class="${c||''}">${v}</b></div>`}
+function kpi(v,l,c,hl){return `<div class="rc kpi"${hl?` data-hl="${hl}"`:''}><span class="t">${l}</span><b class="${c||''}">${v}</b></div>`}
 // KPI-Zahlen animiert hochzaehlen lassen
 function countUp(){document.querySelectorAll('.kpi b').forEach(el=>{
  const m=el.textContent.match(/^([\\d.,]+)(.*)$/);if(!m)return;
@@ -263,11 +266,13 @@ function render(){
  document.getElementById('range').innerHTML=rl;
  let k='';
  if(period==='tag'){const d=w[0];
-  k=kpi(pct(d?d.q:null),'Index',d?qclass(d.q):'')+kpi(money(d?d.r:null),'Real')+kpi(money(d?d.o:null),'Optimum')+kpi(money(d?(d.r-d.o):null),'Sparpotential');
+  k=kpi(pct(d?d.q:null),'Index',d?qclass(d.q):'')+kpi(money(d?d.r:null),'Real','',
+   'r')+kpi(money(d?d.o:null),'Optimum','','o')+kpi(money(d?(d.r-d.o):null),'Sparpotential');
  }else{
   const avg=qd.length?qd.reduce((s,d)=>s+d.q,0)/qd.length:null;
   const sr=w.reduce((s,d)=>s+(d.r||0),0),so=w.reduce((s,d)=>s+(d.o||0),0);
-  k=kpi(pct(avg),`Ø Index (${qd.length} Tage)`,qclass(avg))+kpi(money(sr),'Real Σ')+kpi(money(so),'Optimum Σ')+kpi(money(sr-so),'Sparpotential Σ');
+  k=kpi(pct(avg),`Ø Index (${qd.length} Tage)`,qclass(avg))+kpi(money(sr),'Real Σ','',
+   'r')+kpi(money(so),'Optimum Σ','','o')+kpi(money(sr-so),'Sparpotential Σ');
  }
  document.getElementById('kpis').innerHTML=k;countUp();
  chart(w);
@@ -310,14 +315,21 @@ function chart(rows){
   r.addEventListener('mouseleave',hideTip);
   if(r.dataset.d){
    r.style.cursor='pointer';
+   // Kein scrollIntoView: ein Tipp zum Ablesen durfte nie springen (Jonathan, iPad)
    r.addEventListener('click',()=>{
     const s=document.getElementById('dsel');
     if([...s.options].some(o=>o.value===r.dataset.d)){s.value=r.dataset.d;loadDay(r.dataset.d)}
-    document.getElementById('dayc').scrollIntoView({behavior:'smooth',block:'center'});
    });
   }
  });
 }
+// Hover über Real/Optimum-Kachel hebt die passende Säule im Säulendiagramm hervor
+{const kp=document.getElementById('kpis');
+ const set=(t,on)=>{const c=document.getElementById('chart');if(!c||!t)return;
+  c.classList.toggle('hl-r',on&&t.dataset.hl==='r');
+  c.classList.toggle('hl-o',on&&t.dataset.hl==='o')};
+ kp.addEventListener('mouseover',e=>{const t=e.target.closest('.kpi[data-hl]');if(t)set(t,true)});
+ kp.addEventListener('mouseout',e=>{const t=e.target.closest('.kpi[data-hl]');if(t)set(t,false)});}
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on'));
  b.classList.add('on');period=b.dataset.p;render()});
@@ -442,7 +454,9 @@ function drawDay(rebuild){
    onHover:(e,els,ch)=>{const i=els.length?els[0].index:null;
     if(i!==DAYIDX){DAYIDX=i;updateVals();ch.draw()}},
    plugins:{legend:{display:false},tooltip:{enabled:false}},
-   scales:{x:{ticks:{color:tick,maxTicksLimit:13},grid:{color:grid}},
+   scales:{x:{ticks:{color:tick,autoSkip:false,maxTicksLimit:13,
+      callback:(v,i)=>{const m=SER.t[i];return m%120===0?dfmt(m):''}},
+      grid:{color:c=>SER.t[c.index]%120===0?grid:'transparent'}},
     y:{position:'left',title:{display:true,text:'kW',color:tick},grid:{color:grid},ticks:{color:tick}},
     y1:{position:'right',min:0,max:100,title:{display:true,text:'%',color:tick},
         grid:{drawOnChartArea:false},ticks:{color:tick}},
