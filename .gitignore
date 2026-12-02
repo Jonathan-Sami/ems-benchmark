@@ -8,3 +8,5 @@ tmp/
 assets/logo/preview.html
 scripts_deploy.py
 results/
+
+results_rerun.log

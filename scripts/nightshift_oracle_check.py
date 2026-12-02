@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(ROOT, "addon"))
+sys.path.insert(0, os.path.join(ROOT, "addons", "ems-benchmark"))
 
 HA_LAN = os.environ.get("BENCH_HA_URL", "http://192.168.2.144:8123")
 DASH = os.environ.get("BENCH_DASH", "http://192.168.2.144:8091")
@@ -45,12 +45,23 @@ def _get(url):
         return json.loads(r.read().decode())
 
 
+def _settings():
+    """Live-Optionen: Dateien-Snapshot (Supervisor options.json, seit v0.7 gibt
+    es kein Dashboard-/api/settings mehr), sonst Dashboard-GET."""
+    opts_file = os.environ.get("BENCH_OPTS_FILE",
+                               os.path.join(ROOT, "results", "live_options.json"))
+    if os.path.exists(opts_file):
+        with open(opts_file) as f:
+            return json.load(f)
+    return _get(f"{DASH}/api/settings")["settings"]
+
+
 def main():
     os.environ["BENCH_HA_URL"] = HA_LAN
     os.environ["SUPERVISOR_TOKEN"] = _token()
     from benchmark import daemon, store  # noqa: E402  (env muss vorher stehen)
 
-    settings = _get(f"{DASH}/api/settings")["settings"]
+    settings = _settings()
     live = {d["d"]: d for d in _get(f"{DASH}/api/days")["days"]}
     opts = daemon.run_opts(settings)
     print("Re-Run-Setup:", json.dumps({
@@ -81,18 +92,18 @@ def main():
             continue
         rows.append({
             "day": key,
-            "rerun": {"oracle": round(res.oracle_cost, 4),
+            "rerun": {"optimum": round(res.optimum_cost, 4),
                       "real": round(res.real_cost, 4),
                       "q": round(res.quotient, 4),
                       "throughput": round(res.battery_throughput_kwh, 3),
                       "relaxed": getattr(res, "relaxed", None)},
-            "live": ({"oracle": lv["o"], "real": lv["r"], "q": lv["q"],
+            "live": ({"optimum": lv["o"], "real": lv["r"], "q": lv["q"],
                       "throughput": lv["th"]} if lv else None),
         })
         if lv:
             dq = res.quotient - lv["q"]
-            do = res.oracle_cost - lv["o"]
-            print(f"    Δq={dq:+.4f}  Δoracle={do:+.4f}€", flush=True)
+            do = res.optimum_cost - lv["o"]
+            print(f"    Δq={dq:+.4f}  Δoptimum={do:+.4f}€", flush=True)
 
     out = os.path.join(ROOT, "results",
                        f"nightshift_oracle_check_{dtm.date.today()}.json")
