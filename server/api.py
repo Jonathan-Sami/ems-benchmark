@@ -23,6 +23,8 @@ import json
 import os
 import sqlite3
 import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -31,6 +33,9 @@ DB = os.environ.get("BENCH_API_DB", os.path.join(HERE, "results.db"))
 SITE = os.path.join(HERE, "index.html")
 PORT = int(os.environ.get("PORT", "8090"))
 MAX_PUSHES_PER_DAY = 5
+# Live-Demo (Ostererei): Proxy auf Kais Dashboard — gleiche Add-on-Version,
+# echte Daten, keine Sonder builds. Leerer String = Demo aus.
+DEMO_URL = os.environ.get("BENCH_DEMO_URL", "http://192.168.2.144:8091").rstrip("/")
 
 with open(os.path.join(HERE, "manufacturers.json"), encoding="utf-8") as f:
     MANUFACTURERS = json.load(f)
@@ -45,7 +50,7 @@ CREATE TABLE IF NOT EXISTS daily_results (
   date TEXT NOT NULL,
   resolution_min INTEGER,
   quotient REAL,
-  oracle_cost REAL,
+  optimum_cost REAL,
   real_cost REAL,
   battery_throughput_kwh REAL,
   relaxed INTEGER,
@@ -66,6 +71,11 @@ CREATE TABLE IF NOT EXISTS push_log (
 def con():
     c = sqlite3.connect(DB)
     c.executescript(SCHEMA)
+    # Migration: Spalte oracle_cost -> optimum_cost (Umbenennung v0.11)
+    cols = [r[1] for r in c.execute("PRAGMA table_info(daily_results)")]
+    if "oracle_cost" in cols and "optimum_cost" not in cols:
+        c.execute("ALTER TABLE daily_results RENAME COLUMN oracle_cost TO optimum_cost")
+        c.commit()
     return c
 
 
@@ -83,6 +93,28 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _proxy_demo(self):
+        """Live-Proxy auf Kais Dashboard (Ostererei Mitmachen-Reiter).
+
+        Nur GET, keine Credentials weitergegeben; die iframe-Relativpfade
+        (api/..., chart.js) laufen automatisch unter /demo/ mit.
+        """
+        rest = self.path[len("/demo"):]
+        if not rest or rest.split("?")[0] == "":
+            rest = "/"
+        try:
+            with urllib.request.urlopen(DEMO_URL + rest, timeout=25) as r:
+                data = r.read()
+                ctype = r.headers.get("Content-Type", "application/octet-stream")
+        except Exception:
+            return self._send(502, {"error": "Demo-Dashboard gerade nicht erreichbar"})
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
     def do_GET(self):
         path = self.path.split("?")[0].rstrip("/") or "/"
         if path in ("/", "/index.html"):
@@ -98,6 +130,21 @@ class Handler(BaseHTTPRequestHandler):
             return self.wfile.write(body)
         if path.startswith("/api/v1/healthz"):
             return self._send(200, {"ok": True, "ts": time.time()})
+        if DEMO_URL and (path == "/demo" or path.startswith("/demo/")):
+            return self._proxy_demo()
+        if path == "/chart.js":
+            fp = os.path.join(HERE, "chart.umd.min.js")
+            try:
+                with open(fp, "rb") as f:
+                    data = f.read()
+            except OSError:
+                return self._send(404, {"error": "chart.js nicht gefunden"})
+            self.send_response(200)
+            self.send_header("Content-Type", "application/javascript")
+            self.send_header("Cache-Control", "public, max-age=86400")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            return self.wfile.write(data)
         if path.startswith("/api/v1/leaderboard"):
             with con() as c:
                 rows = c.execute(
@@ -166,14 +213,11 @@ class Handler(BaseHTTPRequestHandler):
                 c.execute(
                     """INSERT OR REPLACE INTO daily_results
                        (received_at, benchmark_version, household_id, date,
-                        resolution_min, quotient, oracle_cost, real_cost,
-                        battery_throughput_kwh, relaxed, quality, devices)
-                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
+                        resolution_min, quotient, devices)
+                       VALUES (?,?,?,?,?,?,?)""",
                     (time.time(), p["benchmark_version"], p["household_id"],
                      p["date"], p.get("resolution_min"), p["quotient"],
-                     p.get("oracle_cost"), p.get("real_cost"),
-                     p.get("battery_throughput_kwh"), int(bool(p.get("relaxed"))),
-                     json.dumps(p.get("quality", {})), json.dumps(slim)))
+                     json.dumps(slim)))
             return self._send(200, {"ok": True, "stored": p["date"]})
         except Exception as e:
             return self._send(500, {"error": str(e)})

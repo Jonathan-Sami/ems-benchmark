@@ -1,7 +1,9 @@
-"""EMS-Benchmark core: oracle MILP + real cost + quotient.
+"""EMS-Benchmark core: optimum MILP + real cost + quotient.
 
-Per-day experiment, 50/50 battery rule:
-  battery starts AND ends the day at 50% SOC, free optimization in between.
+Per-day experiment, measured-SOC-window rule:
+  battery starts AND ends the day at the REAL measured SOC (fallback 50/50
+  when no SOC sensor), free optimization in between. Both sides pay kappa
+  (grid cost + battery wear), so the comparison is apples-to-apples.
 
 Variables per slot t (0..N-1):
   g[t]  grid import [kW]        e[t]  feed-in [kW]
@@ -15,7 +17,7 @@ device min/max ({0} u [min,max] kW via binary), wallbox presence window,
 fixed total energies for HP and wallbox (from measurement).
 
 Objective: min sum (lambda_imp*g - lambda_exp*e + kappa*(c+d)) * dt
-kappa prices cycle wear so the oracle cannot cheat with endless cycling.
+kappa prices cycle wear so the optimum cannot cheat with endless cycling.
 """
 
 from dataclasses import dataclass, field
@@ -38,6 +40,8 @@ class DayData:
     grid_import: np.ndarray   # [kW]
     grid_export: np.ndarray   # [kW]
     dt_h: float               # slot length in hours
+    # gemessener Speicher-Durchsatz [kWh]; -1 = unbekannt -> Real zahlt kein κ
+    real_battery_throughput_kwh: float = -1.0
 
     @property
     def n(self):
@@ -74,13 +78,13 @@ class BenchConfig:
 
 @dataclass
 class DayResult:
-    oracle_cost: float
+    optimum_cost: float
     real_cost: float
-    quotient: float           # oracle/real, raw, may be negative by design
+    quotient: float           # optimum/real, raw, may be negative by design
     battery_throughput_kwh: float
     solver_status: str
     relaxed: bool             # True if binary device mins had to be dropped
-    oracle_plan: dict = field(default_factory=dict, repr=False)
+    optimum_plan: dict = field(default_factory=dict, repr=False)
 
 
 def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
@@ -170,11 +174,10 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
     # battery bounds
     lb[ix["E"]] = B.soc_min_frac * B.capacity_kwh
     ub[ix["E"]] = B.soc_max_frac * B.capacity_kwh
-    if abs(B.soc_start_frac - B.soc_end_frac) < 1e-9:
-        lb[ix["E"].start] = ub[ix["E"].start] = E_mid
-    else:
-        lb[ix["E"].start] = ub[ix["E"].start] = B.soc_start_frac * B.capacity_kwh
-        lb[ix["E"].stop - 1] = ub[ix["E"].stop - 1] = B.soc_end_frac * B.capacity_kwh
+    # 50/50-Regel: Start UND Ende hart auf Vorgabe (auch bei start==end —
+    # sonst darf der Optimum den Tagesanfang gratis leerziehen).
+    lb[ix["E"].start] = ub[ix["E"].start] = B.soc_start_frac * B.capacity_kwh
+    lb[ix["E"].stop - 1] = ub[ix["E"].stop - 1] = B.soc_end_frac * B.capacity_kwh
 
     # --- objective
     cost = np.zeros(nvar)
@@ -208,23 +211,26 @@ def run_day(dd: DayData, cfg: BenchConfig) -> DayResult:
         res, ix = _build_and_solve(dd, cfg, binaries=False)
         relaxed = True
     if not res.success:
-        raise RuntimeError(f"oracle infeasible: {res.message}")
+        raise RuntimeError(f"optimum infeasible: {res.message}")
 
     x = res.x
     dt = dd.dt_h
-    oracle_cost = float(res.fun)
+    optimum_cost = float(res.fun)
     real_cost = float(np.sum(dd.price_imp * dd.grid_import * dt
                              - dd.price_exp * dd.grid_export * dt))
+    if dd.real_battery_throughput_kwh >= 0:
+        # Verschleiß symmetric: Real zahlt κ auf den eigenen gemessenen Durchsatz
+        real_cost += cfg.kappa * dd.real_battery_throughput_kwh
     thr = float(np.sum((x[ix["c"]] + x[ix["d"]])) * dt)
-    q = oracle_cost / real_cost if real_cost != 0 else float("nan")
+    q = optimum_cost / real_cost if real_cost != 0 else float("nan")
     return DayResult(
-        oracle_cost=round(oracle_cost, 4),
+        optimum_cost=round(optimum_cost, 4),
         real_cost=round(real_cost, 4),
         quotient=round(q, 4),
         battery_throughput_kwh=round(thr, 3),
         solver_status=res.message,
         relaxed=relaxed,
-        oracle_plan={
+        optimum_plan={
             "g": np.round(x[ix["g"]], 3), "e": np.round(x[ix["e"]], 3),
             "c": np.round(x[ix["c"]], 3), "d": np.round(x[ix["d"]], 3),
             "h": np.round(x[ix["h"]], 3), "w": np.round(x[ix["w"]], 3),

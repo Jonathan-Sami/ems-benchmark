@@ -31,7 +31,7 @@ Pro Kalendertag (Experiment, 15-Min bis 1-Min-Raster, konfigurierbar):
 ## Komponenten
 
 ```
-addon/                    Home-Assistant-Add-on (Community-Client)
+addons/ems-benchmark/     Home-Assistant-Add-on (Community-Client)
   config.yaml             Options/Schema: Entitäten, Batterie, Geräte-Grenzen
   benchmark/model.py      Oracle-MILP + reale Kosten + Quotient (Kern)
   benchmark/ha.py         HA-History-Rest + zeitgewichtete Resampling
@@ -63,9 +63,19 @@ Server: systemd-Userdienst `ems-bench-api`
 
 ```
 systemctl --user status ems-bench-api
-.venv/bin/python addon/benchmark/daemon.py 2026-11-21   # manueller Backfill
+.venv/bin/python addons/ems-benchmark/benchmark/daemon.py 2026-11-21   # manueller Backfill
 .venv/bin/python tests/synthetic_test.py                # Modell-Test
 ```
+
+## Datenschutz
+
+Das Add-on ist Blackbox-Benchmark, kein Fernwartungswerkzeug. Geteilt wird pro gewertetem Tag genau ein
+Aggregat: zufälliger Haushalts-Hash (nicht umkehrbar, lokal erzeugt), Datum, Index (0–1) und die
+Herstellerangaben von HEMS, Wechselrichter, Speicher, Wallbox und Wärmepumpe. **Kosten, Preise,
+Leistungs-/Zeitreihen und Sensorwerte verlassen den Home Assistant nie** — die komplette Auswertung bleibt
+lokal. Teilnahme ist opt-in („Daten teilen“ in der Konfiguration) und jederzeit widerrufbar; Löschung aller
+Daten eines Haushalts formlos per E-Mail mit dem im Dashboard sichtbaren Haushalts-Identifier.
+Ausführlich: Datenschutzerklärung auf der Website (Tab „Datenschutz“).
 
 ## Bekannte offene Punkte (v2)
 

@@ -20,16 +20,13 @@ def push_day(api_url, payload, timeout=30):
 
 def build_payload(date, version, resolution_min, result, flags,
                   household_id, devices):
+    # Datenschutz: es verlassen NUR Index + Geräte-Metadaten das Haus.
+    # Kosten, Durchsatz und Qualitäts-Flags bleiben lokal.
     return {
         "benchmark_version": version,
         "household_id": household_id,
         "date": date,
         "resolution_min": resolution_min,
         "quotient": result.quotient,
-        "oracle_cost": result.oracle_cost,
-        "real_cost": result.real_cost,
-        "battery_throughput_kwh": result.battery_throughput_kwh,
-        "relaxed": result.relaxed,
-        "quality": flags,
         "devices": devices,   # manufacturer/model selections from options
     }

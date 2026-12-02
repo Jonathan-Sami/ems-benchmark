@@ -11,17 +11,21 @@ import datetime as dtm
 import os
 import random
 import re
+import subprocess
 import sys
+import threading
 import time
 
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from benchmark import ha, quality, store, push, userconfig
+from benchmark import ha, quality, store, push, userconfig, series
 from benchmark.manufacturers import MANUFACTURERS
 from benchmark.model import BenchConfig, BatteryConfig, DeviceLimits, DayData, run_day
 
-BENCHMARK_VERSION = "0.5.0"
+BENCHMARK_VERSION = "0.13.4"
+# Opt-in-Schalter (native Supervisor-Option): ohne Zustimmung wird nichts gesendet.
+SHARE_KEY = "Teile einen Index pro Tag, mach den Vergleich für alle genauer"
 DATA_DIR = os.environ.get("BENCH_DATA", "/data")
 OPTIONS_FILE = os.environ.get("BENCH_OPTIONS", "/data/options.json")
 
@@ -59,16 +63,24 @@ def load_options():
 
 
 def _run_opts_v6(raw: dict) -> dict:
-    """v0.6-Aufklapp-Menues (HEMS/Speicher/Waermepumpe/Wallbox/Tarif) -> internes Schema."""
+    """Deutsche Aufklapp-Menues -> internes Schema.
+
+    v0.7: Zaehler und Wechselrichter sind eigene Menues; die Werte liegen bei
+    aelteren Installationen noch flach im HEMS-Menue (Rueckwaertskompatibilitaet).
+    """
     def s(v):
         return str(v or "").strip()
     h = raw.get("HEMS") or {}
+    zh = raw.get("Zähler") or raw.get("Zaehler") or {}
+    wr = raw.get("Wechselrichter") or {}
     sp = raw.get("Speicher") or {}
     wp = raw.get("Wärmepumpe") or raw.get("Waermepumpe") or {}
     wb = raw.get("Wallbox") or {}
     tf = raw.get("Tarif") or {}
-    res = {"10 Sekunden": 10, "1 Minute": 60, "5 Minuten": 300}.get(
-        s(raw.get("Auflösung", raw.get("Aufloesung"))), 60)
+    res = {
+        "10 Sekunden": 10, "10 Sekunden (rechenintensiv)": 10,
+        "1 Minute": 60, "5 Minuten": 300,
+    }.get(s(raw.get("Auflösung", raw.get("Aufloesung"))), 60)
     modus = s(tf.get("Einspeisung"))
     fix = tf.get("Feste Vergütung in €/kWh (nur bei Einspeisevergütung)")
     eff = float(sp.get("Wirkungsgrad in %", 100))
@@ -76,19 +88,25 @@ def _run_opts_v6(raw: dict) -> dict:
         eff /= 100.0
     return {
         "resolution_sec": max(10, min(int(res), 600)),
+        "mqtt": bool(raw.get("MQTT Sensoren", False)),
+        "share": bool(raw.get(SHARE_KEY, False)),
         "min_coverage": MIN_COVERAGE,
         "kappa": KAPPA_EUR_PER_KWH,
         "price_exp_fixed": ("" if modus == "Direktvermarktung"
                             else ("" if fix is None else str(fix))),
         "entities": {
-            "pv": s(h.get("PV Leistung")),
-            "grid_net": s(h.get("Netz gesamt (negativ = Einspeisung)")),
-            "grid_import": s(h.get("Netz Bezug (nur bei getrennten Sensoren)")),
-            "grid_export": s(h.get("Netz Einspeisung (nur bei getrennten Sensoren)")),
-            "house": s(h.get("Hausverbrauch")),
+            "pv": s(wr.get("PV Leistung") or h.get("PV Leistung")),
+            "grid_net": s(zh.get("Netz gesamt (negativ = Einspeisung)")
+                          or h.get("Netz gesamt (negativ = Einspeisung)")),
+            "grid_import": s(zh.get("Netz Bezug (nur bei getrennten Sensoren)")
+                             or h.get("Netz Bezug (nur bei getrennten Sensoren)")),
+            "grid_export": s(zh.get("Netz Einspeisung (nur bei getrennten Sensoren)")
+                             or h.get("Netz Einspeisung (nur bei getrennten Sensoren)")),
+            "house": s(zh.get("Hausverbrauch") or h.get("Hausverbrauch")),
             "hp": s(wp.get("Sensor")),
             "wb": s(wb.get("Sensor")),
             "wb_connected": s(wb.get("Auto anwesend (Binärsensor)")),
+            "soc": s(sp.get("Ladezustand in % (Sensor)")),
             "price_imp": s(tf.get("Preis Bezug (Sensor)")),
             "price_exp": (s(tf.get("Sensor Einspeisung (nur bei Direktvermarktung)"))
                           if modus == "Direktvermarktung" else ""),
@@ -103,10 +121,13 @@ def _run_opts_v6(raw: dict) -> dict:
                "p_max": float(wp.get("Höchstleistung in kW", 2.0) or 2.0)},
         "wallbox": {"p_min": float(wb.get("Mindestleistung in kW", 1.0) or 1.0),
                     "p_max": float(wb.get("Höchstleistung in kW", 11.0) or 11.0)},
+        # Gerät ohne Sensor => existiert für das Optimum nicht (Grenzen 0)
+        "_devices_on": {"hp": bool(s(wp.get("Sensor"))),
+                        "wb": bool(s(wb.get("Sensor")))},
         "devices": {
             "ems_product": norm_hems(s(h.get("Hersteller"))),
             "battery_brand": s(sp.get("Hersteller")),
-            "pv_brand": s(h.get("Wechselrichter")),
+            "pv_brand": s(wr.get("Hersteller") or h.get("Wechselrichter")),
             "hp_brand": s(wp.get("Hersteller")),
             "wallbox_brand": s(wb.get("Hersteller")),
         },
@@ -172,6 +193,7 @@ def run_opts(raw: dict) -> dict:
 
     return {
         "resolution_sec": res,
+        "share": False,  # Alt-Installation ohne Opt-in: es wird nichts geteilt
         "min_coverage": MIN_COVERAGE,
         "kappa": KAPPA_EUR_PER_KWH,
         "price_exp_fixed": e_fix,
@@ -218,7 +240,12 @@ def get_or_create_household_id():
     return hid
 
 
-def run_one_day(con, o: dict, day: dtm.date, tz):
+def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
+    """Führt die Bewertung für einen Tag aus und speichert das Ergebnis.
+
+    quiet_empty=True (Erststart-Backfill): Tage ohne Messdaten werden still
+    übersprungen, ohne eine Verworfen-Zeile zu hinterlassen.
+    """
     res_sec = o["resolution_sec"]
     n = 24 * 3600 // res_sec
     dt_h = res_sec / 3600.0
@@ -242,39 +269,84 @@ def run_one_day(con, o: dict, day: dtm.date, tz):
     ok, flags = quality.quality_check(tr, dt_h, min_coverage=o["min_coverage"])
     if not ok:
         print(f"{day}: SKIPPED by quality gate {flags}")
+        if quiet_empty and float(flags.get("coverage", 1.0)) <= 0.0:
+            print(f"{day}: Backfill — keine Messdaten, ohne Eintrag übersprungen")
+            return None
         store.save_skipped(con, day.isoformat(), BENCHMARK_VERSION, res_sec, flags)
         return None
 
+    # Realer Speicher-Durchsatz aus der Leistungsbilanz (κ auf beiden Seiten)
+    batt_net = (tr["imp"] + tr["pv"] - tr["base_load"] - tr["hp"]
+                - tr["wb"] - tr["exp"])
+    real_thr = float(np.sum(np.abs(np.nan_to_num(batt_net)))) * dt_h
+    # SOC-Fenster: Optimum startet/endet auf dem real gemessenen Ladezustand.
+    # Pflicht seit v0.10: ohne Ladezustand-Sensor wird der Tag verworfen.
+    soc = tr.get("soc")
+    if soc is None or not np.any(np.isfinite(soc)):
+        print(f"{day}: SKIPPED — Ladezustand-Sensor fehlt oder ohne Daten")
+        if quiet_empty:
+            print(f"{day}: Backfill — ohne Eintrag übersprungen")
+            return None
+        store.save_skipped(con, day.isoformat(), BENCHMARK_VERSION, res_sec,
+                           {"coverage": 0.0, "reason": "Ladezustand-Sensor fehlt"})
+        return None
+    finite = soc[np.isfinite(soc)]
+    soc_sf = float(np.clip(finite[0] / 100.0, 0.0, 1.0))
+    soc_ef = float(np.clip(finite[-1] / 100.0, 0.0, 1.0))
     dd = DayData(
         pv=tr["pv"], base_load=tr["base_load"],
         price_imp=tr["price_imp"], price_exp=tr["price_exp"],
         hp_energy_kwh=float(np.sum(tr["hp"])) * dt_h,
         wb_energy_kwh=float(np.sum(tr["wb"])) * dt_h,
         wb_window=tr["window"],
-        grid_import=tr["imp"], grid_export=tr["exp"], dt_h=dt_h)
+        grid_import=tr["imp"], grid_export=tr["exp"], dt_h=dt_h,
+        real_battery_throughput_kwh=real_thr)
     b = o["battery"]
+    on = o.get("_devices_on", {"hp": True, "wb": True})
     cfg = BenchConfig(
         battery=BatteryConfig(
             capacity_kwh=float(b["capacity_kwh"]),
             p_charge_max=float(b["p_charge_max"]),
             p_discharge_max=float(b["p_discharge_max"]),
-            eta=float(b.get("eta", 1.0))),
-        hp=DeviceLimits(p_min=o["hp"]["p_min"], p_max=o["hp"]["p_max"]),
-        wb=DeviceLimits(p_min=o["wallbox"]["p_min"], p_max=o["wallbox"]["p_max"]),
+            eta=float(b.get("eta", 1.0)),
+            soc_start_frac=soc_sf, soc_end_frac=soc_ef),
+        hp=DeviceLimits(p_min=o["hp"]["p_min"] if on["hp"] else 0.0,
+                        p_max=o["hp"]["p_max"] if on["hp"] else 0.0),
+        wb=DeviceLimits(p_min=o["wallbox"]["p_min"] if on["wb"] else 0.0,
+                        p_max=o["wallbox"]["p_max"] if on["wb"] else 0.0),
         kappa=o["kappa"])
 
     t0 = time.time()
     result = run_day(dd, cfg)
-    print(f"{day}: optimum={result.oracle_cost:.2f}€ real={result.real_cost:.2f}€ "
+    print(f"{day}: optimum={result.optimum_cost:.2f}€ real={result.real_cost:.2f}€ "
           f"index={result.quotient:.3f} relaxed={result.relaxed} "
           f"({time.time()-t0:.1f}s) {flags}")
     store.save_day(con, day.isoformat(), BENCHMARK_VERSION, res_sec, result, flags)
+    try:
+        store.save_series(con, day.isoformat(),
+                          series.build_series(day, res_sec, tr, dd, result, o))
+    except Exception as e:
+        print(f"{day}: Zeitserien fehlgeschlagen: {e}")
+    if o.get("mqtt"):
+        try:
+            from benchmark import mqtt as _mqtt
+            _mqtt.publish_all(os.path.join(DATA_DIR, "bench.db"))
+        except Exception as e:
+            print(f"{day}: MQTT fehlgeschlagen: {e}")
     return result
 
 
 def push_pending(con, hhid, o):
     """Alle noch nicht gemeldeten Tage senden. Payload fest zusammengestellt:
-    NUR Index + validierte Hersteller + feste App-Version (Datenschutz)."""
+    NUR Index + validierte Hersteller + feste App-Version (Datenschutz).
+    Ohne Opt-in („Daten teilen“) wird nichts übertragen; Tage bleiben lokal."""
+    if not o.get("share"):
+        pend = store.pending(con)
+        if pend:
+            store.mark_pushed(con, [r[0] for r in pend])
+            print(f"Daten teilen ist deaktiviert — {len(pend)} Tag(e) bleiben "
+                  f"lokal, nichts wird übertragen")
+        return
     for r in store.pending(con):
         (date, ver, res, oc, rc, q, thr, rel, fl) = r
         dev = o["devices"]
@@ -305,7 +377,13 @@ def main():
     con = store.store(os.path.join(DATA_DIR, "bench.db"))
     hhid = get_or_create_household_id()
 
-    if len(sys.argv) > 1:
+    if len(sys.argv) > 1 and sys.argv[1] == "backfill5":
+        # Erststart-Backfill: die letzten 5 Tage (außer Gestern — der läuft
+        # ohnehin im Hauptdurchlauf), Tage ohne Daten bleiben ohne Eintrag.
+        days = [dtm.datetime.now(tz).date() - dtm.timedelta(days=i)
+                for i in range(5, 1, -1)]
+        loop = False
+    elif len(sys.argv) > 1:
         days = [dtm.date.fromisoformat(sys.argv[1])]
         loop = False
     else:
@@ -317,6 +395,26 @@ def main():
         web.start_server(DASHBOARD_PORT,
                          os.path.join(DATA_DIR, "bench.db"),
                          BENCHMARK_VERSION, tz)
+        # Erststart-Backfill genau einmal: Marker liegt in bench.db auf /data
+        # und überlebt Updates — nach einem Add-on-Update läuft nichts erneut.
+        if store.meta_get(con, "backfill5") is None:
+            def _first_backfill():
+                try:
+                    p = subprocess.run(
+                        [sys.executable, os.path.abspath(__file__), "backfill5"],
+                        capture_output=True, text=True, timeout=3600)
+                    if p.returncode == 0:
+                        c2 = store.store(os.path.join(DATA_DIR, "bench.db"))
+                        store.meta_set(c2, "backfill5",
+                                       dtm.datetime.now(tz).isoformat())
+                        c2.close()
+                        print("Erststart-Backfill: abgeschlossen")
+                    else:
+                        print(f"Erststart-Backfill: Fehler rc={p.returncode} "
+                              f"{(p.stderr or '')[-200:]}")
+                except Exception as e:
+                    print(f"Erststart-Backfill: {e}")
+            threading.Thread(target=_first_backfill, daemon=True).start()
 
     while True:
         # Im Dauerbetrieb den Vortag JEDEN Durchlauf neu bestimmen —
@@ -325,15 +423,36 @@ def main():
             days = [dtm.datetime.now(tz).date() - dtm.timedelta(days=1)]
         for day in days:
             try:
+                # Backfill füllt nur Lücken: ein Tag mit vorhandenem Ergebnis
+                # wird nie neu berechnet — sonst könnte knappe Recorder-Historie
+                # ein gutes Ergebnis durch eine Verworfen-Zeile ersetzen.
+                if not loop and len(days) > 1:
+                    row = store.day_row(con, day.isoformat())
+                    if row is not None and row[2] is not None:
+                        print(f"{day}: bereits bewertet — übersprungen")
+                        continue
                 # Konfiguration pro Tag frisch: Dashboard-Aenderungen wirken
                 # ohne Daemon-Neustart.
-                run_one_day(con, run_opts(load_options()), day, tz)
+                run_one_day(con, run_opts(load_options()), day, tz,
+                            quiet_empty=(not loop and len(days) > 1))
             except Exception as e:
                 print(f"{day}: ERROR {e}")
 
         if not loop:
             push_pending(con, hhid, run_opts(load_options()))
             break
+
+        # Nachpruefung vor dem Push: spaet eingetroffene Messdaten
+        # beruecksichtigen — wurde der Tag im Fruehlauf (00:05) verworfen oder
+        # gar nicht angelegt, wird er hier ein zweites Mal bewertet.
+        yday = dtm.datetime.now(tz).date() - dtm.timedelta(days=1)
+        row = store.day_row(con, yday.isoformat())
+        if row is None or row[2] is None:
+            print(f"{yday}: Nachpruefung — Daten unvollstaendig, neuer Versuch")
+            try:
+                run_one_day(con, run_opts(load_options()), yday, tz)
+            except Exception as e:
+                print(f"{yday}: Nachpruefung ERROR {e}")
 
         # Push zu zufälligem Zeitpunkt im Fenster 00:30–04:30
         # (Lastverteilung des Community-Servers bei vielen Haushalten).
@@ -351,11 +470,14 @@ def main():
             time.sleep(wait)
         push_pending(con, hhid, run_opts(load_options()))
 
-        # bis ~00:40 morgens (plus Jitter, damit Rechner nicht synchron rechnen)
+        # bis ~00:05 morgens (plus Jitter, damit Rechner nicht synchron rechnen).
+        # Der fruehe Zeitpunkt ist moeglich, weil die History-Abdeckung des
+        # Vortags um 00:05 bereits abgeschlossen ist; sollte der Tag trotzdem
+        # verworfen werden, greift die Nachpruefung vor dem naechsten Push.
         now = dtm.datetime.now(tz)
         nxt = (now + dtm.timedelta(days=1)).replace(
-            hour=0, minute=40, second=0, microsecond=0) + dtm.timedelta(
-            seconds=random.uniform(0, 900))
+            hour=0, minute=5, second=0, microsecond=0) + dtm.timedelta(
+            seconds=random.uniform(0, 240))
         time.sleep(max((nxt - now).total_seconds(), 60))
 
 

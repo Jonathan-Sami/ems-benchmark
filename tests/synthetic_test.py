@@ -1,5 +1,5 @@
 """Synthetic end-to-end test: known day, dumb EMS behaviour, benchmark must
-score it < 1 and the oracle must beat the dumb behaviour."""
+score it < 1 and the optimum must beat the dumb behaviour."""
 import sys, os, time
 import numpy as np
 
@@ -68,17 +68,17 @@ cfg = BenchConfig(
 t0 = time.time()
 r = run_day(dd, cfg)
 wall = time.time() - t0
-print(f"oracle  : {r.oracle_cost:8.2f} EUR   ({r.solver_status}, relaxed={r.relaxed})")
+print(f"optimum  : {r.optimum_cost:8.2f} EUR   ({r.solver_status}, relaxed={r.relaxed})")
 print(f"real    : {r.real_cost:8.2f} EUR")
 print(f"quotient: {r.quotient:.4f}")
-print(f"battery throughput oracle: {r.battery_throughput_kwh} kWh")
+print(f"battery throughput optimum: {r.battery_throughput_kwh} kWh")
 print(f"wall time (1440 slots, MILP): {wall:.1f}s")
-assert r.oracle_cost <= r.real_cost + 1e-6, "oracle must not be worse than reality"
+assert r.optimum_cost <= r.real_cost + 1e-6, "optimum must not be worse than reality"
 assert 0 < r.quotient < 1, "quotient should be strictly between 0 and 1 here"
-# sanity: oracle should charge cheap & discharge during spike
-plan = r.oracle_plan
+# sanity: optimum should charge cheap & discharge during spike
+plan = r.optimum_plan
 night_c = plan["c"][(hours < 6)].sum() * dt
 spike_d = plan["d"][(hours >= 17) & (hours < 20)].sum() * dt
-print(f"oracle night charge (cheap): {night_c:.1f} kWh, spike discharge: {spike_d:.1f} kWh")
-assert spike_d > 3, "oracle should discharge during the evening spike"
+print(f"optimum night charge (cheap): {night_c:.1f} kWh, spike discharge: {spike_d:.1f} kWh")
+assert spike_d > 3, "optimum should discharge during the evening spike"
 print("ALL CHECKS PASSED")
