@@ -20,7 +20,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 M = json.load(open(BASE / "server/manufacturers.json"))
 
-VER = "0.13.5"
+VER = "0.13.6"
 
 # Kais Geräteangaben exakt gegen die Listen normalisieren
 def exact(lst, want):

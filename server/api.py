@@ -71,11 +71,6 @@ CREATE TABLE IF NOT EXISTS push_log (
 def con():
     c = sqlite3.connect(DB)
     c.executescript(SCHEMA)
-    # Migration: Spalte oracle_cost -> optimum_cost (Umbenennung v0.11)
-    cols = [r[1] for r in c.execute("PRAGMA table_info(daily_results)")]
-    if "oracle_cost" in cols and "optimum_cost" not in cols:
-        c.execute("ALTER TABLE daily_results RENAME COLUMN oracle_cost TO optimum_cost")
-        c.commit()
     return c
 
 

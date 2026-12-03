@@ -4,12 +4,12 @@
 Nutzt denselben Code-Pfad wie das Live-Add-on (daemon.run_one_day), aber
 direkt gegen die LAN-API statt des Supervisor-Proxys. Die Live-Ergebnisse
 kommen vom Dashboard des laufenden Add-ons (/api/days); verglichen wird pro
-Tag oracle_cost / real_cost / quotient.
+Tag optimum_cost / real_cost / quotient.
 
 Nur Lesend: HA-History-API + Dashboard-GETs, schreibt ausschliesslich in
 den nightshift-Klon. Kein Push, kein Zurückschreiben an Live-Systeme.
 
-Aufruf:  <venv>/bin/python scripts/nightshift_oracle_check.py [YYYY-MM-DD ...]
+Aufruf:  <venv>/bin/python scripts/nightshift_optimum_check.py [YYYY-MM-DD ...]
 Ohne Argumente: die letzten 5 Kalendertage (ohne heute).
 """
 import datetime as dtm
@@ -106,7 +106,7 @@ def main():
             print(f"    Δq={dq:+.4f}  Δoptimum={do:+.4f}€", flush=True)
 
     out = os.path.join(ROOT, "results",
-                       f"nightshift_oracle_check_{dtm.date.today()}.json")
+                       f"nightshift_optimum_check_{dtm.date.today()}.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w") as f:
         json.dump({"generated": dtm.datetime.now(TZ).isoformat(),
