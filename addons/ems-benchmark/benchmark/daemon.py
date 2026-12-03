@@ -23,7 +23,7 @@ from benchmark import ha, quality, store, push, userconfig, series
 from benchmark.manufacturers import MANUFACTURERS
 from benchmark.model import BenchConfig, BatteryConfig, DeviceLimits, DayData, run_day
 
-BENCHMARK_VERSION = "0.13.4"
+BENCHMARK_VERSION = "0.13.5"
 # Opt-in-Schalter (native Supervisor-Option): ohne Zustimmung wird nichts gesendet.
 SHARE_KEY = "Teile einen Index pro Tag, mach den Vergleich für alle genauer"
 DATA_DIR = os.environ.get("BENCH_DATA", "/data")
@@ -266,7 +266,21 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
     if fx:
         tr["price_exp"] = np.full(n, float(fx))
 
-    ok, flags = quality.quality_check(tr, dt_h, min_coverage=o["min_coverage"])
+    # Speicher-Energiebilanz des Tages (AC-Seite) für den Gate: gemessene
+    # SOC-Änderung × Kapazität; Laden kostet η-bedingt mehr von Netz/PV,
+    # Entladung liefert η-reduziert. Pflichtfeld SOC macht den Term verlässlich.
+    batt_net_kwh = 0.0
+    soc_tr = tr.get("soc")
+    if soc_tr is not None and np.any(np.isfinite(soc_tr)):
+        f01 = np.clip(soc_tr[np.isfinite(soc_tr)] / 100.0, 0.0, 1.0)
+        d_soc = float(f01[-1] - f01[0])
+        bb = o["battery"]
+        cap = float(bb["capacity_kwh"])
+        eta = float(bb.get("eta", 1.0)) or 1.0
+        batt_net_kwh = d_soc * cap / eta if d_soc > 0 else d_soc * cap * eta
+
+    ok, flags = quality.quality_check(tr, dt_h, min_coverage=o["min_coverage"],
+                                      batt_net_kwh=batt_net_kwh)
     if not ok:
         print(f"{day}: SKIPPED by quality gate {flags}")
         if quiet_empty and float(flags.get("coverage", 1.0)) <= 0.0:

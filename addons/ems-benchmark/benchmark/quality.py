@@ -6,15 +6,20 @@ import numpy as np
 def quality_check(traces: dict, dt_h: float,
                   min_coverage=0.90, max_residual_kwh=2.0,
                   max_residual_frac=0.08,
-                  min_import_kwh=0.5):
-    """Return (ok, flag_dict). residual = mean power-balance error."""
+                  min_import_kwh=0.5,
+                  batt_net_kwh=0.0):
+    """Return (ok, flag_dict). residual = mean power-balance error.
+
+    batt_net_kwh: AC-seitiger Netto-Verbrauch des Speichers über den Tag
+    (positiv = hat geladen). Ohne diesen Term wirft jeder Tag, an dem der
+    Speicher per Netzladung netto Energie aufnimmt (z. B. Billigfenster),
+    die Bilanz auf — obwohl alle Sensoren perfekt sind.
+    """
     n = len(traces["nan_mask"])
     valid = ~traces["nan_mask"]
     coverage = float(valid.mean())
 
-    # energy balance over valid slots: sum(pv + imp + batt_out - batt_in) vs loads
-    # (battery power optional here; balance computed without battery uses
-    #  imp/exp which already carry the battery effect through the grid point)
+    # energy balance over valid slots: sum(pv + imp) vs loads + battery net
     pv = traces["pv"] * valid
     imp = traces["imp"] * valid
     exp = traces["exp"] * valid
@@ -23,11 +28,12 @@ def quality_check(traces: dict, dt_h: float,
     wb = traces["wb"] * valid
     e_in = np.sum(pv + imp) * dt_h
     e_out = np.sum(base + hp + wb + exp) * dt_h
-    residual = abs(e_in - e_out)
+    residual = abs(e_in - e_out - batt_net_kwh)
 
     flags = {
         "coverage": round(coverage, 3),
         "residual_kwh": round(residual, 3),
+        "batt_net_kwh": round(float(batt_net_kwh), 3),
         "import_kwh": round(float(np.sum(imp) * dt_h), 3),
         "export_kwh": round(float(np.sum(exp) * dt_h), 3),
         "hp_kwh": round(float(np.sum(hp) * dt_h), 3),
