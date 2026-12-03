@@ -15,14 +15,14 @@ Pro Kalendertag (Experiment, 15-Min bis 1-Min-Raster, konfigurierbar):
 
 - **Replay-Benchmark:** Die reale Umgebung (PV, Grundlast, dynamische Preise,
   gemessene Wärmepumpen-/Wallbox-Energie mit Fenster) wird aufgezeichnet und
-  daraus ein **Oracle-MILP** (HiGHS via `scipy.optimize.milp`) gerechnet:
+  daraus ein **Optimum-MILP** (HiGHS via `scipy.optimize.milp`) gerechnet:
   kostenoptimale Tagesplanung unter denselben physikalischen Grenzen wie das
   echte EMS (Geräte: 0 oder [p_min, p_max] kW).
 - **50/50-Regel:** Speicher startet und beendet den Tag bei 50 % SOC →
   jeder Tag ist ein in sich geschlossenes, faires Experiment.
 - **Verschleiß κ:** Durchfluss-Kosten (Default 0,05 €/kWh) verhindern, dass
-  das Oracle mit sinnlosem Zyklieren die Latte unrealistisch hochlegt.
-- **Kennzahl:** `quotient = Kosten_Oracle / Kosten_real` (raw, wie besprochen;
+  der Optimierungsalgorithmus mit sinnlosem Zyklieren die Latte unrealistisch hochlegt.
+- **Kennzahl:** `quotient = Kosten_Optimum / Kosten_real` (raw, wie besprochen;
   Gewinn-Tage mit negativen Kosten werden auf dem Server als eigener Bucket
   geführt). Nahe 1 = optimale Steuerung, < 1 = verschenktes Potential.
 - **Blackbox:** Es werden nur Leistungssensoren gebraucht (PV, Netz, Haus,
@@ -33,7 +33,7 @@ Pro Kalendertag (Experiment, 15-Min bis 1-Min-Raster, konfigurierbar):
 ```
 addons/ems-benchmark/     Home-Assistant-Add-on (Community-Client)
   config.yaml             Options/Schema: Entitäten, Batterie, Geräte-Grenzen
-  benchmark/model.py      Oracle-MILP + reale Kosten + Quotient (Kern)
+  benchmark/model.py      Optimum-MILP + reale Kosten + Quotient (Kern)
   benchmark/ha.py         HA-History-Rest + zeitgewichtete Resampling
   benchmark/quality.py    Tages-Datenqualitäts-Gate (Abdeckung, Residual)
   benchmark/store.py      lokale SQLite + Push-Queue (offline-safe)
@@ -76,6 +76,12 @@ Leistungs-/Zeitreihen und Sensorwerte verlassen den Home Assistant nie** — die
 lokal. Teilnahme ist opt-in („Daten teilen“ in der Konfiguration) und jederzeit widerrufbar; Löschung aller
 Daten eines Haushalts formlos per E-Mail mit dem im Dashboard sichtbaren Haushalts-Identifier.
 Ausführlich: Datenschutzerklärung auf der Website (Tab „Datenschutz“).
+
+## Lizenz
+
+Der gesamte Quellcode dieses Repositories steht unter der **MIT-Lizenz** (siehe [LICENSE](LICENSE)).
+Das gilt ausdrücklich auch für den Add-on-Teil. Die veröffentlichten Leaderboard-Daten sind
+Aggregatwerte; ihre Übernahme ist mit Quellenangabe „EMS-Benchmark" gestattet.
 
 ## Bekannte offene Punkte (v2)
 
