@@ -23,7 +23,7 @@ from benchmark import ha, quality, store, push, userconfig, series
 from benchmark.manufacturers import MANUFACTURERS
 from benchmark.model import BenchConfig, BatteryConfig, DeviceLimits, DayData, run_day
 
-BENCHMARK_VERSION = "0.13.6"
+BENCHMARK_VERSION = "0.13.7"
 # Opt-in-Schalter (native Supervisor-Option): ohne Zustimmung wird nichts gesendet.
 SHARE_KEY = "Teile einen Index pro Tag, mach den Vergleich für alle genauer"
 DATA_DIR = os.environ.get("BENCH_DATA", "/data")

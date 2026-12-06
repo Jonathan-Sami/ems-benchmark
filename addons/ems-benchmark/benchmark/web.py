@@ -162,7 +162,7 @@ padding:7px 11px;pointer-events:none;opacity:0;transition:opacity .15s;white-spa
 
 HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EMS-Benchmark</title><style>__CSS__</style></head><body><div class="wrap">
+<title>EMS-Benchmark</title><script>(function(){var s=null;try{s=localStorage.getItem('emsbench-theme')}catch(e){}var q=new URLSearchParams(location.search),d=null;if(s==='dark'||s==='light')d=s==='dark';else if(q.get('dark')!==null)d=q.get('dark')==='1';else if(q.get('theme'))d=/dark/i.test(q.get('theme'));if(d===true)document.documentElement.classList.add('dark');else if(d===false)document.documentElement.classList.add('light');})();</script><style>__CSS__</style></head><body><div class="wrap">
 <header>
  <div class="brand">__LOGO__EMS-Benchmark<span class="verchip">v__VER__</span></div>
  <span class="headbtns">
