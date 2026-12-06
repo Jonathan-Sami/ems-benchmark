@@ -33,8 +33,7 @@ nav button.on{color:#fff;background:var(--ink)}
 /* ---------- Chart ---------- */
 .chartsec{padding:34px 0 10px}
 .chartcard{border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 20px 50px -30px rgba(20,30,60,.18);padding:26px 0 0;position:relative;overflow:hidden}
-.charthead{display:flex;align-items:center;gap:14px;padding:0 26px 16px;flex-wrap:wrap}
-.charthead h2{font-size:15px;margin:0;font-weight:700;letter-spacing:.2px}
+.charthead{display:flex;align-items:center;gap:14px;padding:0 26px 16px;flex-wrap:wrap}.charthead h2{font-size:15px;margin:0;font-weight:700;letter-spacing:.2px}
 .modebadge{font-size:11.5px;font-weight:600;padding:3px 11px;border-radius:99px;background:#fff4dc;color:#8a6100;border:1px solid #f3ddaa;display:none;align-items:center;gap:6px}
 .modebadge.on{display:inline-flex}
 .livebtn{margin-left:auto;font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer;transition:all .2s;font-family:inherit}
@@ -119,7 +118,7 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
 .note{font-size:14px;color:var(--muted)}
 .dgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:7px;margin-top:12px}
 .daypanel{background:#eef1f6;border:1px solid var(--line);border-radius:20px;padding:16px;margin:26px 0}
-.chartcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 8px;position:relative}
+.daychart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 8px;position:relative}
 .fillwrap{display:flex;gap:30px;align-items:stretch;margin:22px 0;flex-wrap:wrap}
 .fillcol{flex:1;min-width:270px}
 .fillstack{display:flex;flex-direction:column-reverse;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:380px;background:#fff}
@@ -149,6 +148,45 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
 .rc2.time b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:#15181d}
 .ctabar{position:sticky;bottom:14px;z-index:60;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:96%;margin:16px auto 20px;padding:10px 20px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #dfe4ec;border-radius:999px;box-shadow:0 8px 28px rgba(15,23,42,.16)}
 #s-mit{padding-bottom:110px}
+/* ---------- Mobil ---------- */
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  header .wrap{flex-direction:column;align-items:stretch;height:auto;padding:0 12px;gap:0}
+  header .logo{padding:10px 2px 4px}
+  nav{overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:4px 12px 9px;-webkit-overflow-scrolling:touch;
+     -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:none;white-space:nowrap;padding:7px 13px;font-size:13.5px}
+  .hero{padding:30px 0 4px}
+  .hero h1{letter-spacing:-1px}
+  .chartsec{padding:24px 0 6px}
+  .chartcard{border-radius:16px}
+  .charthead{padding:0 16px 12px}
+  .scroller{padding:4px 16px 0}
+  .mit{padding:20px 0 30px}
+  .mit h1{margin-bottom:10px;font-size:26px}
+  .meth h1{margin-top:6px}
+  .meth h2{font-size:19.5px;margin:36px 0 8px}
+  .daypanel{padding:10px;margin:20px 0}
+  .daychart{padding:10px 10px 4px;height:340px !important}
+  .dgrid2{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+  .fillwrap{gap:20px}
+  .fillcol{min-width:0;flex:1 1 100%}
+  .fillstack{height:330px}
+  .fseg{font-size:12.5px;padding:0 12px}
+  .fseg small{font-size:11px}
+  .graphic{padding:14px;margin:20px 0}
+  .mathcard{padding:16px 16px;overflow-x:auto}
+  .math{font-size:14.5px;line-height:2}
+  .cons{grid-template-columns:1fr;gap:0}
+  .cons .cmt{margin:-6px 0 12px}
+  .sci{margin-top:48px}
+  .imp{padding:34px 0}
+  .imp h1{font-size:29px}
+  .ctabar{padding:8px 14px;gap:10px;bottom:10px}
+  .cta{font-size:16px;padding:11px 22px}
+  .myha img{height:46px !important}
+}
 </style>
 </head>
 <body>
@@ -228,7 +266,7 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
     <button data-s="winter">❄️&nbsp; Wintertag</button>
   </div>
   <div class="daypanel">
-    <div class="chartcard" style="height:420px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none"><canvas id="dayc2"></canvas></div>
+    <div class="daychart" style="height:420px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none"><canvas id="dayc2"></canvas></div>
     <div id="dgrid2" class="dgrid2" style="margin-top:14px"></div>
     <div class="glabel" id="daylabel"></div>
   </div>
@@ -327,7 +365,7 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
       <span>Σ&thinsp;<i>w<sub>t</sub></i>·Δt = <i>W</i><sub>WB</sub>,&ensp;<i>w<sub>t</sub></i> ∈ {0} ∪ [1;&nbsp;11]&thinsp;kW</span><span class="cmt">Wallbox: Energie erhalten, nur im gemessenen Anwesenheitsfenster</span>
       <span>0 ≤ <i>g<sub>t</sub></i>, <i>e<sub>t</sub></i>, <i>c<sub>t</sub></i>, <i>d<sub>t</sub></i> ≤ <i>p̄</i><sub>Batt</sub></span><span class="cmt">Leistungsgrenzen</span>
     </div>
-    <p class="note" style="margin:14px 0 0"><i>λ<sub>t</sub></i> Arbeitspreis Netzbezug (ct/kWh) · <i>μ<sub>t</sub></i> Einspeisevergütung (ct/kWh) · <i>κ</i> Verschleißaufschlag (€/kWh) · <i>L<sub>t</sub></i> gemessene Grundlast · Δt Slotlänge</p>
+    <p class="note" style="margin:14px 0 0"><span style="white-space:nowrap"><i>λ<sub>t</sub></i> Arbeitspreis Netzbezug (ct/kWh)</span> · <span style="white-space:nowrap"><i>μ<sub>t</sub></i> Einspeisevergütung (ct/kWh)</span> · <span style="white-space:nowrap"><i>κ</i> Verschleißaufschlag (€/kWh)</span> · <span style="white-space:nowrap"><i>L<sub>t</sub></i> gemessene Grundlast</span> · <span style="white-space:nowrap">Δt Slotlänge</span></p>
   </div>
   <p>Formal ist das ein <b>gemischt-ganzzahliges lineares Programm (MILP)</b>: Die On/Off-Zustände von
   Wärmepumpe und Wallbox erzeugen als Ganzzahlvariablen die nicht-konvexen Vereinigungsmengen
