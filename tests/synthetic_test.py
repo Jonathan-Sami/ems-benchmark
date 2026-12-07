@@ -4,7 +4,7 @@ import sys, os, time
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "addon"))
+                                "..", "addons", "ems-benchmark"))
 from benchmark.model import run_day, DayData, BenchConfig, BatteryConfig, DeviceLimits
 
 N = 1440                       # 1-minute resolution
