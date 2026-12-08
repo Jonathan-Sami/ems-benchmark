@@ -43,6 +43,7 @@ server/api.py             Community-API auf dem KI-Server (stdlib, :8090)
 tests/synthetic_test.py   End-to-End-Verifikation mit bekanntem Tag
 tests/model_test.py       Rechenpfade des MILP (η/κ-Arbitrage, SOC-Fenster, Gates)
 tests/ha_data_test.py     Resampling und Trace-Aufbau aus der HA-Historie
+tests/mqtt_broker_test.py Broker-Ermittlung (Supervisor-Unix-Socket)
 ```
 
 ## API
@@ -69,6 +70,7 @@ systemctl --user status ems-bench-api
 .venv/bin/python tests/synthetic_test.py                # Modell-Test (End-to-End)
 .venv/bin/python tests/model_test.py                  # MILP-Rechenpfade (~1 s)
 .venv/bin/python tests/ha_data_test.py                # Datenaufnahme HA-Historie
+.venv/bin/python tests/mqtt_broker_test.py              # MQTT-Broker-Findung
 ```
 
 ## Datenschutz

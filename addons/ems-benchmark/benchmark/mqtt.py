@@ -110,6 +110,43 @@ def period_sums(con):
     return out
 
 
+def _supervisor_get(path, token, timeout=10):
+    """Supervisor-REST über den Unix-Socket.
+
+    Seit HA 2026.12 ist der TCP-Weg auf der Supervisor-Adresse im Docker-Netz
+    (Port 80) veraltet und meldet bei jeder Nutzung die Reparatur
+    'Veraltete Nutzung des Supervisor-API-Tokens' (Issue
+    deprecated_tcp_api_request, Support-Ende 2027.6). Der Supervisor injiziert
+    in jeden Add-on-Container SUPERVISOR_SOCKET — das ist der vorgesehene Weg.
+    """
+    import http.client
+    sock_path = os.environ.get("SUPERVISOR_SOCKET") or "/run/supervisor/api/supervisor.sock"
+    if not os.path.exists(sock_path):
+        raise FileNotFoundError(sock_path)
+
+    class _UnixHTTP(http.client.HTTPConnection):
+        def __init__(self, path, timeout):
+            super().__init__("localhost", timeout=timeout)
+            self._unix = path
+
+        def connect(self):
+            s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            s.settimeout(self.timeout)
+            s.connect(self._unix)
+            self.sock = s
+
+    conn = _UnixHTTP(sock_path, timeout)
+    try:
+        conn.request("GET", path, headers={"Authorization": "Bearer " + token})
+        resp = conn.getresponse()
+        body = resp.read()
+        if resp.status != 200:
+            raise RuntimeError(f"Supervisor antwortet {resp.status}")
+        return json.loads(body.decode())
+    finally:
+        conn.close()
+
+
 def _broker_cfg():
     """Broker-Daten: Supervisor-Env, sonst Supervisor-Discovery, zuletzt Kern-Hostname."""
     if os.environ.get("MQTT_HOST"):
@@ -118,13 +155,7 @@ def _broker_cfg():
     tok = os.environ.get("SUPERVISOR_TOKEN") or os.environ.get("HASSIO_TOKEN")
     if tok:
         try:
-            import urllib.request
-            base = (os.environ.get("SUPERVISOR_ADDRESS")
-                    or "http://172.30.32.2:80").rstrip("/")
-            req = urllib.request.Request(
-                base + "/discovery", headers={"Authorization": "Bearer " + tok})
-            entries = json.loads(urllib.request.urlopen(req, timeout=10).read()
-                                 )["data"]["discovery"]
+            entries = _supervisor_get("/discovery", tok)["data"]["discovery"]
             for e in entries:
                 if e.get("service") == "mqtt":
                     c = e["config"]
