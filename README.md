@@ -41,6 +41,8 @@ addons/ems-benchmark/     Home-Assistant-Add-on (Community-Client)
   benchmark/daemon.py     nightly Runner (00:40) + Backfill via CLI
 server/api.py             Community-API auf dem KI-Server (stdlib, :8090)
 tests/synthetic_test.py   End-to-End-Verifikation mit bekanntem Tag
+tests/model_test.py       Rechenpfade des MILP (η/κ-Arbitrage, SOC-Fenster, Gates)
+tests/ha_data_test.py     Resampling und Trace-Aufbau aus der HA-Historie
 ```
 
 ## API
@@ -64,7 +66,9 @@ Server: systemd-Userdienst `ems-bench-api`
 ```
 systemctl --user status ems-bench-api
 .venv/bin/python addons/ems-benchmark/benchmark/daemon.py 2026-11-21   # manueller Backfill
-.venv/bin/python tests/synthetic_test.py                # Modell-Test
+.venv/bin/python tests/synthetic_test.py                # Modell-Test (End-to-End)
+.venv/bin/python tests/model_test.py                  # MILP-Rechenpfade (~1 s)
+.venv/bin/python tests/ha_data_test.py                # Datenaufnahme HA-Historie
 ```
 
 ## Datenschutz
