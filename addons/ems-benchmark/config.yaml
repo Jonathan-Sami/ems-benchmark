@@ -1,6 +1,6 @@
 name: EMS Benchmark
 description: Unabhängiger Blackbox-Benchmark für Heim-Energiemanagementsysteme
-version: "0.13.8"
+version: "0.13.9"
 slug: ems-benchmark
 url: https://github.com/Jonathan-Sami/ems-benchmark
 arch:
@@ -18,7 +18,12 @@ ports_description:
   8091/tcp: Dashboard (Port ggf. im Netzwerk-Tab anpassen)
 
 ingress: true
-mqtt: true
+# Zugriff auf GET /services/mqtt (Broker-Host und Zugangsdaten) über den
+# Supervisor-Unix-Socket. Ersetzt das alte `mqtt: true`, das über den
+# veralteten TCP-Weg ging; ohne diesen Eintrag antwortet der Supervisor 403
+# "No access to mqtt service!".
+services:
+  - mqtt:need
 map:
   - homeassistant_config:ro
 ingress_port: 8091
