@@ -110,14 +110,20 @@ def period_sums(con):
     return out
 
 
-def _supervisor_get(path, token, timeout=10):
-    """Supervisor-REST über den Unix-Socket.
+def _supervisor_get(path, timeout=10):
+    """Supervisor-REST über den Unix-Socket, ohne Authorization-Header.
 
     Seit HA 2026.12 ist der TCP-Weg auf der Supervisor-Adresse im Docker-Netz
     (Port 80) veraltet und meldet bei jeder Nutzung die Reparatur
     'Veraltete Nutzung des Supervisor-API-Tokens' (Issue
     deprecated_tcp_api_request, Support-Ende 2027.6). Der Supervisor injiziert
     in jeden Add-on-Container SUPERVISOR_SOCKET — das ist der vorgesehene Weg.
+
+    Der Socket weist den Aufrufer über die Verbindung aus, ein Token-Header ist
+    überflüssig und wird zusätzlich nicht akzeptiert. Erlaubt ist einem Add-on
+    nur, wozu es in configuration.yaml berechtigt ist — hier /services/mqtt
+    (Diensteintrag `services: - mqtt:need`). /discovery bleibt für Add-ons mit
+    401 verschlossen, das ist kein Fehler dieses Codes.
     """
     import http.client
     sock_path = os.environ.get("SUPERVISOR_SOCKET") or "/run/supervisor/api/supervisor.sock"
@@ -137,7 +143,7 @@ def _supervisor_get(path, token, timeout=10):
 
     conn = _UnixHTTP(sock_path, timeout)
     try:
-        conn.request("GET", path, headers={"Authorization": "Bearer " + token})
+        conn.request("GET", path)
         resp = conn.getresponse()
         body = resp.read()
         if resp.status != 200:
@@ -148,22 +154,21 @@ def _supervisor_get(path, token, timeout=10):
 
 
 def _broker_cfg():
-    """Broker-Daten: Supervisor-Env, sonst Supervisor-Discovery, zuletzt Kern-Hostname."""
+    """Broker-Daten: Umgebung, sonst Supervisor-Dienst /services/mqtt,
+    dann HA-Config-Entry, zuletzt Kern-Hostname."""
     if os.environ.get("MQTT_HOST"):
         return (os.environ["MQTT_HOST"], int(os.environ.get("MQTT_PORT", "1883")),
                 os.environ.get("MQTT_USERNAME", ""), os.environ.get("MQTT_PASSWORD", ""))
-    tok = os.environ.get("SUPERVISOR_TOKEN") or os.environ.get("HASSIO_TOKEN")
-    if tok:
+    if os.environ.get("SUPERVISOR_SOCKET") or os.path.exists(
+            "/run/supervisor/api/supervisor.sock"):
         try:
-            entries = _supervisor_get("/discovery", tok)["data"]["discovery"]
-            for e in entries:
-                if e.get("service") == "mqtt":
-                    c = e["config"]
-                    print("MQTT: Broker aus Supervisor-Discovery:", c["host"])
-                    return (c["host"], int(c.get("port", 1883)),
-                            c.get("username", ""), c.get("password", ""))
+            c = _supervisor_get("/services/mqtt")["data"]
+            if c.get("host"):
+                print("MQTT: Broker vom Supervisor (/services/mqtt):", c["host"])
+                return (c["host"], int(c.get("port", 1883)),
+                        c.get("username", "") or "", c.get("password", "") or "")
         except Exception as ex:
-            print("MQTT: Discovery fehlgeschlagen:", type(ex).__name__)
+            print("MQTT: /services/mqtt nicht nutzbar:", type(ex).__name__)
     # Letzter Weg: HA-Config-Entry der MQTT-Integration (Add-on-Map ro;
     # alter Supervisor mountet /config, neuer /homeassistant).
     for base in ("/config", "/homeassistant"):
