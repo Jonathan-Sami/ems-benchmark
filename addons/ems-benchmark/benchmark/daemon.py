@@ -253,6 +253,18 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
     start = midnight.astimezone(dtm.timezone.utc)
     end = (midnight + dtm.timedelta(days=1)).astimezone(dtm.timezone.utc)
 
+    # Offener Tag: ha.resample hold_last fuellt die Zukunft bis Mitternacht,
+    # nan_mask bleibt leer, das Qualitaets-Gate laesst den Tag durch (10.12.
+    # 22:04 gemessen: coverage 0.994 fuer einen Tag, dem 115 Slots fehlen).
+    # Ein halber Tag ist kein Tag — vor jedem Fetch ablehnen.
+    if end > dtm.datetime.now(dtm.timezone.utc):
+        print(f"{day}: SKIPPED — Tag noch nicht abgeschlossen")
+        if not quiet_empty:
+            store.save_skipped(con, day.isoformat(), BENCHMARK_VERSION, res_sec,
+                               {"coverage": 0.0,
+                                "reason": "Tag noch nicht abgeschlossen"})
+        return None
+
     entities = [v for v in o["entities"].values() if v]
     token = os.environ.get("SUPERVISOR_TOKEN", "")
     units = ha.fetch_units(HA_URL, token, entities)
