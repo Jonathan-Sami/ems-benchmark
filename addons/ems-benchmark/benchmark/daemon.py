@@ -30,7 +30,7 @@ DATA_DIR = os.environ.get("BENCH_DATA", "/data")
 OPTIONS_FILE = os.environ.get("BENCH_OPTIONS", "/data/options.json")
 
 # Fest im Code (Integritaet + Bedienbarkeit):
-API_URL = os.environ.get("BENCH_API_URL", "http://192.168.2.213:8090")
+API_URL = os.environ.get("BENCH_API_URL", "https://www.ems-benchmark.de")
 HA_URL = os.environ.get("BENCH_HA_URL", "http://supervisor/core/api")
 DASHBOARD_PORT = int(os.environ.get("BENCH_PORT", "8091"))
 KAPPA_EUR_PER_KWH = 0.05      # Speicher-Verschleiß-Aufschlag
