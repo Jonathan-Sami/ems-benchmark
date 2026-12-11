@@ -22,7 +22,7 @@ _LOCK = threading.Lock()
 _RUN_STATE = {"running": False, "log": [], "started": None}
 _DATA_DIR = os.environ.get("BENCH_DATA", "/data")
 _OPTIONS_FILE = os.environ.get("BENCH_OPTIONS", "/data/options.json")
-SITE_URL = os.environ.get("BENCH_API_URL", "http://192.168.2.213:8090")
+SITE_URL = os.environ.get("BENCH_API_URL", "https://www.ems-benchmark.de")
 
 LOGO = ('<svg viewBox="0 0 512 512" fill="none" stroke-linecap="round" '
         'stroke-linejoin="round"><path d="M84 208 L256 72 L428 208" stroke="currentColor" '
