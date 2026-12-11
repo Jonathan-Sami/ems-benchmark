@@ -181,6 +181,17 @@ class Handler(BaseHTTPRequestHandler):
         missing = [k for k in required if k not in p]
         if missing:
             return self._send(400, {"error": f"missing fields: {missing}"})
+        # Sicherheitsnetz: Index > 1 ist kein gültiges Messergebnis (reale Bahn
+        # außerhalb der Modellgrenzen -> Konfigurationsfehler). Das Add-on
+        # filtert solche Tage seit v0.13.12 selbst; dieser Guard fängt
+        # Altversionen und Drittanbieter ab.
+        try:
+            qv = float(p["quotient"])
+        except (TypeError, ValueError):
+            return self._send(400, {"error": "quotient must be a number"})
+        if qv > 1.0:
+            return self._send(400, {"error": "quotient > 1 abgelehnt: Add-on "
+                                    "aktualieren oder Geräte-Konfiguration prüfen"})
         # Hersteller-Pflicht: nur HEMS von der Liste, normalisiert
         dev = p.get("devices") or {}
         hems = HEMS_LOOKUP.get(str(dev.get("ems_product", "")).strip().lower())

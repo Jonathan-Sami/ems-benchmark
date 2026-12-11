@@ -259,7 +259,7 @@ function render(){
  const sk=w.filter(d=>d.q==null&&d.o==null);
  let rl='';
  if(w.length){rl=`${w[0].d} bis ${w[w.length-1].d} · ${qd.length} gewertete Tage`;
-  if(sk.length)rl+=` · <span class="bad">⚠ ${sk.length} Tag(e) verworfen: Sensorabdeckung unter 90 %, nicht gewertet und nicht übertragen</span>`;
+  if(sk.length){const cfg=sk.filter(d=>d.reason==='config').length,cov=sk.length-cfg;const parts=[];if(cov)parts.push(cov+'× Sensorabdeckung unter 90 %');if(cfg)parts.push(cfg+'× Konfigurationsproblem (Index > 100 %)');rl+=` · <span class="bad">⚠ ${sk.length} Tag(e) verworfen: ${parts.join(' · ')}, nicht gewertet und nicht übertragen</span>`;}
   if(period==='woche')rl=`KW ${kwnum(anchorEl.value)} · `+rl;
   else if(period==='monat')rl=anchorEl.value.slice(0,7)+' · '+rl;
   else if(period==='jahr')rl=anchorEl.value.slice(0,4)+' · '+rl;}
@@ -278,7 +278,7 @@ function render(){
  chart(w);
  document.getElementById('tb').innerHTML=w.slice().reverse().map(d=>
   (d.q==null&&d.o==null)
-  ?`<tr><td>${d.d}</td><td colspan="6" class="bad" style="text-align:left">verworfen — Sensorabdeckung unter 90 % (nicht gewertet, nicht übertragen)</td></tr>`
+  ?`<tr><td>${d.d}</td><td colspan="6" class="bad" style="text-align:left">verworfen — ${d.rtext||(d.reason==='config'?'Konfigurationsproblem: Index > 100 %, Geräte-Konfiguration prüfen (Mindest-/Höchstleistung WP/Wallbox, Batterie, Sensoren)':'Sensorabdeckung unter 90 %')} (nicht gewertet, nicht übertragen)</td></tr>`
   :`<tr><td>${d.d}</td><td>${money(d.r)}</td><td>${money(d.o)}</td><td>${money((d.r!=null&&d.o!=null)?d.r-d.o:null)}</td><td><span class="idx ${qclass(d.q)}">${pct(d.q)}</span></td><td>${d.th==null?'–':d.th.toFixed(2).replace('.',',')}</td><td>${typeof d.cov==='number'?(100*d.cov).toFixed(0).replace('.',',')+' %':(d.cov??'')}</td></tr>`).join('')
   ||'<tr><td colspan="7">Keine gewerteten Tage im Zeitraum.</td></tr>';
 }
@@ -504,10 +504,14 @@ def _days(db_path):
     out = []
     for d, r, o, q, th, fl in rows:
         try:
-            cov = json.loads(fl or "{}").get("coverage", "")
+            flj = json.loads(fl or "{}")
+            cov = flj.get("coverage", "")
+            reason = flj.get("reason", "")
+            rtext = flj.get("reason_text", "")
         except Exception:
-            cov = ""
-        out.append({"d": d, "r": r, "o": o, "q": q, "th": th, "cov": cov})
+            cov, reason, rtext = "", "", ""
+        out.append({"d": d, "r": r, "o": o, "q": q, "th": th, "cov": cov,
+                    "reason": reason, "rtext": rtext})
     return out
 
 

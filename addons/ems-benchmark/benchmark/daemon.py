@@ -335,6 +335,20 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
     print(f"{day}: optimum={result.optimum_cost:.2f}€ real={result.real_cost:.2f}€ "
           f"index={result.quotient:.3f} relaxed={result.relaxed} "
           f"({time.time()-t0:.1f}s) {flags}")
+    if not (result.quotient is not None and result.quotient <= 1.0):
+        # Index > 100 % oder undefiniert: die reale Tagesbahn ist innerhalb der
+        # Modell-Grenzen nicht darstellbar — fast immer ein Konfigurationsfehler
+        # (z. B. Mindestleistung von WP/Wallbox höher als real gemessen,
+        # Batterieleistung, Preis-/Sensorzuordnung). Tag wird NICHT gewertet
+        # und NICHT übertragen; Nutzerbekanntgabe über Dashboard + Log.
+        hint = ("Index > 100 % — reale Bahn liegt außerhalb der Modellgrenzen. "
+                "Bitte Geräte-Konfiguration prüfen: Mindest-/Höchstleistung von "
+                "Wärmepumpe und Wallbox, Batterieleistung, Sensorzuordnung.")
+        print(f"{day}: SKIPPED — {hint}")
+        store.save_skipped(con, day.isoformat(), BENCHMARK_VERSION, res_sec,
+                           {**flags, "reason": "config",
+                            "reason_text": hint, "index_raw": result.quotient})
+        return None
     store.save_day(con, day.isoformat(), BENCHMARK_VERSION, res_sec, result, flags)
     try:
         store.save_series(con, day.isoformat(),
