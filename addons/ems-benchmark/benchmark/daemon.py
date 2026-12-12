@@ -33,7 +33,7 @@ def _addon_version():
             return v
     except Exception:
         pass
-    return "0.13.22"
+    return "0.13.23"
 
 BENCHMARK_VERSION = _addon_version()
 # Opt-in-Schalter (native Supervisor-Option): ohne Zustimmung wird nichts gesendet.
