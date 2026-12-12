@@ -137,12 +137,3 @@ Ausführlich: Datenschutzerklärung auf der Website (Tab „Datenschutz“).
 Der gesamte Quellcode dieses Repositories steht unter der **MIT-Lizenz** (siehe [LICENSE](LICENSE)).
 Das gilt ausdrücklich auch für den Add-on-Teil. Die veröffentlichten Leaderboard-Daten sind
 Aggregatwerte; ihre Übernahme ist mit Quellenangabe „EMS-Benchmark“ gestattet.
-
-## Bekannte offene Punkte
-
-- WP-Flexibilitätsfenster aktuell „frei im Tag verschiebbar“ (komfortneutral);
-  später aus Sessions gelernt.
-- Wallbox-Fenster = gemessene Ladezeit (ohne Anwesenheits-Sensor); mit
-  `wb_connected`-Entität genauer.
-- Rechenzeit 1440-Slot-MILP: ~37 s auf Ryzen AI Max; auf Pi 4 evtl. Minuten →
-  ggf. `mip_rel_gap` lockern oder 15-Min-Fallback.
