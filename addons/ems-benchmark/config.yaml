@@ -1,13 +1,12 @@
 name: EMS Benchmark
 description: Unabhängiger Blackbox-Benchmark für Heim-Energiemanagementsysteme
-version: "0.13.16"
+version: "0.13.17"
 slug: ems-benchmark
 url: https://github.com/Jonathan-Sami/ems-benchmark
 arch:
   - amd64
   - aarch64
 startup: application
-stage: experimental
 code_owner: "Jonathan-Sami"
 
 homeassistant_api: true
