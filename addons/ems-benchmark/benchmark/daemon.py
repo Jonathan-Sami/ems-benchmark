@@ -23,9 +23,19 @@ from benchmark import ha, quality, store, push, userconfig, series
 from benchmark.manufacturers import MANUFACTURERS
 from benchmark.model import BenchConfig, BatteryConfig, DeviceLimits, DayData, run_day
 
-# Der Supervisor injiziert HASSIO_ADDON_VERSION in jeden Add-on-Container —
-# so kann die angezeigte Version nie mehr von der config.yaml abweichen.
-BENCHMARK_VERSION = os.environ.get("HASSIO_ADDON_VERSION", "0.13.18")
+# Die echte Add-on-Version wird beim Build aus dem Supervisor-Build-Arg
+# in /opt/benchmark/VERSION gebrannt (Env-Var HASSIO_ADDON_VERSION gibt es nicht).
+def _addon_version():
+    try:
+        with open("/opt/benchmark/VERSION") as f:
+            v = f.read().strip()
+        if v:
+            return v
+    except Exception:
+        pass
+    return "0.13.20"
+
+BENCHMARK_VERSION = _addon_version()
 # Opt-in-Schalter (native Supervisor-Option): ohne Zustimmung wird nichts gesendet.
 SHARE_KEY = "Teile einen Index pro Tag, mach den Vergleich für alle genauer"
 DATA_DIR = os.environ.get("BENCH_DATA", "/data")
