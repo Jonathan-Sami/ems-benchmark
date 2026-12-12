@@ -77,6 +77,7 @@ def _run_opts_v6(raw: dict) -> dict:
     wp = raw.get("Wärmepumpe") or raw.get("Waermepumpe") or {}
     wb = raw.get("Wallbox") or {}
     tf = raw.get("Tarif") or {}
+    nz = raw.get("Netz") or {}
     res = {
         "10 Sekunden": 10, "10 Sekunden (rechenintensiv)": 10,
         "1 Minute": 60, "5 Minuten": 300,
@@ -92,6 +93,8 @@ def _run_opts_v6(raw: dict) -> dict:
         "share": bool(raw.get(SHARE_KEY, False)),
         "min_coverage": MIN_COVERAGE,
         "kappa": KAPPA_EUR_PER_KWH,
+        "grid_import_max": float(nz.get("Bezug max in kW", 11.0) or 11.0),
+        "grid_export_max": float(nz.get("Einspeisung max in kW", 11.0) or 11.0),
         "price_exp_fixed": ("" if modus == "Direktvermarktung"
                             else ("" if fix is None else str(fix))),
         "entities": {
@@ -196,6 +199,8 @@ def run_opts(raw: dict) -> dict:
         "share": False,  # Alt-Installation ohne Opt-in: es wird nichts geteilt
         "min_coverage": MIN_COVERAGE,
         "kappa": KAPPA_EUR_PER_KWH,
+        "grid_import_max": 11.0,   # Alt-Schema ohne Netz-Sektion
+        "grid_export_max": 11.0,
         "price_exp_fixed": e_fix,
         "entities": {
             "pv": pick("PV Leistung", "pv_leistung", "pv"),
@@ -329,13 +334,21 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
         wb=DeviceLimits(p_min=o["wallbox"]["p_min"] if on["wb"] else 0.0,
                         p_max=o["wallbox"]["p_max"] if on["wb"] else 0.0),
         kappa=o["kappa"])
+    # Netz-Grenzen: nie unter die gemessene Realität. Hat das Netz real mehr
+    # geliefert als die konfigurierten Grenzwerte, hebt sich die Grenze auf
+    # das gemessene Maximum — sonst erklärt unser konservatives Default die
+    # reale Bahn für unmöglich (Index > 1 durch unsere eigene Schuld).
+    gi = float(np.max(dd.grid_import)) if dd.grid_import.size else 0.0
+    ge = float(np.max(dd.grid_export)) if dd.grid_export.size else 0.0
+    cfg.grid_import_max = max(float(o.get("grid_import_max", 11.0)), gi)
+    cfg.grid_export_max = max(float(o.get("grid_export_max", 11.0)), ge)
 
     t0 = time.time()
     result = run_day(dd, cfg)
     print(f"{day}: optimum={result.optimum_cost:.2f}€ real={result.real_cost:.2f}€ "
           f"index={result.quotient:.3f} relaxed={result.relaxed} "
           f"({time.time()-t0:.1f}s) {flags}")
-    if not (result.quotient is not None and result.quotient <= 1.0):
+    if not (result.quotient is not None and 0 < result.quotient <= 1.0):
         # Index > 100 % oder undefiniert: die reale Tagesbahn ist innerhalb der
         # Modell-Grenzen nicht darstellbar — fast immer ein Konfigurationsfehler
         # (z. B. Mindestleistung von WP/Wallbox höher als real gemessen,
@@ -343,7 +356,8 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
         # und NICHT übertragen; Nutzerbekanntgabe über Dashboard + Log.
         hint = ("Index > 100 % — reale Bahn liegt außerhalb der Modellgrenzen. "
                 "Bitte Geräte-Konfiguration prüfen: Mindest-/Höchstleistung von "
-                "Wärmepumpe und Wallbox, Batterieleistung, Sensorzuordnung.")
+                "Wärmepumpe und Wallbox, Batterieleistung, Netzbezug/"
+                "Netzeinspeisung max, Sensorzuordnung.")
         print(f"{day}: SKIPPED — {hint}")
         store.save_skipped(con, day.isoformat(), BENCHMARK_VERSION, res_sec,
                            {**flags, "reason": "config",

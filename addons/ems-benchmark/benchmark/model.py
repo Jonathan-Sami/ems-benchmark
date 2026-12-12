@@ -97,7 +97,8 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
     ix = {}
     off = 0
     for name, size in [("g", N), ("e", N), ("c", N), ("d", N),
-                       ("h", N), ("w", N), ("yh", N), ("yw", N), ("E", N + 1)]:
+                       ("h", N), ("w", N), ("yh", N), ("yw", N), ("z", N),
+                       ("E", N + 1)]:
         ix[name] = slice(off, off + size)
         off += size
     nvar = off
@@ -143,6 +144,21 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
         ub = np.zeros(2 * N)   # p - pmax*y <= 0 ; pmin*y - p <= 0
         add(A.tocsr(), lb, ub)
 
+    # --- Zaehlpunkt-Richtung: Bezug und Einspeisung schliessen sich aus
+    #     (Netto fliesst nur eine Richtung je Slot). z=1 -> Bezug erlaubt,
+    #     z=0 -> Einspeisung erlaubt. Ohne diese Bedingung wuesse das MILP
+    #     bei price_exp > price_imp Strom durch den Zaehler (Phantomgewinn,
+    #     physikalisch unmoeglich, z.B. negativer Bezugspreis + fixe EEG-Verguetung).
+    A = lil_matrix((2 * N, nvar))
+    ub_comp = np.zeros(2 * N)
+    for t in range(N):
+        A[2 * t, v("g", t)] = 1
+        A[2 * t, v("z", t)] = -cfg.grid_import_max
+        A[2 * t + 1, v("e", t)] = 1
+        A[2 * t + 1, v("z", t)] = cfg.grid_export_max
+        ub_comp[2 * t + 1] = cfg.grid_export_max   # e + exp_max*z <= exp_max
+    add(A.tocsr(), np.full(2 * N, -np.inf), ub_comp)
+
     # --- fixed total energies
     A = lil_matrix((2, nvar))
     A[0, ix["h"]] = dt
@@ -166,11 +182,14 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
     if binaries:
         lb[ix["yh"]], ub[ix["yh"]] = 0.0, 1.0
         lb[ix["yw"]], ub[ix["yw"]] = 0.0, 1.0
+        lb[ix["z"]], ub[ix["z"]] = 0.0, 1.0
     else:
         # LP-Relaxierung: y frei nach oben -> p_min*y <= p wirkt nicht mehr,
         # Mindestlaufleistungen sind aufgehoben, p <= p_max*y bleibt.
+        # z frei -> Complementarity wird zu g/imp_max + e/exp_max <= 1.
         ub[ix["yh"]] = np.inf
         ub[ix["yw"]] = np.inf
+        ub[ix["z"]] = np.inf
     # battery bounds
     lb[ix["E"]] = B.soc_min_frac * B.capacity_kwh
     ub[ix["E"]] = B.soc_max_frac * B.capacity_kwh
@@ -190,6 +209,7 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
     if binaries:
         integrality[ix["yh"]] = 1
         integrality[ix["yw"]] = 1
+        integrality[ix["z"]] = 1
 
     from scipy.sparse import vstack as svstack
     cons = LinearConstraint(svstack([r[0] for r in rows]),
