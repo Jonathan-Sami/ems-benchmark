@@ -1,6 +1,6 @@
 name: EMS Benchmark
 description: Unabhängiger Blackbox-Benchmark für Heim-Energiemanagementsysteme
-version: "0.13.15"
+version: "0.13.16"
 slug: ems-benchmark
 url: https://github.com/Jonathan-Sami/ems-benchmark
 arch:
@@ -27,7 +27,7 @@ services:
 map:
   - homeassistant_config:ro
 ingress_port: 8091
-panel_icon: mdi:sword-cross
+panel_icon: mdi:home-lightning-bolt
 panel_title: "EMS-Benchmark"
 
 schema:
