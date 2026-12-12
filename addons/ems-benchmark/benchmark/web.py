@@ -62,6 +62,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-ap
 background-image:radial-gradient(1200px 500px at 85% -160px,rgba(16,185,129,.10),transparent 60%),
 radial-gradient(900px 420px at -10% -140px,rgba(249,115,22,.08),transparent 60%)}
 .wrap{max-width:1360px;margin:0 auto;padding:26px 28px 60px}
+@media(max-width:600px){.wrap{padding:16px 14px 44px}.kpis{grid-template-columns:1fr 1fr;gap:6px}
+ .dgrid{grid-template-columns:1fr 1fr;gap:6px}.dwrap{height:320px}
+ header{gap:10px;margin-bottom:16px}.brand{font-size:17px}}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px}
 .brand svg{width:30px;height:30px}
