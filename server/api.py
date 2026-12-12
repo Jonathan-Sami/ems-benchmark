@@ -124,6 +124,19 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"ok": True, "ts": time.time()})
         if os.path.exists(DEMO_FILE) and (path == "/demo" or path.startswith("/demo/")):
             return self._proxy_demo()
+        if path == "/og.png":
+            try:
+                with open(os.path.join(HERE, "og.png"), "rb") as f:
+                    data = f.read()
+            except OSError:
+                return self._send(404, {"error": "not found"})
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Cache-Control", "public, max-age=86400")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if path == "/chart.js":
             fp = os.path.join(HERE, "chart.umd.min.js")
             try:
