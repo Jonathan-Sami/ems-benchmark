@@ -172,11 +172,7 @@ HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8">
 </header>
 <div class="sub">__SUB__</div>
 <div class="warnbar" id="entwarn"></div>
-<div class="seg" style="margin:10px 0 14px">
- <button id="tab-main" class="on" onclick="showTab('main')">Übersicht</button>
- <button id="tab-doc" onclick="showTab('doc')">Doku</button>
-</div>
-<div id="v-main">
+
 <div class="card">
  <div class="controls">
   <h3 style="margin:0">Tagesverlauf</h3>
@@ -209,48 +205,6 @@ HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8">
  <tbody id="tb"></tbody></table></div>
 </div>
 </div>
-<div id="v-doc" style="display:none">
-<div class="card"><h3>Wie der Index zustande kommt</h3>
-<p style="margin:6px 0">Jede Nacht wird der Vortag als <b>Experiment wiederholt</b>: Die gemessene Umgebung
-(PV, Last, Preise, Wärmepump-/Ladeenergie) wird aufgezeichnet und ein Rechenverfahren (MILP) plant
-kostenoptimal, <i>unter denselben Geräte-Grenzen</i> wie dein EMS und mit dem real gemessenen
-Speicher-Ladezustand am Tagesanfang und -ende.</p>
-<p style="margin:6px 0"><b>Index = Optimum-Kosten ÷ Real-Kosten.</b> Nahe 100 % = dein EMS hat fast
-optimal geschaltet. Der Verschleiß κ (0,05 €/kWh Batteriedurchfluss) verhindert, dass das Optimum durch
-sinnloses Zyklieren schummelt.</p>
-<p style="margin:6px 0">Ampel: <b style="color:var(--green)">≥ 85 %</b> sehr gut ·
-<b style="color:var(--orange)">60–85 %</b> Potential erkennbar ·
-<b style="color:#c92a2a">&lt; 60 %</b> deutlich Potential. Gewinn-Tage (PV-Überschuss, negative Kosten)
-sind legitim und zählen mit.</p></div>
-<div class="card"><h3>Sensor-Zuordnung — Kurzleitfaden</h3>
-<ul style="margin:6px 0;padding-left:20px;line-height:1.7">
-<li><b>Netz gesamt:</b> Bezug positiv, Einspeisung negativ. Falsches Vorzeichen = schlechtester denkbarer Tag.</li>
-<li><b>PV Leistung:</b> Erzeugung am Wechselrichter, nicht Einspeisung.</li>
-<li><b>WP Leistung:</b> Stromsensor der Wärmepumpe; grobe Sensoren (z. B. Luxtronik) sind okay —
-die Bilanzprüfung verzeiht ~8 % Rest.</li>
-<li><b>Ladezustand (SOC):</b> Pflicht. Ohne SOC-Sensor wird der Tag verworfen.</li>
-<li><b>Preis:</b> Bezugspreis je kWh (dynamisch oder fest — beides funktioniert).</li>
-<li><b>Geräte-Grenzen:</b> echte Mindest-/Höchstleistungen eintragen (z. B. WP 0,5–2 kW, Wallbox 1–11 kW).
-Zu hoch eingestellte Mindestleistung ist die häufigste Ursache für verworfene Tage.</li>
-</ul></div>
-<div class="card"><h3>Warum Tage verworfen werden</h3>
-<ul style="margin:6px 0;padding-left:20px;line-height:1.7">
-<li><b>Sensorabdeckung &lt; 90 %</b> — Lücken in der Historie; Tag nicht vergleichbar.</li>
-<li><b>Ladezustand fehlt</b> — SOC-Sensor zugeordnet aber ohne Daten.</li>
-<li><b>Index &gt; 100 %</b> — die reale Bahn liegt außerhalb deiner eingestellten Geräte-Grenzen;
-fast immer Konfigurationsfehler (Mindestleistung, Batteriegrenzen, Sensorzuordnung). Solche Tage
-erreichen das Community-Leaderboard nie.</li>
-</ul></div>
-<div class="card"><h3>Datenschutz</h3>
-<p style="margin:6px 0">Mit „Daten teilen“ verlässt pro gewertetem Tag genau ein Aggregat das Haus:
-zufälliger Haushalts-Hash, Datum, Index und Herstellerangaben. <b>Keine Kosten, Preise, Zeitreihen
-oder Sensorwerte.</b> Ohne Opt-in bleibt alles lokal. Löschung formlos per E-Mail mit dem
-Haushalts-Identifier aus diesem Dashboard.</p>
-<p style="margin:6px 0">Details: <a href="__SITE__" target="_blank" rel="noopener">www.ems-benchmark.de</a>
-(Tabs Datenschutz/Impressum) · <a href="https://github.com/Jonathan-Sami/ems-benchmark"
-target="_blank" rel="noopener">GitHub</a></p></div>
-</div>
-</div>
 <div class="tip" id="tip"></div>
 <script src="chart.js"></script>
 <script>
@@ -276,11 +230,6 @@ const SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M1
 const DAYS=__DATA__;
 function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function qclass(q){return q==null?'':(q>=0.85?'good':(q>=0.6?'mid':'bad'))}
-function showTab(t){document.getElementById('v-main').style.display=t==='main'?'':'none';
-document.getElementById('v-doc').style.display=t==='doc'?'':'none';
-document.getElementById('tab-main').classList.toggle('on',t==='main');
-document.getElementById('tab-doc').classList.toggle('on',t==='doc');
-if(t==='main'){try{render()}catch(e){}}}
 function money(v){return v==null?'–':v.toFixed(2).replace('.',',')+' €'}
 function pct(v){return v==null?'–':(100*v).toFixed(1).replace('.',',')+' %'}
 let period='woche';

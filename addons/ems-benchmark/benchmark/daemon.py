@@ -77,7 +77,6 @@ def _run_opts_v6(raw: dict) -> dict:
     wp = raw.get("Wärmepumpe") or raw.get("Waermepumpe") or {}
     wb = raw.get("Wallbox") or {}
     tf = raw.get("Tarif") or {}
-    nz = raw.get("Netz") or {}
     res = {
         "10 Sekunden": 10, "10 Sekunden (rechenintensiv)": 10,
         "1 Minute": 60, "5 Minuten": 300,
@@ -93,8 +92,6 @@ def _run_opts_v6(raw: dict) -> dict:
         "share": bool(raw.get(SHARE_KEY, False)),
         "min_coverage": MIN_COVERAGE,
         "kappa": KAPPA_EUR_PER_KWH,
-        "grid_import_max": float(nz.get("Bezug max in kW", 11.0) or 11.0),
-        "grid_export_max": float(nz.get("Einspeisung max in kW", 11.0) or 11.0),
         "price_exp_fixed": ("" if modus == "Direktvermarktung"
                             else ("" if fix is None else str(fix))),
         "entities": {
@@ -199,8 +196,6 @@ def run_opts(raw: dict) -> dict:
         "share": False,  # Alt-Installation ohne Opt-in: es wird nichts geteilt
         "min_coverage": MIN_COVERAGE,
         "kappa": KAPPA_EUR_PER_KWH,
-        "grid_import_max": 11.0,   # Alt-Schema ohne Netz-Sektion
-        "grid_export_max": 11.0,
         "price_exp_fixed": e_fix,
         "entities": {
             "pv": pick("PV Leistung", "pv_leistung", "pv"),
@@ -334,14 +329,29 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
         wb=DeviceLimits(p_min=o["wallbox"]["p_min"] if on["wb"] else 0.0,
                         p_max=o["wallbox"]["p_max"] if on["wb"] else 0.0),
         kappa=o["kappa"])
-    # Netz-Grenzen: nie unter die gemessene Realität. Hat das Netz real mehr
-    # geliefert als die konfigurierten Grenzwerte, hebt sich die Grenze auf
-    # das gemessene Maximum — sonst erklärt unser konservatives Default die
-    # reale Bahn für unmöglich (Index > 1 durch unsere eigene Schuld).
+    # Netz-Grenzen: keine Nutzer-Eingabe nötig. Die Obergrenzen sind physikalisch:
+    # Bezug muss nie mehr schlucken können als Speicher+Geräte+Last aufnehmen,
+    # Einspeisung nie mehr als PV+Batterie liefern — und keine Grenze bleibt je
+    # unter dem gemessenen Tagesmaximum (sonst erklärt unser Modell die Realität
+    # für unmöglich).
     gi = float(np.max(dd.grid_import)) if dd.grid_import.size else 0.0
     ge = float(np.max(dd.grid_export)) if dd.grid_export.size else 0.0
-    cfg.grid_import_max = max(float(o.get("grid_import_max", 11.0)), gi)
-    cfg.grid_export_max = max(float(o.get("grid_export_max", 11.0)), ge)
+    absorb = float(b["p_charge_max"]) + cfg.hp.p_max + cfg.wb.p_max
+    absorb += float(np.max(dd.base_load)) if dd.base_load.size else 0.0
+    supply = float(np.max(dd.pv)) if dd.pv.size else 0.0
+    cfg.grid_import_max = max(gi, absorb, 1.0)
+    cfg.grid_export_max = max(ge, supply + float(b["p_discharge_max"]), 1.0)
+    # Geräte-Grenzen: automatisch der Messrealität folgen. Misst der Sensor mehr
+    # Höchstleistung oder läuft das Gerät unter der konfigurierten Mindestleistung
+    # (grobe Sensoren!), übernimmt das Modell die Messung, statt den Tag zu verwerfen.
+    for name, series in (("hp", tr["hp"]), ("wb", tr["wb"])):
+        if not series.size:
+            continue
+        dev = cfg.hp if name == "hp" else cfg.wb
+        dev.p_max = max(dev.p_max, float(np.max(series)))
+        act = series[series > 0.05]
+        if act.size and dev.p_min > 0:
+            dev.p_min = min(dev.p_min, float(np.min(act)))
 
     t0 = time.time()
     result = run_day(dd, cfg)
