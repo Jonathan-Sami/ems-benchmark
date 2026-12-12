@@ -145,6 +145,8 @@ class Handler(BaseHTTPRequestHandler):
                               AVG(quotient) mean_q, MIN(quotient) min_q,
                               MAX(quotient) max_q, MAX(date) last_date
                        FROM daily_results
+                       WHERE household_id IN (SELECT household_id FROM daily_results
+                            GROUP BY household_id HAVING COUNT(*) >= 3)
                        GROUP BY hems ORDER BY mean_q DESC""").fetchall()
             lb = [{"hems": r[0], "days": r[1], "homes": r[2],
                    "mean_index": r[3], "min_index": r[4], "max_index": r[5],
@@ -159,6 +161,8 @@ class Handler(BaseHTTPRequestHandler):
                               AVG(quotient) mean_q, MIN(quotient) min_q,
                               MAX(quotient) max_q
                        FROM daily_results
+                       WHERE household_id IN (SELECT household_id FROM daily_results
+                            GROUP BY household_id HAVING COUNT(*) >= 3)
                        GROUP BY product, ver ORDER BY mean_q DESC""").fetchall()
             stats = [dict(zip(
                 ["product", "version", "days", "homes", "mean_quotient",
