@@ -47,9 +47,8 @@ if(s.includes('api/days'))return R(JSON.stringify(DEMO.days));
 if(s.includes('api/run-status'))return R('{"running":false,"log":["Demo-Schnappschuss — Berechnung deaktiviert"]}');
 if(s.includes('api/entity-check'))return R('{"items":[]}');
 if(/(^|\\/)run(\\?|$)/.test(s.split(location.origin)[1]||s))return R('{"msg":"Demo: Berechnung ist deaktiviert"}');
-return f.apply(this,arguments)}})();</script>
-<div style="background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:10px 14px;margin:14px auto;max-width:1080px;box-sizing:border-box;font-size:13.5px;text-align:center">Echte Messdaten aus dem Haushalt des Autors · Stand: <b>%s</b> · täglich aktualisierter Schnappschuss · Berechnung deaktiviert</div>""" % (
-        json.dumps(demo, separators=(",", ":")), letzter.replace("-", "."))
+return f.apply(this,arguments)}})();</script>""" % (
+        json.dumps(demo, separators=(",", ":")),)
 
     html = html.replace('<script src="chart.js"></script>',
                         "<script>" + chartjs + "</script>")
