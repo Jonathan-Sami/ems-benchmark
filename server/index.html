@@ -88,8 +88,9 @@ section.on{display:block;animation:fadein .45s ease}
 .fbox{background:#0f1319;color:#c9d6ee;border-radius:14px;padding:18px 22px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.9;overflow-x:auto;margin:20px 0;border:1px solid #1d2430}
 .fbox .kw{color:#ff8a5c}.fbox .var{color:#7dc4ff}.fbox .cm{color:#5d6b80}
 .graphic{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:26px 0;box-shadow:var(--shadow)}
-#meritplay{position:absolute;top:10px;right:10px;font:600 12px system-ui;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#0F172A;cursor:pointer}
-#meritplay:hover{border-color:#10b981}
+.mctrl{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:2}
+.mctrl button{font:600 12px system-ui;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#0F172A;cursor:pointer}
+.mctrl button:hover{border-color:#10b981}
 .mlegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12.5px;color:#5b6472}
 .mlegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.08)}
 .graphic svg{width:100%;height:auto;display:block}
@@ -322,7 +323,7 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
   <p>Ein Beispiel: mittags stehen <b>5,3&nbsp;kW PV</b> zur Verfügung. Das Optimum füllt von unten
   nach oben — die Nutzung, die am meisten teuren Netzstrom ersetzt, bekommt den Zuschlag zuerst:</p>
   <div class="graphic" style="position:relative"><canvas id="meritc"></canvas>
-   <button id="meritplay" class="ctabtn" type="button">↻ Nochmal</button>
+   <div class="mctrl"><button id="meritpause" type="button">⏸ Pause</button><button id="meritplay" type="button">↻ Nochmal</button></div>
    <div class="mlegend"><span><i style="background:#eab308"></i>PV-Direkt</span><span><i style="background:#64748b"></i>Netz</span><span><i style="background:#8b5cf6"></i>Wärmepumpe</span><span><i style="background:#2f6fed"></i>Wallbox</span><span><i style="background:#10b981"></i>Speicher</span><span><i style="background:#dbe3ee"></i>Ins Netz</span></div></div>
   <div class="glabel">Ein Tag, 288 Slots à 5 Minuten, nach Preis sortiert: links die günstigen
   PV-Stunden (die stärkste zuerst), rechts der Netzstrom vom billigsten zum teuersten Slot.
@@ -832,7 +833,7 @@ drawDay2();
   ['Wallbox','1,5 kW · sonst später Netzstrom','#ffffff'],
   ['Speicher','0,5 kW · für den Abend','#ffffff'],
   ['Rest ins Netz','1,0 kW · Vergütung','#3d4552']];
- let W=0,H=340,dpr=1,t0=null,started=false;
+ let W=0,H=340,dpr=1,vt=0,last=null,paused=false,done=false,started=false;
  function size(){const w=cv.parentElement.clientWidth-44;if(w===W)return;W=w;
   dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;
   cv.style.width=W+'px';cv.style.height=H+'px'}
@@ -879,7 +880,7 @@ drawDay2();
    const p=ease((t-T2-(T3-T2)*(i/n))/0.35);if(p<=0)break;
    const m=MERIT[i],h=(H-T-B)*Math.min(m[1],MAXKW)/MAXKW*p;
    stack(c,segs(m),colX(i)-colW()/2,H-B-h,colW(),h)}}
- function frame(ts){if(t0===null)t0=ts;const t=(ts-t0)/1000;
+ function frame(ts){if(last===null)last=ts;if(!paused)vt+=ts-last;last=ts;const t=vt/1000;
   const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);axes(c);
   if(t<T2){const p=ease((t-T1)/(T2-T1));
    const bx0=L+(W-L-R)*0.22,by0=T+34,bw0=(W-L-R)*0.5,bh0=(H-T-B)*(5.3/MAXKW);
@@ -888,9 +889,16 @@ drawDay2();
    if(p<0.5){c.fillStyle='#0F172A';c.font='600 14px system-ui';c.textAlign='center';
     c.fillText('13:00 · 5,3 kW PV — was das Optimum daraus macht',bx0+bw0/2,by0-10)}}
   else{bars(c,t);if(t>T3)labels(c)}
+  if(paused)return;
   if(t<T3+0.2)requestAnimationFrame(frame);
-  else{bars(c,null);labels(c)}}
- function play(){size();t0=null;requestAnimationFrame(frame)}
+  else{bars(c,null);labels(c);done=true}}
+ function play(){size();vt=0;last=null;paused=false;done=false;
+  const pb=document.getElementById('meritpause');if(pb)pb.textContent='⏸ Pause';
+  requestAnimationFrame(frame)}
+ const pb=document.getElementById('meritpause');
+ if(pb)pb.onclick=()=>{if(done){play();return}
+  paused=!paused;pb.textContent=paused?'▶ Weiter':'⏸ Pause';
+  if(!paused){last=null;requestAnimationFrame(frame)}};
  document.getElementById('meritplay').onclick=play;
  window.addEventListener('resize',()=>{if(started)play()});
  new IntersectionObserver((es,ob)=>{es.forEach(e=>{if(e.isIntersecting&&!started){started=true;play();ob.disconnect()}})},{threshold:0.3}).observe(cv);
