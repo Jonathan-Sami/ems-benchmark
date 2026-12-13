@@ -32,6 +32,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.environ.get("BENCH_API_DB", os.path.join(HERE, "results.db"))
 SITE = os.path.join(HERE, "index.html")
+# Unterpfade -> Reiter (Single-Page: alle liefern index.html, JS waehlt den Tab)
+TAB_PATHS = {"/benchmark": "bench", "/methodik": "meth", "/mitmachen": "mit",
+             "/datenschutz": "dsg", "/impressum": "imp"}
 PORT = int(os.environ.get("PORT", "8090"))
 MAX_PUSHES_PER_DAY = 5
 # Live-Demo: statischer Tagesschnappschuss des Add-on-Dashboards
@@ -111,7 +114,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0].rstrip("/") or "/"
-        if path in ("/", "/index.html"):
+        if path in ("/", "/index.html") or path in TAB_PATHS:
             try:
                 with open(SITE, "rb") as f:
                     body = f.read()
