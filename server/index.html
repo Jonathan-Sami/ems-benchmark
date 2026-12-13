@@ -140,9 +140,6 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
 .daychart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 8px;position:relative}
 .fillwrap{display:flex;gap:30px;align-items:stretch;margin:22px 0;flex-wrap:wrap}
 .fillcol{flex:1;min-width:270px}
-.fillstack{display:flex;flex-direction:column-reverse;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:380px;background:#fff}
-.fseg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;color:#fff;font-weight:700;font-size:13.5px;min-height:34px}
-.fseg small{font-weight:600;opacity:.92;font-size:12px;text-align:right}
 .fstep{display:flex;gap:14px;margin:0 0 18px}
 .fstep > b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
 .fstep p{margin:2px 0 0;font-size:14.5px;color:#3d4552}
@@ -202,9 +199,6 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
   .dgrid2{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
   .fillwrap{gap:20px}
   .fillcol{min-width:0;flex:1 1 100%}
-  .fillstack{height:330px}
-  .fseg{font-size:12.5px;padding:0 12px}
-  .fseg small{font-size:11px}
   .graphic{padding:14px;margin:20px 0}
   .mathcard{padding:16px 16px;overflow-x:auto}
   .math{font-size:14.5px;line-height:2}
@@ -335,17 +329,6 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
   Jede Säule zeigt, was in dem Slot passiert — Wärmepumpe, Wallbox, Speicherladung, und was
   hellgrau ins Netz geht. Das Optimum legt Speicherladung und Heizen in die billigen Slots.</div>
   <div class="fillwrap">
-    <div class="fillcol">
-      <div class="fillstack">
-        <div class="fseg" style="flex:.3;background:#eab308;color:#4a3600">Grundlast <small>0,3 kW · PV-Direkt</small></div>
-        <div class="fseg" style="flex:2;background:#8b5cf6">Wärmepumpe <small>2,0 kW · sonst teurer Nachtstrom</small></div>
-        <div class="fseg" style="flex:1.5;background:#2f6fed">Wallbox <small>1,5 kW · sonst später Netzstrom</small></div>
-        <div class="fseg" style="flex:.5;background:#10b981">Speicher <small>0,5 kW · für den Abend</small></div>
-        <div class="fseg" style="flex:1;background:#dbe3ee;color:#3d4552">Rest ins Netz <small>1,0 kW · Vergütung</small></div>
-      </div>
-      <div class="glabel">5,3&nbsp;kW PV — von unten nach oben aufgefüllt. Jede Stufe ersetzt die
-      nächstteuerste Kilowattstunde.</div>
-    </div>
     <div class="fillcol">
       <div class="fstep"><b>1</b><p><b>Einpreisen.</b> Jede Quelle und jede Nutzung erhält den Preis
       dieser Stunde: PV ≈ 0&nbsp;ct, Netz nach dynamischem Tarif, Einspeisung mit Vergütung.</p></div>
