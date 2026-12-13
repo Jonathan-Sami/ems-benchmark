@@ -15,6 +15,7 @@ import subprocess
 import sys
 import threading
 import time
+from zoneinfo import ZoneInfo
 
 import numpy as np
 
@@ -33,7 +34,7 @@ def _addon_version():
             return v
     except Exception:
         pass
-    return "0.13.24"
+    return "0.13.25"
 
 BENCHMARK_VERSION = _addon_version()
 # Opt-in-Schalter (native Supervisor-Option): ohne Zustimmung wird nichts gesendet.
@@ -51,8 +52,24 @@ PUSH_WINDOW = (0, 30, 4, 30)  # zufaelliges Push-Fenster 00:30–04:30
 
 
 def local_tz():
-    """Zeitzone des Containers (HAOS: Europe/Berlin, inkl. Sommerzeit)."""
-    return dtm.datetime.now().astimezone().tzinfo
+    """Echte Zone inkl. DST aus TZ-Umgebung (HAOS: Europe/Berlin).
+    .astimezone().tzinfo wäre ein fixer Offset — nach der Zeitumstellung läge
+    die Tagesgrenze im History-Fenster eine Stunde daneben."""
+    try:
+        return ZoneInfo(os.environ.get("TZ", "Europe/Berlin"))
+    except Exception:
+        return dtm.datetime.now().astimezone().tzinfo
+
+
+def _lim(v, default):
+    """Geräte-Grenze: nur leere Werte (None/'') fallen auf den Default zurück.
+    Ein echtes 0.0 ist erlaubt — `x or default` hätte es verschluckt."""
+    if v is None or str(v).strip() == "":
+        return default
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return default
 
 
 def _norm_key(s: str) -> str:
@@ -129,10 +146,10 @@ def _run_opts_v6(raw: dict) -> dict:
             "p_discharge_max": float(sp.get("Entladeleistung in kW", 0) or 0),
             "eta": eff,
         },
-        "hp": {"p_min": float(wp.get("Mindestleistung in kW", 0.5) or 0.5),
-               "p_max": float(wp.get("Höchstleistung in kW", 2.0) or 2.0)},
-        "wallbox": {"p_min": float(wb.get("Mindestleistung in kW", 1.0) or 1.0),
-                    "p_max": float(wb.get("Höchstleistung in kW", 11.0) or 11.0)},
+        "hp": {"p_min": _lim(wp.get("Mindestleistung in kW"), 0.5),
+               "p_max": _lim(wp.get("Höchstleistung in kW"), 2.0)},
+        "wallbox": {"p_min": _lim(wb.get("Mindestleistung in kW"), 1.0),
+                    "p_max": _lim(wb.get("Höchstleistung in kW"), 11.0)},
         # Gerät ohne Sensor => existiert für das Optimum nicht (Grenzen 0)
         "_devices_on": {"hp": bool(s(wp.get("Sensor"))),
                         "wb": bool(s(wb.get("Sensor")))},

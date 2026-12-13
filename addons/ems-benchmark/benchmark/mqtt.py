@@ -105,7 +105,7 @@ def period_sums(con):
         out[name] = {
             "real_kosten": r[0], "opt_kosten": r[1],
             "sparpotential": (r[0] - r[1]) if None not in (r[0], r[1]) else None,
-            "index": (r[0] / r[1]) if r[0] is not None and r[1] else None,
+            "index": (r[1] / r[0]) if r[0] and r[1] is not None else None,
             "autarkie": 100.0 * (1.0 - imp / cons) if have and cons > 0 else None,
             "eigenverbrauch": 100.0 * (1.0 - exp / pv) if have and pv > 0 else None,
         }

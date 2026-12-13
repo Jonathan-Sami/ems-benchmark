@@ -346,7 +346,7 @@ async function loadDay(d){
  const note=document.getElementById('dnote');
  try{const r=await fetch('api/day-series?date='+encodeURIComponent(d));SER=await r.json()}
  catch(e){SER=null}
- if(SER&&SER.error)SER.error='Für '+d+' liegen keine Zeitreihen vor (Tag wurde vor v0.9.0 bewertet).';
+ if(SER&&SER.error)SER.error='Für '+d+' liegen keine Zeitreihen vor.';
  drawDay()}
 let DAYIDX=null,LEGTOT=[];
 const HP_ON=__HP_ON__,WB_ON=__WB_ON__;
@@ -656,7 +656,7 @@ def start_server(port, db_path, version, tz):
             if p == "/api/day-series":
                 q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
                 d = (q.get("date") or [""])[0]
-                con = sqlite3.connect(db_path)
+                con = sqlite3.connect(db_path, timeout=5)
                 try:
                     row = con.execute(
                         "SELECT payload FROM day_series WHERE date=?", (d,)).fetchone()

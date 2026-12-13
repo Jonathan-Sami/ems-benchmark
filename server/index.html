@@ -673,7 +673,7 @@ function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 
 /* ---------------- Säulen-Diagramm ---------------- */
 function draw(data){
- const el=$("chart");const H=420,base=H-54;
+ const el=$("chart");const H=el.clientHeight||420,base=H-54;
  el.innerHTML="";
  el.style.minWidth=Math.max(data.length*118,600)+56+"px";
  for(const g of[0,25,50,75,100]){
@@ -688,7 +688,7 @@ function draw(data){
   col.innerHTML=`<div class="val" style="color:${c}">${pct(x.mean_index)}</div>
    <div class="stem" style="background:${c};box-shadow:inset 0 -30px 40px rgba(255,255,255,.14),0 8px 20px -8px ${c}" data-h="${hpx}"></div>
    <div class="name">${esc(x.hems)}</div>`;
-  col.addEventListener("mousemove",ev=>showTip(ev,x));
+  col.addEventListener("mousemove",ev=>showTip(ev,x,c));
   col.addEventListener("mouseleave",hideTip);
   cols.appendChild(col)});
  el.appendChild(cols);
@@ -704,9 +704,9 @@ function draw(data){
    <div class="stat"><b>${fmtN(totD)}</b><span>Mess­tage</span></div>`;
 }
 const tip=$("tip");
-function showTip(ev,x){
+function showTip(ev,x,c){
  tip.innerHTML=`<div class="t">${esc(x.hems)}</div>
-  <div class="big" style="color:${colorFor(x.hems,0)}">${pct(x.mean_index)} Ø-Index</div>
+  <div class="big" style="color:${c||colorFor(x.hems,0)}">${pct(x.mean_index)} Ø-Index</div>
   <div><span class="k">Haushalte</span>${x.homes}</div>
   <div><span class="k">Datenpunkte</span>${fmtN(x.days)} Mess­tage</div>
   <div><span class="k">Spanne</span>${pct(x.min_index)} – ${pct(x.max_index)}</div>
@@ -726,7 +726,7 @@ async function load(){
   LIVE=(await r.json()).leaderboard||[]}catch(e){LIVE=[]}
  if(mode==="live"&&LIVE.length){$("modebadge").classList.remove("on");
   $("livebtn").textContent="Beispieldaten anzeigen";draw(LIVE)}
- else{$("modebadge").classList.add("on");$("livebtn").textContent="Live-Daten anzeigen";draw(DEMO)}
+ else{mode="demo";$("modebadge").classList.add("on");$("livebtn").textContent="Live-Daten anzeigen";draw(DEMO)}
 }
 function toggleMode(){mode=mode==="demo"?"live":"demo";load()}
 
@@ -863,7 +863,6 @@ drawDay2();drawRace();
 document.getElementById('dayc2').addEventListener('mouseleave',clearS2Hover);
 document.addEventListener('pointerdown',e=>{
  if(!(e.target&&e.target.closest&&e.target.closest('#dayc2'))){clearS2Hover();hiliteS2(null)}},true);
-drawDay2();
 
 
 load();setInterval(load,300000);

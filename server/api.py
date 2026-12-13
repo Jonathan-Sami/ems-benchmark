@@ -20,6 +20,7 @@ Endpoints:
   GET  /                   -> Community-Website
 """
 import json
+import math
 import os
 import sqlite3
 import time
@@ -76,8 +77,9 @@ def con():
 
 
 def berlin_day():
-    # feste UTC+1-Aggregation: reicht für ein Tageslimit (Edge CEST ±1 h okay)
-    return (datetime.now(timezone.utc) + timedelta(hours=1)).strftime("%Y-%m-%d")
+    # Echte Zone statt fix UTC+1: sonst fällt der Tageswechsel im Sommer daneben
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("Europe/Berlin")).strftime("%Y-%m-%d")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -154,12 +156,12 @@ class Handler(BaseHTTPRequestHandler):
             with con() as c:
                 rows = c.execute(
                     """SELECT json_extract(devices,'$.ems_product') AS hems,
-                              COUNT(*) days, COUNT(DISTINCT household_id) homes,
+                              COUNT(DISTINCT date) days, COUNT(DISTINCT household_id) homes,
                               AVG(quotient) mean_q, MIN(quotient) min_q,
                               MAX(quotient) max_q, MAX(date) last_date
                        FROM daily_results
                        WHERE household_id IN (SELECT household_id FROM daily_results
-                            GROUP BY household_id HAVING COUNT(*) >= 3)
+                            GROUP BY household_id HAVING COUNT(DISTINCT date) >= 3)
                        GROUP BY hems ORDER BY mean_q DESC""").fetchall()
             lb = [{"hems": r[0], "days": r[1], "homes": r[2],
                    "mean_index": r[3], "min_index": r[4], "max_index": r[5],
@@ -170,12 +172,12 @@ class Handler(BaseHTTPRequestHandler):
                 rows = c.execute(
                     """SELECT json_extract(devices,'$.ems_product') AS product,
                               json_extract(devices,'$.ems_version') AS ver,
-                              COUNT(*) days, COUNT(DISTINCT household_id) homes,
+                              COUNT(DISTINCT date) days, COUNT(DISTINCT household_id) homes,
                               AVG(quotient) mean_q, MIN(quotient) min_q,
                               MAX(quotient) max_q
                        FROM daily_results
                        WHERE household_id IN (SELECT household_id FROM daily_results
-                            GROUP BY household_id HAVING COUNT(*) >= 3)
+                            GROUP BY household_id HAVING COUNT(DISTINCT date) >= 3)
                        GROUP BY product, ver ORDER BY mean_q DESC""").fetchall()
             stats = [dict(zip(
                 ["product", "version", "days", "homes", "mean_quotient",
@@ -188,6 +190,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, {"error": "not found"})
         try:
             n = int(self.headers.get("Content-Length", 0))
+            if n > 65536:
+                return self._send(413, {"error": "body too large"})
             p = json.loads(self.rfile.read(n))
         except Exception as e:
             return self._send(400, {"error": f"bad json: {e}"})
@@ -203,6 +207,9 @@ class Handler(BaseHTTPRequestHandler):
             qv = float(p["quotient"])
         except (TypeError, ValueError):
             return self._send(400, {"error": "quotient must be a number"})
+        if not math.isfinite(qv) or qv <= 0:
+            return self._send(400, {"error": "quotient muss eine endliche "
+                                    "positive Zahl sein"})
         if qv > 1.0:
             return self._send(400, {"error": "quotient > 1 abgelehnt: Add-on "
                                     "aktualieren oder Geräte-Konfiguration prüfen"})
@@ -220,16 +227,19 @@ class Handler(BaseHTTPRequestHandler):
         slim["ems_product"] = hems
         try:
             with con() as c:
-                # Rate-Limit: max. MAX_PUSHES_PER_DAY Pushes pro Haushalt/Tag
+                # Rate-Limit: max. MAX_PUSHES_PER_DAY Pushes pro Haushalt/Tag.
+                # Zählen+Erhöhen in EINEM UPDATE — zwei parallele Requests
+                # dürfen nicht beide durch ein getrenntes SELECT durchrutschen.
                 day = berlin_day()
-                cur = c.execute("SELECT n FROM push_log WHERE household_id=? AND day=?",
-                                (p["household_id"], day)).fetchone()
-                if cur and cur[0] >= MAX_PUSHES_PER_DAY:
+                c.execute("INSERT INTO push_log(household_id, day, n) "
+                          "VALUES(?,?,0) ON CONFLICT DO NOTHING",
+                          (p["household_id"], day))
+                hit = c.execute(
+                    "UPDATE push_log SET n=n+1 WHERE household_id=? AND day=? AND n<?",
+                    (p["household_id"], day, MAX_PUSHES_PER_DAY)).rowcount
+                if not hit:
                     return self._send(429, {"error": f"max. {MAX_PUSHES_PER_DAY} "
                                                      "Pushes pro Tag erreicht"})
-                c.execute("INSERT INTO push_log(household_id, day, n) VALUES(?,?,1) "
-                          "ON CONFLICT DO UPDATE SET n=n+1",
-                          (p["household_id"], day))
                 c.execute(
                     """INSERT OR REPLACE INTO daily_results
                        (received_at, benchmark_version, household_id, date,
