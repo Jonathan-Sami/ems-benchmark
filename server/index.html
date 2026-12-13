@@ -91,6 +91,8 @@ section.on{display:block;animation:fadein .45s ease}
 .mctrl{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:2}
 .mctrl button{font:600 12px system-ui;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#0F172A;cursor:pointer}
 .mctrl button:hover{border-color:#10b981}
+.symlegend{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:5px 18px;margin:16px 0 0;font-size:12.5px;color:#5b6472;line-height:1.5}
+.symlegend b{color:#0f172a;font-style:italic;font-weight:600;margin-right:5px;white-space:nowrap}
 .mlegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12.5px;color:#5b6472}
 .mlegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.08)}
 .graphic svg{width:100%;height:auto;display:block}
@@ -472,7 +474,29 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
       <span>Σ&thinsp;<i>w<sub>t</sub></i>·Δt = <i>W</i><sub>WB</sub>,&ensp;<i>w<sub>t</sub></i> ∈ {0} ∪ [1;&nbsp;11]&thinsp;kW</span><span class="cmt">Wallbox: Energie erhalten, nur im gemessenen Anwesenheitsfenster</span>
       <span>0 ≤ <i>g<sub>t</sub></i>, <i>e<sub>t</sub></i>, <i>c<sub>t</sub></i>, <i>d<sub>t</sub></i> ≤ <i>p̄</i><sub>Batt</sub></span><span class="cmt">Leistungsgrenzen</span>
     </div>
-    <p class="note" style="margin:14px 0 0"><span style="white-space:nowrap"><i>λ<sub>t</sub></i> Arbeitspreis Netzbezug (ct/kWh)</span> · <span style="white-space:nowrap"><i>μ<sub>t</sub></i> Einspeisevergütung (ct/kWh)</span> · <span style="white-space:nowrap"><i>κ</i> Verschleißaufschlag (€/kWh)</span> · <span style="white-space:nowrap"><i>L<sub>t</sub></i> gemessene Grundlast</span> · <span style="white-space:nowrap">Δt Slotlänge</span></p>
+    <div class="symlegend">
+      <span><b>t, T</b>Slot-Fortlauf (5&nbsp;min) bzw. Anzahl Slots je Tag (288)</span>
+      <span><b>pv<sub>t</sub></b>verfügbare PV-Leistung im Slot (kW)</span>
+      <span><b>g<sub>t</sub></b>Netzbezug (kW)</span>
+      <span><b>e<sub>t</sub></b>Netzeinspeisung (kW)</span>
+      <span><b>c<sub>t</sub></b>Speicher laden (kW)</span>
+      <span><b>d<sub>t</sub></b>Speicher entladen (kW)</span>
+      <span><b>w<sub>t</sub></b>Wallbox-Ladeleistung (kW)</span>
+      <span><b>h<sub>t</sub></b>Wärmepumpenleistung (kW)</span>
+      <span><b>L<sub>t</sub></b>gemessene Grundlast, nicht verschiebbar (kW)</span>
+      <span><b>E<sub>t</sub></b>Speicherenergie zu Slotbeginn (kWh)</span>
+      <span><b>E<sub>Start</sub>, E<sub>Ende</sub></b>gemessener Start- und Endstand des Speichers</span>
+      <span><b>E<sub>min</sub>, E<sub>max</sub></b>untere und obere Speicher-Grenze (kWh)</span>
+      <span><b>η</b>Lade-/Entladewirkungsgrad des Speichers</span>
+      <span><b>Δt</b>Slotlänge (h)</span>
+      <span><b>W<sub>WP</sub></b>gemessene Wärmemenge des Tages (kWh)</span>
+      <span><b>W<sub>WB</sub></b>gemessene Ladeenergie der Wallbox (kWh)</span>
+      <span><b>p̲<sub>WP</sub>, p̄<sub>WP</sub></b>Mindest- und Maximalleistung der Wärmepumpe (kW)</span>
+      <span><b>p̄<sub>Batt</sub></b>maximale Speicherleistung (kW)</span>
+      <span><b>λ<sub>t</sub></b>Arbeitspreis Netzbezug (ct/kWh)</span>
+      <span><b>μ<sub>t</sub></b>Einspeisevergütung (ct/kWh)</span>
+      <span><b>κ</b>Verschleißaufschlag pro durchgesetzter kWh (€)</span>
+    </div>
   </div>
   <p>Formal ist das ein <b>gemischt-ganzzahliges lineares Programm (MILP)</b>: Die On/Off-Zustände von
   Wärmepumpe und Wallbox erzeugen als Ganzzahlvariablen die nicht-konvexen Vereinigungsmengen
