@@ -33,7 +33,7 @@ def _addon_version():
             return v
     except Exception:
         pass
-    return "0.13.23"
+    return "0.13.24"
 
 BENCHMARK_VERSION = _addon_version()
 # Opt-in-Schalter (native Supervisor-Option): ohne Zustimmung wird nichts gesendet.
@@ -356,12 +356,12 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
     # Geräte-Grenzen: automatisch der Messrealität folgen. Misst der Sensor mehr
     # Höchstleistung oder läuft das Gerät unter der konfigurierten Mindestleistung
     # (grobe Sensoren!), übernimmt das Modell die Messung, statt den Tag zu verwerfen.
-    for name, series in (("hp", tr["hp"]), ("wb", tr["wb"])):
-        if not series.size:
+    for name, sig in (("hp", tr["hp"]), ("wb", tr["wb"])):
+        if not sig.size:
             continue
         dev = cfg.hp if name == "hp" else cfg.wb
-        dev.p_max = max(dev.p_max, float(np.max(series)))
-        act = series[series > 0.05]
+        dev.p_max = max(dev.p_max, float(np.max(sig)))
+        act = sig[sig > 0.05]
         if act.size and dev.p_min > 0:
             dev.p_min = min(dev.p_min, float(np.min(act)))
 
