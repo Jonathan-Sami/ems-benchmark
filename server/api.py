@@ -252,11 +252,16 @@ class Handler(BaseHTTPRequestHandler):
                      p["date"], p.get("resolution_min"), p["quotient"],
                      json.dumps(slim)))
             return self._send(200, {"ok": True, "stored": p["date"]})
-        except Exception as e:
-            return self._send(500, {"error": str(e)})
+        except Exception:
+            # Interne Fehlerdetails nicht nach aussen (Fingerprint/Leaks)
+            return self._send(500, {"error": "interner Fehler"})
 
     def log_message(self, fmt, *args):
         print(f"[api] {self.address_string()} {fmt % args}")
+
+    def version_string(self):
+        # Nicht "BaseHTTP/0.6 Python/3.x" — Versions-Fingerprint vermeiden
+        return "ems-bench"
 
 
 if __name__ == "__main__":
