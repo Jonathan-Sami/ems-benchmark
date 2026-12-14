@@ -15,6 +15,7 @@ import subprocess
 import sys
 import threading
 import time
+from zoneinfo import ZoneInfo
 
 import numpy as np
 
@@ -23,14 +24,26 @@ from benchmark import ha, quality, store, push, userconfig, series
 from benchmark.manufacturers import MANUFACTURERS
 from benchmark.model import BenchConfig, BatteryConfig, DeviceLimits, DayData, run_day
 
-BENCHMARK_VERSION = "0.13.6"
+# Die echte Add-on-Version wird beim Build aus dem Supervisor-Build-Arg
+# in /opt/benchmark/VERSION gebrannt (Env-Var HASSIO_ADDON_VERSION gibt es nicht).
+def _addon_version():
+    try:
+        with open("/opt/benchmark/VERSION") as f:
+            v = f.read().strip()
+        if v:
+            return v
+    except Exception:
+        pass
+    return "0.13.25"
+
+BENCHMARK_VERSION = _addon_version()
 # Opt-in-Schalter (native Supervisor-Option): ohne Zustimmung wird nichts gesendet.
 SHARE_KEY = "Teile einen Index pro Tag, mach den Vergleich für alle genauer"
 DATA_DIR = os.environ.get("BENCH_DATA", "/data")
 OPTIONS_FILE = os.environ.get("BENCH_OPTIONS", "/data/options.json")
 
 # Fest im Code (Integritaet + Bedienbarkeit):
-API_URL = os.environ.get("BENCH_API_URL", "http://192.168.2.213:8090")
+API_URL = os.environ.get("BENCH_API_URL", "https://www.ems-benchmark.de")
 HA_URL = os.environ.get("BENCH_HA_URL", "http://supervisor/core/api")
 DASHBOARD_PORT = int(os.environ.get("BENCH_PORT", "8091"))
 KAPPA_EUR_PER_KWH = 0.05      # Speicher-Verschleiß-Aufschlag
@@ -39,8 +52,24 @@ PUSH_WINDOW = (0, 30, 4, 30)  # zufaelliges Push-Fenster 00:30–04:30
 
 
 def local_tz():
-    """Zeitzone des Containers (HAOS: Europe/Berlin, inkl. Sommerzeit)."""
-    return dtm.datetime.now().astimezone().tzinfo
+    """Echte Zone inkl. DST aus TZ-Umgebung (HAOS: Europe/Berlin).
+    .astimezone().tzinfo wäre ein fixer Offset — nach der Zeitumstellung läge
+    die Tagesgrenze im History-Fenster eine Stunde daneben."""
+    try:
+        return ZoneInfo(os.environ.get("TZ", "Europe/Berlin"))
+    except Exception:
+        return dtm.datetime.now().astimezone().tzinfo
+
+
+def _lim(v, default):
+    """Geräte-Grenze: nur leere Werte (None/'') fallen auf den Default zurück.
+    Ein echtes 0.0 ist erlaubt — `x or default` hätte es verschluckt."""
+    if v is None or str(v).strip() == "":
+        return default
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return default
 
 
 def _norm_key(s: str) -> str:
@@ -117,10 +146,10 @@ def _run_opts_v6(raw: dict) -> dict:
             "p_discharge_max": float(sp.get("Entladeleistung in kW", 0) or 0),
             "eta": eff,
         },
-        "hp": {"p_min": float(wp.get("Mindestleistung in kW", 0.5) or 0.5),
-               "p_max": float(wp.get("Höchstleistung in kW", 2.0) or 2.0)},
-        "wallbox": {"p_min": float(wb.get("Mindestleistung in kW", 1.0) or 1.0),
-                    "p_max": float(wb.get("Höchstleistung in kW", 11.0) or 11.0)},
+        "hp": {"p_min": _lim(wp.get("Mindestleistung in kW"), 0.5),
+               "p_max": _lim(wp.get("Höchstleistung in kW"), 2.0)},
+        "wallbox": {"p_min": _lim(wb.get("Mindestleistung in kW"), 1.0),
+                    "p_max": _lim(wb.get("Höchstleistung in kW"), 11.0)},
         # Gerät ohne Sensor => existiert für das Optimum nicht (Grenzen 0)
         "_devices_on": {"hp": bool(s(wp.get("Sensor"))),
                         "wb": bool(s(wb.get("Sensor")))},
@@ -341,12 +370,50 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
         wb=DeviceLimits(p_min=o["wallbox"]["p_min"] if on["wb"] else 0.0,
                         p_max=o["wallbox"]["p_max"] if on["wb"] else 0.0),
         kappa=o["kappa"])
+    # Netz-Grenzen: keine Nutzer-Eingabe nötig. Die Obergrenzen sind physikalisch:
+    # Bezug muss nie mehr schlucken können als Speicher+Geräte+Last aufnehmen,
+    # Einspeisung nie mehr als PV+Batterie liefern — und keine Grenze bleibt je
+    # unter dem gemessenen Tagesmaximum (sonst erklärt unser Modell die Realität
+    # für unmöglich).
+    gi = float(np.max(dd.grid_import)) if dd.grid_import.size else 0.0
+    ge = float(np.max(dd.grid_export)) if dd.grid_export.size else 0.0
+    absorb = float(b["p_charge_max"]) + cfg.hp.p_max + cfg.wb.p_max
+    absorb += float(np.max(dd.base_load)) if dd.base_load.size else 0.0
+    supply = float(np.max(dd.pv)) if dd.pv.size else 0.0
+    cfg.grid_import_max = max(gi, absorb, 1.0)
+    cfg.grid_export_max = max(ge, supply + float(b["p_discharge_max"]), 1.0)
+    # Geräte-Grenzen: automatisch der Messrealität folgen. Misst der Sensor mehr
+    # Höchstleistung oder läuft das Gerät unter der konfigurierten Mindestleistung
+    # (grobe Sensoren!), übernimmt das Modell die Messung, statt den Tag zu verwerfen.
+    for name, sig in (("hp", tr["hp"]), ("wb", tr["wb"])):
+        if not sig.size:
+            continue
+        dev = cfg.hp if name == "hp" else cfg.wb
+        dev.p_max = max(dev.p_max, float(np.max(sig)))
+        act = sig[sig > 0.05]
+        if act.size and dev.p_min > 0:
+            dev.p_min = min(dev.p_min, float(np.min(act)))
 
     t0 = time.time()
     result = run_day(dd, cfg)
     print(f"{day}: optimum={result.optimum_cost:.2f}€ real={result.real_cost:.2f}€ "
           f"index={result.quotient:.3f} relaxed={result.relaxed} "
           f"({time.time()-t0:.1f}s) {flags}")
+    if not (result.quotient is not None and 0 < result.quotient <= 1.0):
+        # Index > 100 % oder undefiniert: die reale Tagesbahn ist innerhalb der
+        # Modell-Grenzen nicht darstellbar — fast immer ein Konfigurationsfehler
+        # (z. B. Mindestleistung von WP/Wallbox höher als real gemessen,
+        # Batterieleistung, Preis-/Sensorzuordnung). Tag wird NICHT gewertet
+        # und NICHT übertragen; Nutzerbekanntgabe über Dashboard + Log.
+        hint = ("Index > 100 % — reale Bahn liegt außerhalb der Modellgrenzen. "
+                "Bitte Geräte-Konfiguration prüfen: Mindest-/Höchstleistung von "
+                "Wärmepumpe und Wallbox, Batterieleistung, Netzbezug/"
+                "Netzeinspeisung max, Sensorzuordnung.")
+        print(f"{day}: SKIPPED — {hint}")
+        store.save_skipped(con, day.isoformat(), BENCHMARK_VERSION, res_sec,
+                           {**flags, "reason": "config",
+                            "reason_text": hint, "index_raw": result.quotient})
+        return None
     store.save_day(con, day.isoformat(), BENCHMARK_VERSION, res_sec, result, flags)
     try:
         store.save_series(con, day.isoformat(),

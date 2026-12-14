@@ -20,6 +20,7 @@ Endpoints:
   GET  /                   -> Community-Website
 """
 import json
+import math
 import os
 import sqlite3
 import time
@@ -31,11 +32,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.environ.get("BENCH_API_DB", os.path.join(HERE, "results.db"))
 SITE = os.path.join(HERE, "index.html")
+# Unterpfade -> Reiter (Single-Page: alle liefern index.html, JS waehlt den Tab)
+TAB_PATHS = {"/benchmark": "bench", "/methodik": "meth", "/mitmachen": "mit",
+             "/datenschutz": "dsg", "/impressum": "imp"}
 PORT = int(os.environ.get("PORT", "8090"))
 MAX_PUSHES_PER_DAY = 5
-# Live-Demo (Ostererei): Proxy auf Kais Dashboard — gleiche Add-on-Version,
-# echte Daten, keine Sonder builds. Leerer String = Demo aus.
-DEMO_URL = os.environ.get("BENCH_DEMO_URL", "http://192.168.2.144:8091").rstrip("/")
+# Live-Demo: statischer Tagesschnappschuss des Add-on-Dashboards
+# (scripts/ems-demo-export.py legt ihn nachts als demo.html ab). Kein Proxy
+# mehr — das Heimnetz bleibt von außen unerreichbar, die API bleibt schlank.
+DEMO_FILE = os.path.join(HERE, "demo.html")
 
 with open(os.path.join(HERE, "manufacturers.json"), encoding="utf-8") as f:
     MANUFACTURERS = json.load(f)
@@ -75,8 +80,9 @@ def con():
 
 
 def berlin_day():
-    # feste UTC+1-Aggregation: reicht für ein Tageslimit (Edge CEST ±1 h okay)
-    return (datetime.now(timezone.utc) + timedelta(hours=1)).strftime("%Y-%m-%d")
+    # Echte Zone statt fix UTC+1: sonst fällt der Tageswechsel im Sommer daneben
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("Europe/Berlin")).strftime("%Y-%m-%d")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -89,22 +95,18 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _proxy_demo(self):
-        """Live-Proxy auf Kais Dashboard (Ostererei Mitmachen-Reiter).
+        """Statischer Demo-Schnappschuss (Mitmachen-Reiter).
 
-        Nur GET, keine Credentials weitergegeben; die iframe-Relativpfade
-        (api/..., chart.js) laufen automatisch unter /demo/ mit.
+        demo.html ist selbstenthaltend: Chart.js, fetch-Shim und die Serien
+        der letzten 14 Tage sind inline — kein Kontakt zum Heimnetz nötig.
         """
-        rest = self.path[len("/demo"):]
-        if not rest or rest.split("?")[0] == "":
-            rest = "/"
         try:
-            with urllib.request.urlopen(DEMO_URL + rest, timeout=25) as r:
-                data = r.read()
-                ctype = r.headers.get("Content-Type", "application/octet-stream")
-        except Exception:
-            return self._send(502, {"error": "Demo-Dashboard gerade nicht erreichbar"})
+            with open(DEMO_FILE, "rb") as f:
+                data = f.read()
+        except OSError:
+            return self._send(502, {"error": "Demo-Daten noch nicht erzeugt"})
         self.send_response(200)
-        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
@@ -112,7 +114,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0].rstrip("/") or "/"
-        if path in ("/", "/index.html"):
+        if path in ("/", "/index.html") or path in TAB_PATHS:
             try:
                 with open(SITE, "rb") as f:
                     body = f.read()
@@ -125,8 +127,21 @@ class Handler(BaseHTTPRequestHandler):
             return self.wfile.write(body)
         if path.startswith("/api/v1/healthz"):
             return self._send(200, {"ok": True, "ts": time.time()})
-        if DEMO_URL and (path == "/demo" or path.startswith("/demo/")):
+        if os.path.exists(DEMO_FILE) and (path == "/demo" or path.startswith("/demo/")):
             return self._proxy_demo()
+        if path == "/og.png":
+            try:
+                with open(os.path.join(HERE, "og.png"), "rb") as f:
+                    data = f.read()
+            except OSError:
+                return self._send(404, {"error": "not found"})
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Cache-Control", "public, max-age=86400")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if path == "/chart.js":
             fp = os.path.join(HERE, "chart.umd.min.js")
             try:
@@ -144,10 +159,12 @@ class Handler(BaseHTTPRequestHandler):
             with con() as c:
                 rows = c.execute(
                     """SELECT json_extract(devices,'$.ems_product') AS hems,
-                              COUNT(*) days, COUNT(DISTINCT household_id) homes,
+                              COUNT(DISTINCT date) days, COUNT(DISTINCT household_id) homes,
                               AVG(quotient) mean_q, MIN(quotient) min_q,
                               MAX(quotient) max_q, MAX(date) last_date
                        FROM daily_results
+                       WHERE household_id IN (SELECT household_id FROM daily_results
+                            GROUP BY household_id HAVING COUNT(DISTINCT date) >= 3)
                        GROUP BY hems ORDER BY mean_q DESC""").fetchall()
             lb = [{"hems": r[0], "days": r[1], "homes": r[2],
                    "mean_index": r[3], "min_index": r[4], "max_index": r[5],
@@ -158,10 +175,12 @@ class Handler(BaseHTTPRequestHandler):
                 rows = c.execute(
                     """SELECT json_extract(devices,'$.ems_product') AS product,
                               json_extract(devices,'$.ems_version') AS ver,
-                              COUNT(*) days, COUNT(DISTINCT household_id) homes,
+                              COUNT(DISTINCT date) days, COUNT(DISTINCT household_id) homes,
                               AVG(quotient) mean_q, MIN(quotient) min_q,
                               MAX(quotient) max_q
                        FROM daily_results
+                       WHERE household_id IN (SELECT household_id FROM daily_results
+                            GROUP BY household_id HAVING COUNT(DISTINCT date) >= 3)
                        GROUP BY product, ver ORDER BY mean_q DESC""").fetchall()
             stats = [dict(zip(
                 ["product", "version", "days", "homes", "mean_quotient",
@@ -174,6 +193,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, {"error": "not found"})
         try:
             n = int(self.headers.get("Content-Length", 0))
+            if n > 65536:
+                return self._send(413, {"error": "body too large"})
             p = json.loads(self.rfile.read(n))
         except Exception as e:
             return self._send(400, {"error": f"bad json: {e}"})
@@ -181,6 +202,20 @@ class Handler(BaseHTTPRequestHandler):
         missing = [k for k in required if k not in p]
         if missing:
             return self._send(400, {"error": f"missing fields: {missing}"})
+        # Sicherheitsnetz: Index > 1 ist kein gültiges Messergebnis (reale Bahn
+        # außerhalb der Modellgrenzen -> Konfigurationsfehler). Das Add-on
+        # filtert solche Tage seit v0.13.12 selbst; dieser Guard fängt
+        # Altversionen und Drittanbieter ab.
+        try:
+            qv = float(p["quotient"])
+        except (TypeError, ValueError):
+            return self._send(400, {"error": "quotient must be a number"})
+        if not math.isfinite(qv) or qv <= 0:
+            return self._send(400, {"error": "quotient muss eine endliche "
+                                    "positive Zahl sein"})
+        if qv > 1.0:
+            return self._send(400, {"error": "quotient > 1 abgelehnt: Add-on "
+                                    "aktualieren oder Geräte-Konfiguration prüfen"})
         # Hersteller-Pflicht: nur HEMS von der Liste, normalisiert
         dev = p.get("devices") or {}
         hems = HEMS_LOOKUP.get(str(dev.get("ems_product", "")).strip().lower())
@@ -195,16 +230,19 @@ class Handler(BaseHTTPRequestHandler):
         slim["ems_product"] = hems
         try:
             with con() as c:
-                # Rate-Limit: max. MAX_PUSHES_PER_DAY Pushes pro Haushalt/Tag
+                # Rate-Limit: max. MAX_PUSHES_PER_DAY Pushes pro Haushalt/Tag.
+                # Zählen+Erhöhen in EINEM UPDATE — zwei parallele Requests
+                # dürfen nicht beide durch ein getrenntes SELECT durchrutschen.
                 day = berlin_day()
-                cur = c.execute("SELECT n FROM push_log WHERE household_id=? AND day=?",
-                                (p["household_id"], day)).fetchone()
-                if cur and cur[0] >= MAX_PUSHES_PER_DAY:
+                c.execute("INSERT INTO push_log(household_id, day, n) "
+                          "VALUES(?,?,0) ON CONFLICT DO NOTHING",
+                          (p["household_id"], day))
+                hit = c.execute(
+                    "UPDATE push_log SET n=n+1 WHERE household_id=? AND day=? AND n<?",
+                    (p["household_id"], day, MAX_PUSHES_PER_DAY)).rowcount
+                if not hit:
                     return self._send(429, {"error": f"max. {MAX_PUSHES_PER_DAY} "
                                                      "Pushes pro Tag erreicht"})
-                c.execute("INSERT INTO push_log(household_id, day, n) VALUES(?,?,1) "
-                          "ON CONFLICT DO UPDATE SET n=n+1",
-                          (p["household_id"], day))
                 c.execute(
                     """INSERT OR REPLACE INTO daily_results
                        (received_at, benchmark_version, household_id, date,
@@ -214,11 +252,16 @@ class Handler(BaseHTTPRequestHandler):
                      p["date"], p.get("resolution_min"), p["quotient"],
                      json.dumps(slim)))
             return self._send(200, {"ok": True, "stored": p["date"]})
-        except Exception as e:
-            return self._send(500, {"error": str(e)})
+        except Exception:
+            # Interne Fehlerdetails nicht nach aussen (Fingerprint/Leaks)
+            return self._send(500, {"error": "interner Fehler"})
 
     def log_message(self, fmt, *args):
         print(f"[api] {self.address_string()} {fmt % args}")
+
+    def version_string(self):
+        # Nicht "BaseHTTP/0.6 Python/3.x" — Versions-Fingerprint vermeiden
+        return "ems-bench"
 
 
 if __name__ == "__main__":

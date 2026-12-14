@@ -160,6 +160,31 @@ check("8f Preise null -> nicht ok", not ok)
 ok, f = quality_check(traces(imp=0.01, base=0.01), DT)
 check("8g Import < 0.5 kWh -> nicht ok", not ok, f"import={f['import_kwh']}")
 
+# --- 9) Zaehlpunkt-Richtung: kein Waschen bei price_exp > price_imp ---
+# Kein PV, keine Last, Speicher 0 kW: physikalisch ist nichts moeglich,
+# also muss der Optimum auf 0 EUR kommen. Ohne Complementarity kauft das
+# MILP 11 kW ein und speist gleichzeitig 11 kW ein (Phantomgewinn aus
+# negativem Bezugspreis + fester EEG-Verguetung, v0.13.14-Regression).
+zero9 = np.zeros(N)
+d9 = make_day(price_imp=np.full(N, -0.40), price_exp=np.full(N, 0.124),
+              base=0.0, pv=0.0, real_import=zero9, real_export=zero9)
+c9 = cfg(battery=BatteryConfig(capacity_kwh=0.0, p_charge_max=0.0,
+                               p_discharge_max=0.0),
+         hp=DeviceLimits(p_min=0.0, p_max=0.0),
+         wb=DeviceLimits(p_min=0.0, p_max=0.0))
+r9 = run_day(d9, c9)
+check("9a kein Zaeher-Waschen: Kosten = 0", abs(r9.optimum_cost) < 1e-6,
+      f"cost={r9.optimum_cost:.4f}")
+# 9b: echte Arbitrage ueber Speicher bleibt erlaubt (Einspeisung aus Batterie
+# bei hohem Preis, Bezug bei niedrigem — nie gleichzeitig im selben Slot).
+d9b = make_day(price_imp=np.array([0.10] * (N // 2) + [0.50] * (N - N // 2)),
+               price_exp=np.array([0.10] * (N // 2) + [0.50] * (N - N // 2)),
+               base=0.5, pv=0.0)
+r9b = run_day(d9b, cfg())
+check("9b Speicher-Arbitrage gegen Netz weiter erlaubt",
+      r9b.optimum_cost < r9b.real_cost - 0.5,
+      f"opt={r9b.optimum_cost:.2f} real={r9b.real_cost:.2f}")
+
 print()
 if fails:
     print(f"{len(fails)} FEHLER: {fails}")

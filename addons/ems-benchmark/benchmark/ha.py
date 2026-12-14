@@ -51,10 +51,16 @@ def fetch_history(ha_url, token, entity_ids, day_start: dtm.datetime,
         pts = []
         for s in series:
             st = s.get("last_changed")
-            try:
-                val = float(s["state"])
-            except (KeyError, TypeError, ValueError):
-                val = None
+            sv = str(s.get("state") or "").strip().lower()
+            if sv in ("on", "true"):
+                val = 1.0
+            elif sv in ("off", "false"):
+                val = 0.0
+            else:
+                try:
+                    val = float(s["state"])
+                except (KeyError, TypeError, ValueError):
+                    val = None
             pts.append((dtm.datetime.strptime(
                 st[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dtm.timezone.utc), val))
         pts.sort(key=lambda p: p[0])
@@ -133,12 +139,16 @@ def build_day_traces(hist, entities, bin_start, n_slots, dt_h, units=None):
 
     if "grid_net" in entities and entities["grid_net"]:
         net = rs("grid_net")
-        imp = np.where(net > 0, net, 0.0)
-        exp = np.where(net < 0, -net, 0.0)
+        gap = np.isnan(net)
+        imp = np.where(gap, np.nan, np.where(net > 0, net, 0.0))
+        exp = np.where(gap, np.nan, np.where(net < 0, -net, 0.0))
     else:
         imp = rs("grid_import")
         exp = rs("grid_export")
 
+    # Lücken vor dem Nullen merken, sonst sieht das Coverage-Gate Netz-Lücken nie
+    nan_mask = (np.isnan(pv) | np.isnan(price_imp) | np.isnan(imp)
+                | np.isnan(exp))
     for arr in (imp, exp):
         arr[np.isnan(pv) | np.isnan(arr)] = 0.0  # handled by quality gate
 
@@ -169,6 +179,5 @@ def build_day_traces(hist, entities, bin_start, n_slots, dt_h, units=None):
         "price_imp": np.nan_to_num(price_imp), "price_exp": np.nan_to_num(price_exp),
         "hp": hp0, "wb": wb0, "imp": imp, "exp": exp,
         "soc": soc, "window": window,
-        "nan_mask": (np.isnan(pv) | np.isnan(price_imp) | np.isnan(imp)
-                     | np.isnan(exp)),
+        "nan_mask": nan_mask,
     }

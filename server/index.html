@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M84%20208%20L256%2072%20L428%20208%22%20stroke%3D%22%230F172A%22%20stroke-width%3D%2230%22%2F%3E%3Crect%20x%3D%22132%22%20y%3D%22336%22%20width%3D%2266%22%20height%3D%2296%22%20rx%3D%2216%22%20fill%3D%22%230F172A%22%2F%3E%3Crect%20x%3D%22223%22%20y%3D%22288%22%20width%3D%2266%22%20height%3D%22144%22%20rx%3D%2216%22%20fill%3D%22%230F172A%22%2F%3E%3Crect%20x%3D%22314%22%20y%3D%22240%22%20width%3D%2266%22%20height%3D%22192%22%20rx%3D%2216%22%20fill%3D%22%2310B981%22%2F%3E%3C%2Fsvg%3E">
 <title>EMS-Benchmark — Unabhängiger Energiemanagement Benchmark</title>
+<meta name="description" content="Wie nah bringt dein Heim-EMS die Stromkosten ans physikalische Optimum? Unabhängiger Benchmark für Home Energy Management.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EMS-Benchmark — Unabhängiger Energiemanagement Benchmark">
+<meta property="og:description" content="Wie nah bringt dein Heim-EMS die Stromkosten ans physikalische Optimum? Für jede Anlagengröße, mit echten Messdaten.">
+<meta property="og:url" content="https://www.ems-benchmark.de/">
+<meta property="og:image" content="https://www.ems-benchmark.de/og.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--ink:#15181d;--muted:#68707c;--line:#e7e9ee;--bg:#fff;--accent:#2f6fed}
+:root{--ink:#15181d;--muted:#68707c;--line:#e7e9ee;--bg:#fff;--accent:#2f6fed;
+--shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.12)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.65 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
@@ -33,8 +42,7 @@ nav button.on{color:#fff;background:var(--ink)}
 /* ---------- Chart ---------- */
 .chartsec{padding:34px 0 10px}
 .chartcard{border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 20px 50px -30px rgba(20,30,60,.18);padding:26px 0 0;position:relative;overflow:hidden}
-.charthead{display:flex;align-items:center;gap:14px;padding:0 26px 16px;flex-wrap:wrap}
-.charthead h2{font-size:15px;margin:0;font-weight:700;letter-spacing:.2px}
+.charthead{display:flex;align-items:center;gap:14px;padding:0 26px 16px;flex-wrap:wrap}.charthead h2{font-size:15px;margin:0;font-weight:700;letter-spacing:.2px}
 .modebadge{font-size:11.5px;font-weight:600;padding:3px 11px;border-radius:99px;background:#fff4dc;color:#8a6100;border:1px solid #f3ddaa;display:none;align-items:center;gap:6px}
 .modebadge.on{display:inline-flex}
 .livebtn{margin-left:auto;font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer;transition:all .2s;font-family:inherit}
@@ -79,10 +87,21 @@ section.on{display:block;animation:fadein .45s ease}
 .meth p{max-width:720px;color:#333a45}
 .fbox{background:#0f1319;color:#c9d6ee;border-radius:14px;padding:18px 22px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.9;overflow-x:auto;margin:20px 0;border:1px solid #1d2430}
 .fbox .kw{color:#ff8a5c}.fbox .var{color:#7dc4ff}.fbox .cm{color:#5d6b80}
-.graphic{background:#f7f9fc;border:1px solid var(--line);border-radius:16px;padding:22px;margin:26px 0}
+.graphic{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:26px 0;box-shadow:var(--shadow)}
+.mctrl{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:2}
+.mctrl button{font:600 12px system-ui;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#0F172A;cursor:pointer}
+.mctrl button:hover{border-color:#10b981}
+.symlegend{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:5px 18px;margin:16px 0 0;font-size:12.5px;color:#5b6472;line-height:1.5}
+.symlegend b{color:#0f172a;font-style:italic;font-weight:600;margin-right:5px;white-space:nowrap}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12.5px;color:#5b6472}
+.mlegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.08)}
 .graphic svg{width:100%;height:auto;display:block}
+.graphic .bar{transform-box:fill-box;transform-origin:bottom;animation:grow .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.graphic text{font-size:10.5px;fill:var(--muted)}
+.graphic .gridline{stroke:#eef1f6;stroke-width:1}
 .glabel{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
-.mit{padding:90px 0 40px;text-align:center}
+.mit{padding:34px 0 40px;text-align:center}
 .mit h1{font-size:clamp(30px,5vw,50px);letter-spacing:-1px;font-weight:800;margin:0 0 14px}
 .mit p{color:var(--muted);font-size:18px;max-width:560px;margin:0 auto 30px}
 .cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:13px 30px;border-radius:99px;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
@@ -94,19 +113,21 @@ section.on{display:block;animation:fadein .45s ease}
 .imp{padding:50px 0}.imp h1{font-size:36px;letter-spacing:-.8px;font-weight:800}
 
 footer{margin:80px 0 40px;color:#9aa1ac;font-size:12.5px;border-top:1px solid var(--line);padding-top:18px}
-.badge-test{display:inline-block;background:#fff4dc;color:#8a6100;border:1px solid #f3ddaa;border-radius:99px;font-size:11px;padding:2px 10px;margin-left:8px;vertical-align:middle;font-weight:600}
+
 
 /* ---------- Methodik-Baukasten ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
 .steps.four{grid-template-columns:repeat(4,1fr)}
 @media(max-width:860px){.steps,.steps.four{grid-template-columns:1fr}}
-.step{border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;background:#fff}
+.step{border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;background:#fff;box-shadow:var(--shadow);animation:rise .5s cubic-bezier(.16,1,.3,1) both}
+.steps .step:nth-child(2){animation-delay:.06s}.steps .step:nth-child(3){animation-delay:.12s}.steps .step:nth-child(4){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .step .sicon{font-size:26px;margin-bottom:8px}
 .step b{display:block;font-size:15px;margin-bottom:4px}
 .step p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.5}
-.toggle{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px;background:#f3f5f8;margin:6px 0 10px}
+.toggle{display:inline-flex;border-radius:99px;padding:3px;background:#eef1f6;margin:6px 0 10px}
 .toggle button{border:none;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--muted);padding:7px 18px;border-radius:99px;cursor:pointer;transition:all .25s}
-.toggle button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(20,30,60,.12)}
+.toggle button.on{background:#fff;color:var(--ink);box-shadow:0 1px 6px rgba(15,23,42,.14)}
 .formula-chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
 .chip{padding:9px 16px;border-radius:12px;font-weight:700;font-size:14.5px}
 .c-imp{background:#fff1ea;color:#c2410c;border:1px solid #ffd9c4}
@@ -118,6 +139,20 @@ details{border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin:
 summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
 .note{font-size:14px;color:var(--muted)}
 .dgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:7px;margin-top:12px}
+.daypanel{background:#eef1f6;border:1px solid var(--line);border-radius:20px;padding:16px;margin:26px 0}
+.daychart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 8px;position:relative}
+.fillwrap{display:flex;gap:30px;align-items:stretch;margin:22px 0;flex-wrap:wrap}
+.fillcol{flex:1;min-width:270px}
+.fstep{display:flex;gap:14px;margin:0 0 18px}
+.fstep > b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.fstep p{margin:2px 0 0;font-size:14.5px;color:#3d4552}
+.mathcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin:20px 0;box-shadow:0 1px 3px rgba(21,24,29,.06)}
+.math{font-family:"STIX Two Math","Cambria Math",Georgia,"Times New Roman",serif;font-size:17.5px;line-height:2.15}
+.math .cmt{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;color:var(--muted)}
+.cons{display:grid;grid-template-columns:minmax(250px,auto) 1fr;gap:0 26px}
+.sci{margin-top:64px;border-top:2px solid var(--line);padding-top:8px}
+.sci h2{margin-top:30px}
+.sci .kicker{display:inline-block;background:#eef2ff;color:#4338ca;font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 14px;margin-top:30px}
 .rc2{background:#fff;border:1px solid #dfe4ec;border-radius:11px;padding:6px 10px;display:flex;flex-direction:column;gap:1px;transition:transform .15s,border-color .15s,box-shadow .15s,opacity .2s}
 .rc2 .t{display:flex;align-items:center;gap:5px;font-size:10px;color:#68707c;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden}
 .rc2 .t i{width:8px;height:8px;border-radius:3px;flex:none}
@@ -132,12 +167,59 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
 .rc2.time b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:#15181d}
 .ctabar{position:sticky;bottom:14px;z-index:60;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:96%;margin:16px auto 20px;padding:10px 20px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #dfe4ec;border-radius:999px;box-shadow:0 8px 28px rgba(15,23,42,.16)}
 #s-mit{padding-bottom:110px}
+/* ---------- Mobil ---------- */
+@media(max-width:760px){
+  .wrap{padding:0 24px}
+  header .wrap{flex-direction:column;align-items:stretch;height:auto;padding:0 20px;gap:0}
+  header{background:rgba(255,255,255,.97)}
+  header .logo{padding:14px 2px 6px}
+  nav{overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:6px 34px 12px 20px;-webkit-overflow-scrolling:touch;
+     -webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+  nav::-webkit-scrollbar{display:none}
+  nav{gap:4px}
+  nav button{flex:none;white-space:nowrap;padding:8px 13px;font-size:13.5px}
+  .hero{padding:28px 24px 2px}
+  .hero h1{font-size:30px;letter-spacing:-.6px;line-height:1.1}
+  .hero .sub{font-size:15px}
+  .chartsec{padding:24px 24px 6px}
+  .chartcard{border-radius:18px;padding-top:22px}
+  .charthead{padding:0 16px 16px;gap:10px}
+  .scroller{padding:10px 16px 0}
+  .chart{height:360px}
+  .grid{left:48px}
+  .grid b{left:-46px;width:40px;font-size:11px}
+  .cols{gap:36px;padding:0 0 56px 48px}
+  .col{width:56px}
+  .col .val{font-size:13.5px}
+  .chart-hint{color:#6b7686;font-size:12.5px}
+  .mit{padding:20px 24px 30px}
+  .mit h1{margin-bottom:10px;font-size:26px}
+  .meth{padding:50px 24px 0}
+  .meth h1{margin-top:6px}
+  .meth h2{font-size:19.5px;margin:36px 0 8px}
+  .daypanel{padding:10px;margin:20px 0}
+  .daychart{padding:10px 10px 4px;height:340px !important}
+  .dgrid2{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+  .fillwrap{gap:20px}
+  .fillcol{min-width:0;flex:1 1 100%}
+  .graphic{padding:14px;margin:20px 0}
+  .mathcard{padding:16px 16px;overflow-x:auto}
+  .math{font-size:14.5px;line-height:2}
+  .cons{grid-template-columns:1fr;gap:0}
+  .cons .cmt{margin:-6px 0 12px}
+  .sci{margin-top:48px}
+  .imp{padding:34px 24px}
+  .imp h1{font-size:29px}
+  .ctabar{padding:8px 24px;gap:10px;bottom:10px}
+  .cta{font-size:16px;padding:11px 22px}
+  .myha img{height:46px !important}
+}
 </style>
 </head>
 <body>
 
 <header><div class="wrap">
-<a class="logo" href="#bench" onclick="goTab('bench');return false" title="Zurück zum Benchmark"><svg class="mark" viewBox="0 0 512 512" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M84 208 L256 72 L428 208" stroke="#0F172A" stroke-width="30"/><rect x="132" y="336" width="66" height="96" rx="16" fill="#0F172A"/><rect x="223" y="288" width="66" height="144" rx="16" fill="#0F172A"/><rect x="314" y="240" width="66" height="192" rx="16" fill="#10B981"/></svg>EMS-Benchmark<span class="badge-test">Testphase</span></a>
+<a class="logo" href="#bench" onclick="goTab('bench');return false" title="Zurück zum Benchmark"><svg class="mark" viewBox="0 0 512 512" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M84 208 L256 72 L428 208" stroke="#0F172A" stroke-width="30"/><rect x="132" y="336" width="66" height="96" rx="16" fill="#0F172A"/><rect x="223" y="288" width="66" height="144" rx="16" fill="#0F172A"/><rect x="314" y="240" width="66" height="192" rx="16" fill="#10B981"/></svg>EMS-Benchmark</a>
 <nav>
 <button data-t="bench" class="on">Benchmark</button>
 <button data-t="mit">Mitmachen</button>
@@ -189,35 +271,80 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
 
 <!-- ================= METHODIK ================= -->
 <section id="s-meth" class="meth wrap">
+  <style>
+  .duo{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin:24px 0 6px}
+  .duo-card{background:var(--card,#f4f6f9);border:1px solid var(--border,#e2e8f0);border-radius:14px;padding:16px 18px}
+  .duo-card span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#68707c}
+  .duo-card b{display:block;font-size:34px;margin:6px 0 2px}
+  .duo-card p{margin:0;font-size:13px;color:#68707c}
+  .duo-card.win{border-color:#a7f3d0;background:#ecfdf5}
+  .duo-card.win b{color:#0f766e}
+  .duo-eq{display:flex;align-items:center;font-size:26px;color:#94a3b8}
+  .duo-diff{grid-column:1/-1;display:flex;gap:16px;align-items:center;justify-content:center;background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:12px 16px;flex-wrap:wrap}
+  .duo-diff b{font-size:24px;color:#b45309}
+  .duo-diff span{font-size:14px;color:#68707c}
+  @media(max-width:640px){.duo{grid-template-columns:1fr}.duo-eq{justify-content:center;transform:rotate(90deg)}}
+  </style>
   <h1>Methodik</h1>
-  <p class="lead">Ganz einfach: Das Add-on zeichnet einen Tag lang auf, was dein Haus wirklich getan hat —
-  und berechnet, was am selben Tag mit <b>derselben Anlage</b> billigstenfalls möglich gewesen wäre.
-  Aus beiden Zahlen entsteht der Index.</p>
+  <p class="lead">Stell dir vor, dein Haus hätte an jedem Tag einen <b>Zwilling</b>: exakt dieselbe Anlage,
+  dieselben Geräte, derselbe Strompreis, dieselbe Sonne — nur dass dieser Zwilling in jeder einzelnen Minute
+  die gerade billigste Entscheidung trifft. <b>Der Index ist die Abrechnung mit diesem Zwilling.</b></p>
 
   <div class="steps">
     <div class="step"><div class="sicon">📏</div><b>1 · Messen</b><p>PV, Netzanschlusspunkt, Hausverbrauch, Wärmepumpe, Wallbox, Speicher und Strompreise — minutengenau, 24&nbsp;Stunden lang.</p></div>
-    <div class="step"><div class="sicon">🧮</div><b>2 · Optimum berechnen</b><p>Ein Mathematik-Solver plant den perfekten Tag mit Rückblick: exakt deine Technik, exakt dieselben Leistungsgrenzen, reale Preise.</p></div>
+    <div class="step"><div class="sicon">🧮</div><b>2 · Optimum berechnen</b><p>Ein Mathematik-Solver plant den Tag neu: exakt deine Technik, exakt deine Leistungsgrenzen, reale Preise — aber im Rückblick, den Tagesverlauf perfekt kennend.</p></div>
     <div class="step"><div class="sicon">🎯</div><b>3 · Index bilden</b><p>Index&nbsp;=&nbsp;Optimum&nbsp;÷&nbsp;real. 100&nbsp;% heißt: kein Cent war verschenkbar. Alles darunter ist gemessenes Sparpotenzial.</p></div>
   </div>
 
-  <h2>Ein Tag im Optimum — Sommer und Winter</h2>
-  <p>Das Optimum verschiebt alles Verschiebbare in die billigsten Stunden — und zwar in harten Blöcken,
-  denn Wärmepumpen und Wallboxen können nicht auf halber Leistung stehen. Der Strompreis (orange,
-  <b>treppenartig</b> — echte dynamische Tarife ändern sich stundengenau, nicht fließend) ist die
-  Landkarte dazu. Die untere Zeile zeigt, was die Batterie dabei tut: oberhalb der Nulllinie lädt sie,
-  darunter entlädt sie.</p>
-  <div class="toggle" id="seasonToggle">
-    <button class="on" data-s="summer">☀️&nbsp; Sommertag</button>
-    <button data-s="winter">❄️&nbsp; Wintertag</button>
+  <h2>Ein Tag, zwei Pläne</h2>
+  <p>Dass das kein Gedankenexperiment bleibt, zeigt ein echter Messtag aus einem echten Haushalt —
+  Wärmepumpe, Speicher, PV, dynamischer Tarif:</p>
+  <div class="duo">
+    <div class="duo-card"><span>Plan A · gemessen</span><b>6,76&nbsp;€</b><p>Was das EMS an diesem Dezembertag wirklich ausgegeben hat.</p></div>
+    <div class="duo-eq">→</div>
+    <div class="duo-card win"><span>Plan B · Optimum</span><b>5,77&nbsp;€</b><p>Was mit exakt derselben Anlage das Billigste gewesen wäre.</p></div>
+    <div class="duo-diff"><b>0,99&nbsp;€</b><span>Index&nbsp;=&nbsp;5,77&nbsp;÷&nbsp;6,76&nbsp;=&nbsp;<b>85,4&nbsp;%</b> — und das ist ein guter Tag. Es gibt auch Tage unter 70&nbsp;%.</span></div>
   </div>
-  <div class="graphic" style="position:relative;height:420px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none"><canvas id="dayc2"></canvas></div>
-  <div id="dgrid2" class="dgrid2"></div>
-  <div class="glabel" id="daylabel"></div>
-  <p class="note" style="margin-top:2px">Wintertag: echte Messdaten eines Novembertags (gezeigt wird das berechnete Optimum, der Realverlauf ist hier ausgelassen). Sommertag: künstliche Beispieldaten. Auflösung 5&nbsp;Minuten — Tippen auf einen Wert blendet die Serie aus, Tippen auf ein Feld hebt sie hervor.</p>
+  <p class="note">Hochgerechnet wären 0,99&nbsp;€ pro Tag über 350&nbsp;€ im Jahr — ein Rechenbeispiel, kein Versprechen: Es kommt darauf an, was <i>dein</i> EMS besser machen könnte.</p>
 
-  <h2>Die Optimierungsfunktion — in Menschenworten</h2>
-  <p>In jeder Minute des Tages entscheidet das Optimum über genau vier Hebel. Jede Minute kostet oder
-  bringt Geld; addiert über den Tag soll am Ende so wenig wie möglich übrig bleiben:</p>
+  <h2>Ein echter Messtag: Optimum gegen Realität</h2>
+  <div class="toggle" id="modeToggle">
+    <button class="on" data-m="opt">🧮&nbsp; Optimum</button>
+    <button data-m="real">📏&nbsp; Realität</button>
+  </div>
+  <div class="daypanel">
+    <div class="daychart" style="height:420px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none"><canvas id="dayc2"></canvas></div>
+    <div id="dgrid2" class="dgrid2" style="margin-top:14px"></div>
+  </div>
+  <p class="note">Echte Messdaten aus dem Add-on — Tippen auf einen Wert blendet die Serie aus, Tippen auf ein Feld hebt sie hervor.</p>
+
+  <h2>Wie das Optimum denkt — an einem Beispiel</h2>
+  <p>Die Idee passt in zwei Sätze: <b>Jeder Slot bekommt einen Preis</b> — PV vom Dach bekommt
+  Einspeisevergütung oder Direktvermarktung, Netzstrom so teuer wie der Tarif in dieser Stunde.
+  <b>Dann wird von der günstigsten Nutzung aufgefüllt</b> — in den Blöcken, die die Technik hergibt.</p>
+  <p>Ein Beispiel: mittags stehen <b>5,3&nbsp;kW PV</b> zur Verfügung. Das Optimum füllt von unten
+  nach oben — die Nutzung, die am meisten teuren Netzstrom ersetzt, bekommt den Zuschlag zuerst:</p>
+  <div class="graphic" style="position:relative"><canvas id="meritc"></canvas>
+   <div class="mctrl"><button id="meritpause" type="button">⏸ Pause</button><button id="meritplay" type="button">↻ Nochmal</button></div>
+   <div class="mlegend"><span><i style="background:#eab308"></i>PV-Direkt</span><span><i style="background:#64748b"></i>Netz</span><span><i style="background:#8b5cf6"></i>Wärmepumpe</span><span><i style="background:#2f6fed"></i>Wallbox</span><span><i style="background:#10b981"></i>Speicher</span><span><i style="background:#dbe3ee"></i>Ins Netz</span></div></div>
+  <div class="glabel">Ein Tag, 288 Slots à 5 Minuten, nach Preis sortiert: links die günstigen
+  PV-Stunden (die stärkste zuerst), rechts der Netzstrom vom billigsten zum teuersten Slot.
+  Jede Säule zeigt, was in dem Slot passiert — Wärmepumpe, Wallbox, Speicherladung, und was
+  hellgrau ins Netz geht. Das Optimum legt Speicherladung und Heizen in die billigen Slots.</div>
+  <div class="fillwrap">
+    <div class="fillcol">
+      <div class="fstep"><b>1</b><p><b>Einpreisen.</b> Jede Quelle und jede Nutzung erhält den Preis
+      dieser Stunde: PV ≈ 0&nbsp;ct, Netz nach dynamischem Tarif, Einspeisung mit Vergütung.</p></div>
+      <div class="fstep"><b>2</b><p><b>Sortieren.</b> Die günstigsten Nutzungen stehen vorn: Was
+      jetzt am meisten Sparwirkung hat, wird zuerst bedient.</p></div>
+      <div class="fstep"><b>3</b><p><b>Auffüllen.</b> In Geräteblöcken: erst die Grundlast, dann
+      Wärmepumpe, Wallbox, Speicher — nie unter der Mindestleistung des Geräts.</p></div>
+      <div class="fstep"><b>4</b><p><b>Verschieben.</b> Was nicht in die billige Stunde passt,
+      wartet: Der Speicher nimmt es mit in den Abend, die Wallbox lädt im Anwesenheitsfenster,
+      die Wärmepumpe heizt in der billigsten Stunde.</p></div>
+    </div>
+  </div>
+  <p>In einer Zeile — über alle 1.440 Minuten des Tages:</p>
   <div class="formula-chips">
     <span class="chip c-imp">Bezug: Preis&nbsp;×&nbsp;kWh aus dem Netz</span>
     <span class="op">−</span>
@@ -232,32 +359,6 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
   das Optimum zahlt κ auf seinen geplanten Durchsatz, die Realität auf den gemessenen — damit ein
   perfekt fahrender EMS-Index nicht künstlich über 100&nbsp;% läuft.</p>
 
-  <details><summary>Für Neugierige: die Formel im Detail</summary>
-  <p>Der Tag wird in <i>T</i> Slots der Länge Δt zerlegt (Standard: 1 Minute, 1440 Slots). In jedem
-  Slot <i>t</i> werden Netz- und Speicherleistungen optimiert:</p>
-  <div class="fbox"><span class="kw">minimize</span>  Σ<span class="var"><sub>t=1..T</sub></span> [ <span class="var">λ<sub>t</sub>·g<sub>t</sub></span> − <span class="var">μ<sub>t</sub>·e<sub>t</sub></span> + <span class="var">κ·(c<sub>t</sub> + d<sub>t</sub>)</span> ] · Δt
-
-<span class="cm">λₜ  Arbeitspreis Netzbezug (ct/kWh)      gₜ  Netzbezug (kW)
-μₜ  Einspeisevergütung (ct/kWh)          eₜ  Einspeisung (kW)
-κ   Verschleißaufschlag (€/kWh)       cₜ/dₜ  Speicher lad./entlad. (kW)</span></div>
-  <div class="fbox"><span class="kw">subject to</span>   <span class="cm">für alle Slots t</span>
-
-  <span class="var">pv<sub>t</sub> + g<sub>t</sub> + d<sub>t</sub> = L<sub>t</sub> + e<sub>t</sub> + c<sub>t</sub> + w<sub>t</sub> + h<sub>t</sub></span>     <span class="cm">· Energiebilanz je Slot</span>
-  <span class="var">E<sub>t+1</sub> = E<sub>t</sub> + η·c<sub>t</sub>·Δt − d<sub>t</sub>·Δt/η</span>                <span class="cm">· Speicherdynamik mit Wirkungsgrad η</span>
-  <span class="var">E<sub>min</sub> ≤ E<sub>t</sub> ≤ E<sub>max</sub>,   E<sub>0</sub> = E<sub>Start</sub>,  E<sub>T</sub> = E<sub>Ende</sub></span>   <span class="cm">· Optimum startet/endet auf dem real</span>
-                                       <span class="cm">  gemessenen Ladezustand (ohne Sensor: 50 %)</span>
-  <span class="var">Σ h<sub>t</sub>·Δt = W<sub>WP</sub>,   h<sub>t</sub> ∈ {0} ∪ [p̲<sub>WP</sub>, p̄<sub>WP</sub>]</span>       <span class="cm">· WP: gemessene Wärmemenge, frei</span>
-                                       <span class="cm">  verschiebbar, reale Mindestleistung</span>
-  <span class="var">Σ w<sub>t</sub>·Δt = W<sub>WB</sub>,  w<sub>t</sub> ∈ {0} ∪ [1; 11] kW</span>        <span class="cm">· Wallbox: Energie erhalten, nur im</span>
-                                       <span class="cm">  gemessenen Anwesenheitsfenster</span>
-  <span class="var">0 ≤ g<sub>t</sub>, e<sub>t</sub>, c<sub>t</sub>, d<sub>t</sub> ≤ p̄<sub>Batt</sub></span>              <span class="cm">· Leistungsgrenzen</span></div>
-  <p>Formal handelt es sich um ein <b>gemischt-ganzzahliges lineares Programm (MILP)</b>: Zielfunktion
-  und Bedingungen sind linear; die On/Off-Zustände von Wallbox und Wärmepumpe erzeugen als
-  Ganzzahlvariablen die nicht-konvexen Vereinigungsmengen {0}&nbsp;∪&nbsp;[p̲,&nbsp;p̄]. Gelöst wird mit
-  <b>Branch-and-Bound</b> (Solver HiGHS) bis auf einen Optimalitäts-Gap von 10⁻⁴ — das Ergebnis ist
-  damit nachweislich das globale Optimum, keine Heuristik und keine Simulation.</p>
-  </details>
-
   <h2>Welche Physik das Optimum einhalten muss</h2>
   <div class="steps four">
     <div class="step"><div class="sicon">⚖️</div><b>Energiebilanz</b><p>Jede Minute: Erzeugung + Entladung = Verbrauch + Ladung + Einspeisung. Nichts entsteht, nichts verschwindet.</p></div>
@@ -270,20 +371,148 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
   in jedem Haushalt, an jedem Tag. Deshalb kann der Index auch nicht durch „schlaue" Anlagenparameter
   geschönt werden.</p>
 
-  <h2>Der Index auf einen Blick</h2>
-  <div class="graphic" id="g3"></div>
-  <div class="glabel">Die realen Kosten sind immer die Obergrenze — das Optimum zeigt, wie viel davon hätte übrig bleiben müssen.</div>
-
   <h2>Fair für jede Anlage</h2>
-  <div class="graphic" id="g4"></div>
+  <div class="graphic" id="g4">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Kleine und große Anlage mit gleichem Index">
+      <line class="gridline" x1="70" y1="250" x2="660" y2="250"/>
+      <line class="gridline" x1="70" y1="145" x2="660" y2="145"/>
+      <line class="gridline" x1="70" y1="40" x2="660" y2="40"/>
+      <text x="26" y="150" text-anchor="middle" transform="rotate(-90 26 150)">€ des Tages</text>
+      <rect x="540" y="16" width="11" height="11" rx="3" fill="#f59e0b"/><text x="557" y="26">real</text>
+      <rect x="600" y="16" width="11" height="11" rx="3" fill="#10b981"/><text x="617" y="26">Optimum</text>
+      <rect x="160" y="12" width="100" height="26" rx="99" fill="#d1fae5"/>
+      <text x="210" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Index 92 %</text>
+      <rect x="430" y="12" width="100" height="26" rx="99" fill="#d1fae5"/>
+      <text x="480" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Index 92 %</text>
+      <rect class="bar" x="160" y="197.5" width="44" height="52.5" rx="6" fill="#f59e0b"/>
+      <rect class="bar" x="216" y="201.7" width="44" height="48.3" rx="6" fill="#10b981" style="animation-delay:.1s"/>
+      <rect class="bar" x="430" y="61" width="44" height="189" rx="6" fill="#f59e0b" style="animation-delay:.2s"/>
+      <rect class="bar" x="486" y="76.1" width="44" height="173.9" rx="6" fill="#10b981" style="animation-delay:.3s"/>
+      <text x="182" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">10 €</text>
+      <text x="238" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">9,20 €</text>
+      <text x="452" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">40 €</text>
+      <text x="508" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">36,80 €</text>
+      <text x="210" y="274" text-anchor="middle" font-size="12">Kleine Anlage · 10 € Tag</text>
+      <text x="480" y="274" text-anchor="middle" font-size="12">Große Anlage · 40 € Tag</text>
+    </svg>
+  </div>
   <div class="glabel">Große und kleine Anlage bekommen ein Optimum, das mit ihren eigenen Möglichkeiten wächst — gemessen wird nur, wie gut jedes Haus seine eigenen ausgeschöpft hat.</div>
 
   <h2>Rechenweg eines Mess­tages</h2>
-  <div class="graphic" id="g2"></div>
+  <div class="graphic" id="g2">
+    <svg viewBox="0 0 720 190" role="img" aria-label="Ablauf: Messen, Rekonstruieren, Optimum, Qualitätsgate, Index">
+      <g>
+        <rect x="12" y="50" width="116" height="84" rx="11" fill="#f4f6f9" stroke="#e2e8f0"/>
+        <text x="70" y="76" text-anchor="middle" font-size="9" letter-spacing=".06em" text-transform="uppercase">MESSEN</text>
+        <text x="70" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15181d">24 h · 1 min</text>
+        <text x="70" y="114" text-anchor="middle" font-size="11" fill="#15181d">Takt</text>
+        <line x1="134" y1="92" x2="152" y2="92" stroke="#94a3b8" stroke-width="1.5"/><path d="M152 87 L160 92 L152 97 Z" fill="#94a3b8"/>
+        <rect x="160" y="50" width="116" height="84" rx="11" fill="#f4f6f9" stroke="#e2e8f0"/>
+        <text x="218" y="76" text-anchor="middle" font-size="9" letter-spacing=".06em">REKONSTRUIEREN</text>
+        <text x="218" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15181d">PV · Netz</text>
+        <text x="218" y="114" text-anchor="middle" font-size="11" fill="#15181d">Geräte</text>
+        <line x1="282" y1="92" x2="300" y2="92" stroke="#94a3b8" stroke-width="1.5"/><path d="M300 87 L308 92 L300 97 Z" fill="#94a3b8"/>
+        <rect x="308" y="50" width="116" height="84" rx="11" fill="#f4f6f9" stroke="#e2e8f0"/>
+        <text x="366" y="76" text-anchor="middle" font-size="9" letter-spacing=".06em">OPTIMUM</text>
+        <text x="366" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15181d">MILP</text>
+        <text x="366" y="114" text-anchor="middle" font-size="11" fill="#15181d">Solver HiGHS</text>
+        <line x1="430" y1="92" x2="448" y2="92" stroke="#94a3b8" stroke-width="1.5"/><path d="M448 87 L456 92 L448 97 Z" fill="#94a3b8"/>
+        <rect x="456" y="50" width="116" height="84" rx="11" fill="#f4f6f9" stroke="#e2e8f0"/>
+        <text x="514" y="76" text-anchor="middle" font-size="9" letter-spacing=".06em">QUALITÄTSGATE</text>
+        <text x="514" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15181d">defekte Tage</text>
+        <text x="514" y="114" text-anchor="middle" font-size="11" fill="#15181d">rausgefiltert</text>
+        <line x1="578" y1="92" x2="596" y2="92" stroke="#94a3b8" stroke-width="1.5"/><path d="M596 87 L604 92 L596 97 Z" fill="#94a3b8"/>
+        <rect x="604" y="50" width="104" height="84" rx="11" fill="#d1fae5" stroke="#a7f3d0"/>
+        <text x="656" y="76" text-anchor="middle" font-size="9" letter-spacing=".06em">INDEX</text>
+        <text x="656" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">→ Community</text>
+        <text x="656" y="114" text-anchor="middle" font-size="11" fill="#065f46">Mittel aller Tage</text>
+      </g>
+    </svg>
+  </div>
   <div class="glabel">Aus den gemessenen Leistungssignalen rekonstruiert die Mess-App die Tages-Umgebung,
   berechnet Optimum und reale Kosten — und meldet an die Community ausschließlich den daraus
   gebildeten Index. Der Community-Wert je HEMS ist das Mittel <b>aller</b> Tages-Indizes aller
   Haushalte dieses Systems; defekte Mess­tage filtert ein Qualitäts­gate vorher aus.</div>
+
+  <div class="sci">
+  <span class="kicker">Für Wissenschaftler</span>
+  <h2>Das formale Modell</h2>
+  <p>Der Tag wird in <i>T</i>&nbsp;Slots der Länge Δt zerlegt (Standard: 1&nbsp;Minute, 1.440&nbsp;Slots);
+  pro Slot werden Netzbezug&nbsp;<i>g</i>, Einspeisung&nbsp;<i>e</i>, Speicher-Lade-/Entladeleistung
+  <i>c</i>/<i>d</i> sowie Wärme- und Ladeleistung optimiert. Zielfunktion und Nebenbedingungen sind
+  linear — die Ganzzahlvariablen stecken nur in den On/Off-Blöcken der Geräte:</p>
+  <div class="mathcard">
+    <div class="math" style="text-align:center;margin:4px 0 14px">
+      min&ensp;<span style="font-size:30px;position:relative;top:4px">Σ</span><sub style="font-size:12px">t=1…T</sub>&ensp;[&hairsp;<i>λ<sub>t</sub>·g<sub>t</sub></i> − <i>μ<sub>t</sub>·e<sub>t</sub></i> + <i>κ</i>·(<i>c<sub>t</sub></i> + <i>d<sub>t</sub></i>)&hairsp;]&ensp;·&thinsp;Δt
+    </div>
+    <div class="math cons">
+      <span><i>pv<sub>t</sub></i> + <i>g<sub>t</sub></i> + <i>d<sub>t</sub></i> = <i>L<sub>t</sub></i> + <i>e<sub>t</sub></i> + <i>c<sub>t</sub></i> + <i>w<sub>t</sub></i> + <i>h<sub>t</sub></i></span><span class="cmt">Energiebilanz je Slot</span>
+      <span><i>E<sub>t+1</sub></i> = <i>E<sub>t</sub></i> + <i>η</i>·<i>c<sub>t</sub></i>·Δt − <i>d<sub>t</sub></i>·Δt/<i>η</i></span><span class="cmt">Speicherdynamik mit Wirkungsgrad η</span>
+      <span><i>E<sub>0</sub></i> = <i>E</i><sub>Start</sub>,&ensp;<i>E<sub>T</sub></i> = <i>E</i><sub>Ende</sub>,&ensp;<i>E</i><sub>min</sub> ≤ <i>E<sub>t</sub></i> ≤ <i>E</i><sub>max</sub></span><span class="cmt">Anker auf gemessenem SOC (ohne Sensor: 50&nbsp;%)</span>
+      <span>Σ&thinsp;<i>h<sub>t</sub></i>·Δt = <i>W</i><sub>WP</sub>,&ensp;<i>h<sub>t</sub></i> ∈ {0} ∪ [<i>p̲</i><sub>WP</sub>, <i>p̄</i><sub>WP</sub>]</span><span class="cmt">WP: gemessene Wärmemenge, frei verschiebbar, reale Mindestleistung</span>
+      <span>Σ&thinsp;<i>w<sub>t</sub></i>·Δt = <i>W</i><sub>WB</sub>,&ensp;<i>w<sub>t</sub></i> ∈ {0} ∪ [1;&nbsp;11]&thinsp;kW</span><span class="cmt">Wallbox: Energie erhalten, nur im gemessenen Anwesenheitsfenster</span>
+      <span>0 ≤ <i>g<sub>t</sub></i>, <i>e<sub>t</sub></i>, <i>c<sub>t</sub></i>, <i>d<sub>t</sub></i> ≤ <i>p̄</i><sub>Batt</sub></span><span class="cmt">Leistungsgrenzen</span>
+    </div>
+    <div class="symlegend">
+      <span><b>t, T</b>Slot-Fortlauf (5&nbsp;min) bzw. Anzahl Slots je Tag (288)</span>
+      <span><b>pv<sub>t</sub></b>verfügbare PV-Leistung im Slot (kW)</span>
+      <span><b>g<sub>t</sub></b>Netzbezug (kW)</span>
+      <span><b>e<sub>t</sub></b>Netzeinspeisung (kW)</span>
+      <span><b>c<sub>t</sub></b>Speicher laden (kW)</span>
+      <span><b>d<sub>t</sub></b>Speicher entladen (kW)</span>
+      <span><b>w<sub>t</sub></b>Wallbox-Ladeleistung (kW)</span>
+      <span><b>h<sub>t</sub></b>Wärmepumpenleistung (kW)</span>
+      <span><b>L<sub>t</sub></b>gemessene Grundlast, nicht verschiebbar (kW)</span>
+      <span><b>E<sub>t</sub></b>Speicherenergie zu Slotbeginn (kWh)</span>
+      <span><b>E<sub>Start</sub>, E<sub>Ende</sub></b>gemessener Start- und Endstand des Speichers</span>
+      <span><b>E<sub>min</sub>, E<sub>max</sub></b>untere und obere Speicher-Grenze (kWh)</span>
+      <span><b>η</b>Lade-/Entladewirkungsgrad des Speichers</span>
+      <span><b>Δt</b>Slotlänge (h)</span>
+      <span><b>W<sub>WP</sub></b>gemessene Wärmemenge des Tages (kWh)</span>
+      <span><b>W<sub>WB</sub></b>gemessene Ladeenergie der Wallbox (kWh)</span>
+      <span><b>p̲<sub>WP</sub>, p̄<sub>WP</sub></b>Mindest- und Maximalleistung der Wärmepumpe (kW)</span>
+      <span><b>p̄<sub>Batt</sub></b>maximale Speicherleistung (kW)</span>
+      <span><b>λ<sub>t</sub></b>Arbeitspreis Netzbezug (ct/kWh)</span>
+      <span><b>μ<sub>t</sub></b>Einspeisevergütung (ct/kWh)</span>
+      <span><b>κ</b>Verschleißaufschlag pro durchgesetzter kWh (€)</span>
+    </div>
+  </div>
+  <p>Formal ist das ein <b>gemischt-ganzzahliges lineares Programm (MILP)</b>: Die On/Off-Zustände von
+  Wärmepumpe und Wallbox erzeugen als Ganzzahlvariablen die nicht-konvexen Vereinigungsmengen
+  {0}&nbsp;∪&nbsp;[<i>p̲</i>,&nbsp;<i>p̄</i>]. Gelöst wird mit <b>Branch-and-Bound</b> (Solver HiGHS) bis
+  auf einen Optimalitäts-Gap von 10⁻⁴ — keine Heuristik, keine Simulation.</p>
+  <p class="note">Ehrliche Grenze dazu: Das MILP ist ein <b>Ersatzproblem</b> — konstanter Wirkungsgrad,
+  feste Wärmemenge, kein Wärmespeicher im Gebäude. Die Realität weicht ab (COP hängt von der
+  Außentemperatur ab, Akku-Wirkungsgrade von Ladestand und Leistung). Der Gap von 10⁻⁴ gilt für das
+  Modell, nicht für die Realität. Der Index misst deshalb, wie gut ein EMS seinen Handlungsrahmen
+  unter gleichen Annahmen ausnutzt — er ist eine Obergrenze für das Sparpotenzial, kein Versprechen.</p>
+
+  <h2>Warum „global" hier ein Versprechen ist</h2>
+  <p>Genau diese Nicht-Konvexität ist der Grund, warum schrittweise optimierende Verfahren (rollende
+  Tagessimulationen, regelbasierte oder KI-Regler) hängen bleiben können: Sie verbessern lokal, bis
+  nichts mehr geht — und landen in einem <b>lokalen</b> Minimum, das deutlich über dem besten Plan
+  liegt. Branch-and-Bound schließt Teilräume des Lösungsraums systematisch aus; damit ist das
+  Ergebnis <b>das</b> Minimum unter allen zuläufigen Fahrweisen <b>innerhalb dieses Modells</b>:</p>
+  <div class="graphic">
+    <svg viewBox="0 0 720 330" role="img" aria-label="Kostenlandschaft mit lokalem und globalem Minimum">
+      <line x1="55" y1="270" x2="695" y2="270" stroke="#c6cedb" stroke-width="1.5"/>
+      <line x1="55" y1="270" x2="55" y2="35" stroke="#c6cedb" stroke-width="1.5"/>
+      <text x="375" y="305" text-anchor="middle" font-size="13" fill="#68707c">Entscheidungsraum eines Tages →</text>
+      <text x="26" y="150" font-size="13" fill="#68707c" transform="rotate(-90 26 150)" text-anchor="middle">Tageskosten</text>
+      <line x1="55" y1="238" x2="695" y2="238" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 5" opacity=".65"/>
+      <text x="62" y="258" text-anchor="start" font-size="12.5" fill="#0f766e" font-weight="700">K* — untere Schranke im Modell, die kein EMS unterbieten kann</text>
+      <path d="M60,80 C110,150 135,182 185,182 C245,182 255,118 310,118 C372,118 400,238 545,238 C612,238 645,168 682,138"
+            fill="none" stroke="#2f6fed" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="185" cy="182" r="7" fill="#fff" stroke="#f59e0b" stroke-width="3.5"/>
+      <text x="185" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">lokales Minimum</text>
+      <text x="185" y="164" text-anchor="middle" font-size="12" fill="#68707c">hier bleiben Heuristiken stehen</text>
+      <circle cx="545" cy="238" r="7" fill="#fff" stroke="#10b981" stroke-width="3.5"/>
+      <text x="545" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">globales Optimum — MILP-Garantie</text>
+    </svg>
+  </div>
+  <div class="glabel">Schematisch: Jede On/Off-Entscheidung erzeugt Stufen in der Kostenlandschaft.
+  Der Index mißt deshalb gegen die unterste Schranke&nbsp;K*, nicht gegen einen weiteren Planner.</div>
+  </div>
 </section>
 
 <!-- ================= MITMACHEN ================= -->
@@ -356,9 +585,6 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
   <h1>Impressum</h1>
   <p>Jonathan Sami<br>Am Siechenrasen 23, 34560 Fritzlar<br>
   E-Mail: ems-benchmark@gmx.de<br>Telefon: 015679 843492</p>
-  <p style="color:#9aa1ac;font-size:13px">Diese Seite befindet sich in der Testphase und ist
-  vorübergehend nur im lokalen Netzwerk erreichbar.</p>
-
   <h2>Haftung für Inhalte</h2>
   <p>Die Inhalte meiner Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit
   und Aktualität der Inhalte kann ich jedoch keine Gewähr übernehmen. Als Diensteanbieter bin ich gemäß
@@ -435,7 +661,7 @@ function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 
 /* ---------------- Säulen-Diagramm ---------------- */
 function draw(data){
- const el=$("chart");const H=420,base=H-54;
+ const el=$("chart");const H=el.clientHeight||420,base=H-54;
  el.innerHTML="";
  el.style.minWidth=Math.max(data.length*118,600)+56+"px";
  for(const g of[0,25,50,75,100]){
@@ -450,7 +676,7 @@ function draw(data){
   col.innerHTML=`<div class="val" style="color:${c}">${pct(x.mean_index)}</div>
    <div class="stem" style="background:${c};box-shadow:inset 0 -30px 40px rgba(255,255,255,.14),0 8px 20px -8px ${c}" data-h="${hpx}"></div>
    <div class="name">${esc(x.hems)}</div>`;
-  col.addEventListener("mousemove",ev=>showTip(ev,x));
+  col.addEventListener("mousemove",ev=>showTip(ev,x,c));
   col.addEventListener("mouseleave",hideTip);
   cols.appendChild(col)});
  el.appendChild(cols);
@@ -466,9 +692,9 @@ function draw(data){
    <div class="stat"><b>${fmtN(totD)}</b><span>Mess­tage</span></div>`;
 }
 const tip=$("tip");
-function showTip(ev,x){
+function showTip(ev,x,c){
  tip.innerHTML=`<div class="t">${esc(x.hems)}</div>
-  <div class="big" style="color:${colorFor(x.hems,0)}">${pct(x.mean_index)} Ø-Index</div>
+  <div class="big" style="color:${c||colorFor(x.hems,0)}">${pct(x.mean_index)} Ø-Index</div>
   <div><span class="k">Haushalte</span>${x.homes}</div>
   <div><span class="k">Datenpunkte</span>${fmtN(x.days)} Mess­tage</div>
   <div><span class="k">Spanne</span>${pct(x.min_index)} – ${pct(x.max_index)}</div>
@@ -488,43 +714,27 @@ async function load(){
   LIVE=(await r.json()).leaderboard||[]}catch(e){LIVE=[]}
  if(mode==="live"&&LIVE.length){$("modebadge").classList.remove("on");
   $("livebtn").textContent="Beispieldaten anzeigen";draw(LIVE)}
- else{$("modebadge").classList.add("on");$("livebtn").textContent="Live-Daten anzeigen";draw(DEMO)}
+ else{mode="demo";$("modebadge").classList.add("on");$("livebtn").textContent="Live-Daten anzeigen";draw(DEMO)}
 }
 function toggleMode(){mode=mode==="demo"?"live":"demo";load()}
 
 /* ---------------- Tabs ---------------- */
-function goTab(t){
+const TABPATH={bench:"/",meth:"/methodik",mit:"/mitmachen",dsg:"/datenschutz",imp:"/impressum"};
+const PATHTAB={"/":"bench","/index.html":"bench","/benchmark":"bench","/methodik":"meth","/mitmachen":"mit","/datenschutz":"dsg","/impressum":"imp"};
+function goTab(t,push){
  hideTip();
  document.getElementById("scroller")&&document.getElementById("scroller").scrollTo(0,0);
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
  document.querySelectorAll("section").forEach(s=>s.classList.remove("on"));
- $("s-"+t).classList.add("on");scrollTo({top:0,behavior:"smooth"})}
+ $("s-"+t).classList.add("on");scrollTo({top:0,behavior:"smooth"});
+ if(push!==false){try{history.pushState(t,"",TABPATH[t]||"/")}catch(e){}}}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>goTab(b.dataset.t));
+window.addEventListener("popstate",e=>goTab(PATHTAB[location.pathname]||"bench",false));
+{const t0=PATHTAB[location.pathname];if(t0&&t0!=="bench")goTab(t0,false)}
 
-/* ---------------- Methodik: Tagesgraph wie im Dashboard ---------------- */
-const sp=o=>{const a=Array(24).fill(0);for(const k in o)a[+k]=o[k];return a};
-const up=h=>{const a=[];for(let i=0;i<24;i++)for(let j=0;j<12;j++)a.push(h[i]);return a};
-const SUMMER={
- price:[22,20,18,17,17,18,24,30,34,30,22,12,6,4,5,9,14,26,34,38,42,36,30,26],
- base:[.3,.3,.3,.3,.3,.4,.8,1.1,.9,.6,.5,.5,.6,.6,.5,.5,.6,.9,1.2,1.1,.9,.7,.5,.4],
- pv:[0,0,0,0,0,0,.5,2,4,6,7.5,8.5,9,8.5,7,5,3,1,.2,0,0,0,0,0],
- hp:sp({12:1.5,13:1.5,14:1.5,15:1.5}),wb:sp({11:6,12:6,13:6,14:6,15:6}),
- bc:sp({9:2,10:2,11:2,12:2,13:2}),bd:sp({17:2,18:2,19:2,20:2,21:2})};
-const WINTER={"res_sec":300,"price":[0.429,0.429,0.429,0.378,0.366,0.366,0.366,0.366,0.366,0.366,0.366,0.366,0.361,0.361,0.361,0.361,0.361,0.361,0.361,0.361,0.361,0.361,0.361,0.361,0.354,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.351,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.352,0.352,0.352,0.352,0.352,0.352,0.352,0.352,0.352,0.352,0.352,0.352,0.382,0.389,0.389,0.389,0.389,0.389,0.44,0.452,0.452,0.452,0.452,0.452,0.493,0.503,0.503,0.503,0.503,0.503,0.503,0.503,0.503,0.503,0.503,0.503,0.515,0.518,0.518,0.518,0.518,0.518,0.518,0.518,0.518,0.518,0.518,0.518,0.505,0.502,0.502,0.502,0.502,0.502,0.502,0.502,0.502,0.502,0.502,0.502,0.48,0.473,0.473,0.473,0.473,0.473,0.473,0.473,0.473,0.473,0.473,0.473,0.498,0.502,0.502,0.502,0.502,0.502,0.502,0.502,0.502,0.502,0.502,0.502,0.495,0.493,0.493,0.493,0.493,0.493,0.493,0.493,0.493,0.493,0.493,0.493,0.499,0.501,0.501,0.501,0.501,0.501,0.501,0.501,0.501,0.501,0.501,0.501,0.52,0.527,0.527,0.527,0.527,0.527,0.527,0.527,0.527,0.527,0.527,0.527,0.51,0.511,0.511,0.511,0.511,0.511,0.511,0.511,0.511,0.511,0.511,0.511,0.519,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.522,0.52,0.518,0.518,0.518,0.518,0.518,0.518,0.518,0.518,0.518,0.518,0.518,0.505,0.499,0.499,0.499,0.499,0.499,0.499,0.499,0.499,0.499,0.499,0.499,0.475,0.462,0.462,0.462,0.462,0.462,0.462,0.462,0.462,0.462,0.462,0.462,0.452,0.446,0.446,0.446,0.446,0.446,0.446,0.446,0.446,0.446,0.446,0.446,0.435,0.429,0.429,0.429,0.429,0.429,0.429,0.429,0.429,0.429,0.429,0.429,0.426,0.423,0.423,0.423,0.423,0.423,0.423,0.423,0.423,0.423,0.423,0.423],"opt":{"pv":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.03,0.06,0.08,0.13,0.23,0.39,0.41,0.67,0.6,0.76,0.96,1.05,0.7,0.72,0.91,1.31,1.55,1.89,2.46,2.6,2.69,3.22,3.43,3.79,3.82,3.68,3.2,3.15,3.6,3.96,3.96,4.0,4.34,4.12,4.53,4.67,4.24,4.36,4.36,4.54,4.49,4.23,4.84,5.08,5.12,4.99,5.03,5.1,5.26,5.07,4.94,5.11,5.32,5.16,4.89,4.93,4.92,4.8,4.65,4.7,4.45,4.46,4.56,4.71,4.59,4.62,4.3,4.15,4.19,4.18,4.01,3.58,3.44,3.4,3.51,3.37,3.01,2.58,1.96,1.45,1.05,0.79,0.64,0.6,0.57,0.55,0.54,0.47,0.44,0.39,0.34,0.28,0.24,0.2,0.17,0.14,0.11,0.09,0.05,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"base":[0.21,0.26,0.2,0.18,0.18,0.18,0.28,0.27,0.28,0.28,0.28,0.31,0.3,0.3,0.31,0.26,0.34,0.31,0.26,0.26,0.22,0.21,0.26,0.23,0.23,0.23,0.4,0.45,0.34,0.3,0.28,0.3,0.35,0.29,0.28,0.27,0.28,0.33,0.21,0.21,0.24,0.34,0.42,0.38,0.41,0.42,0.38,0.38,0.33,0.3,0.3,0.24,0.29,0.22,0.27,0.29,0.34,0.56,0.57,0.56,0.38,0.38,0.41,0.34,0.33,0.33,0.32,0.35,0.25,0.2,0.19,0.19,0.25,0.29,0.27,0.31,0.31,0.37,0.41,0.39,0.35,0.38,0.43,1.22,0.45,0.4,0.3,0.41,0.42,0.32,0.34,0.37,0.5,0.53,0.43,0.4,0.39,0.47,0.51,0.44,0.4,0.41,0.38,0.45,0.46,0.27,0.33,0.29,0.57,0.44,0.3,0.47,0.37,0.38,0.44,0.42,0.51,1.4,2.4,1.76,1.97,2.04,1.86,1.81,1.84,1.6,1.51,1.43,1.55,1.7,1.61,1.65,1.66,1.81,1.56,1.38,1.39,1.51,1.61,1.61,1.5,1.41,1.42,1.38,1.27,1.32,1.38,1.44,1.36,1.29,2.84,1.94,1.92,2.23,1.22,1.57,2.2,1.85,1.28,1.15,1.38,1.39,1.24,1.26,1.37,1.33,1.1,1.64,1.47,0.93,1.07,1.12,1.42,0.89,0.94,0.41,0.48,0.48,1.59,2.0,1.35,0.7,0.45,0.47,0.51,0.5,0.5,0.43,0.29,0.28,0.34,0.53,0.46,0.38,0.31,0.4,0.46,0.39,0.35,0.34,0.34,0.34,0.33,0.28,0.29,0.15,0.27,0.32,0.28,0.26,0.31,0.41,0.43,0.36,0.23,0.19,0.33,0.47,0.57,0.56,0.56,0.58,0.52,0.39,0.38,0.36,0.45,0.52,0.44,0.4,0.4,0.39,0.47,0.32,0.28,0.23,0.37,0.43,0.43,0.46,0.47,0.45,0.46,0.41,0.21,0.26,0.42,0.46,1.0,0.62,0.69,0.58,0.68,0.58,0.67,0.73,0.69,0.73,0.74,0.69,0.6,0.55,0.71,0.67,0.62,0.62,0.5,0.55,0.52,0.48,0.48,0.44,0.47,0.5,0.46,0.38,0.35,0.35,0.3,0.28,0.26,0.24,0.31,0.15,0.26,0.31,0.2,0.28],"hp":[0.5,0.0,0.0,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3,0.1,0.53,0.63,0.76,0.2,0.4,0.62,0.83,1.18,1.52,2.01,2.18,2.19,1.81,1.03,2.04,1.85,1.65,1.34,1.35,1.77,2.36,2.37,2.46,2.5,2.43,2.5,2.5,2.39,2.49,2.5,2.48,2.5,2.49,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,1.82,2.32,2.5,2.26,2.5,2.47,2.25,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,1.91,1.97,2.43,2.44,2.25,1.59,1.68,1.08,1.04,0.6,0.5,0.1,0.0,0.0,0.0,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.5,2.0,1.5,2.5,2.0,1.5,2.0,1.5,1.0,2.0,1.5,1.5,2.0,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5],"wb":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"bc":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.04,2.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.03,0.06,0.05,0.0,0.0,0.0,0.04,0.0,0.0,0.02,0.0,0.0,0.0,0.0,0.0,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.08,0.17,0.29,0.0,0.43,0.52,0.2,0.06,0.3,0.67,0.59,0.23,0.73,0.97,1.12,1.08,1.11,1.22,1.49,1.25,1.07,1.17,1.46,1.36,0.23,0.67,0.51,0.31,0.93,0.66,0.0,0.12,0.77,1.05,0.71,0.73,0.56,0.4,0.32,0.35,0.41,0.03,0.0,0.04,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.03,0.07,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"bd":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.37,0.4,0.3,0.41,0.42,0.32,0.34,0.37,0.5,0.53,0.42,0.38,0.36,0.41,0.43,0.31,0.18,0.03,0.0,0.14,0.02,0.04,0.0,0.01,0.12,0.12,0.01,0.02,0.0,0.0,0.0,0.0,0.0,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.06,0.0,0.04,0.2,1.05,1.4,0.78,0.18,0.07,0.02,0.07,0.11,0.16,0.14,0.06,0.08,0.17,0.39,0.34,0.3,0.26,0.38,0.44,0.39,0.35,0.34,0.34,0.34,0.33,0.28,0.29,0.15,0.27,0.32,0.28,0.26,0.31,0.41,0.43,0.36,0.23,0.19,0.33,0.47,0.57,0.56,0.56,0.58,0.52,0.39,0.38,0.36,0.45,0.52,0.44,0.4,0.4,0.39,0.47,0.32,0.28,0.23,0.37,0.43,0.43,0.46,0.47,0.38,0.11,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"imp":[0.71,0.26,0.2,2.68,2.68,2.68,2.78,2.77,2.78,2.78,2.78,2.81,2.8,2.8,2.81,2.76,2.84,2.81,2.76,2.76,2.72,2.71,2.76,2.73,2.73,2.73,2.9,2.95,2.83,2.8,2.78,2.8,2.85,2.79,2.79,2.77,2.78,2.83,2.71,2.71,2.74,2.84,2.92,2.88,2.91,2.92,2.88,2.88,2.83,2.81,2.8,2.75,2.79,2.72,2.76,2.79,2.84,3.06,4.11,5.26,2.88,2.88,2.91,2.84,2.83,2.83,2.82,2.85,2.75,2.7,2.69,2.69,2.75,2.79,2.77,2.81,2.81,2.87,0.91,0.39,0.35,0.38,0.43,1.22,0.08,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.07,0.35,0.41,0.21,0.26,0.42,0.46,1.0,0.62,0.69,0.58,0.68,0.58,0.67,0.73,0.69,0.73,0.74,0.69,0.6,0.55,0.71,0.67,1.12,2.62,2.0,3.04,2.52,1.98,2.48,1.94,1.47,2.5,1.96,1.88,2.35,2.85,2.81,2.79,2.75,2.75,2.81,2.65,2.76,2.81,2.7,2.78],"exp":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"soc":[7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.25,10.18,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.35,12.15,11.36,10.72,10.12,9.31,8.64,8.04,7.48,6.65,5.69,4.78,4.05,3.38,2.69,1.92,1.2,0.75,0.53,0.53,0.5,0.45,0.45,0.4,0.4,0.31,0.15,0.0,0.01,0.0,0.0,0.0,0.0,0.0,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.08,0.57,0.81,0.99,1.88,2.6,2.7,2.95,3.72,4.89,5.53,6.18,7.53,9.33,11.11,12.97,14.78,16.99,19.34,21.27,23.12,25.18,27.61,29.22,29.52,30.94,31.3,32.33,33.9,34.35,34.38,34.94,36.6,38.05,39.27,40.32,41.14,41.73,42.27,42.98,43.35,43.35,43.4,43.44,43.44,43.44,43.44,43.42,43.33,43.33,43.12,42.36,39.9,37.67,36.78,36.72,36.69,36.61,36.45,36.23,35.88,35.74,35.62,35.42,34.92,34.24,33.65,33.15,32.57,31.84,31.02,30.38,29.74,29.1,28.5,27.87,27.31,26.79,26.3,26.02,25.51,24.89,24.4,23.91,23.26,22.51,21.75,21.16,20.83,20.4,19.7,18.72,17.69,16.67,15.65,14.57,13.75,13.06,12.39,11.65,10.79,9.86,9.1,8.39,7.67,6.88,6.11,5.56,5.1,4.59,3.87,3.06,2.27,1.41,0.55,0.04,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}};
-function mkSummerSER(){
- const D=SUMMER,dt=5/60,cap=10,eta=0.93;
- const noise=(h,f)=>up(h).map((v,i)=>Math.max(0,v*(1+f*Math.sin(i*0.37)+f*0.6*Math.sin(i*1.13))));
- const pv=noise(D.pv,.06),base=noise(D.base,.10);
- const hp=up(D.hp),wb=up(D.wb),bc=up(D.bc),bd=up(D.bd),price=up(D.price);
- const imp=[],exp=[],soc=[];let e=cap*0.4;
- for(let i=0;i<288;i++){
-  const net=base[i]+hp[i]+wb[i]+bc[i]-pv[i]-bd[i];
-  imp.push(Math.max(0,net));exp.push(Math.max(0,-net));
-  soc.push(e/cap*100);
-  e=Math.min(cap,Math.max(0.05*cap,e+(bc[i]*eta-bd[i])*dt));
- }
- return {res_sec:300,price,opt:{pv,base,hp,wb,bc,bd,imp,exp,soc}};
-}
+/* ---------------- Methodik: Schatten-Tag — echte Messdaten ---------------- */
+const REALDAY={"price":[0.417,0.417,0.417,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.353,0.344,0.344,0.344,0.334,0.334,0.334,0.334,0.334,0.334,0.334,0.334,0.334,0.326,0.326,0.326,0.316,0.316,0.316,0.316,0.316,0.316,0.316,0.316,0.316,0.31,0.31,0.31,0.302,0.302,0.302,0.302,0.302,0.302,0.302,0.302,0.302,0.3,0.3,0.3,0.299,0.299,0.299,0.299,0.299,0.299,0.299,0.299,0.299,0.301,0.301,0.301,0.303,0.303,0.303,0.303,0.303,0.303,0.303,0.303,0.303,0.315,0.315,0.315,0.329,0.329,0.329,0.392,0.392,0.392,0.392,0.392,0.392,0.412,0.412,0.412,0.437,0.437,0.437,0.437,0.437,0.437,0.437,0.437,0.437,0.436,0.436,0.436,0.436,0.436,0.436,0.436,0.436,0.436,0.436,0.436,0.436,0.437,0.437,0.437,0.437,0.437,0.437,0.437,0.437,0.437,0.437,0.437,0.437,0.435,0.435,0.435,0.433,0.433,0.433,0.433,0.433,0.433,0.433,0.433,0.433,0.476,0.476,0.476,0.476,0.476,0.476,0.476,0.476,0.476,0.476,0.476,0.476,0.471,0.471,0.471,0.465,0.465,0.465,0.465,0.465,0.465,0.465,0.465,0.465,0.46,0.46,0.46,0.457,0.457,0.457,0.454,0.454,0.454,0.454,0.454,0.454,0.452,0.452,0.452,0.45,0.45,0.45,0.45,0.45,0.45,0.45,0.45,0.45,0.399,0.399,0.399,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.398,0.402,0.402,0.402,0.407,0.407,0.407,0.407,0.407,0.407,0.407,0.407,0.407,0.416,0.416,0.416,0.427,0.427,0.427,0.427,0.427,0.427,0.427,0.427,0.427,0.425,0.425,0.425,0.423,0.423,0.423,0.423,0.423,0.423,0.423,0.423,0.423,0.419,0.419,0.419,0.413,0.413,0.413,0.413,0.413,0.413,0.413,0.413,0.413,0.409,0.409,0.409,0.404,0.404,0.404,0.404,0.404,0.404,0.404,0.404,0.404,0.397,0.397,0.397,0.388,0.388,0.388,0.388,0.388,0.388,0.388,0.388,0.388,0.387,0.387,0.387,0.385,0.385,0.385,0.385,0.385,0.385,0.385,0.385,0.385,0.377,0.377,0.377,0.368,0.368,0.368,0.368,0.368,0.368,0.368,0.368,0.368],"real":{"base":[0.22,0.28,0.29,0.17,0.14,0.21,0.31,0.26,0.21,0.25,0.35,0.32,0.19,0.14,0.25,0.22,0.21,0.21,0.23,0.2,0.07,0.26,0.11,0.18,0.17,0.15,0.18,0.26,0.28,0.24,0.2,0.25,0.33,0.29,0.28,0.23,0.25,0.39,0.21,0.26,0.29,0.28,0.23,0.18,0.21,0.26,0.24,0.25,0.35,0.42,0.45,0.35,0.33,0.36,0.23,0.13,0.19,0.35,0.2,0.22,0.22,0.19,0.26,0.28,0.21,0.29,0.33,0.35,0.26,0.26,0.24,0.26,0.3,0.19,0.14,0.17,0.3,0.15,0.32,0.3,0.28,0.39,0.39,1.24,0.26,0.38,0.45,0.45,0.57,0.56,0.53,0.41,0.38,0.36,0.31,0.32,0.23,0.21,0.21,0.22,0.26,0.22,0.29,0.32,0.38,0.7,0.38,0.59,0.53,0.83,1.71,0.44,0.48,0.47,0.46,0.34,0.33,0.34,0.45,0.44,0.38,0.38,0.4,0.47,0.49,0.36,0.37,0.41,0.39,0.28,0.35,0.42,0.45,0.43,0.83,0.63,0.53,0.58,0.47,0.3,0.3,0.33,0.38,0.35,0.35,0.4,0.45,0.4,0.37,0.43,0.39,0.43,0.42,0.3,0.39,0.4,0.4,0.36,0.35,0.35,0.41,0.67,1.5,1.82,2.47,1.55,1.37,1.04,0.45,0.29,0.34,0.36,1.41,2.51,1.14,0.93,0.49,0.36,0.42,0.45,0.5,0.44,0.31,0.34,0.36,0.46,0.46,0.39,0.33,0.37,0.49,0.5,0.39,0.38,0.56,0.45,0.44,0.41,0.42,0.44,0.55,0.48,0.56,0.55,0.51,0.78,0.75,0.7,0.78,0.7,0.71,0.51,0.5,0.47,0.48,0.54,0.5,0.46,0.41,0.4,0.51,0.51,0.47,0.47,0.56,0.6,0.48,0.66,0.52,0.48,0.43,0.44,0.48,0.44,0.52,0.49,0.5,0.47,0.48,0.62,0.59,0.39,0.34,0.42,0.5,0.51,0.5,0.51,0.5,0.71,0.7,0.63,0.56,0.47,0.54,0.49,0.43,0.36,0.36,0.42,0.41,0.42,0.43,0.46,0.62,0.59,0.41,0.4,0.42,0.54,0.51,0.45,0.36,0.32,0.39,0.35,0.32,0.31,0.3,0.4,0.37,0.36,0.36,0.43,0.47,0.37,0.33,0.4],"hp":[0.0,0.0,0.0,0.0,0.0,0.03,0.03,0.03,0.03,0.03,0.02,0.0,0.51,1.45,2.32,2.49,2.46,2.4,2.38,2.33,1.66,0.01,1.03,1.35,1.81,2.21,2.25,2.25,2.26,2.26,2.26,2.26,2.25,2.24,2.21,2.19,1.2,0.58,0.49,0.88,0.89,1.4,2.1,2.28,2.29,2.3,2.3,2.3,2.31,2.3,2.3,2.29,2.26,2.24,2.17,0.91,0.52,0.68,0.96,1.09,1.78,2.29,2.32,2.33,2.33,2.34,2.34,2.34,2.33,2.33,2.31,2.29,2.26,2.17,0.91,0.58,0.7,0.93,1.12,1.82,2.32,2.36,2.36,2.36,0.5,0.0,0.0,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.01,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.03,0.03,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.03,0.03,0.03,0.03,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.03,0.03,0.03,0.03,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.03,0.03,0.03,0.03,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.03,0.03,0.03,0.03,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.03,0.03,0.03,0.03,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.03,0.03,0.03,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.03,0.03,0.03,0.03],"wb":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"bc":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.06,0.0,0.0,1.19,1.32,1.32,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.09,2.19,2.2,2.22,2.05,1.75,1.44,0.97,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.08,0.06,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"bd":[0.09,0.29,0.29,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.17,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.01,2.02,2.01,0.0,0.0,0.0,0.01,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.01,0.0,0.0,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.06,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.03,0.21,0.01,0.0,0.0,0.11,0.2,0.22,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.07,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.41,0.56,0.55,0.51,0.8,0.78,0.73,0.81,0.73,0.74,0.51,0.5,0.47,0.48,0.54,0.5,0.46,0.41,0.4,0.53,0.54,0.5,0.5,0.57,0.63,0.49,0.64,0.52,0.48,0.43,0.44,0.49,0.45,0.52,0.49,0.53,0.49,0.51,0.65,0.02,0.0,0.0,0.31,0.52,0.51,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"imp":[0.13,0.0,0.0,0.16,0.14,0.24,0.34,0.28,0.24,0.28,0.37,0.32,0.7,1.58,2.57,2.71,2.67,2.61,2.61,2.53,1.56,0.27,1.14,1.53,1.98,2.35,2.43,2.51,2.54,2.5,2.46,2.51,2.58,2.53,2.49,2.42,1.45,0.97,0.7,1.14,1.18,1.68,2.33,2.47,2.5,2.56,2.54,2.55,1.7,0.71,0.74,3.82,3.91,3.92,2.44,1.02,0.71,1.03,1.16,1.3,2.0,2.49,2.58,2.61,2.55,2.63,2.67,2.68,2.59,2.59,2.55,2.54,2.56,2.34,1.03,0.75,1.0,1.07,1.43,2.12,2.6,2.75,2.75,3.6,0.7,0.38,0.45,0.48,0.6,0.59,0.56,0.44,0.41,0.39,0.34,0.34,0.23,0.21,0.21,0.22,0.26,0.22,0.32,0.35,0.41,0.71,0.41,0.61,2.63,3.02,3.89,2.61,2.46,2.15,1.83,1.14,0.0,0.17,0.19,0.24,0.1,0.0,0.0,0.23,0.28,0.18,0.17,0.21,0.14,0.0,0.0,0.02,0.2,0.18,0.59,0.43,0.12,0.2,0.17,0.0,0.0,0.09,0.04,0.0,0.0,0.0,0.0,0.12,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.0,0.0,0.0,0.0,0.12,0.88,1.17,1.43,0.52,0.73,0.48,0.06,0.0,0.0,0.0,1.07,2.16,0.72,0.51,0.29,0.2,0.15,0.17,0.25,0.28,0.23,0.23,0.03,0.12,0.31,0.28,0.25,0.31,0.5,0.51,0.4,0.4,0.58,0.46,0.44,0.41,0.42,0.44,0.55,0.07,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.0,0.0,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.59,0.4,0.34,0.11,0.0,0.0,0.49,0.51,0.5,0.71,0.7,0.65,0.59,0.51,0.57,0.52,0.46,0.36,0.36,0.42,0.41,0.42,0.43,0.46,0.62,0.59,0.41,0.42,0.45,0.57,0.54,0.48,0.37,0.32,0.39,0.35,0.32,0.31,0.3,0.4,0.37,0.36,0.36,0.45,0.5,0.4,0.36,0.43],"exp":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.09,0.09,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.23,0.12,0.0,0.01,0.32,0.17,0.0,0.0,0.0,0.4,0.95,1.05,0.4,0.36,0.39,0.33,0.33,0.14,0.33,0.48,0.42,0.39,0.07,0.0,0.0,0.0,0.0,0.0,0.0,0.3,0.07,0.09,0.15,0.04,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.15,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"pv":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.0,0.0,0.02,0.03,0.04,0.05,0.07,0.07,0.08,0.13,0.13,0.18,0.3,0.22,0.2,0.21,0.21,0.26,0.23,0.18,0.19,0.2,0.25,0.37,0.44,0.44,0.28,0.28,0.28,0.23,0.45,0.41,0.34,0.52,0.41,0.24,0.34,0.66,0.59,0.46,0.42,0.31,0.8,1.41,1.47,0.87,0.8,0.69,0.72,0.72,0.53,0.69,0.82,0.78,0.82,0.64,0.65,0.68,1.07,1.06,0.67,0.56,0.7,0.36,0.42,0.52,0.38,0.36,0.45,0.45,0.22,0.17,0.28,0.28,0.26,0.16,0.08,0.11,0.48,0.36,0.15,0.1,0.08,0.07,0.03,0.03,0.01,0.01,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"soc":[73.0,72.67,72.0,72.0,72.0,72.0,72.0,72.0,72.0,72.0,72.0,72.0,72.0,72.0,72.0,72.0,72.0,71.54,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,71.0,70.81,67.35,63.08,61.93,64.36,66.86,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,68.0,67.3,67.0,67.0,67.0,67.0,67.0,67.0,67.0,67.0,67.0,67.0,67.0,67.0,67.0,67.0,66.77,66.0,68.25,72.25,76.12,80.22,83.99,87.36,90.23,92.56,93.0,93.0,93.0,93.0,92.8,92.0,92.0,92.0,92.0,91.1,91.0,83.19,83.0,83.0,83.0,83.0,83.0,83.0,83.0,82.3,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,81.44,81.0,81.0,81.0,81.0,81.0,81.0,81.0,81.0,81.0,81.0,81.0,81.0,81.0,80.24,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,80.0,79.04,79.0,79.0,79.0,79.0,79.0,79.0,79.0,79.0,79.0,79.0,79.0,79.0,78.84,78.0,78.0,78.0,78.0,77.97,76.94,75.87,74.9,73.6,72.3,70.71,69.37,67.84,66.44,65.2,64.27,63.3,62.37,61.4,60.34,59.57,58.74,58.0,56.97,56.0,55.1,54.1,53.07,51.8,50.7,49.87,48.27,47.37,46.44,45.64,44.64,43.8,43.0,42.04,41.07,40.0,39.04,37.81,37.0,37.0,37.0,37.0,36.04,34.97,34.0,34.0,34.0,34.0,45.69,46.0,46.0,46.0,46.0,46.0,46.0,46.0,46.0,46.0,46.0,46.0,46.0,46.0,46.0,46.0,46.0,46.0,46.0,46.0,45.3,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0]},"opt":{"base":[0.22,0.28,0.29,0.17,0.14,0.21,0.31,0.26,0.21,0.25,0.35,0.32,0.19,0.14,0.25,0.22,0.21,0.21,0.23,0.2,0.07,0.26,0.11,0.18,0.17,0.15,0.18,0.26,0.28,0.24,0.2,0.25,0.33,0.29,0.28,0.23,0.25,0.39,0.21,0.26,0.29,0.28,0.23,0.18,0.21,0.26,0.24,0.25,0.35,0.42,0.45,0.35,0.33,0.36,0.23,0.13,0.19,0.35,0.2,0.22,0.22,0.19,0.26,0.28,0.21,0.29,0.33,0.35,0.26,0.26,0.24,0.26,0.3,0.19,0.14,0.17,0.3,0.15,0.32,0.3,0.28,0.39,0.39,1.24,0.26,0.38,0.45,0.45,0.57,0.56,0.53,0.41,0.38,0.36,0.31,0.32,0.23,0.21,0.21,0.22,0.26,0.22,0.29,0.32,0.38,0.7,0.38,0.59,0.53,0.83,1.71,0.44,0.48,0.47,0.46,0.34,0.33,0.34,0.45,0.44,0.38,0.38,0.4,0.47,0.49,0.36,0.37,0.41,0.39,0.28,0.35,0.42,0.45,0.43,0.83,0.63,0.53,0.58,0.47,0.3,0.3,0.33,0.38,0.35,0.35,0.4,0.45,0.4,0.37,0.43,0.39,0.43,0.42,0.3,0.39,0.4,0.4,0.36,0.35,0.35,0.41,0.67,1.5,1.82,2.47,1.55,1.37,1.04,0.45,0.29,0.34,0.36,1.41,2.51,1.14,0.93,0.49,0.36,0.42,0.45,0.5,0.44,0.31,0.34,0.36,0.46,0.46,0.39,0.33,0.37,0.49,0.5,0.39,0.38,0.56,0.45,0.44,0.41,0.42,0.44,0.55,0.48,0.56,0.55,0.51,0.78,0.75,0.7,0.78,0.7,0.71,0.51,0.5,0.47,0.48,0.54,0.5,0.46,0.41,0.4,0.51,0.51,0.47,0.47,0.56,0.6,0.48,0.66,0.52,0.48,0.43,0.44,0.48,0.44,0.52,0.49,0.5,0.47,0.48,0.62,0.59,0.39,0.34,0.42,0.5,0.51,0.5,0.51,0.5,0.71,0.7,0.63,0.56,0.47,0.54,0.49,0.43,0.36,0.36,0.42,0.41,0.42,0.43,0.46,0.62,0.59,0.41,0.4,0.42,0.54,0.51,0.45,0.36,0.32,0.39,0.35,0.32,0.31,0.3,0.4,0.37,0.36,0.36,0.43,0.47,0.37,0.33,0.4],"hp":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.25,2.0,1.5,1.5,1.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3,0.1,0.0,0.0,0.0,0.4,0.98,1.08,0.21,0.23,0.31,0.0,0.1,0.0,0.0,0.44,1.3,2.5,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"wb":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"bc":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.34,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.09,0.09,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.23,0.12,0.0,0.01,0.06,0.16,0.07,0.03,0.0,0.05,0.0,0.0,0.22,0.15,0.1,0.33,0.24,0.14,0.33,0.06,0.88,2.2,0.92,0.0,0.0,0.0,0.0,0.0,0.0,0.11,0.07,0.09,0.15,0.04,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.15,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"bd":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.16,0.45,0.45,0.57,0.56,0.53,0.41,0.38,0.36,0.31,0.32,0.23,0.08,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.46,1.6,0.39,0.41,0.4,0.38,0.21,0.2,0.15,0.16,0.21,0.18,0.06,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.17,0.15,0.56,0.41,0.09,0.17,0.14,0.0,0.0,0.09,0.04,0.04,0.01,0.0,0.06,0.1,0.02,0.0,0.0,0.0,0.0,0.03,0.0,0.02,0.01,0.0,0.02,0.05,0.0,0.1,0.85,1.14,1.4,0.49,0.7,0.48,0.07,0.0,0.0,0.0,1.02,2.06,0.69,0.48,0.26,0.19,0.15,0.17,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"imp":[0.22,0.28,0.29,0.17,0.14,0.21,0.31,0.26,0.21,0.25,0.35,0.32,0.19,0.14,0.25,0.22,0.21,0.21,0.23,0.2,0.07,0.26,0.11,0.18,0.17,1.15,2.68,2.76,2.78,2.74,2.7,2.75,2.83,2.79,2.77,2.73,2.75,2.89,2.71,2.76,2.79,2.79,2.73,2.68,2.71,2.76,2.74,2.75,2.85,2.92,3.29,2.85,2.83,2.86,2.73,2.63,2.69,2.85,2.7,2.72,2.72,2.69,2.76,2.78,2.71,2.79,2.83,2.85,2.76,2.76,2.74,2.76,2.8,2.43,2.14,1.67,1.8,1.65,0.32,0.3,0.28,0.39,0.39,1.24,0.26,0.22,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.12,0.21,0.22,0.26,0.22,0.29,0.32,0.38,0.68,0.38,0.58,0.51,0.34,0.07,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.11,0.19,0.21,0.26,0.18,0.17,0.21,0.14,0.0,0.0,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.7,4.29,1.85,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.09,0.0,0.0,0.0,0.0,0.0,0.0,0.25,0.28,0.23,0.23,0.03,0.12,0.31,0.28,0.25,0.3,0.47,0.48,0.37,0.37,0.55,0.45,0.44,0.41,0.42,0.44,0.55,0.48,0.56,0.55,0.51,0.78,0.75,0.7,0.78,0.7,0.71,0.51,0.5,0.47,0.48,0.54,0.5,0.46,0.41,0.4,0.51,0.51,0.47,0.47,0.56,0.6,0.48,0.66,0.52,0.48,0.43,0.44,0.48,0.44,0.52,0.49,0.5,0.47,0.48,0.62,0.59,0.39,0.34,0.42,0.5,0.51,0.5,0.51,0.5,0.71,0.7,0.63,0.56,0.47,0.54,0.49,0.43,0.36,0.36,0.42,0.41,0.42,0.43,0.46,0.62,0.59,0.41,0.4,0.42,0.54,0.51,0.45,0.36,0.32,0.39,0.35,0.32,0.31,0.3,0.4,0.37,0.36,0.36,0.43,0.47,0.37,0.33,0.4],"exp":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"pv":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.0,0.0,0.02,0.03,0.04,0.05,0.07,0.07,0.08,0.13,0.13,0.18,0.3,0.22,0.2,0.21,0.21,0.26,0.23,0.18,0.19,0.2,0.25,0.37,0.44,0.44,0.28,0.28,0.28,0.23,0.45,0.41,0.34,0.52,0.41,0.24,0.34,0.66,0.59,0.46,0.42,0.31,0.8,1.41,1.47,0.87,0.8,0.69,0.72,0.72,0.53,0.69,0.82,0.78,0.82,0.64,0.65,0.68,1.07,1.06,0.67,0.56,0.7,0.36,0.42,0.52,0.38,0.36,0.45,0.45,0.22,0.17,0.28,0.28,0.26,0.16,0.08,0.11,0.48,0.36,0.15,0.1,0.08,0.07,0.03,0.03,0.01,0.01,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"soc":[73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.0,73.45,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.56,73.54,72.96,72.12,71.21,70.17,69.17,68.28,67.56,66.89,66.29,65.68,65.16,64.82,64.77,64.77,64.77,64.77,64.77,64.77,64.77,64.77,64.77,64.77,64.77,64.73,62.4,60.71,59.98,59.25,58.51,57.93,57.6,57.23,56.97,56.63,56.25,55.98,55.94,55.94,55.94,55.94,55.94,55.94,55.94,56.0,56.15,56.26,56.17,55.85,55.45,54.24,53.9,53.68,53.34,53.38,53.73,53.77,53.6,53.62,53.68,53.89,53.96,53.81,53.74,53.75,53.75,53.88,54.27,54.45,54.73,55.2,55.48,55.83,56.15,56.33,59.05,62.27,61.95,60.4,57.73,56.17,54.94,53.7,53.27,53.39,53.5,53.71,53.63,50.44,47.78,46.48,45.98,45.48,45.19,44.92,44.71,44.71,44.71,44.71,44.75,44.99,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0,45.0]},"kpi":{"real":{"consum_kwh":21.84,"pv_kwh":2.81,"imp_kwh":18.81,"exp_kwh":0.66,"autarky":13.9,"eigen":76.4,"cost":6.76},"opt":{"consum_kwh":21.84,"pv_kwh":2.81,"imp_kwh":18.81,"exp_kwh":1.0,"autarky":13.9,"eigen":64.6,"cost":5.77}}};
+const MERIT=[[7.8,5.3,0,2.0,1.5,0.5,1.0],[7.8,5.3,0,2.0,1.5,0.5,1.0],[7.8,5.3,0,2.0,1.5,0.5,1.0],[7.8,5.29,0,2.0,1.5,0.5,0.99],[7.8,5.29,0,2.0,1.5,0.5,0.99],[7.8,5.29,0,2.0,1.5,0.5,0.99],[7.8,5.29,0,2.0,1.5,0.5,0.99],[7.8,5.27,0,2.0,1.5,0.5,0.97],[7.8,5.27,0,2.0,1.5,0.5,0.97],[7.8,5.26,0,2.0,1.5,0.5,0.96],[7.8,5.26,0,2.0,1.5,0.5,0.96],[7.8,5.24,0,2.0,1.5,0.5,0.94],[7.8,5.24,0,2.0,1.5,0.5,0.94],[7.8,5.22,0,2.0,1.5,0.5,0.92],[7.8,5.22,0,2.0,1.5,0.5,0.92],[7.8,5.2,0,2.0,1.5,0.5,0.9],[7.8,5.2,0,2.0,1.5,0.5,0.9],[7.8,5.17,0,2.0,1.5,0.5,0.87],[7.8,5.17,0,2.0,1.5,0.5,0.87],[7.8,5.14,0,2.0,1.5,0.5,0.84],[7.8,5.14,0,2.0,1.5,0.5,0.84],[7.8,5.11,0,2.0,1.5,0.5,0.81],[7.8,5.11,0,2.0,1.5,0.5,0.81],[7.8,5.08,0,2.0,1.5,0.5,0.78],[7.8,5.08,0,2.0,1.5,0.5,0.78],[7.8,5.04,0,2.0,1.5,0.5,0.74],[7.8,5.04,0,2.0,1.5,0.5,0.74],[7.8,5.0,0,2.0,1.5,0.5,0.7],[7.8,5.0,0,2.0,1.5,0.5,0.7],[7.8,4.95,0,2.0,1.5,0.5,0.65],[7.8,4.95,0,2.0,1.5,0.5,0.65],[7.8,4.9,0,2.0,1.5,0.5,0.6],[7.8,4.9,0,2.0,1.5,0.5,0.6],[7.8,4.85,0,2.0,1.5,0.5,0.55],[7.8,4.85,0,2.0,1.5,0.5,0.55],[7.8,4.8,0,2.0,1.5,0.5,0.5],[7.8,4.8,0,2.0,1.5,0.5,0.5],[7.8,4.75,0,2.0,1.5,0.5,0.45],[7.8,4.75,0,2.0,1.5,0.5,0.45],[7.8,4.69,0,2.0,1.5,0.5,0.39],[7.8,4.69,0,2.0,1.5,0.5,0.39],[7.8,4.63,0,2.0,1.5,0.5,0.33],[7.8,4.63,0,2.0,1.5,0.5,0.33],[7.8,4.56,0,2.0,1.5,0.5,0.26],[7.8,4.56,0,2.0,1.5,0.5,0.26],[7.8,4.5,0,2.0,1.5,0.5,0.2],[7.8,4.5,0,2.0,1.5,0.5,0.2],[7.8,4.43,0,2.0,1.5,0.5,0.13],[7.8,4.43,0,2.0,1.5,0.5,0.13],[7.8,4.36,0,2.0,1.5,0.5,0.06],[7.8,4.36,0,2.0,1.5,0.5,0.06],[7.8,4.28,0,2.0,1.5,0.0,0.48],[7.8,4.28,0,2.0,1.5,0.0,0.48],[7.8,4.21,0,2.0,1.5,0.0,0.41],[7.8,4.21,0,2.0,1.5,0.0,0.41],[7.8,4.13,0,2.0,1.5,0.0,0.33],[7.8,4.13,0,2.0,1.5,0.0,0.33],[7.8,4.05,0,2.0,1.5,0.0,0.25],[7.8,4.05,0,2.0,1.5,0.0,0.25],[7.8,3.97,0,2.0,1.5,0.0,0.17],[7.8,3.97,0,2.0,1.5,0.0,0.17],[7.8,3.88,0,2.0,1.5,0.0,0.08],[7.8,3.88,0,2.0,1.5,0.0,0.08],[7.8,3.8,0,2.0,1.5,0.0,0.0],[7.8,3.8,0,2.0,1.5,0.0,0.0],[7.8,3.71,0,2.0,0.0,0.0,1.41],[7.8,3.71,0,2.0,0.0,0.0,1.41],[7.8,3.62,0,2.0,0.0,0.0,1.32],[7.8,3.62,0,2.0,0.0,0.0,1.32],[7.8,3.53,0,2.0,0.0,0.0,1.23],[7.8,3.53,0,2.0,0.0,0.0,1.23],[7.8,3.44,0,2.0,0.0,0.0,1.14],[7.8,3.44,0,2.0,0.0,0.0,1.14],[7.8,3.34,0,2.0,0.0,0.0,1.04],[7.8,3.34,0,2.0,0.0,0.0,1.04],[7.8,3.25,0,2.0,0.0,0.0,0.95],[7.8,3.25,0,2.0,0.0,0.0,0.95],[7.8,3.15,0,2.0,0.0,0.0,0.85],[7.8,3.15,0,2.0,0.0,0.0,0.85],[7.8,3.05,0,2.0,0.0,0.0,0.75],[7.8,3.05,0,2.0,0.0,0.0,0.75],[7.8,2.95,0,2.0,0.0,0.0,0.65],[7.8,2.95,0,2.0,0.0,0.0,0.65],[7.8,2.85,0,2.0,0.0,0.0,0.55],[7.8,2.85,0,2.0,0.0,0.0,0.55],[7.8,2.75,0,2.0,0.0,0.0,0.45],[7.8,2.75,0,2.0,0.0,0.0,0.45],[7.8,2.65,0,2.0,0.0,0.0,0.35],[7.8,2.65,0,2.0,0.0,0.0,0.35],[7.8,2.54,0,2.0,0.0,0.0,0.24],[7.8,2.54,0,2.0,0.0,0.0,0.24],[7.8,2.44,0,2.0,0.0,0.0,0.14],[7.8,2.44,0,2.0,0.0,0.0,0.14],[7.8,2.33,0,2.0,0.0,0.0,0.03],[7.8,2.33,0,2.0,0.0,0.0,0.03],[7.8,2.23,0,1.93,0.0,0.0,0.0],[7.8,2.23,0,1.93,0.0,0.0,0.0],[7.8,2.12,0,1.82,0.0,0.0,0.0],[7.8,2.12,0,1.82,0.0,0.0,0.0],[7.8,2.02,0,1.72,0.0,0.0,0.0],[7.8,2.02,0,1.72,0.0,0.0,0.0],[7.8,1.91,0,1.6099999999999999,0.0,0.0,0.0],[7.8,1.91,0,1.6099999999999999,0.0,0.0,0.0],[7.8,1.81,0,1.51,0.0,0.0,0.0],[7.8,1.81,0,1.51,0.0,0.0,0.0],[7.8,1.7,0,1.4,0.0,0.0,0.0],[7.8,1.7,0,1.4,0.0,0.0,0.0],[7.8,1.6,0,1.3,0.0,0.0,0.0],[7.8,1.6,0,1.3,0.0,0.0,0.0],[7.8,1.49,0,1.19,0.0,0.0,0.0],[7.8,1.49,0,1.19,0.0,0.0,0.0],[7.8,1.39,0,1.0899999999999999,0.0,0.0,0.0],[7.8,1.39,0,1.0899999999999999,0.0,0.0,0.0],[7.8,1.28,0,0.98,0.0,0.0,0.0],[7.8,1.28,0,0.98,0.0,0.0,0.0],[7.8,1.18,0,0.8799999999999999,0.0,0.0,0.0],[7.8,1.18,0,0.8799999999999999,0.0,0.0,0.0],[7.8,1.08,0,0.78,0.0,0.0,0.0],[7.8,1.08,0,0.78,0.0,0.0,0.0],[7.8,0.98,0,0.6799999999999999,0.0,0.0,0.0],[7.8,0.98,0,0.6799999999999999,0.0,0.0,0.0],[7.8,0.88,0,0.5800000000000001,0.0,0.0,0.0],[7.8,0.88,0,0.5800000000000001,0.0,0.0,0.0],[7.8,0.78,0,0.48000000000000004,0.0,0.0,0.0],[7.8,0.78,0,0.48000000000000004,0.0,0.0,0.0],[7.8,0.69,0,0.38999999999999996,0.0,0.0,0.0],[7.8,0.69,0,0.38999999999999996,0.0,0.0,0.0],[7.8,0.59,0,0.29,0.0,0.0,0.0],[7.8,0.59,0,0.29,0.0,0.0,0.0],[7.8,0.5,0,0.2,0.0,0.0,0.0],[7.8,0.5,0,0.2,0.0,0.0,0.0],[7.8,0.42,0,0.12,0.0,0.0,0.0],[7.8,0.42,0,0.12,0.0,0.0,0.0],[7.8,0.33,0,0.030000000000000027,0.0,0.0,0.0],[7.8,0.33,0,0.030000000000000027,0.0,0.0,0.0],[7.8,0.25,0,0.0,0.0,0.0,0.0],[7.8,0.25,0,0.0,0.0,0.0,0.0],[7.8,0.18,0,0.0,0.0,0.0,0.0],[7.8,0.18,0,0.0,0.0,0.0,0.0],[7.8,0.11,0,0.0,0.0,0.0,0.0],[7.8,0.11,0,0.0,0.0,0.0,0.0],[29.9,4.45,1,2.0,0.0,2.2,0.0],[29.9,4.45,1,2.0,0.0,2.2,0.0],[29.9,4.45,1,2.0,0.0,2.2,0.0],[29.9,4.45,1,2.0,0.0,2.2,0.0],[29.9,4.45,1,2.0,0.0,2.2,0.0],[29.9,4.45,1,2.0,0.0,2.2,0.0],[29.9,4.45,1,2.0,0.0,2.2,0.0],[29.9,4.45,1,2.0,0.0,2.2,0.0],[29.9,4.45,1,2.0,0.0,2.2,0.0],[30.0,4.45,1,2.0,0.0,2.2,0.0],[30.0,4.45,1,2.0,0.0,2.2,0.0],[30.0,4.45,1,2.0,0.0,2.2,0.0],[30.1,4.45,1,2.0,0.0,2.2,0.0],[30.1,4.45,1,2.0,0.0,2.2,0.0],[30.1,4.45,1,2.0,0.0,2.2,0.0],[30.2,4.45,1,2.0,0.0,2.2,0.0],[30.2,4.45,1,2.0,0.0,2.2,0.0],[30.2,4.45,1,2.0,0.0,2.2,0.0],[30.2,4.45,1,2.0,0.0,2.2,0.0],[30.2,4.45,1,2.0,0.0,2.2,0.0],[30.2,4.45,1,2.0,0.0,2.2,0.0],[30.2,4.45,1,2.0,0.0,2.2,0.0],[30.2,4.45,1,2.0,0.0,2.2,0.0],[30.2,4.45,1,2.0,0.0,2.2,0.0],[30.3,4.45,1,2.0,0.0,2.2,0.0],[30.3,4.45,1,2.0,0.0,2.2,0.0],[30.3,4.45,1,2.0,0.0,2.2,0.0],[30.3,4.45,1,2.0,0.0,2.2,0.0],[30.3,4.45,1,2.0,0.0,2.2,0.0],[30.3,4.45,1,2.0,0.0,2.2,0.0],[30.3,4.45,1,2.0,0.0,2.2,0.0],[30.3,4.45,1,2.0,0.0,2.2,0.0],[30.3,4.45,1,2.0,0.0,2.2,0.0],[31.0,4.45,1,2.0,0.0,2.2,0.0],[31.0,4.45,1,2.0,0.0,2.2,0.0],[31.0,4.45,1,2.0,0.0,2.2,0.0],[31.5,4.45,1,2.0,0.0,2.2,0.0],[31.5,4.45,1,2.0,0.0,2.2,0.0],[31.5,4.45,1,2.0,0.0,2.2,0.0],[31.6,4.45,1,2.0,0.0,2.2,0.0],[31.6,2.25,1,2.0,0.0,0.0,0.0],[31.6,2.25,1,2.0,0.0,0.0,0.0],[31.6,2.25,1,2.0,0.0,0.0,0.0],[31.6,2.25,1,2.0,0.0,0.0,0.0],[31.6,2.25,1,2.0,0.0,0.0,0.0],[31.6,2.25,1,2.0,0.0,0.0,0.0],[31.6,2.25,1,2.0,0.0,0.0,0.0],[31.6,2.25,1,2.0,0.0,0.0,0.0],[32.6,2.25,1,2.0,0.0,0.0,0.0],[32.6,2.25,1,2.0,0.0,0.0,0.0],[32.6,2.25,1,2.0,0.0,0.0,0.0],[32.9,2.25,1,2.0,0.0,0.0,0.0],[32.9,2.25,1,2.0,0.0,0.0,0.0],[32.9,2.25,1,2.0,0.0,0.0,0.0],[33.4,2.25,1,2.0,0.0,0.0,0.0],[33.4,2.25,1,2.0,0.0,0.0,0.0],[33.4,2.25,1,2.0,0.0,0.0,0.0],[33.4,2.25,1,2.0,0.0,0.0,0.0],[33.4,2.25,1,2.0,0.0,0.0,0.0],[33.4,2.25,1,2.0,0.0,0.0,0.0],[33.4,2.25,1,2.0,0.0,0.0,0.0],[33.4,2.25,1,2.0,0.0,0.0,0.0],[33.4,2.25,1,2.0,0.0,0.0,0.0],[34.4,2.25,1,2.0,0.0,0.0,0.0],[34.4,2.25,1,2.0,0.0,0.0,0.0],[34.4,2.25,1,2.0,0.0,0.0,0.0],[35.3,2.25,1,2.0,0.0,0.0,0.0],[35.3,2.25,1,2.0,0.0,0.0,0.0],[35.3,2.25,1,2.0,0.0,0.0,0.0],[35.3,2.25,1,2.0,0.0,0.0,0.0],[35.3,2.25,1,2.0,0.0,0.0,0.0],[35.3,2.25,1,2.0,0.0,0.0,0.0],[35.3,2.25,1,2.0,0.0,0.0,0.0],[35.3,2.25,1,2.0,0.0,0.0,0.0],[35.3,2.25,1,2.0,0.0,0.0,0.0],[36.8,2.25,1,2.0,0.0,0.0,0.0],[36.8,2.25,1,2.0,0.0,0.0,0.0],[36.8,2.25,1,2.0,0.0,0.0,0.0],[36.8,2.25,1,2.0,0.0,0.0,0.0],[36.8,2.25,1,2.0,0.0,0.0,0.0],[36.8,2.25,1,2.0,0.0,0.0,0.0],[36.8,2.25,1,2.0,0.0,0.0,0.0],[36.8,2.25,1,2.0,0.0,0.0,0.0],[36.8,2.25,1,2.0,0.0,0.0,0.0],[37.7,2.25,1,2.0,0.0,0.0,0.0],[37.7,2.25,1,2.0,0.0,0.0,0.0],[37.7,2.25,1,2.0,0.0,0.0,0.0],[38.5,2.25,1,2.0,0.0,0.0,0.0],[38.5,2.25,1,2.0,0.0,0.0,0.0],[38.5,2.25,1,2.0,0.0,0.0,0.0],[38.5,2.25,1,2.0,0.0,0.0,0.0],[38.5,2.25,1,2.0,0.0,0.0,0.0],[38.5,2.25,1,2.0,0.0,0.0,0.0],[38.5,2.25,1,2.0,0.0,0.0,0.0],[38.5,2.25,1,2.0,0.0,0.0,0.0],[38.5,2.25,1,2.0,0.0,0.0,0.0],[38.7,2.25,1,2.0,0.0,0.0,0.0],[38.7,2.25,1,2.0,0.0,0.0,0.0],[38.7,2.25,1,2.0,0.0,0.0,0.0],[38.8,2.25,1,2.0,0.0,0.0,0.0],[38.8,1.05,1,0.8,0.0,0.0,0.0],[38.8,1.05,1,0.8,0.0,0.0,0.0],[38.8,1.05,1,0.8,0.0,0.0,0.0],[38.8,1.05,1,0.8,0.0,0.0,0.0],[38.8,1.05,1,0.8,0.0,0.0,0.0],[38.8,1.05,1,0.8,0.0,0.0,0.0],[38.8,1.05,1,0.8,0.0,0.0,0.0],[38.8,1.05,1,0.8,0.0,0.0,0.0],[39.2,1.05,1,0.8,0.0,0.0,0.0],[39.2,1.05,1,0.8,0.0,0.0,0.0],[39.2,1.05,1,0.8,0.0,0.0,0.0],[39.2,1.05,1,0.8,0.0,0.0,0.0],[39.2,1.05,1,0.8,0.0,0.0,0.0],[39.2,1.05,1,0.8,0.0,0.0,0.0],[39.7,1.05,1,0.8,0.0,0.0,0.0],[39.7,1.05,1,0.8,0.0,0.0,0.0],[39.7,1.05,1,0.8,0.0,0.0,0.0],[40.4,1.05,1,0.8,0.0,0.0,0.0],[40.4,1.05,1,0.8,0.0,0.0,0.0],[40.4,1.05,1,0.8,0.0,0.0,0.0],[40.4,1.05,1,0.8,0.0,0.0,0.0],[40.4,1.05,1,0.8,0.0,0.0,0.0],[40.4,1.05,1,0.8,0.0,0.0,0.0],[40.4,1.05,1,0.8,0.0,0.0,0.0],[40.4,1.05,1,0.8,0.0,0.0,0.0],[40.4,1.05,1,0.8,0.0,0.0,0.0],[40.9,1.05,1,0.8,0.0,0.0,0.0],[40.9,1.05,1,0.8,0.0,0.0,0.0],[40.9,1.05,1,0.8,0.0,0.0,0.0],[41.2,1.05,1,0.8,0.0,0.0,0.0],[41.2,1.05,1,0.8,0.0,0.0,0.0],[41.3,1.05,1,0.8,0.0,0.0,0.0],[41.3,1.05,1,0.8,0.0,0.0,0.0],[41.3,1.05,1,0.8,0.0,0.0,0.0],[41.3,1.05,1,0.8,0.0,0.0,0.0],[41.3,1.05,1,0.8,0.0,0.0,0.0],[41.3,1.05,1,0.8,0.0,0.0,0.0],[41.3,1.05,1,0.8,0.0,0.0,0.0],[41.3,1.05,1,0.8,0.0,0.0,0.0],[41.3,1.05,1,0.8,0.0,0.0,0.0],[41.7,1.05,1,0.8,0.0,0.0,0.0],[41.7,1.05,1,0.8,0.0,0.0,0.0],[41.7,1.05,1,0.8,0.0,0.0,0.0],[41.9,1.05,1,0.8,0.0,0.0,0.0],[41.9,1.05,1,0.8,0.0,0.0,0.0],[41.9,1.05,1,0.8,0.0,0.0,0.0],[42.3,1.05,1,0.8,0.0,0.0,0.0]];
 const D2C={pv:'#f59e0b',base:'#ef4444',hp:'#ec4899',imp:'#0ea5e9',exp:'#14b8a6',
  bc:'#84a95c',bd:'#5fbf7a',wb:'#a78bda',soc:'#65a30d',price:'#5b6675'};
 const S2DEF=[
@@ -538,14 +748,14 @@ const S2DEF=[
  {k:'bd',lab:'Speicher entladen',c:D2C.bd,axis:'y'},
  {k:'imp',lab:'Netzbezug',c:D2C.imp,axis:'y'},
  {k:'exp',lab:'Netzeinspeisung',c:D2C.exp,axis:'y'}];
-let S2=null,S2CH=null,S2IDX=null,S2HIL=null,S2TOT=[],S2S='summer';
+let S2=null,S2CH=null,S2IDX=null,S2HIL=null,S2TOT=[],S2MODE='opt';
 const dfmt2=m=>{const h=Math.floor(m/60),mi=m%60;return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi};
 const kfmt2=v=>v.toFixed(2).replace('.',',')+' kWh';
 const vfmt2=(k,v)=>{if(v==null)return'–';const d=k==='price'?3:(k==='soc'?1:2);
  return v.toFixed(d).replace('.',',')+(k==='price'?' €/kWh':(k==='soc'?' %':' kW'))};
-const arrOf2=k=>k==='price'?S2.price:S2.opt[k];
+const arrOf2=k=>k==='price'?REALDAY.price:REALDAY[S2MODE][k];
 function defVal2(i){const d=S2DEF[i];
- if(d.k==='price')return vfmt2('price',S2.price.reduce((a,b)=>a+b,0)/S2.price.length);
+ if(d.k==='price')return vfmt2('price',REALDAY.price.reduce((a,b)=>a+b,0)/REALDAY.price.length);
  if(d.k==='soc'){const a=arrOf2('soc');return vfmt2('soc',a[a.length-1])}
  return kfmt2(S2TOT[i])}
 function valAt2(i){return S2IDX==null?defVal2(i):vfmt2(S2DEF[i].k,arrOf2(S2DEF[i].k)[S2IDX])}
@@ -592,8 +802,8 @@ const crosshair2={id:'crosshair2',afterDatasetsDraw(c){if(S2IDX==null)return;
  g.save();g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.lineWidth=1;g.setLineDash([4,4]);
  g.strokeStyle='#98a1af';g.stroke();g.restore()}};
 function drawDay2(){
- S2=S2S==='winter'?WINTER:mkSummerSER();
- const dtH=S2.res_sec/3600;
+ S2=REALDAY[S2MODE];
+ const dtH=5/60;
  const kwh=a=>a.reduce((x,y)=>x+y,0)*dtH;
  S2TOT=S2DEF.map(d=>(d.k==='price'||d.k==='soc')?null:kwh(arrOf2(d.k)));
  const ds=S2DEF.map(d=>({label:d.lab,data:arrOf2(d.k),borderColor:d.c,
@@ -616,19 +826,99 @@ function drawDay2(){
       grid:{color:c=>c.index%24===0?'#e9edf3':'transparent'}},
     y:{position:'left',title:{display:true,text:'kW',color:'#98a1af'},grid:{color:'#eef1f6'},ticks:{color:'#98a1af'}},
     y1:{position:'right',min:0,max:100,title:{display:true,text:'%',color:'#98a1af'},grid:{drawOnChartArea:false},ticks:{color:'#98a1af'}},
-    yP:{display:false,min:0,max:(Math.max(...S2.price)||0.01)*3.2}}}});
+    yP:{display:false,min:0,max:(Math.max(...REALDAY.price)||0.01)*3.2}}}});
  buildS2Grid();
- document.getElementById('daylabel').textContent=S2S==='winter'
-  ?'Wintertag mit echten Messdaten eines Novembertags: fast keine PV — das Optimum schiebt Wärmepumpen-Energie und Speicherladung in die günstigen Stunden und überbrückt die teure Abendspitze aus dem Speicher.'
-  :'Sommertag (Beispieldaten): In der Preisflaute gegen Mittag laden Speicher und Wallbox fast gratis aus der PV; zur teuren Abendspitze entlädt der Speicher ins Haus. Genau diese Fahrweise findet der Solver automatisch aus den Messkurven desselben Tages.';
 }
-document.querySelectorAll("#seasonToggle button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("#seasonToggle button").forEach(x=>x.classList.toggle("on",x===b));
- S2S=b.dataset.s;drawDay2()});
+document.querySelectorAll("#modeToggle button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#modeToggle button").forEach(x=>x.classList.toggle("on",x===b));
+ S2MODE=b.dataset.m;drawDay2()});
+drawDay2();
+
+/* --- Merit-Order-Animation: Füllbeispiel -> 288 Slots, nach Preis sortiert --- */
+(function(){
+ const cv=document.getElementById('meritc');if(!cv)return;
+ const PVY='#eab308',GRID='#64748b',HP='#8b5cf6',WB='#2f6fed',BAT='#10b981',EXP='#dbe3ee';
+ const MUT='#98a1af',LINE='#e9edf3';
+ const L=46,R=12,T=16,B=40,MAXKW=6;
+ const T1=3.0,T2=4.0,T3=7.3; // Block halten | Schrumpfen fertig | Welle fertig
+ const LBL=[['Grundlast','0,3 kW · PV-Direkt','#4a3600'],
+  ['Wärmepumpe','2,0 kW · sonst teurer Nachtstrom','#ffffff'],
+  ['Wallbox','1,5 kW · sonst später Netzstrom','#ffffff'],
+  ['Speicher','0,5 kW · für den Abend','#ffffff'],
+  ['Rest ins Netz','1,0 kW · Vergütung','#3d4552']];
+ let W=0,H=340,dpr=1,vt=0,last=null,paused=false,done=false,started=false;
+ function size(){const w=cv.parentElement.clientWidth-44;if(w===W)return;W=w;
+  dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;
+  cv.style.width=W+'px';cv.style.height=H+'px'}
+ const ease=t=>1-Math.pow(1-Math.min(Math.max(t,0),1),3);
+ const n=MERIT.length;
+ const colX=i=>L+(W-L-R)*(i+0.5)/n;
+ const colW=()=>Math.max(1,(W-L-R)/n-0.6);
+ const yOf=kw=>H-B-(H-T-B)*kw/MAXKW;
+ function segs(m){const d=Math.max(0,m[1]-m[3]-m[4]-m[5]-m[6]);
+  return m[2]===0?[[d,PVY],[m[3],HP],[m[4],WB],[m[5],BAT],[m[6],EXP]]
+                 :[[d,GRID],[m[3],HP],[m[4],WB],[m[5],BAT]]}
+ function stack(c,sg,x,y,w,h){let tot=0;for(const s of sg)tot+=s[0];if(tot<=0||h<=0)return;
+  let yy=y+h;
+  for(const s of sg){const sh=h*s[0]/tot;if(sh<=0.01)continue;
+   c.fillStyle=s[1];c.fillRect(x,yy-sh,w,sh);yy-=sh}}
+ const SEGS0=segs(MERIT[0]);
+ function block(c,x,y,w,h,r,p){
+  c.save();c.beginPath();
+  if(c.roundRect)c.roundRect(x,y,w,h,Math.min(r,w/2,h/2));else c.rect(x,y,w,h);
+  c.clip();
+  let tot=0;for(const s of SEGS0)tot+=s[0];
+  let yy=y+h,i=0;
+  for(const s of SEGS0){const sh=h*s[0]/tot;
+   c.fillStyle=s[1];c.fillRect(x,yy-sh,w,sh);
+   if(sh>13&&w>240){const a=p<0.15?1:Math.max(0,1-(p-0.15)/0.2);
+    if(a>0){c.globalAlpha=a;c.fillStyle=LBL[i][2];
+     if(sh>=26){c.font='700 13px system-ui';c.textAlign='left';c.fillText(LBL[i][0],x+16,yy-sh/2+4);
+      c.font='600 12px system-ui';c.textAlign='right';c.fillText(LBL[i][1],x+w-16,yy-sh/2+4)}
+     else{c.font='700 11px system-ui';c.textAlign='left';c.fillText(LBL[i][0]+' · '+LBL[i][1],x+14,yy-sh/2+4)}
+     c.globalAlpha=1}}
+   yy-=sh;i++}
+  c.restore()}
+ function axes(c){c.strokeStyle=LINE;c.fillStyle=MUT;c.font='11px system-ui';c.lineWidth=1;
+  for(const kw of[0,2,4,6]){const y=yOf(kw);c.beginPath();c.moveTo(L,y);c.lineTo(W-R,y);c.stroke();
+   c.textAlign='right';c.fillText(kw===0?'0':kw+' kW',L-6,y+4)}
+  c.textAlign='left'}
+ function labels(c){const iPV=MERIT.filter(m=>m[2]===0).length;
+  c.fillStyle=MUT;c.font='11px system-ui';c.textAlign='center';
+  c.fillText('PV — günstigste Blöcke',L+(colX(iPV/2)-L)/2,H-8);
+  for(const f of[0.12,0.45,0.78]){const i=iPV+Math.floor((n-iPV-1)*f);
+   c.fillText(String(MERIT[i][0]).replace('.',',')+' ct',colX(i),H-8)}
+  c.textAlign='right';c.fillText('Preis →',W-R,H-8);c.textAlign='left'}
+ function bars(c,t){for(let i=0;i<n;i++){
+   const p=ease((t-T2-(T3-T2)*(i/n))/0.35);if(p<=0)break;
+   const m=MERIT[i],h=(H-T-B)*Math.min(m[1],MAXKW)/MAXKW*p;
+   stack(c,segs(m),colX(i)-colW()/2,H-B-h,colW(),h)}}
+ function frame(ts){if(last===null)last=ts;if(!paused)vt+=ts-last;last=ts;const t=vt/1000;
+  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);axes(c);
+  if(t<T2){const p=ease((t-T1)/(T2-T1));
+   const bx0=L+(W-L-R)*0.22,by0=T+34,bw0=(W-L-R)*0.5,bh0=(H-T-B)*(5.3/MAXKW);
+   const x1=colX(0)-colW()/2,y1=yOf(5.3),w1=Math.max(colW(),3),h1=H-B-y1;
+   block(c,bx0+(x1-bx0)*p,by0+(y1-by0)*p,bw0+(w1-bw0)*p,bh0+(h1-bh0)*p,14+(2-14)*p,p);
+   if(p<0.5){c.fillStyle='#0F172A';c.font='600 14px system-ui';c.textAlign='center';
+    c.fillText('13:00 · 5,3 kW PV — was das Optimum daraus macht',bx0+bw0/2,by0-10)}}
+  else{bars(c,t);if(t>T3)labels(c)}
+  if(paused)return;
+  if(t<T3+0.2)requestAnimationFrame(frame);
+  else{bars(c,null);labels(c);done=true}}
+ function play(){size();vt=0;last=null;paused=false;done=false;
+  const pb=document.getElementById('meritpause');if(pb)pb.textContent='⏸ Pause';
+  requestAnimationFrame(frame)}
+ const pb=document.getElementById('meritpause');
+ if(pb)pb.onclick=()=>{if(done){play();return}
+  paused=!paused;pb.textContent=paused?'▶ Weiter':'⏸ Pause';
+  if(!paused){last=null;requestAnimationFrame(frame)}};
+ document.getElementById('meritplay').onclick=play;
+ window.addEventListener('resize',()=>{if(started)play()});
+ new IntersectionObserver((es,ob)=>{es.forEach(e=>{if(e.isIntersecting&&!started){started=true;play();ob.disconnect()}})},{threshold:0.3}).observe(cv);
+})();
 document.getElementById('dayc2').addEventListener('mouseleave',clearS2Hover);
 document.addEventListener('pointerdown',e=>{
  if(!(e.target&&e.target.closest&&e.target.closest('#dayc2'))){clearS2Hover();hiliteS2(null)}},true);
-drawDay2();
 
 
 load();setInterval(load,300000);

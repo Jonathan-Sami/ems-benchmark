@@ -22,7 +22,7 @@ _LOCK = threading.Lock()
 _RUN_STATE = {"running": False, "log": [], "started": None}
 _DATA_DIR = os.environ.get("BENCH_DATA", "/data")
 _OPTIONS_FILE = os.environ.get("BENCH_OPTIONS", "/data/options.json")
-SITE_URL = os.environ.get("BENCH_API_URL", "http://192.168.2.213:8090")
+SITE_URL = os.environ.get("BENCH_API_URL", "https://www.ems-benchmark.de")
 
 LOGO = ('<svg viewBox="0 0 512 512" fill="none" stroke-linecap="round" '
         'stroke-linejoin="round"><path d="M84 208 L256 72 L428 208" stroke="currentColor" '
@@ -158,11 +158,14 @@ svg text{font-size:10.5px;fill:var(--mut)}
 .tip{position:fixed;z-index:9;background:var(--tip-bg);color:var(--tip-fg);font-size:12px;line-height:1.45;border-radius:9px;
 padding:7px 11px;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap;box-shadow:0 8px 24px -8px rgba(15,23,42,.5)}
 .foot{color:var(--mut);font-size:12.5px;text-align:center;margin-top:26px}
+@media(max-width:600px){.wrap{padding:16px 14px 44px}.kpis{grid-template-columns:1fr 1fr;gap:6px}
+ .dgrid{grid-template-columns:1fr 1fr;gap:6px}.dwrap{height:320px}
+ header{gap:10px;margin-bottom:16px}.brand{font-size:17px}}
 """
 
-HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8">
+HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8"><link rel="icon" type="image/png" href="data:image/png;base64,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">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EMS-Benchmark</title><style>__CSS__</style></head><body><div class="wrap">
+<title>EMS-Benchmark</title><script>(function(){var s=null;try{s=localStorage.getItem('emsbench-theme')}catch(e){}var q=new URLSearchParams(location.search),d=null;if(s==='dark'||s==='light')d=s==='dark';else if(q.get('dark')!==null)d=q.get('dark')==='1';else if(q.get('theme'))d=/dark/i.test(q.get('theme'));if(d===true)document.documentElement.classList.add('dark');else if(d===false)document.documentElement.classList.add('light');})();</script><style>__CSS__</style></head><body><div class="wrap">
 <header>
  <div class="brand">__LOGO__EMS-Benchmark<span class="verchip">v__VER__</span></div>
  <span class="headbtns">
@@ -259,7 +262,7 @@ function render(){
  const sk=w.filter(d=>d.q==null&&d.o==null);
  let rl='';
  if(w.length){rl=`${w[0].d} bis ${w[w.length-1].d} · ${qd.length} gewertete Tage`;
-  if(sk.length)rl+=` · <span class="bad">⚠ ${sk.length} Tag(e) verworfen: Sensorabdeckung unter 90 %, nicht gewertet und nicht übertragen</span>`;
+  if(sk.length){const cfg=sk.filter(d=>d.reason==='config').length,cov=sk.length-cfg;const parts=[];if(cov)parts.push(cov+'× Sensorabdeckung unter 90 %');if(cfg)parts.push(cfg+'× Konfigurationsproblem (Index > 100 %)');rl+=` · <span class="bad">⚠ ${sk.length} Tag(e) verworfen: ${parts.join(' · ')}, nicht gewertet und nicht übertragen</span>`;}
   if(period==='woche')rl=`KW ${kwnum(anchorEl.value)} · `+rl;
   else if(period==='monat')rl=anchorEl.value.slice(0,7)+' · '+rl;
   else if(period==='jahr')rl=anchorEl.value.slice(0,4)+' · '+rl;}
@@ -278,7 +281,7 @@ function render(){
  chart(w);
  document.getElementById('tb').innerHTML=w.slice().reverse().map(d=>
   (d.q==null&&d.o==null)
-  ?`<tr><td>${d.d}</td><td colspan="6" class="bad" style="text-align:left">verworfen — Sensorabdeckung unter 90 % (nicht gewertet, nicht übertragen)</td></tr>`
+  ?`<tr><td>${d.d}</td><td colspan="6" class="bad" style="text-align:left">verworfen — ${d.rtext||(d.reason==='config'?'Konfigurationsproblem: Index > 100 %, Geräte-Konfiguration prüfen (Mindest-/Höchstleistung WP/Wallbox, Batterie, Sensoren)':'Sensorabdeckung unter 90 %')} (nicht gewertet, nicht übertragen)</td></tr>`
   :`<tr><td>${d.d}</td><td>${money(d.r)}</td><td>${money(d.o)}</td><td>${money((d.r!=null&&d.o!=null)?d.r-d.o:null)}</td><td><span class="idx ${qclass(d.q)}">${pct(d.q)}</span></td><td>${d.th==null?'–':d.th.toFixed(2).replace('.',',')}</td><td>${typeof d.cov==='number'?(100*d.cov).toFixed(0).replace('.',',')+' %':(d.cov??'')}</td></tr>`).join('')
   ||'<tr><td colspan="7">Keine gewerteten Tage im Zeitraum.</td></tr>';
 }
@@ -343,7 +346,7 @@ async function loadDay(d){
  const note=document.getElementById('dnote');
  try{const r=await fetch('api/day-series?date='+encodeURIComponent(d));SER=await r.json()}
  catch(e){SER=null}
- if(SER&&SER.error)SER.error='Für '+d+' liegen keine Zeitreihen vor (Tag wurde vor v0.9.0 bewertet).';
+ if(SER&&SER.error)SER.error='Für '+d+' liegen keine Zeitreihen vor.';
  drawDay()}
 let DAYIDX=null,LEGTOT=[];
 const HP_ON=__HP_ON__,WB_ON=__WB_ON__;
@@ -504,10 +507,14 @@ def _days(db_path):
     out = []
     for d, r, o, q, th, fl in rows:
         try:
-            cov = json.loads(fl or "{}").get("coverage", "")
+            flj = json.loads(fl or "{}")
+            cov = flj.get("coverage", "")
+            reason = flj.get("reason", "")
+            rtext = flj.get("reason_text", "")
         except Exception:
-            cov = ""
-        out.append({"d": d, "r": r, "o": o, "q": q, "th": th, "cov": cov})
+            cov, reason, rtext = "", "", ""
+        out.append({"d": d, "r": r, "o": o, "q": q, "th": th, "cov": cov,
+                    "reason": reason, "rtext": rtext})
     return out
 
 
@@ -649,7 +656,7 @@ def start_server(port, db_path, version, tz):
             if p == "/api/day-series":
                 q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
                 d = (q.get("date") or [""])[0]
-                con = sqlite3.connect(db_path)
+                con = sqlite3.connect(db_path, timeout=5)
                 try:
                     row = con.execute(
                         "SELECT payload FROM day_series WHERE date=?", (d,)).fetchone()

@@ -23,6 +23,7 @@ METRICS = [
     ("real_kosten", "Real Kosten", "€", "monetary", "total"),
     ("opt_kosten", "Optimum Kosten", "€", "monetary", "total"),
     ("sparpotential", "Sparpotential", "€", "monetary", "total"),
+    ("index", "Index", None, None, None),
     ("autarkie", "Autarkie", "%", None, None),
     ("eigenverbrauch", "Eigenverbrauch", "%", None, None),
 ]
@@ -104,6 +105,7 @@ def period_sums(con):
         out[name] = {
             "real_kosten": r[0], "opt_kosten": r[1],
             "sparpotential": (r[0] - r[1]) if None not in (r[0], r[1]) else None,
+            "index": (r[1] / r[0]) if r[0] and r[1] is not None else None,
             "autarkie": 100.0 * (1.0 - imp / cons) if have and cons > 0 else None,
             "eigenverbrauch": 100.0 * (1.0 - exp / pv) if have and pv > 0 else None,
         }
@@ -215,8 +217,9 @@ def publish_all(db_path):
                 c.publish(f"{BASE_TOPIC}/{uid}/availability", "online")
                 v = vals.get(key)
                 c.publish(f"{BASE_TOPIC}/{uid}/state",
-                          "" if v is None else f"{v:.2f}" if key.endswith(
-                              ("kosten", "potential")) else f"{v:.1f}")
+                          "" if v is None else f"{v:.3f}" if key == "index"
+                          else f"{v:.2f}" if key.endswith(
+                      ("kosten", "potential")) else f"{v:.1f}")
                 n += 3
     finally:
         c.close()
