@@ -94,6 +94,7 @@ tests/quality_test.py     Quality-Gates: Coverage, Residual, Vorzeichen, Sanity
 tests/open_day_test.py    Offener-Tag-Guard im Daemon
 tests/push_test.py        Push-Warteschlange: Opt-out, Payload, Fehlerpfad
 tests/run_opts_test.py    Config-Aufnahme: v6-Menues, Alt-Pfad, Overlay
+tests/web_test.py         Dashboard: Escaping, Fallbacks, Sensor-Check, Cache
 ```
 
 ## API
@@ -122,6 +123,7 @@ python -m venv .venv && .venv/bin/pip install numpy scipy
 .venv/bin/python tests/open_day_test.py     # Offener-Tag-Guard
 .venv/bin/python tests/push_test.py         # Push-Warteschlange
 .venv/bin/python tests/run_opts_test.py     # Config-Aufnahme run_opts
+.venv/bin/python tests/web_test.py          # Dashboard web.py
 ```
 
 Der Server ist bewusst Python-stdlib + SQLite (kein Framework, kein venv),
