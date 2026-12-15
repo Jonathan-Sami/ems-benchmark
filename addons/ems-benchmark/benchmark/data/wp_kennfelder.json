@@ -1,0 +1,4645 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-12-14",
+  "hinweise": "Kennfelder nach EN 14511/14825 aus Hersteller-Datenblättern, Prüfberichten und Community-Messungen. null = Punkt nicht belegbar (nie geschätzt). Schema: wp_kennfelder.schema.json. Checks: scripts/wp_kennfeld_check.py. Herkunft je Modell: quelle + quality-Feld.",
+  "modelle": [
+    {
+      "id": "alpha-innotec-hybrox-16",
+      "hersteller": "Alpha Innotec",
+      "modell": "Hybrox 16",
+      "baureihe": "Hybrox",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 10.1,
+      "bezugspunkt": "A2/W35 (Teillast EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A10/W35 Teillast",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.61,
+          "cop": 5.9,
+          "P_el_kW": 0.95,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W35 Teillast",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.13,
+          "cop": 5.55,
+          "P_el_kW": 1.12,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55 Teillast",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 4.94,
+          "cop": 3.29,
+          "P_el_kW": 1.5,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35 Teillast",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.1,
+          "cop": 4.2,
+          "P_el_kW": 2.4,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35 Nachtbetrieb",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.3,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "cop_fehlt_datenblatt"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35 Volllast",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 13.0,
+          "cop": 2.74,
+          "P_el_kW": 4.74,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55 Volllast",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 12.69,
+          "cop": 2.15,
+          "P_el_kW": 5.9,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 5.47,
+        "p_max_kW": 13.0,
+        "quelle": "Datenblatt Hybrox 16: Heizleistung A7/W35 min./max. 5.47-13.00 kW"
+      },
+      "max_vorlauftemperatur_C": 78.0,
+      "quelle": {
+        "url": "https://www.alpha-innotec.ch/fileadmin/content/documents/deutsch/03%20Luft-Wasser%20Aussen/01%20Technische%20Daten/Technische_Daten_Hybrox_16.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Offizielles TD-Blatt (Stand 2024-07). A7/W55- und A10/W35-Werte aus 'Technische Zusatzinformation Hybrox 11/16' (homeperfect.de/media/43/e9/90/1791193267/alpha-innotec_technische-zusatzinformation_hybrox11-16.pdf). P_el A7/W35 Teillast 1.12 kW abgedruckt. Max. Vorlauf 78 °C (Heizkreisvorlauf max. bei A > 0)"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "COP A7/W35 5.55 liegt knapp ueber dem Plausi-Band 3.5-5.5 (Zusatzinfo-Blatt nennt aeltererweise 5.48 kW/5.68) — Datenblatt-Versionen leicht abweichend, TD-PDF (2024-07) verwendet. P_th(A7)=6.13 < P_th(A-7)=13.00: Teillast-/Volllast-Konvention, Flag ist Artefakt."
+    },
+    {
+      "id": "alpha-innotec-hybrox-8",
+      "hersteller": "Alpha Innotec",
+      "modell": "Hybrox 8",
+      "baureihe": "Hybrox",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 4.61,
+      "bezugspunkt": "A2/W35 (Teillast EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A10/W35 Teillast",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.07,
+          "cop": 5.25,
+          "P_el_kW": 0.58,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W35 Teillast",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.14,
+          "cop": 5.24,
+          "P_el_kW": 0.58,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55 Teillast",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 2.72,
+          "cop": 3.05,
+          "P_el_kW": 0.89,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35 Teillast",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.61,
+          "cop": 4.2,
+          "P_el_kW": 1.1,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35 Nachtbetrieb",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.62,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "cop_fehlt_datenblatt"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35 Volllast",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.33,
+          "cop": 3.0,
+          "P_el_kW": 2.44,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55 Volllast",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 6.87,
+          "cop": 2.3,
+          "P_el_kW": 2.99,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.14,
+        "p_max_kW": 8.0,
+        "quelle": "Datenblatt Hybrox 8: Heizleistung A7/W35 min./max. 3.14-8.00 kW"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.alpha-innotec.ch/fileadmin/content/documents/deutsch/03%20Luft-Wasser%20Aussen/01%20Technische%20Daten/Technische_Daten_Hybrox_8.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Offizielles TD-Blatt (Stand 2024-08). A7/W55- und A10/W35-Werte zusaetzlich aus 'Technische Zusatzinformation Hybrox 5/8' (homeperfect.de/media/g0/48/4b/1791193267/alpha-innotec_technische-zusatzinformation_hybrox5-8.pdf). P_el A7/W35 Teillast 0.58 kW abgedruckt. Max. Vorlauf 70 °C (Heizkreisvorlauf max. bei A > -7)"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Kaeltemittel R290 (nicht R454C wie im Schema-Beispiel) — Datenblatt massgeblich. Nachtaufschlag: A-7/W35 Nachtbetrieb 3.62 kW ohne COP abgedruckt. P_th(A7)=3.14 < P_th(A-7)=7.33 ist EN-14511-Konvention (A7 Teillast, A-7 Volllast), Flag ist Artefakt."
+    },
+    {
+      "id": "bosch-cs5800i-aw-7",
+      "hersteller": "Bosch",
+      "modell": "Bosch CS5800i AW 7 (Compress 5800i AW, Außeneinheit AW 7 OR-S)",
+      "baureihe": "CS5800i AW",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 7.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 2.84,
+          "cop": 4.85,
+          "P_el_kW": 0.59,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.45,
+          "cop": 2.64,
+          "P_el_kW": 2.82,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 2.87,
+          "cop": 4.06,
+          "P_el_kW": 0.71,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.71,
+          "cop": 2.36,
+          "P_el_kW": 2.84,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 1.8,
+        "p_max_kW": 7.1,
+        "quelle": "Planungsunterlage 6721891866, Modulationsbereich bei A+2/W35"
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://bosch-de-de.boschhc-documents.com/download/pdf/file/6721891866.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Planungsunterlage Compress CS5800iAW/CS6800iAW (6721891866, 2025/04), Techn. Daten Außeneinheiten AW 4/5/7 OR-S + EVU-Tabelle"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50"
+      ],
+      "kommentar": "Außeneinheit-Daten laut gemeinsamer Planungsunterlage CS5800iAW/CS6800iAW: A7/W35 und A2/W35 = Nennwerte (Teillast, EN 14825-Nennpunkte), A-7/W35 und A7/W55 = Maximalwerte Volllast. P_el nur für A2/W35 nominell abgedruckt (0,71 kW), übrige P_el = P_th/COP (2 Nk). A2/W50 und A-7/W50 in den Unterlagen nicht tabelliert (nur Kennlinien-Diagramme). Max. Vorlauf 60 °C im Heizbetrieb (75 °C nur Warmwasserbereitung)."
+    },
+    {
+      "id": "bosch-cs6800i-aw-10",
+      "hersteller": "Bosch",
+      "modell": "Bosch CS6800i AW 10 (Compress 6800i AW, Außeneinheit AW 10 OR-T)",
+      "baureihe": "CS6800i AW",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 10.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.58,
+          "cop": 4.84,
+          "P_el_kW": 1.15,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 12.07,
+          "cop": 2.26,
+          "P_el_kW": 5.34,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.59,
+          "cop": 4.48,
+          "P_el_kW": 1.02,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.57,
+          "cop": 2.47,
+          "P_el_kW": 3.87,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.1,
+        "p_max_kW": 11.7,
+        "quelle": "Planungsunterlage 6721891866, Modulationsbereich bei A+2/W35"
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://bosch-de-de.boschhc-documents.com/download/pdf/file/6721891866.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Planungsunterlage Compress CS5800iAW/CS6800iAW (6721891866, 2025/04), Techn. Daten Außeneinheiten AW 10/12 OR-T + EVU-Tabelle"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50"
+      ],
+      "kommentar": "Außeneinheit-Daten laut gemeinsamer Planungsunterlage CS5800iAW/CS6800iAW: A7/W35 und A2/W35 = Nennwerte (Teillast, EN 14825-Nennpunkte), A-7/W35 und A7/W55 = Maximalwerte Volllast. P_el nur für A2/W35 nominell abgedruckt (1,02 kW), übrige P_el = P_th/COP (2 Nk). A2/W50 und A-7/W50 in den Unterlagen nicht tabelliert (nur Kennlinien-Diagramme). Max. Vorlauf 75 °C (65 °C bei A-10)."
+    },
+    {
+      "id": "buderus-logatherm-wpls8-2",
+      "hersteller": "Buderus",
+      "modell": "Buderus Logatherm WPLS8.2 (WPLS.2 Split-Außeneinheit ODU Split 8)",
+      "baureihe": "Logatherm WPLS.2",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.4,
+          "cop": 4.8,
+          "P_el_kW": 1.1,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.2,
+          "cop": 3.48,
+          "P_el_kW": 1.5,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.2,
+          "cop": 2.61,
+          "P_el_kW": 2.8,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.0,
+        "p_max_kW": 8.0,
+        "quelle": "Prospekt/Planungsunterlage WPLS.2, Modulationsbereich WPLS8.2"
+      },
+      "max_vorlauftemperatur_C": 55.0,
+      "quelle": {
+        "url": "https://www.heima24.de/shop/images/products/media/pu-buderus-Waermepumpe-Split-Logatherm-WPLS6-2-13-2-RE-RB-RT-RTS.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Buderus Planungsunterlage Logatherm WPLS6.2...13.2 (2019/05), Tab. Technische Daten Außeneinheit ODU Split 6/8: Nennwärmeleistung + elektr. Leistungsaufnahme + COP bei A7/A2/A-7/W35"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50"
+      ],
+      "kommentar": "Älteres Split-Gerät (R410A). Alle drei W35-Punkte inkl. elektr. Leistungsaufnahme als Tabelle abgedruckt (EN 14511). W55-/W50-Punkte existieren nur als Kennlinien-Diagramme bzw. Schallleistungs-Fußnote, keine Wertetabelle → nicht übernommen. A-7/W35 > A7/W35 rührt daher, dass A7/A2-Nennwerte bei Teillast (EN 14825-Modulation) angegeben sind. Max. Vorlauftemperatur laut PL 55 °C (ErP-WTOL 57 °C)."
+    },
+    {
+      "id": "buderus-logatherm-wps6-1",
+      "hersteller": "Buderus",
+      "modell": "Buderus Logatherm WPS 6-1 (Generation -1, Copeland Festdrehzahl-Scroll)",
+      "baureihe": "Logatherm WPS",
+      "typ": "sole/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 6.0,
+      "bezugspunkt": "B0/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.8,
+          "cop": 4.4,
+          "P_el_kW": 1.32,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W45",
+          "T_amb_C": 0.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 5.6,
+          "cop": 3.4,
+          "P_el_kW": 1.65,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": 0.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 62.0,
+      "quelle": {
+        "url": "https://documents.unidomo.de/de/buderus/6720820777.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Buderus Planungsunterlage Logatherm WPS .. K-1, WPS ..-1 und WSW196i-12 T/TS (2019/01), Tab. 13 Techn. Daten WPS 6-1: Wärmeleistung/COP B0/W35 + B0/W45, Nennleistungsaufnahme Kompressor B0/W35"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:B0/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Verbreitete Generation '-1' (ohne integrierten Warmwasserspeicher; baugleich WPS 6 K-1 mit 185-l-Speicher). Festdrehzahl-Scroll (Copeland fixed scroll) → kein Modulationsbereich im Dokument. B0/W45 als Zusatzpunkt übernommen (liegt außerhalb der B0/W50-Toleranz); B0/W50 nicht ausgewiesen. P_el B0/W35 abgedruckt (1,32 kW), P_el B0/W45 = P_th/COP abgeleitet. Max. Vorlauf 62 °C. Hinweis: Check-Script-Flag 'punkt_fehlt:B0/W35' ist ein Artefakt der ±2-K-Toleranz (B0=0 °C wird vorab als A2/W35 klassifiziert), B0/W35-Datensatz ist vorhanden."
+    },
+    {
+      "id": "daikin-altherma-3-h-ht-epra16",
+      "hersteller": "Daikin",
+      "modell": "Altherma 3 H HT EPRA16DAV37 (ETBH16E6V7 + EPRA16DV37)",
+      "baureihe": "Altherma 3 H HT",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 16.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.0,
+          "cop": 5.0,
+          "P_el_kW": 1.8,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.24,
+          "cop": 3.01,
+          "P_el_kW": 2.41,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.88,
+          "cop": 4.31,
+          "P_el_kW": 1.83,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": null,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 11.78,
+          "cop": 3.21,
+          "P_el_kW": 3.67,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": null,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 7.92,
+          "cop": 3.42,
+          "P_el_kW": 2.32,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 9.81,
+          "cop": 2.25,
+          "P_el_kW": 4.36,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.96,
+        "p_max_kW": 10.91,
+        "quelle": "EEDEN22A Spezifikationen ETBH16E6V7+EPRA16DV37: Heizleistung Min/Max bei A7/W35 (ΔT 3–8 K)"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://e2e.si/wp-content/uploads/2023/05/EPRA14-18DV7_Data-books_EEDEN22A_English.pdf",
+        "dokumenttyp": "prüfbericht",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Offizielles Daikin Technical Data Book EEDEN22A (06/2022), Spalte EPRA16DAV3(7): Certification-Tabelle 4D126945F (EN 14511) + Spezifikationstabelle (Nom. 9,00 kW / COP 5,00 / P_el 1,80 kW bei A7/W35). A7/W35-Heizleistung zusätzlich durch daikin.eu-Spezifikationstabelle bestätigt."
+      },
+      "quality": "prüfbericht",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50"
+      ],
+      "kommentar": "Hochtemperatur-Baureihe: Kältekreis vollständig im Außengerät EPRA16 (Monoblock-Prinzip), hydraulisch mit Innengerät ETBH16E6V7 verbunden; Daikin-Marketingname 'high temperature split'. A7/W60 ist kein abgedruckter EN-14511-Nennpunkt — 55/65/70 °C existieren nur als Maximalleistungs-Diagramme (~-Werte, ohne COP); max. Vorlauf 70 °C laut Produktdatenbuch/Katalog. A7/W35-Wert 9,00 kW stammt aus der Spezifikationstabelle (die Certification-Zelle war im PDF-Textexport fehlerhaft geparst; COP 5,00 korrekt). A2/W50 und A-7/W50 nirgends abgedruckt."
+    },
+    {
+      "id": "daikin-altherma-3-h-mt-epra08",
+      "hersteller": "Daikin",
+      "modell": "Altherma 3 H MT EPRA08EW1 (Baugröße 8)",
+      "baureihe": "Altherma 3 H MT",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.17,
+          "cop": 5.1,
+          "P_el_kW": 1.21,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.72,
+          "cop": 3.05,
+          "P_el_kW": 2.53,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.74,
+          "cop": 4.23,
+          "P_el_kW": 1.36,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": null,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.49,
+          "cop": 3.14,
+          "P_el_kW": 2.39,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": null,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 7.73,
+          "cop": 3.7,
+          "P_el_kW": 2.09,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-2/W45",
+          "T_amb_C": -2.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 8.58,
+          "cop": 2.91,
+          "P_el_kW": 2.95,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.55,
+          "cop": 2.13,
+          "P_el_kW": 3.54,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "quelle": {
+        "url": "https://www.daikin.eu/content/dam/MDM/TechnicalDrawings/HEATING/EPRA08-12E(V_W)/EN/EPRA08-12EV.EPRA08-12EW_certification_4D133543C_1_EN.pdf",
+        "dokumenttyp": "prüfbericht",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Daikin Certification Document 4D133543C, Tabelle 'Rated data for certification programmes – heating mode', Spalte EPRA08EAW1 (Werte nach EN 14511). A7/W35 (6,17 kW / COP 5,1) durch deutsches Produktdatenblatt EPRA08EW1 (badosan) bestätigt; dort auch 'Max. Heizungsvorlauftemperatur 65 °C'."
+      },
+      "quality": "prüfbericht",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Task-Vorgabe nannte 'ERLA08BA6V3' — diese Typbezeichnung existiert nicht; das Monoblock-Außengerät der Altherma 3 H MT Baugröße 8 heißt EPRA08EW1 (400 V) bzw. EPRA08EAV3 (230 V). Daten für EPRA08EW1; die 230-V-Säule (EAV3) weicht leicht ab (COP A7/W35 4,92 statt 5,10). Offizielle Tabellen kennen nur W35/W45/W55 — A2/W50 und A-7/W50 nirgends abgedruckt. Nenn-Heizleistung A7/W35 (6,17 kW) liegt unter der Klassennummer 8, da die Baugröße sich am A-7-Punkt orientiert (7,49 kW)."
+    },
+    {
+      "id": "daikin-altherma-3-w-erga08",
+      "hersteller": "Daikin",
+      "modell": "Altherma 3 W / 3 R W (Außengerät ERGA08EAV3 + Innengerät EHVH/EHBX 08)",
+      "baureihe": "Altherma 3 W / 3 R",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.5,
+          "cop": 4.6,
+          "P_el_kW": 1.63,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.5,
+          "cop": 2.7,
+          "P_el_kW": 2.78,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.6,
+          "cop": 3.65,
+          "P_el_kW": 1.53,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": null,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.0,
+          "cop": 2.7,
+          "P_el_kW": 2.22,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": null,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A10/W35",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.72,
+          "cop": 4.72,
+          "P_el_kW": 1.64,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 7.8,
+          "cop": 3.5,
+          "P_el_kW": 2.23,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W45",
+          "T_amb_C": 2.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 6.0,
+          "cop": 2.75,
+          "P_el_kW": 2.18,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W45",
+          "T_amb_C": -7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 6.1,
+          "cop": 2.21,
+          "P_el_kW": 2.76,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.5,
+          "cop": 1.7,
+          "P_el_kW": 3.24,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "quelle": {
+        "url": "https://www.daikin.es/content/dam/MDM/TechnicalDrawings/HEATING/ERGA-EV_EVH_EVH7/EN/ERGA-EV.ERGA-EVH.ERGA-EVH7_certification_3D130964E_1_EN.pdf",
+        "dokumenttyp": "prüfbericht",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Daikin Certification Document 3D130964E, 'Rated data for certification programmes – heating mode', Spalte ERGA08EAV3 (EN 14511); identische Tabelle im offiziellen Technical Data Book EEDEN20 (11/2020). P_el für A7/W35 (1,63 kW) und A7/W45 (2,23 kW) im Datenbuch EEDEN20 abgedruckt (System inkl. Innengerät). Max. Vorlauf 65 °C laut Operationsbereich-Diagramm EEDEN20."
+      },
+      "quality": "prüfbericht",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Kombination aus Außengerät ERGA08EAV3 (Kältemittel-Split, R32) und Innengerät (EHVH08SU…/EHBX08E9W); Kennwerte des Außengeräts bzw. Systems laut Certification Document. Die Revision _E_2 des Certification-PDF enthält nur eine UNI/TS-11300-Tabelle (LWC 34/30/27/24/52/42/36/30) — verwendet wurde die EN-14511-Tabelle aus Revision _E_1 bzw. Datenbuch EEDEN20. A2/W50 und A-7/W50 nirgends abgedruckt."
+    },
+    {
+      "id": "dimplex-la-1118cp",
+      "hersteller": "Dimplex",
+      "modell": "LA 1118CP",
+      "baureihe": "LA ...CP (R290)",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 11.2,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.4,
+          "cop": 5.6,
+          "P_el_kW": 0.96,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.6,
+          "cop": 4.3,
+          "P_el_kW": 1.3,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 11.2,
+          "cop": 2.9,
+          "P_el_kW": 3.86,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "quelle": {
+        "url": "https://www.dimplex.eu/sites/g/files/emiian586/files/media_import/medias/docus/16/Dimplex_LA1118CP_Factsheet_fd0506_de.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Dimplex Factsheet LA 1118CP (06/25); A2/W35-Wert laut Datenblatt 'optimiert'"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Aktuelle R290-Monoblock-Linie (Gebäudeheizlast bis 18 kW); Factsheet nennt nur A7/A2/A-7 bei W35, keine W50/W55-Punkte und keine Modulationsgrenzen. P_el jeweils aus P_th/COP abgeleitet (nicht abgedruckt). A7/W35-Nennwert 5,4 kW liegt deutlich unter A-7/W35 (11,2 kW) - Datenblatt weist teillast-/schalloptimierte Nennwerte aus."
+    },
+    {
+      "id": "dimplex-si-11tu",
+      "hersteller": "Dimplex",
+      "modell": "SI 11TU",
+      "baureihe": "SI ...TU",
+      "typ": "sole/wasser",
+      "bauform": "innenaufstellung",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 10.9,
+      "bezugspunkt": "B0/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.9,
+          "cop": 4.9,
+          "P_el_kW": 2.22,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W45",
+          "T_amb_C": 0.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 10.4,
+          "cop": 3.7,
+          "P_el_kW": 2.81,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W55",
+          "T_amb_C": 0.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 10.0,
+          "cop": 2.9,
+          "P_el_kW": 3.45,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B-5/W45",
+          "T_amb_C": -5.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 9.1,
+          "cop": 3.2,
+          "P_el_kW": 2.84,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:B0/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 62.0,
+      "quelle": {
+        "url": "https://www.hsb.ch/app/uploads/2025/01/HSB_DIMPLEX_SI_11TU_Produktdatenblatt.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Dimplex Produktdatenblatt SI 11TU (HSB-Spiegel); Nennaufnahme B0/W35 2,22 kW abgedruckt"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:B0/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Auftrag nannte Sole-Baureihe 'LD/LDS ... TW' - diese Altbau-Reihe hat kein öffentliches Datenblatt mehr; SI ...TU ist die aktuelle Sole/Wasser-Baureihe (Ersatz). Datenblatt nennt Leistungsaufnahme min/max 2,22/4,30 kW bei B0/W35, aber keine Heizleistungs-Modulationsgrenzen -> modulation null. P_el für W45/W55/B-5 aus COP abgeleitet."
+    },
+    {
+      "id": "hitachi-yutaki-s-combi-rwd-40nw1e",
+      "hersteller": "Hitachi",
+      "modell": "Yutaki S Combi RWD-4.0NW1E (Monobloc mit DHW-Speicher 200/260 l)",
+      "baureihe": "Yutaki S Combi",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 11.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 11.0,
+          "cop": 5.0,
+          "P_el_kW": 2.2,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 11.0,
+          "cop": 3.98,
+          "P_el_kW": 2.76,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 11.0,
+          "cop": 3.0,
+          "P_el_kW": 3.67,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.5,
+          "cop": 3.61,
+          "P_el_kW": 2.63,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.7,
+          "cop": 2.74,
+          "P_el_kW": 3.54,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W45",
+          "T_amb_C": -7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 10.0,
+          "cop": 2.45,
+          "P_el_kW": 4.08,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.7,
+          "cop": 1.78,
+          "P_el_kW": 4.89,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 4.3,
+        "p_max_kW": 15.2,
+        "quelle": "Techn. Katalog 2016, Kapazitätstabelle A7/W35 min/max (4,3/11,0/15,2 kW)"
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://library.e.abb.com/public/d0a7e9c3f14640f1ab3e763836a202d7/Technical_Ctlg_Yutaki%20Series_2016.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Hitachi Yutaki Technical Catalogue 2016, Kapazitäts-/COP-Tabelle 'YUTAKI S COMBI' Spalte RWD-4.0NW(S)E-(220)S; Nenn-COPs abgedruckt, P_el nicht abgedruckt -> aus CAP/COP abgeleitet"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50"
+      ],
+      "kommentar": "Modellvorgabe 'Yutampo RWD' passt nicht: Yutampo ist Hitachis Brauchwasser-WP (EN16147, kein EN14511-Kennfeld); die RWD-Baureihe ist der Yutaki-S-Combi-Monobloc. Datenstand 2016 (R410A-Generation); neuere Broschüren (airH2O 600 S Combi, RWD-...RW3E) nennen keine vollständige EN14511-Matrix. WIT/WOT 30/35 bzw. 47/55 -> T_flow 35/55 gewertet."
+    },
+    {
+      "id": "kermi-x-change-dynamic-pro-m",
+      "hersteller": "Kermi",
+      "modell": "x-change dynamic pro M",
+      "baureihe": "x-change dynamic",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 3.9,
+      "bezugspunkt": "A7/W35, 5K",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.9,
+          "cop": 5.9,
+          "P_el_kW": 0.66,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.97,
+          "cop": 4.95,
+          "P_el_kW": 1.01,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.91,
+          "cop": 3.37,
+          "P_el_kW": 2.64,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.9,
+        "p_max_kW": 9.4,
+        "quelle": "Datenblatt Hardfacts, Heizleistungsbereich A7/W35 3,9-9,4 kW"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.denk-energy.de/wp-content/uploads/2026/04/Flyer_Hardfacts_Waermepumpe_dynamic_pro.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Kermi Hardfacts-Flyer (DE/8158878/01.26), Technische Daten Spalte pro M (W20502); identische Werte auch auf buderus.com (Kermi-Broschüre 2025/04)"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50"
+      ],
+      "kommentar": "Datenblatt nennt Nennwärmeleistung bei 5K-Spreizung (A7/W35-Wert 3,90 kW entspricht Untergrenze des Modulationsbereichs, daher COP 5,90 ungewöhnlich hoch und P_th(A7)<P_th(A-7)); W55/W50-Punkte im öffentlichen Datenblatt nicht tabelliert."
+    },
+    {
+      "id": "lg-therma-v-r32-monobloc-s-hm161mr",
+      "hersteller": "LG",
+      "modell": "THERMA V R32 Monobloc S HM161MR U34",
+      "baureihe": "Therma V Monobloc S",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 16.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 16.0,
+          "cop": 4.7,
+          "P_el_kW": 3.4,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 13.8,
+          "cop": 3.6,
+          "P_el_kW": 3.83,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 12.0,
+          "cop": 2.8,
+          "P_el_kW": 4.29,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "quelle": {
+        "url": "https://www.lg.com/rs/business/download/airsolution/THERMA%20V%20%28AWHP%29%20R32%20Monobloc%20S%20leaflet%5B20240322_200524685%5D.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "LG Leaflet 'THERMA V (AWHP) R32 Monobloc S', Technical Data Table: 'Nominal capacity and COP/EER' Spalte HM161MR U34; P_el nicht abgedruckt, aus P_th/COP abgeleitet"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W35",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Datenblatt nennt nur A7/W35, A2/W35, A7/W55 (Heizung); A2/W50 und A-7-Punkte nicht abgedruckt. Modulationsbereich im Leaflet nicht angegeben. Max. Vorlauf 65 °C (Betriebsbereich Wasser 15~65 °C)."
+    },
+    {
+      "id": "lambda-eureka-eu10l",
+      "hersteller": "Lambda",
+      "modell": "Eureka EU10L",
+      "baureihe": "Eureka EU-L",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 10.0,
+      "bezugspunkt": "Baureihen-Klasse 10 kW; Pdesignh kälteres Klima 8 kW",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.6,
+          "cop": 6.02,
+          "P_el_kW": 0.6,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 4.7,
+          "cop": 3.68,
+          "P_el_kW": 1.28,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.6,
+          "cop": 5.21,
+          "P_el_kW": 1.07,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.7,
+          "cop": 3.68,
+          "P_el_kW": 2.64,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 6.5,
+          "cop": 4.76,
+          "P_el_kW": 1.37,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 9.4,
+          "cop": 2.42,
+          "P_el_kW": 3.88,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-15/W35",
+          "T_amb_C": -15.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.8,
+          "cop": 2.82,
+          "P_el_kW": 2.77,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.1,
+        "p_max_kW": 13.7,
+        "quelle": "TEC-Datenblatt 2026/4: Heizleistung variabel A7W35 2,1–13,7 kW"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.lambda-wp.com/fileadmin/userdaten/docs/downloads/eu-l_serie/DE_TEC-Datenblatt_EU35L_.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Lambda TEC-Datenblatt Version 2026/4 (EU10L–EU35L), Kap. 1.3 Effizienzkennwerte EN14511 Spalte EU10L; Wassertemperatur Heizen +12 bis +70 °C; P_el abgeleitet (nur P_th+COP abgedruckt)"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "cop_a7w35_ueber_typischem_bereich",
+        "p_th_a7_kleiner_p_th_a-7"
+      ],
+      "kommentar": "Ersatz für geplante 'EU-L 7 LW' (Altgerät R410A, nicht mehr im Sortiment); EU10L = kleinste aktuelle Baugröße. Datenblatt weist Heizleistung mit fallender Außentemperatur steigend aus (A7 3,6 / A2 5,6 / A-7 9,7 kW) — vermutlich Modulationsmaximum je Punkt, so abgedruckt; COP A7/W35 6,02 über typischem Band → Flags. Sole-Modell 'EU-LW 7' nicht aufgenommen: aktuelle Lambda-Palette ist luftig, altes Sole-Datenblatt nicht auffindbar."
+    },
+    {
+      "id": "mitsubishi-ecodan-puhz-shw80-ehsd",
+      "hersteller": "Mitsubishi Electric",
+      "modell": "Ecodan PUHZ-SHW80 + Hydrobox",
+      "baureihe": "Ecodan Zubadan Inverter (PUHZ-SHW)",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 4.65,
+          "P_el_kW": 1.72,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.0,
+          "cop": 2.73,
+          "P_el_kW": 2.93,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 3.55,
+          "P_el_kW": 2.25,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 8.0,
+          "cop": 2.47,
+          "P_el_kW": 3.24,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 3.13,
+          "P_el_kW": 2.56,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 8.0,
+          "cop": 2.13,
+          "P_el_kW": 3.76,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W50",
+          "T_amb_C": 7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 8.0,
+          "cop": 3.08,
+          "P_el_kW": 2.6,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W55",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.0,
+          "cop": 2.09,
+          "P_el_kW": 3.83,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.0,
+          "cop": 1.85,
+          "P_el_kW": 4.32,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 5.76,
+        "p_max_kW": 12.11,
+        "quelle": "Datenblatt PUHZ-SHW80VHA Leistungstabelle, Min/Max-Zeilen bei A2/W35"
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://www.zubadan.info.hu/aruhaz/media/pdf/zubadan_puhz_shw80vha_muszaki_adatok_en.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Mitsubishi Zubadan Datenblatt PUHZ-SHW80VHA (EN14511); Nennwerte A7/W35 u. A2/W35 inkl. aufgedruckter Power input; W50/W55-Punkte aus Leistungsdatentabelle (Zeile 'Nominal'), COP abgedruckt, P_el abgeleitet"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "p_th_gleich_A7_A-7"
+      ],
+      "kommentar": "Kombination Außengerät PUHZ-SHW80 (R410A, Zubadan) + EHSD-Hydrobox. Datenblattwerte gelten für Außengerät mit empfohlenem Plattenwärmetauscher MWA2-38PA/ACH70-40 (derselbe WT wie im EHSD-Hydrobox); Pumpenleistung nach EN14511 nicht enthalten. P_th bei allen Punkten 8,00 kW (Zubadan hält Nennleistung bis -7 °C), daher kein Rückgang A7→A-7."
+    },
+    {
+      "id": "mitsubishi-ecodan-puz-wm85yaa",
+      "hersteller": "Mitsubishi Electric",
+      "modell": "Ecodan PUZ-WM85YAA (Ersatz für RTHW)",
+      "baureihe": "Ecodan R32 Monobloc (Power Inverter PUZ-WM)",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 6.5,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.5,
+          "cop": 4.9,
+          "P_el_kW": 1.33,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.5,
+          "cop": 3.51,
+          "P_el_kW": 2.42,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.4,
+        "p_max_kW": 9.7,
+        "quelle": "Ecodan ATW Databook Vol.6.0, Heiz-Leistungsdaten PUZ-WM85YAA, Min/Max-Zeilen bei A2/W35 (W35)"
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://library.mitsubishielectric.co.uk/pdf/book/Ecodan_ATW_Databook_Vol.6_.0_.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Lokale Kopie des Ecodan ATW Databook Vol.6.0 (dl4966): Spezifikationstabelle PUZ-WM85YAA (A7/W35, A2/W35 mit Power input) + Heiz-Leistungsdaten 5.2 (Min/Max für Modulation); max. Vorlauf 60 °C laut Datenblatt-Betriebereich"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W35",
+        "punkt_fehlt:A-7/W50"
+      ],
+      "kommentar": "Ersatzmodell laut Auftrag: die gesuchte R32-Monobloc-Baureihe 'RTHW' hat kein auffindbares Datenblatt (im Mitsubishi-Portfolio heißen die R32-Monoblocs PUZ-WM; PUZ-WM85YAA war das Warentest-Modell). Nenn-Wärmepreisistung 8,5 kW bei A2/W35, Baureihen-Klasse '85'. A7/W55, A2/W50 und A-7-Punkte im Databook nur als Max/Partload-Tabellenwerte (nicht EN14511-Nennpunkte) vorhanden → nicht als Nennpunkte übernommen."
+    },
+    {
+      "id": "nibe-f2120-16",
+      "hersteller": "Nibe",
+      "modell": "F2120-16",
+      "baureihe": "F2120",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 7.8,
+      "bezugspunkt": "A2/W35 (Normpunkt EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35 Teillast",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.17,
+          "cop": 5.11,
+          "P_el_kW": 1.01,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35 Nennleistung",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.8,
+          "cop": 4.36,
+          "P_el_kW": 1.79,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35 Volllast 81Hz",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 12.0,
+          "cop": 3.85,
+          "P_el_kW": 3.12,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35 Nachtbetrieb 45Hz",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.0,
+          "cop": 3.35,
+          "P_el_kW": 1.79,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35 Volllast 90Hz",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.13,
+          "cop": 3.04,
+          "P_el_kW": 3.33,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W55 Volllast 81Hz",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 12.7,
+          "cop": 2.8,
+          "P_el_kW": 4.54,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55 Volllast 90Hz",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 10.85,
+          "cop": 2.35,
+          "P_el_kW": 4.62,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 5.0,
+        "p_max_kW": 12.0,
+        "quelle": "Technisches Handbuch F2120/S2125 (Schmid, V01/24): Leistungsbereich bei A2/W35 min-max 5.0-12.0 kW"
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "quelle": {
+        "url": "https://schmid-mawera.ch/app/uploads/2026/03/Technisches-Handbuch-F2120-S2125-DE.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Technisches Handbuch F2120/S2125 (Schmid AG, V01/24), Abschnitt F2120-16 Technische Daten, EN14511-Tabelle; Max. Vorlauftemperatur 65 C aus Nibe-DE-Datenblatt dbf2120.pdf (Max. Ladetemperatur Heizmedium 65 C)"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Handbuch nennt nur Teillast fuer A7 und Volllast fuer A-7 (EN-14511-Konvention), daher P_th(A7)=5.17 < P_th(A-7)=10.13 -> Plausi-Flag ist Artefakt, keine Datenpanne. P_el nirgends abgedruckt -> aus P_th/COP abgeleitet. Aufgabe schlug F2120-12 vor; dessen oeffentliche Datenblaetter enthalten keine EN14511-COP-Tabelle fuer W55/A-7 (nur poln. Karta katalogowa mit A7/A2-W35), daher F2120-16 mit vollstaendiger Handtabelle erfasst."
+    },
+    {
+      "id": "nibe-s2125-12",
+      "hersteller": "Nibe",
+      "modell": "S2125-12",
+      "baureihe": "S2125",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 3.67,
+      "bezugspunkt": "A2/W35 (Normpunkt EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35 Teillast",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.67,
+          "cop": 5.21,
+          "P_el_kW": 0.7,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35 Nennleistung",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.67,
+          "cop": 4.33,
+          "P_el_kW": 0.85,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35 Volllast",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.65,
+          "cop": 3.85,
+          "P_el_kW": 2.51,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35 Nachtbetrieb",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.25,
+          "cop": 3.05,
+          "P_el_kW": 1.39,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35 Volllast",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.34,
+          "cop": 2.88,
+          "P_el_kW": 2.9,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W55 Volllast",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 9.6,
+          "cop": 2.6,
+          "P_el_kW": 3.69,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55 Volllast",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.18,
+          "cop": 2.19,
+          "P_el_kW": 3.38,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "pel_datenblatt_widerspricht_cop"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.2,
+        "p_max_kW": 9.5,
+        "quelle": "Technisches Handbuch F2120/S2125 (Schmid, V01/24): Leistungsbereich bei A2/W35 min-max 2.2-9.5 kW"
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://schmid-mawera.ch/app/uploads/2026/03/Technisches-Handbuch-F2120-S2125-DE.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Technisches Handbuch F2120/S2125 (Schmid AG, V01/24), Abschnitt S2125-12; Gegencheck nibe.eu/nibe.at-Datenblatt S2125 (A7/W35 nominal 3.67/5.24, A2/W35 3.67/4.32, A-7/W35 7.23/2.65) — geringfuegig abweichende Version, Handbuch-Werte verwendet"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "ABWEICHUNG ZUM AUFTTRAG: Die aktuelle Nibe S2125 (R290-Generation) ist laut nibe.eu und Technischem Handbuch eine LUFT/Wasser-Ausseneinheit, keine Sole/Wasser-Waermepumpe; Nibes Sole-Linie heisst S1155/S1255. Ein Datenblatt einer aelteren Sole-S2125 war nicht auffindbar, daher Typ aus Datenblatt uebernommen (luft/wasser). A-7/W55: Handbuch druckt P_el 3.38 kW, das widerspricht COP 2.19 bei 8.18 kW (erwartet 3.74) -> abgedruckter Wert behalten, Flag pel_datenblatt_widerspricht_cop. P_el uebrigens abgeleitet (nicht abgedruckt)."
+    },
+    {
+      "id": "ochsner-air-11-c11a",
+      "hersteller": "Ochsner",
+      "modell": "AIR 11 C11A",
+      "baureihe": "AIR",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R407C",
+      "leistungsklasse_kW": 8.8,
+      "bezugspunkt": "A2/W35 (Normpunkt L2/W35 EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A10/W35",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 11.0,
+          "cop": 4.9,
+          "P_el_kW": 2.3,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.2,
+          "cop": 4.5,
+          "P_el_kW": 2.3,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.8,
+          "cop": 4.0,
+          "P_el_kW": 2.2,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 7.9,
+          "cop": 2.8,
+          "P_el_kW": 2.8,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W60",
+          "T_amb_C": 2.0,
+          "T_flow_C": 60.0,
+          "P_th_kW": 7.6,
+          "cop": 2.4,
+          "P_el_kW": 3.2,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.8,
+          "cop": 3.3,
+          "P_el_kW": 2.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-10/W35",
+          "T_amb_C": -10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.2,
+          "cop": 3.1,
+          "P_el_kW": 2.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": "Datenblatt: Verdichter Scroll, Leistungsstufen 1, 2900 UpM (festdrehzahl) -> kein Modulationsbereich angegeben"
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "flags": [
+        "modulation_unvollstaendig"
+      ],
+      "quelle": {
+        "url": "https://www.c-o-k.ru/library/document/29189/107754.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "OCHSNER-Datenblatt AIR 11 C11A (Best.-Nr. 287020), Spiegel c-o-k.ru (vollstaendigste EN14511-Tabelle inkl. L2/W50, L10, L-10); Kernwerte identisch auf zup24.de/muropo.ch (MDB_287020V). L-Notation = A-Notation"
+      },
+      "quality": "datenblatt",
+      "kommentar": "Zusatzaufnahme: verbreitete Ochsner-Luft/Wasser-Baureihe 'AIR' (Horizontal-Split). A7/W55 und A-7/W50 im Datenblatt nicht abgedruckt (nur W60-Punkte). Festdrehzahl-Scroll -> keine Modulation."
+    },
+    {
+      "id": "ochsner-gmsw-12-hk-plus",
+      "hersteller": "Ochsner",
+      "modell": "GMSW 12 HK plus",
+      "baureihe": "GMSW (OCHSNER TERRA)",
+      "typ": "sole/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R407C",
+      "leistungsklasse_kW": 12.1,
+      "bezugspunkt": "B0/W35 (Normpunkt S0/W35 EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 12.1,
+          "cop": 4.5,
+          "P_el_kW": 2.7,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": 0.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 10.5,
+          "cop": 3.2,
+          "P_el_kW": 3.3,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W60",
+          "T_amb_C": 0.0,
+          "T_flow_C": 60.0,
+          "P_th_kW": 10.1,
+          "cop": 2.5,
+          "P_el_kW": 4.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": "Datenblatt: Verdichter Scroll, Leistungsstufen 1 (festdrehzahl), Leistungssteuerung 'fest' -> kein Modulationsbereich angegeben"
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "flags": [
+        "modulation_unvollstaendig"
+      ],
+      "quelle": {
+        "url": "https://www.c-o-k.ru/library/document/29223/107799.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "OCHSNER-Datenblatt GMSW 12 HK PLUS (Best.-Nr. 264658), Spiegel c-o-k.ru; Werte deckungsgleich mit OCHSNER-Broschuere High-Tech 2016 (ochsner.com fileadmin, S0/W35 12.1/4.5, S0/W50 10.5/3.2)"
+      },
+      "quality": "datenblatt",
+      "kommentar": "AUFTTRAG nannte 'GMSW-12 Pro': ein Modell 'GMSW 12 Pro' existiert nicht (weder aktuelle Ochsner-Linie TERRA/TERRA FOX noch Altsortiment); das 12-kW-Sole-Modell der GMSW-Linie ist 'GMSW 12 HK plus' — Typ sole/wasser aus Datenblatt bestaetigt (GMS* = Sole-Linie). S0-Notation im Datenblatt = B0 (Sole-Eintritt 0 °C)."
+    },
+    {
+      "id": "panasonic-aquarea-hp-monobloc-h-wh-mdc07h3e5",
+      "hersteller": "Panasonic",
+      "modell": "Aquarea High Performance Monobloc H Generation WH-MDC07H3E5",
+      "baureihe": "Aquarea High Performance Monobloc H Generation (R410A)",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 7.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.0,
+          "cop": 4.52,
+          "P_el_kW": 1.55,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.0,
+          "cop": 2.83,
+          "P_el_kW": 2.47,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.6,
+          "cop": 3.3,
+          "P_el_kW": 2.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 6.4,
+          "cop": 2.43,
+          "P_el_kW": 2.64,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.5,
+          "cop": 2.7,
+          "P_el_kW": 2.04,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 5.15,
+          "cop": 2.01,
+          "P_el_kW": 2.56,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W50",
+          "T_amb_C": 7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 7.0,
+          "cop": 3.13,
+          "P_el_kW": 2.24,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W55",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 6.3,
+          "cop": 2.22,
+          "P_el_kW": 2.84,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.0,
+          "cop": 1.82,
+          "P_el_kW": 2.75,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 55.0,
+      "quelle": {
+        "url": "https://www.panasonicproclub.com/uploads/FR/catalogues/Catalogue%20PAC%20Air-Eau%20Aquarea%202018-2019.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Panasonic Aquarea Katalog 2018/19: Produktdaten + 'Tableau des capacités de chauffage' WH-MDC07H3E5 (Tamb×LWC mit HC/IP/COP, EN14511); alle P_el abgedruckt. Deckungsgleich mit Feuillet Monobloc Haute Performance (panasonicproclub)"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Im Auftrag genanntes Modell 'WH-MDC07F3E5' hat kein Datenblatt: die F-Generation der HP-Monoblocs hatte kein 7-kW-Modell (nur 05F u.a.), aircon.panasonic.eu-Seite existiert nicht mehr (404, kein Wayback-Snapshot). Erfasst ist das dokumentierte 7-kW-Monobloc der R410A-Ära: H Generation WH-MDC07H3E5 (zum Auftrag 'H Monobloc' passend). Wasseraustritt 20~55 °C. A-7/W55: 5,00 kW/1,82 (COP unterhalb Plausi-Band A7/W55, aber zulässig für -7 °C)."
+    },
+    {
+      "id": "panasonic-aquarea-hydraulic-l-wh-wdg07le5",
+      "hersteller": "Panasonic",
+      "modell": "Aquarea High Performance Hydraulic L Series WH-WDG07LE5",
+      "baureihe": "Aquarea Hydraulic L Series (R290)",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 7.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.0,
+          "cop": 4.93,
+          "P_el_kW": 1.42,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.0,
+          "cop": 2.98,
+          "P_el_kW": 2.35,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.85,
+          "cop": 3.43,
+          "P_el_kW": 2.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.8,
+          "cop": 3.01,
+          "P_el_kW": 1.93,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W55",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 6.25,
+          "cop": 2.34,
+          "P_el_kW": 2.67,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.8,
+          "cop": 2.12,
+          "P_el_kW": 2.74,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://www.panasonicproclub.com/uploads/LT/catalogues/Aquarea_range_2025-2026.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Panasonic Aquarea Katalog 2025/26: Produktdaten WH-WDG07LE5 (A7/W35 7,00/4,93 usw.) + Heiz-Leistungstabelle S.140 (Tamb×LWC mit HC/IP/COP, EN14511-2); alle Werte inkl. aufgedruckter Input Power"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Aktuelle R290-Generation von Panasonic = 'Aquarea Hydraulic' L Series (Außengerät WH-WDG05/07/09LE5, hermetisch geschlossener R290-Kreis = Monobloc-Prinzip, hydraulische Anbindung an Innenmodul WH-SDC0509L3E5 bzw. All-in-One WH-ADC0509L3E5). W50-Punkte im Katalog nicht abgedruckt (LWC-Spalten 35/45/55/65/75). Max. Vorlauf 75 °C (bei -10 °C Außentemp., ohne Heizstab bis -25 °C)."
+    },
+    {
+      "id": "panasonic-aquarea-j-wh-mdc07j3e5",
+      "hersteller": "Panasonic",
+      "modell": "Aquarea High Performance Monobloc WH-MDC07J3E5",
+      "baureihe": "Aquarea J-Serie Monobloc",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 7.0,
+      "bezugspunkt": "Heizleistung A7/W35 (EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.0,
+          "cop": 4.76,
+          "P_el_kW": 1.47,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.0,
+          "cop": 2.82,
+          "P_el_kW": 2.48,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.0,
+          "cop": 3.4,
+          "P_el_kW": 2.06,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.8,
+          "cop": 2.81,
+          "P_el_kW": 2.42,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W55",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 6.3,
+          "cop": 2.16,
+          "P_el_kW": 2.92,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 6.3,
+          "cop": 1.86,
+          "P_el_kW": 3.39,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": "Panasonic Handbuch: keine Modulationsgrenzen abgedruckt"
+      },
+      "max_vorlauftemperatur_C": null,
+      "quelle": {
+        "url": "https://www.panasonicproclub.com/uploads/AT/catalogues/2023/ii_A2W22_DE-02_150dpi.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Panasonic Planungs- und Installationshandbuch Aquarea (12/2022), Monoblock J-Gen R32, Werte nach EN 14511; deckungsgleich mit aircon.panasonic.eu Produktseite; max VL im Auszug nicht belegt → null"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "max_vl_unbekannt"
+      ],
+      "kommentar": "Ersatz für geplante F-Generation WH-MDC07F3E5 (R410A); J-Generation ist deren offizieller Nachfolger mit vollständiger EN-14511-Tabelle. P_el abgeleitet (nur P_th+COP abgedruckt)."
+    },
+    {
+      "id": "rotex-hpsu-compact-classic-6",
+      "hersteller": "Rotex",
+      "modell": "HPSU compact classic 6 (Innengerät 508/308 + Außengerät RRLQ006CAV3)",
+      "baureihe": "HPSU compact",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 6.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.06,
+          "cop": 4.65,
+          "P_el_kW": 1.3,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": null,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.6,
+          "cop": 3.64,
+          "P_el_kW": 1.26,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": null,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.29,
+          "cop": 2.73,
+          "P_el_kW": 1.94,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": null,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A10/W35",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.6,
+          "cop": 4.95,
+          "P_el_kW": 1.33,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": 8.4,
+        "quelle": "Installationshandbuch 07/2017 Kap. 10: Max. Heizleistung A7/W35 8,4 kW; minimale Modulationsleistung nicht abgedruckt"
+      },
+      "max_vorlauftemperatur_C": 55.0,
+      "quelle": {
+        "url": "https://www.daikin.eu/content/dam/document-library/installation-manuals/heat/air-to-water-heat-pump-high-temperature/HPSU_compact_0081440944_01_0717_Installation%20Manual_English.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "ROTEX HPSU compact (V5.2) Installations- und Wartungsanleitung, Ausgabe 07/2017 (Host: daikin.eu), Kap. 10 Technical data: Nenn-/Max-Heizleistung und Nenn-COP nach EN 8900/EN 14511 für Außengerät RRLQ006CAV3 an Innengerät 308/508. Vorlauf-Betriebsbereich 15–55 °C."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "HPSU compact 6 kW (Innengerät 308/508 + Außengerät RRLQ006CAV3, R410A) — Baureihe später als 'HPSU compact classic' geführt; Split-Komplettpaket mit Solarspeicher. Kein W55-/W50-Kennfeld abgedruckt (nur W35-Punkte A-7/A2/A7/A10), daher drei fehlende Pflichtpunkte. Älterer ROTEX-Prospekt (02/2015) nennt A7/W35 6,22 kW / COP 4,88 — verwendet wurden die neueren Handbuchwerte 6,06 kW / COP 4,65. Aktuelle Daikin-Nachfolgerbaureihe wäre HPSU compact Ultra (R32)."
+    },
+    {
+      "id": "samsung-ehs-mono-r290-ae080cxydek",
+      "hersteller": "Samsung",
+      "modell": "EHS Mono R290 AE080CXYDEK/EU",
+      "baureihe": "EHS Mono",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 4.91,
+          "P_el_kW": 1.63,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 8.0,
+          "cop": 3.7,
+          "P_el_kW": 2.16,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W50",
+          "T_amb_C": 7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 8.0,
+          "cop": 3.35,
+          "P_el_kW": 2.39,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.0,
+          "cop": 3.0,
+          "P_el_kW": 2.67,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 4.2,
+          "P_el_kW": 1.9,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 8.0,
+          "cop": 2.94,
+          "P_el_kW": 2.72,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 3.0,
+          "P_el_kW": 2.67,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 8.0,
+          "cop": 2.22,
+          "P_el_kW": 3.6,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.0,
+          "cop": 2.04,
+          "P_el_kW": 3.92,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://www.climamarket.bg/wp-content/uploads/TDB-2024-EHS-Mono-for-Europe-50Hz-HP-Ver.1.2_250522.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Samsung 'EHS Mono for Europe (R32, R290, 50Hz, HP)' Technical Data Book Ver.1.2 (22.05.2025), Spec 2-1 + Kapazitätstabelle 2-9 (Peak Value, EN14511, ohne Abtauung); Spiegel-URL, Original Samsung TDB. COP bei W50/W55(A-7) aus HC/PI berechnet"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Alle 6 Pflichtpunkte belegt (A7/W45/A7/W50/A-7/W55 zusätzlich). HC bei A-7 wie Nenn 8 kW (Peak-Tabelle, R290 hält Nennleistung bis -7 °C); daher Flag pth_a7_nicht_groesser_a-7 vom Checker. Modulations-min nicht im TDB. Max. Vorlauf 75 °C (AU-Austritt, AT -10~35 °C). Hinweis: 'RT'-Baureihe (AE080BNYDRTG, 2022) hat kein öffentliches TDB mehr; dokumentiert ist die aktuelle C-Generation (Nachfolger, Version 'C'=2023)."
+    },
+    {
+      "id": "stiebel-wpla-07-2-w-plus-hk-230",
+      "hersteller": "Stiebel Eltron",
+      "modell": "WPL-A 07.2 W Plus HK 230",
+      "baureihe": "WPL-A (wpnext)",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 7.0,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.05,
+          "cop": 5.5,
+          "P_el_kW": 0.56,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 2.65,
+          "cop": 3.19,
+          "P_el_kW": 0.83,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.29,
+          "cop": 4.57,
+          "P_el_kW": 0.72,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W55",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 4.43,
+          "cop": 2.84,
+          "P_el_kW": 1.56,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.09,
+          "cop": 3.25,
+          "P_el_kW": 2.18,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.09,
+          "cop": 2.58,
+          "P_el_kW": 2.74,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W65",
+          "T_amb_C": -7.0,
+          "T_flow_C": 65.0,
+          "P_th_kW": 6.71,
+          "cop": 1.99,
+          "P_el_kW": 3.37,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W75",
+          "T_amb_C": -7.0,
+          "T_flow_C": 75.0,
+          "P_th_kW": 5.64,
+          "cop": 1.58,
+          "P_el_kW": 3.57,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 1.71,
+        "p_max_kW": 8.47,
+        "quelle": "Techdata 208427: Wärmeleistung A-7/W35 min 1,71 kW / A7/W35 max 8,47 kW"
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://www.stiebel-eltron.de/de/fachkunden/produkte/208427.techdata.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Technisches Datenblatt Best.-Nr. 208427 (wpnext-Serie, weiße Designvariante), Tabellen Wärmeleistungen/Leistungsaufnahmen/Leistungszahlen; Einsatzgrenze Heizen Vorlauftemperatur max 75 °C"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Aktuelle R290-Luft/Wasser-Monoblock-Volumenbaureihe 'wpnext' WPL-A xx.2 Trend/Plus (5/7/10/13/17 kW bei A-7/W35). Gewählt: WPL-A 07.2 W Plus HK 230 (Best.-Nr. 208427, weiße Variante mit vollständiger Messpunkttabelle); baugleiche anthrazit-Variante WPL-A 07.2 Plus HK 230 (206122) hat identische W35-Werte (A7/W35 3,05 kW COP 5,50; A2/W35 3,29 kW COP 4,57; A-7/W35 7,09 kW COP 3,25). A2/W50 und A-7/W50 nicht abgedruckt (Datenblatt nutzt W55) → null-Einträge. COP A2/W35=4,57 knapp über Plausi-Band 3,0–4,5 (wie abgedruckt)."
+    },
+    {
+      "id": "stiebel-wpla-07-hk-230-premium",
+      "hersteller": "Stiebel Eltron",
+      "modell": "WPL-A 07 HK 230 Premium",
+      "baureihe": "WPL-A",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R454C",
+      "leistungsklasse_kW": 7.0,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.31,
+          "cop": 5.42,
+          "P_el_kW": 0.61,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.3,
+          "cop": 4.3,
+          "P_el_kW": 1.0,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.87,
+          "cop": 2.93,
+          "P_el_kW": 2.34,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://www.stiebel-eltron.de/de/produkte/200123.techdata.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Technisches Datenblatt Best.-Nr. 200123, Tabellen Wärmeleistungen/Leistungszahlen; Einsatzgrenze heizungsseitig max 75 °C"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "modulation_unvollstaendig",
+        "a7_w35_p_th_unter_a-7_w35_wie_abgedruckt"
+      ],
+      "kommentar": "Gerät des Stiftung-Warentest-Tests 10/2023 (WPL-A 07 Premium, Split mit Hydrobox). Datenblatt druckt nur drei Heiz-Messpunkte (alle W35); A7/W55, A2/W50, A-7/W50 nicht abgedruckt → null-Einträge. P_el nirgends abgedruckt, daher abgeleitet (P_th/COP, 2 Nachkommastellen). Auffällig: A7/W35-Wärmeleistung (3,31 kW) laut Datenblatt KLEINER als A-7/W35 (6,87 kW) — wie abgedruckt übernommen, nicht korrigiert."
+    },
+    {
+      "id": "stiebel-wpei-12-1-plus-h-400",
+      "hersteller": "Stiebel Eltron",
+      "modell": "WPE-I 12.1 Plus H 400",
+      "baureihe": "WPE-I Plus (wpnext)",
+      "typ": "sole/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 12.0,
+      "bezugspunkt": "B0/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.2,
+          "cop": 4.87,
+          "P_el_kW": 1.27,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": 0.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:B0/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.7,
+        "p_max_kW": 11.6,
+        "quelle": "Techdata 207178: Wärmeleistung B0/W35 min/max 2,7/11,6 kW"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.stiebel-eltron.de/de/produkte/207178.techdata.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Technisches Datenblatt Best.-Nr. 207178; max Vorlauftemperatur 70 °C laut Stiebel-Eltron-Produktbroschüre Sole-Wasser (Techdata nennt keine Einsatzgrenze)"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Aktuelle Sole/Wasser-Baureihe 'wpnext' WPE-I x.1 Plus (R290, 7/12/17 kW bei B0/W35). Techdata der Plus-Serie druckt nur den Punkt B0/W35; B0/W50/B0/W55 nicht abgedruckt → null-Eintrag mit Flag. P_el nicht abgedruckt, abgeleitet (6,20/4,87=1,27 kW)."
+    },
+    {
+      "id": "stiebel-wpei-12-hkw-230-premium",
+      "hersteller": "Stiebel Eltron",
+      "modell": "WPE-I 12 HKW 230 Premium",
+      "baureihe": "WPE-I",
+      "typ": "sole/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R454C",
+      "leistungsklasse_kW": 12.0,
+      "bezugspunkt": "B0/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.19,
+          "cop": 5.01,
+          "P_el_kW": 0.84,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": 0.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:B0/W50"
+          ]
+        },
+        {
+          "bezeichnung": "B0/W55",
+          "T_amb_C": 0.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 4.2,
+          "cop": 3.13,
+          "P_el_kW": 1.34,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.1,
+        "p_max_kW": 12.7,
+        "quelle": "Techdata 202480: Wärmeleistung B0/W35 min/max 2,1-12,7 kW"
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://www.stiebel-eltron.de/de/fachkunden/produkte/202480.techdata.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Technisches Datenblatt Best.-Nr. 202480 (Sole-Wasser-Kompaktgerät mit WW-Speicher, weiterhin im Programm 01|2026); Einsatzgrenze heizungsseitig max 75 °C"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Zusatz-Eintrag: parallel zur R290-Plus-Linie weiterhin aktuelle Sole/Wasser-Linie WPE-I 04–15 H/HK/HW/HKW 230 Premium (R454C) mit Innenaufstellung und integriertem Warmwasserspeicher. Datenblatt druckt B0/W35 und B0/W55 (nicht B0/W50) inkl. Leistungsaufnahme → P_el abgedruckt."
+    },
+    {
+      "id": "toshiba-estia-bibloc-r290-hwp-801hw-e",
+      "hersteller": "Toshiba",
+      "modell": "Estia BiBloc R290 Hydrobox (Außengerät HWP-801HW-E)",
+      "baureihe": "Estia",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.6,
+          "cop": 4.7,
+          "P_el_kW": 1.19,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.5,
+          "cop": 2.7,
+          "P_el_kW": 2.41,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-15/W35",
+          "T_amb_C": -15.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.2,
+          "cop": 2.3,
+          "P_el_kW": 2.26,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.1,
+        "p_max_kW": 8.0,
+        "quelle": "Datenblatt: Heizleistungsbereich @A+7/W+35 (min.–max.) 2,10–8,00 kW"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://data.toshiba-klima.at/de/ESTIA%20BiBloc%20R290%20Hydrobox%20-%20R410%20-%20SET157%20-%20Estia%20HWP-1601XWHT8W-E%20-%20HWP-801HW-E%20de.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Toshiba-Datenblatt SET157 (A7/W35 nom. inkl. P_el); A-7/W35 und A-15/W35 nom. aus Toshiba Techn. Bulletin BT-03/2026 (https://www.toshibaclima.it/prodotti/riscaldamento/estia/estia-bi-bloc-r290/BollettinoTecnicoEstiaBiBlocR290.pdf), P_el dort nicht abgedruckt -> abgeleitet"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W35",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50"
+      ],
+      "kommentar": "Modellvorgabe 'WWK-V08D3E8E' existiert nicht (Exakt-Suche ergebnislos); Toshiba hat kein Monobloc-L/W außer DHW-Mono, aktuellstes Produkt ist die als 'Monobloc A2W' vermarktete ESTIA BiBloc R290 (AU+Hydrobox, daher bauform split). A7/W55: nur Max-Kapazität 8,4 kW ohne COP abgedruckt, nicht übernommen. DE-Datenblatt listet 'A+2/W+35 (max.) 4,00 kW/1,08 kW/COP 3,70' — widerspricht Bulletin BT-03/2026 (A-7 nom. 6,5 kW) und ist unplausibel (A2-Max < A7-Nom), daher nicht übernommen."
+    },
+    {
+      "id": "vaillant-arotherm-plus-vwl-105-6-a-s2",
+      "hersteller": "Vaillant",
+      "modell": "aroTHERM plus VWL 105/6 A S2",
+      "baureihe": "aroTHERM plus",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 12.5,
+      "bezugspunkt": "Heizleistung max bei A7/W35 (EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.1,
+          "cop": 5.3,
+          "P_el_kW": 1.53,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 9.1,
+          "cop": 3.1,
+          "P_el_kW": 2.94,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.8,
+          "cop": 4.6,
+          "P_el_kW": 1.26,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.2,
+          "cop": 2.7,
+          "P_el_kW": 3.41,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 8.1,
+          "cop": 4.1,
+          "P_el_kW": 1.98,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W65",
+          "T_amb_C": 7.0,
+          "T_flow_C": 65.0,
+          "P_th_kW": 11.4,
+          "cop": 2.3,
+          "P_el_kW": 4.96,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 5.4,
+        "p_max_kW": 12.5,
+        "quelle": "Planungsinformation Wärmepumpen 01/2023: Heizleistung minimal/maximal A7/W35"
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://kontakt.vaillant.de/fachpartnernet/startseite/elektro/waermepumpen-unterlagen/planungsinfo-waermepumpe-2639112.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Vaillant Planungsinformation Wärmepumpen 01/2023, Kap. 4.2.1 Technische Daten aroTHERM plus, Spalte VWL 105/6 A S2 (400V); Gerät mit R290, Bestell-Nr. 0010021120"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Warentest-Modell (aroTHERM plus VWL 105/6 A). A7/W35-Wert ist der abgedruckte Nominalpunkt (8,1 kW); max A7/W35 = 12,5 kW, daher P_th(A7/W35 nominal) < P_th(A-7/W35) so abgedruckt. COP A2/W35 = 4,6 liegt knapp über Leitplanke 4,5. A2/W50 und A-7/W50 im Dokument nicht ausgewiesen."
+    },
+    {
+      "id": "vaillant-arotherm-plus-vwl-75-6-a-230v-s2",
+      "hersteller": "Vaillant",
+      "modell": "aroTHERM plus VWL 75/6 A 230V S2",
+      "baureihe": "aroTHERM plus",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 7.4,
+      "bezugspunkt": "Heizleistung max bei A7/W35 (EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.6,
+          "cop": 4.8,
+          "P_el_kW": 0.96,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.0,
+          "cop": 2.9,
+          "P_el_kW": 1.72,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.1,
+          "cop": 4.1,
+          "P_el_kW": 0.76,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.0,
+          "cop": 2.8,
+          "P_el_kW": 2.5,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 4.2,
+          "cop": 3.6,
+          "P_el_kW": 1.17,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W65",
+          "T_amb_C": 7.0,
+          "T_flow_C": 65.0,
+          "P_th_kW": 6.3,
+          "cop": 2.3,
+          "P_el_kW": 2.74,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.0,
+        "p_max_kW": 7.4,
+        "quelle": "Planungsinformation Wärmepumpen 01/2023: Heizleistung minimal/maximal A7/W35"
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://kontakt.vaillant.de/fachpartnernet/startseite/elektro/waermepumpen-unterlagen/planungsinfo-waermepumpe-2639112.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Vaillant Planungsinformation Wärmepumpen 01/2023, Kap. 4.2.1 Technische Daten aroTHERM plus VWL 35/6 A–125/6 A, Spalte VWL 75/6 A 230V S2; Heizwassertemperatur 20–75 °C"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Angeforderte 'VWL 70/6 A' existiert in keinem Vaillant-Dokument; dokumentiert ist die Baureihe VWL 35/6–125/6 A, nächste Baugröße 75/6 A 230V S2. A7/W35-Wert ist der abgedruckte Nominalpunkt (4,6 kW); max A7/W35 = 7,4 kW, daher P_th(A7/W35 nominal) < P_th(A-7/W35) so abgedruckt. A2/W50 und A-7/W50 im Dokument nicht ausgewiesen."
+    },
+    {
+      "id": "vaillant-arotherm-split-vwl-105-5-as-s2",
+      "hersteller": "Vaillant",
+      "modell": "aroTHERM Split VWL 105/5 AS S2 (+ VWL 127/5 IS)",
+      "baureihe": "aroTHERM Split",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 10.15,
+      "bezugspunkt": "Heizleistung A-7/W35 (EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.7,
+          "cop": 4.57,
+          "P_el_kW": 2.12,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 10.35,
+          "cop": 2.77,
+          "P_el_kW": 3.74,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.2,
+          "cop": 3.87,
+          "P_el_kW": 2.12,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.15,
+          "cop": 2.78,
+          "P_el_kW": 3.65,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 9.06,
+          "cop": 3.49,
+          "P_el_kW": 2.6,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": "Vaillant Produktseite: keine Modulationsgrenzen abgedruckt"
+      },
+      "max_vorlauftemperatur_C": 55.0,
+      "quelle": {
+        "url": "https://www.vaillant.de/produkte/arotherm-split/",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Hersteller-Produktseite, Daten nach EN 14511 mit aufgedruckter Leistungsaufnahme; Vorlauftemperatur Heizkreis 20–55 °C"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Ersatz für geplanten Alt-Bestseller 'aroTHERM VWL 5/6' (kein öffentliches Datenblatt auffindbar); aktuelle Split-Baureihe /5 dokumentiert. A7/W55 (10,35 kW) > A7/W35 (9,70 kW) und A-7/W35 > A7/W35 wie abgedruckt. Modulation nicht abgedruckt."
+    },
+    {
+      "id": "vaillant-flexotherm-exclusive-vwf-87-4",
+      "hersteller": "Vaillant",
+      "modell": "flexoTHERM exclusive VWF 87/4",
+      "baureihe": "flexoTHERM exclusive",
+      "typ": "sole/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 8.82,
+      "bezugspunkt": "Heizleistung B0/W35 (EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.82,
+          "cop": 4.84,
+          "P_el_kW": 1.82,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": 0.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:B0/W50"
+          ]
+        },
+        {
+          "bezeichnung": "B0/W55",
+          "T_amb_C": 0.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.94,
+          "cop": 3.22,
+          "P_el_kW": 2.78,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": "Vaillant Produktinfo 06/26: keine Modulationsgrenzen abgedruckt"
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "quelle": {
+        "url": "https://www.vaillant.de/api/download/document/de/_produktinfo-flexotherm-exclusive_1359397.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Vaillant Produktinfo flexoTHERM exclusive (06/26), B0/W35 mit aufgedruckter elektrischer Leistung; B0/W55 (8,94/2,78/3,22) von Vaillant-Produktseite vaillant.com/en; Temperatur Heizung 25–65 °C"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Ersatz für geplanten Punkt 'geoTHERM flexTHERM VWL 8/6' — diese Bezeichnung existiert nicht (VWL = Luft/Wasser-Nomenklatur); Vaillants Sole-Baureihe ist flexoTHERM exclusive VWF /4. Modulation nicht abgedruckt."
+    },
+    {
+      "id": "viessmann-vitocal-151-a-06",
+      "hersteller": "Viessmann",
+      "modell": "Vitocal 151-A AWOT-M-E-AC 151.A06",
+      "baureihe": "Vitocal 151-A",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 5.6,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.8,
+          "cop": 4.9,
+          "P_el_kW": 0.98,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.1,
+          "cop": 3.8,
+          "P_el_kW": 0.82,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.6,
+          "cop": 2.8,
+          "P_el_kW": 2.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.2,
+          "cop": 2.1,
+          "P_el_kW": 2.46,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.1,
+        "p_max_kW": 6.0,
+        "quelle": "Datenblatt 6195457, Leistungsregelung A7/W35"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://media.selfio.de/downloads/pdf/Datenblatt-Viessmann-Vitocal-151-A_compressed.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Datenblatt 6195457 DE 3/2024 (Spiegel media.selfio.de), Tabelle 'Wärmepumpen mit Außeneinheit 230 V~', Typ AWOT-M-E-AC 151.A06"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Angeforderte Typangabe 'AWO-E 151.A.06': die 151-A wird als AWOT(-M)-E-AC 151.A (Kompaktgerät mit 190-l-Speicher) geführt; Baugröße 06 existiert nur als 230-V-Variante (AWOT-M-E-AC 151.A06) — Werte baugleich mit 150-A (AWO-M-E-AC 151.A06). P_th(A-7)>P_th(A7) wie abgedruckt."
+    },
+    {
+      "id": "viessmann-vitocal-200-s-08",
+      "hersteller": "Viessmann",
+      "modell": "Vitocal 200-S AWB-M-E-AC 201.D08",
+      "baureihe": "Vitocal 200-S",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 6.67,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.62,
+          "cop": 4.71,
+          "P_el_kW": 1.19,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.04,
+          "cop": 3.96,
+          "P_el_kW": 1.02,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.67,
+          "cop": 2.89,
+          "P_el_kW": 2.31,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.5,
+        "p_max_kW": 7.5,
+        "quelle": "Datenblatt 5798057, Leistungsregelung A7/W35"
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://www.viessmann.de/content/dam/public-brands/master/products/heat-pump/vitocal-200-s/DB-5798057_Vitocal_200-S.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Datenblatt 5798057 DE 4/2023, Tabelle 'Wärmepumpen mit Außeneinheit 230 V~', Typ AWB-M-E-AC 201.D08"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Angeforderte Typangabe 'AWC 200.S.08' nicht auffindbar; die Vitocal 200-S Split-Baureihe trägt den Typ AWB(-M)-E-AC 201.D (R410A, Archiv-Modell). Datenblatt 4/2023 listet nur A2/W35, A7/W35, A-7/W35 — A-7/W55 nicht abgedruckt. Max. Vorlauftemperatur 60 °C (bei −10 °C Außentemperatur)."
+    },
+    {
+      "id": "viessmann-vitocal-250-a-13",
+      "hersteller": "Viessmann",
+      "modell": "Vitocal 250-A AWO-E-AC 251.A13",
+      "baureihe": "Vitocal 250-A",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 11.1,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.1,
+          "cop": 5.39,
+          "P_el_kW": 1.51,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.7,
+          "cop": 3.98,
+          "P_el_kW": 1.68,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 11.1,
+          "cop": 2.97,
+          "P_el_kW": 3.75,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 10.6,
+          "cop": 2.3,
+          "P_el_kW": 4.6,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.0,
+        "p_max_kW": 13.4,
+        "quelle": "Datenblatt 6246346, Leistungsregelung A7/W35"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.viessmann.de/content/dam/public-brands/master/products/heat-pump/vitocal-250-a/db-6246346-vitocal-250-a.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/db-6246346-vitocal-250-a.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Datenblatt 6246346 DE 03/2026, Tabelle 'Wärmepumpen mit Außeneinheit 400 V~', Baugröße 13"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Angeforderte Typangabe 'AWM-A 250.A.12' existiert in keinem Viessmann-Dokument: Vitocal 250-A = Typ AWO(-M)-E-AC 251.A, Baugrößen 04/06/08/10/13/16/19, keine 12. Nächste Baugröße 13 (11,1 kW bei A-7/W35) dokumentiert. P_th(A-7/W35) > P_th(A7/W35) ist so abgedruckt (Viessmann benennt nach A-7) — Plausi-Flag pth_a7_nicht_groesser_a-7 im Check ist damit erwartet, kein Datumsfehler."
+    },
+    {
+      "id": "viessmann-vitocal-252-a-13",
+      "hersteller": "Viessmann",
+      "modell": "Vitocal 252-A AWOT-E-AC 251.A13",
+      "baureihe": "Vitocal 252-A",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 11.1,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.1,
+          "cop": 5.2,
+          "P_el_kW": 1.56,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.7,
+          "cop": 3.98,
+          "P_el_kW": 1.68,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 11.1,
+          "cop": 2.97,
+          "P_el_kW": 3.75,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.0,
+        "p_max_kW": 13.4,
+        "quelle": "Datenblatt 6195459, Leistungsregelung A7/W35"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.resch-heizung-sanitaer.de/wp-content/uploads/2022/10/DB-6195459-vitocal-252-a.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Datenblatt 6195459 DE 4/2022, Tabelle 'Wärmepumpen mit Außeneinheit 400 V~', Typ AWOT-E-AC 251.A13"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Angeforderte Typangabe 'AWM-A 252.A.12' existiert nicht: Vitocal 252-A = Typ AWOT(-M)-E-AC 251.A (Kompaktgerät mit 190-l-Speicher), Baugrößen 10/13, keine 12. Nächste Baugröße 13 dokumentiert. Datenblatt enthält nur A2/W35, A7/W35, A-7/W35 — auch A-7/W55 nicht abgedruckt (deshalb nicht aufgenommen). P_th(A-7)>P_th(A7) wie abgedruckt."
+    },
+    {
+      "id": "waterkotte-ecotouch-ai-5014-5",
+      "hersteller": "Waterkotte",
+      "modell": "EcoTouch 5014.5 Ai",
+      "baureihe": "EcoTouch Ai (5029 Ai)",
+      "typ": "sole/wasser",
+      "bauform": "innenaufstellung",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 10.4,
+      "bezugspunkt": "B0/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.4,
+          "cop": 5.1,
+          "P_el_kW": 2.1,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "W10/W35",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 14.0,
+          "cop": 6.4,
+          "P_el_kW": 2.1,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:B0/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 63.0,
+      "quelle": {
+        "url": "https://content.waterkotte.eu/assets/0199e279-4261-79f2-8db7-7c9218eab13d/Z23945_EcoTouch_5029_Ai_D_0324.2.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Waterkotte Datenblatt EcoTouch 5029 Ai (Z23945, 03/2024), Spalte 5014.5Ai; Leistung Aufnahme/Abgabe abgedruckt"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:B0/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Festdrehzahl-Scrollverdichter, Modulationsangaben fehlen im Datenblatt. Einsatzgrenze B0/W63 -> max Vorlauf 63 °C. W10/W35 (Grundwasser) als Zusatzpunkt; höhere COP bei wärmerer Quelle ist bei Sole/Grundwasser physikalisch korrekt (Check-Flag 'cop_faellt_nicht_mit_abstand' hier Fehlalarm des Luft-/Luft-Checks). B0/W50 im Datenblatt nicht tabelliert."
+    },
+    {
+      "id": "wolf-cha-07-400v",
+      "hersteller": "Wolf",
+      "modell": "CHA-07/400V (CHA-Monoblock)",
+      "baureihe": "CHA-Monoblock",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 7.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.5,
+          "cop": 5.47,
+          "P_el_kW": 0.82,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.15,
+          "cop": 4.54,
+          "P_el_kW": 1.13,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.88,
+          "cop": 2.73,
+          "P_el_kW": 2.15,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A10/W35",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 2.97,
+          "cop": 5.88,
+          "P_el_kW": 0.51,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W45",
+          "T_amb_C": -7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 5.78,
+          "cop": 2.42,
+          "P_el_kW": 2.39,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.69,
+          "cop": 2.02,
+          "P_el_kW": 2.82,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W65",
+          "T_amb_C": -7.0,
+          "T_flow_C": 65.0,
+          "P_th_kW": 5.36,
+          "cop": 1.41,
+          "P_el_kW": 3.8,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.2,
+        "p_max_kW": 7.0,
+        "quelle": "Datenblatt 4801289 S.13, Leistungsbereich bei A2/W35 (2,2-7,0 kW)"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.glo24.de/mediafiles/PDF/Wolf/4801289_202408.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "WOLF Technische Broschüre CHA-07/10 (4801289, Stand 202408), Technische Daten S.11-13, Tabelle 'Heizleistung/COP Nennleistung nach EN14511'; Distributoren-Spiegel glo24.de da wolf.eu-Downloadcenter nur via Formular"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "cop_ausserhalb_band:A2/W35=4.54 (Soll 3.0-4.5)",
+        "pth_a7_nicht_groesser_a-7 (4.5 <= 5.88)"
+      ],
+      "kommentar": "Wolf weist A7/W35-Nennleistung am reduzierten Arbeitspunkt aus (4,5 kW), oberer Leistungsbereich A7/W35 = 7,0 kW (daher Leistungsklasse 7). SCOP 4,92 (W35) / 3,77 (W55) nach EN 14825. P_el nirgends abgedruckt, daher aus P_th/COP abgeleitet."
+    },
+    {
+      "id": "wolf-cha-10-400v",
+      "hersteller": "Wolf",
+      "modell": "CHA-10/400V (CHA-Monoblock)",
+      "baureihe": "CHA-Monoblock",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 10.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.1,
+          "cop": 5.72,
+          "P_el_kW": 0.72,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.75,
+          "cop": 4.65,
+          "P_el_kW": 1.24,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.95,
+          "cop": 2.88,
+          "P_el_kW": 2.76,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A10/W35",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.75,
+          "cop": 6.05,
+          "P_el_kW": 0.62,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W45",
+          "T_amb_C": -7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 7.62,
+          "cop": 2.45,
+          "P_el_kW": 3.11,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.66,
+          "cop": 2.06,
+          "P_el_kW": 3.72,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W65",
+          "T_amb_C": -7.0,
+          "T_flow_C": 65.0,
+          "P_th_kW": 7.68,
+          "cop": 1.45,
+          "P_el_kW": 5.3,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.0,
+        "p_max_kW": 10.0,
+        "quelle": "Datenblatt 4801289 S.13, Leistungsbereich bei A2/W35 (3,0-10,0 kW)"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.glo24.de/mediafiles/PDF/Wolf/4801289_202408.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "WOLF Technische Broschüre CHA-07/10 (4801289, Stand 202408), Technische Daten S.11-13, Tabelle 'Heizleistung/COP Nennleistung nach EN14511'; Distributoren-Spiegel glo24.de"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "cop_ausserhalb_band:A7/W35=5.72 (Soll 3.5-5.5)",
+        "cop_ausserhalb_band:A2/W35=4.65 (Soll 3.0-4.5)",
+        "pth_a7_nicht_groesser_a-7 (4.1 <= 7.95)"
+      ],
+      "kommentar": "Wie CHA-07: A7/W35-Nennleistung am reduzierten Arbeitspunkt (4,1 kW), Leistungsbereich A7/W35 bis 10,0 kW (Leistungsklasse 10). SCOP 4,86 (W35) / 3,60 (W55) nach EN 14825. Max. Leistungsaufnahme Verdichter A2/W35 laut Datenblatt 2,3 kW (nur Verdichter, nicht als P_el verwendet). P_el aus P_th/COP abgeleitet."
+    },
+    {
+      "id": "wolf-cha-16-20",
+      "hersteller": "Wolf",
+      "modell": "CHA-16/20-400V-M2 (CHA-Monoblock)",
+      "baureihe": "CHA-Monoblock",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 16.0,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.3,
+          "cop": 5.7,
+          "P_el_kW": 1.28,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.9,
+          "cop": 4.6,
+          "P_el_kW": 2.15,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 11.9,
+          "cop": 3.2,
+          "P_el_kW": 3.72,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35 Maxleistung",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 16.7,
+          "cop": 3.0,
+          "P_el_kW": 5.57,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "maxleistung_statt_nennleistung"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W45 Maxleistung",
+          "T_amb_C": -7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 16.1,
+          "cop": 2.5,
+          "P_el_kW": 6.44,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "maxleistung_statt_nennleistung"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W55 Maxleistung",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 15.9,
+          "cop": 2.1,
+          "P_el_kW": 7.57,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "maxleistung_statt_nennleistung"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W65 Maxleistung",
+          "T_amb_C": -7.0,
+          "T_flow_C": 65.0,
+          "P_th_kW": 14.3,
+          "cop": 1.6,
+          "P_el_kW": 8.94,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "maxleistung_statt_nennleistung"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 5.1,
+        "p_max_kW": 18.0,
+        "quelle": "Planungsinformation 4801847 S.47, Leistungsbereich bei A2/W35 (5,1-18,0 kW)"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.glo24.de/mediafiles/PDF/Wolf/4801847_202311.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "WOLF Planungsinformation CHA-16/20 (4801847, Stand 202311), Technische Daten S.46-48, Tabelle 'Heizleistung/COP Nennleistung/Maxleistung nach EN14511'; Distributoren-Spiegel glo24.de"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "cop_ausserhalb_band:A7/W35=5.7 (Soll 3.5-5.5)",
+        "cop_ausserhalb_band:A2/W35=4.6 (Soll 3.0-4.5)",
+        "pth_a7_nicht_groesser_a-7 (7.3 <= 16.7)"
+      ],
+      "kommentar": "Typenschlüssel 16/20 = Heizleistung kW bei kalten/warmen Außentemperaturen (Maxleistung A-7/W35 16,7 kW, A7/W35 bis 20,0 kW); Leistungsklasse daher 16 kW bei A-7/W35. Nennleistung A-7/W35 11,9 kW/COP 3,2, Maxleistung separat als Zusatzpunkt erfasst. Leistungsaufnahme Verdichter A2/W35 abgedruckt: 2,14 kW (nur Verdichter); P_el A2/W35 aus P_th/COP abgeleitet = 2,15 kW (plausibel). SCOP 5,46 (W35) / 3,92 (W55) nach EN 14825. A7/W55 nur als EN-14825-Teillastwert vorhanden (5,9 kW/COP 5,2, EU 813/2013-Tabelle S.72), nicht als EN-14511-Nennpunkt -> Pflichtpunkt mit null gewertet."
+    },
+    {
+      "id": "idm-terra-swm-3-13",
+      "hersteller": "iDM Energiesysteme",
+      "modell": "TERRA SWM 3-13",
+      "baureihe": "TERRA SWM",
+      "typ": "sole/wasser",
+      "bauform": "innenaufstellung",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 6.6,
+      "bezugspunkt": "B0/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.6,
+          "cop": 5.01,
+          "P_el_kW": 1.32,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W45",
+          "T_amb_C": 0.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 6.14,
+          "cop": 3.8,
+          "P_el_kW": 1.62,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W55",
+          "T_amb_C": 0.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.76,
+          "cop": 3.0,
+          "P_el_kW": 1.92,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W62",
+          "T_amb_C": 0.0,
+          "T_flow_C": 62.0,
+          "P_th_kW": 5.4,
+          "cop": 2.47,
+          "P_el_kW": 2.19,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:B0/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.0,
+        "p_max_kW": 13.0,
+        "quelle": "iDM Produktblatt: Leistungsbereich 3-13 kW (invertergeregelt)"
+      },
+      "max_vorlauftemperatur_C": 62.0,
+      "quelle": {
+        "url": "https://www.siblik.com/fileadmin/mam/medias/docus/147/IDM191162u63_TERRA%20SWM%203-13_6-17.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "iDM TERRA SWM 3-13/6-17 Produktunterlage, Abschnitt 2.9 'Leistungsdaten TERRA SWM 3-13 - Sole nach EN14511' (Nennreihe, Sole-Eintritt 0 °C); B0/W35-Werte deckungsgleich mit iDM Produktblatt"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:B0/W50"
+      ],
+      "kommentar": "Auftrag nannte 'WPM-Baureihe' - iDM Energiesysteme (AT) führt keine Baureihe 'WPM'; TERRA SWM ist die Sole/Wasser-Baureihe mit abgedruckter Kennfeld-Tabelle (Sole-Eintritt 15...-5 °C x Vorlauf 35/45/55/62 °C, MAX/NENN/MIN). Hier Nennreihe bei Sole 0 °C. Kennfeld hat W45/W55 statt W50 -> B0/W50 nicht abgedruckt."
+    }
+  ]
+}

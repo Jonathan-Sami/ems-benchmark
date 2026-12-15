@@ -1,0 +1,127 @@
+{
+  "gruppe": "G1",
+  "modelle": [
+    {
+      "id": "viessmann-vitocal-250-a-13",
+      "hersteller": "Viessmann",
+      "modell": "Vitocal 250-A AWO-E-AC 251.A13",
+      "baureihe": "Vitocal 250-A",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 11.1,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {"bezeichnung": "A7/W35", "T_amb_C": 7.0, "T_flow_C": 35.0, "P_th_kW": 8.1, "cop": 5.39, "P_el_kW": 1.51, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A7/W55", "T_amb_C": 7.0, "T_flow_C": 55.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A7/W55"]},
+        {"bezeichnung": "A2/W35", "T_amb_C": 2.0, "T_flow_C": 35.0, "P_th_kW": 6.7, "cop": 3.98, "P_el_kW": 1.68, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A2/W50", "T_amb_C": 2.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A2/W50"]},
+        {"bezeichnung": "A-7/W35", "T_amb_C": -7.0, "T_flow_C": 35.0, "P_th_kW": 11.1, "cop": 2.97, "P_el_kW": 3.75, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A-7/W50", "T_amb_C": -7.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A-7/W50"]},
+        {"bezeichnung": "A-7/W55", "T_amb_C": -7.0, "T_flow_C": 55.0, "P_th_kW": 10.6, "cop": 2.3, "P_el_kW": 4.6, "P_el_abgeleitet": false, "flags": []}
+      ],
+      "modulation": {"p_min_kW": 3.0, "p_max_kW": 13.4, "quelle": "Datenblatt 6246346, Leistungsregelung A7/W35"},
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.viessmann.de/content/dam/public-brands/master/products/heat-pump/vitocal-250-a/db-6246346-vitocal-250-a.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/db-6246346-vitocal-250-a.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Datenblatt 6246346 DE 03/2026, Tabelle 'Wärmepumpen mit Außeneinheit 400 V~', Baugröße 13"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Angeforderte Typangabe 'AWM-A 250.A.12' existiert in keinem Viessmann-Dokument: Vitocal 250-A = Typ AWO(-M)-E-AC 251.A, Baugrößen 04/06/08/10/13/16/19, keine 12. Nächste Baugröße 13 (11,1 kW bei A-7/W35) dokumentiert. P_th(A-7/W35) > P_th(A7/W35) ist so abgedruckt (Viessmann benennt nach A-7) — Plausi-Flag pth_a7_nicht_groesser_a-7 im Check ist damit erwartet, kein Datumsfehler."
+    },
+    {
+      "id": "viessmann-vitocal-252-a-13",
+      "hersteller": "Viessmann",
+      "modell": "Vitocal 252-A AWOT-E-AC 251.A13",
+      "baureihe": "Vitocal 252-A",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 11.1,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {"bezeichnung": "A7/W35", "T_amb_C": 7.0, "T_flow_C": 35.0, "P_th_kW": 8.1, "cop": 5.2, "P_el_kW": 1.56, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A7/W55", "T_amb_C": 7.0, "T_flow_C": 55.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A7/W55"]},
+        {"bezeichnung": "A2/W35", "T_amb_C": 2.0, "T_flow_C": 35.0, "P_th_kW": 6.7, "cop": 3.98, "P_el_kW": 1.68, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A2/W50", "T_amb_C": 2.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A2/W50"]},
+        {"bezeichnung": "A-7/W35", "T_amb_C": -7.0, "T_flow_C": 35.0, "P_th_kW": 11.1, "cop": 2.97, "P_el_kW": 3.75, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A-7/W50", "T_amb_C": -7.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A-7/W50"]}
+      ],
+      "modulation": {"p_min_kW": 3.0, "p_max_kW": 13.4, "quelle": "Datenblatt 6195459, Leistungsregelung A7/W35"},
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.resch-heizung-sanitaer.de/wp-content/uploads/2022/10/DB-6195459-vitocal-252-a.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Datenblatt 6195459 DE 4/2022, Tabelle 'Wärmepumpen mit Außeneinheit 400 V~', Typ AWOT-E-AC 251.A13"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Angeforderte Typangabe 'AWM-A 252.A.12' existiert nicht: Vitocal 252-A = Typ AWOT(-M)-E-AC 251.A (Kompaktgerät mit 190-l-Speicher), Baugrößen 10/13, keine 12. Nächste Baugröße 13 dokumentiert. Datenblatt enthält nur A2/W35, A7/W35, A-7/W35 — auch A-7/W55 nicht abgedruckt (deshalb nicht aufgenommen). P_th(A-7)>P_th(A7) wie abgedruckt."
+    },
+    {
+      "id": "viessmann-vitocal-200-s-08",
+      "hersteller": "Viessmann",
+      "modell": "Vitocal 200-S AWB-M-E-AC 201.D08",
+      "baureihe": "Vitocal 200-S",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 6.67,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {"bezeichnung": "A7/W35", "T_amb_C": 7.0, "T_flow_C": 35.0, "P_th_kW": 5.62, "cop": 4.71, "P_el_kW": 1.19, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A7/W55", "T_amb_C": 7.0, "T_flow_C": 55.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A7/W55"]},
+        {"bezeichnung": "A2/W35", "T_amb_C": 2.0, "T_flow_C": 35.0, "P_th_kW": 4.04, "cop": 3.96, "P_el_kW": 1.02, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A2/W50", "T_amb_C": 2.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A2/W50"]},
+        {"bezeichnung": "A-7/W35", "T_amb_C": -7.0, "T_flow_C": 35.0, "P_th_kW": 6.67, "cop": 2.89, "P_el_kW": 2.31, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A-7/W50", "T_amb_C": -7.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A-7/W50"]}
+      ],
+      "modulation": {"p_min_kW": 3.5, "p_max_kW": 7.5, "quelle": "Datenblatt 5798057, Leistungsregelung A7/W35"},
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://www.viessmann.de/content/dam/public-brands/master/products/heat-pump/vitocal-200-s/DB-5798057_Vitocal_200-S.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Datenblatt 5798057 DE 4/2023, Tabelle 'Wärmepumpen mit Außeneinheit 230 V~', Typ AWB-M-E-AC 201.D08"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Angeforderte Typangabe 'AWC 200.S.08' nicht auffindbar; die Vitocal 200-S Split-Baureihe trägt den Typ AWB(-M)-E-AC 201.D (R410A, Archiv-Modell). Datenblatt 4/2023 listet nur A2/W35, A7/W35, A-7/W35 — A-7/W55 nicht abgedruckt. Max. Vorlauftemperatur 60 °C (bei −10 °C Außentemperatur)."
+    },
+    {
+      "id": "viessmann-vitocal-151-a-06",
+      "hersteller": "Viessmann",
+      "modell": "Vitocal 151-A AWOT-M-E-AC 151.A06",
+      "baureihe": "Vitocal 151-A",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 5.6,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {"bezeichnung": "A7/W35", "T_amb_C": 7.0, "T_flow_C": 35.0, "P_th_kW": 4.8, "cop": 4.9, "P_el_kW": 0.98, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A7/W55", "T_amb_C": 7.0, "T_flow_C": 55.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A7/W55"]},
+        {"bezeichnung": "A2/W35", "T_amb_C": 2.0, "T_flow_C": 35.0, "P_th_kW": 3.1, "cop": 3.8, "P_el_kW": 0.82, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A2/W50", "T_amb_C": 2.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A2/W50"]},
+        {"bezeichnung": "A-7/W35", "T_amb_C": -7.0, "T_flow_C": 35.0, "P_th_kW": 5.6, "cop": 2.8, "P_el_kW": 2.0, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A-7/W50", "T_amb_C": -7.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A-7/W50"]},
+        {"bezeichnung": "A-7/W55", "T_amb_C": -7.0, "T_flow_C": 55.0, "P_th_kW": 5.2, "cop": 2.1, "P_el_kW": 2.46, "P_el_abgeleitet": false, "flags": []}
+      ],
+      "modulation": {"p_min_kW": 2.1, "p_max_kW": 6.0, "quelle": "Datenblatt 6195457, Leistungsregelung A7/W35"},
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://media.selfio.de/downloads/pdf/Datenblatt-Viessmann-Vitocal-151-A_compressed.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Datenblatt 6195457 DE 3/2024 (Spiegel media.selfio.de), Tabelle 'Wärmepumpen mit Außeneinheit 230 V~', Typ AWOT-M-E-AC 151.A06"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Angeforderte Typangabe 'AWO-E 151.A.06': die 151-A wird als AWOT(-M)-E-AC 151.A (Kompaktgerät mit 190-l-Speicher) geführt; Baugröße 06 existiert nur als 230-V-Variante (AWOT-M-E-AC 151.A06) — Werte baugleich mit 150-A (AWO-M-E-AC 151.A06). P_th(A-7)>P_th(A7) wie abgedruckt."
+    }
+  ]
+}

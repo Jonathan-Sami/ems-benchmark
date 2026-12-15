@@ -42,6 +42,13 @@ class DayData:
     dt_h: float               # slot length in hours
     # gemessener Speicher-Durchsatz [kWh]; -1 = unbekannt -> Real zahlt kein κ
     real_battery_throughput_kwh: float = -1.0
+    # optionale Kennfeld-Schaerfe (v0.14): COP je Slot [—], dann ist die
+    # WAERMEMENGE (nicht die elektrische Energie) der feste Tagesanker und
+    # hp_p_min_t/hp_p_max_t sind elektrische Leistungsgrenzen je Slot [kW].
+    hp_cop: "np.ndarray | None" = None
+    hp_heat_kwh: "float | None" = None
+    hp_p_min_t: "np.ndarray | None" = None
+    hp_p_max_t: "np.ndarray | None" = None
 
     @property
     def n(self):
@@ -133,13 +140,20 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
     add(A.tocsr(), np.zeros(N), np.zeros(N))
 
     # --- device min/max:  p_min*y <= p <= p_max*y  (binary off -> p=0)
+    #   hp kann zeitabhaengige Grenzen haben (Kennfeld: thermisch/COP(t))
     for p_name, y_name, lim in [("h", "yh", cfg.hp), ("w", "yw", cfg.wb)]:
+        pmin = lim.p_min
+        pmax = lim.p_max
+        if p_name == "h" and isinstance(dd.hp_p_min_t, np.ndarray):
+            pmin = dd.hp_p_min_t
+        if p_name == "h" and isinstance(dd.hp_p_max_t, np.ndarray):
+            pmax = dd.hp_p_max_t
         A = lil_matrix((2 * N, nvar))
         for t in range(N):
             A[2 * t, v(p_name, t)] = 1
-            A[2 * t, v(y_name, t)] = -lim.p_max
+            A[2 * t, v(y_name, t)] = -pmax[t] if isinstance(pmax, np.ndarray) else -pmax
             A[2 * t + 1, v(p_name, t)] = -1
-            A[2 * t + 1, v(y_name, t)] = lim.p_min
+            A[2 * t + 1, v(y_name, t)] = pmin[t] if isinstance(pmin, np.ndarray) else pmin
         lb = np.full(2 * N, -np.inf)
         ub = np.zeros(2 * N)   # p - pmax*y <= 0 ; pmin*y - p <= 0
         add(A.tocsr(), lb, ub)
@@ -160,12 +174,20 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
     add(A.tocsr(), np.full(2 * N, -np.inf), ub_comp)
 
     # --- fixed total energies
+    # Kennfeld-Modus: fester Anker ist die WAERMEMENGE sum(h*cop*dt), nicht die
+    # elektrische Energie — so sieht das Optimum, dass Waerme in COP-starken
+    # Stunden weniger Strom kostet. Beides bleibt linear in h.
     A = lil_matrix((2, nvar))
-    A[0, ix["h"]] = dt
+    if dd.hp_cop is not None:
+        A[0, ix["h"]] = dd.hp_cop * dt
+        heat = dd.hp_heat_kwh
+    else:
+        A[0, ix["h"]] = dt
+        heat = dd.hp_energy_kwh
     A[1, ix["w"]] = dt
     add(A.tocsr(),
-        np.array([dd.hp_energy_kwh, dd.wb_energy_kwh]),
-        np.array([dd.hp_energy_kwh, dd.wb_energy_kwh]))
+        np.array([heat, dd.wb_energy_kwh]),
+        np.array([heat, dd.wb_energy_kwh]))
 
     # --- variable bounds
     lb = np.full(nvar, 0.0)
@@ -174,7 +196,7 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
     ub[ix["e"]] = cfg.grid_export_max
     ub[ix["c"]] = B.p_charge_max
     ub[ix["d"]] = B.p_discharge_max
-    ub[ix["h"]] = cfg.hp.p_max
+    ub[ix["h"]] = dd.hp_p_max_t if dd.hp_p_max_t is not None else cfg.hp.p_max
     ub[ix["w"]] = cfg.wb.p_max
     # wallbox only inside presence window
     wmask = ~dd.wb_window

@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from benchmark import ha, quality, store, push, userconfig, series
 from benchmark.manufacturers import MANUFACTURERS
 from benchmark.model import BenchConfig, BatteryConfig, DeviceLimits, DayData, run_day
+from benchmark import kennfeld
 
 # Die echte Add-on-Version wird beim Build aus dem Supervisor-Build-Arg
 # in /opt/benchmark/VERSION gebrannt (Env-Var HASSIO_ADDON_VERSION gibt es nicht).
@@ -139,6 +140,8 @@ def _run_opts_v6(raw: dict) -> dict:
             "price_imp": s(tf.get("Preis Bezug (Sensor)")),
             "price_exp": (s(tf.get("Sensor Einspeisung (nur bei Direktvermarktung)"))
                           if modus == "Direktvermarktung" else ""),
+            "t_amb": s(wp.get("Außentemperatur (Sensor)")),
+            "t_flow": s(wp.get("Vorlauf-Soll (Sensor)")),
         },
         "battery": {
             "capacity_kwh": float(sp.get("Kapazität in kWh", 0) or 0),
@@ -147,7 +150,11 @@ def _run_opts_v6(raw: dict) -> dict:
             "eta": eff,
         },
         "hp": {"p_min": _lim(wp.get("Mindestleistung in kW"), 0.5),
-               "p_max": _lim(wp.get("Höchstleistung in kW"), 2.0)},
+               "p_max": _lim(wp.get("Höchstleistung in kW"), 2.0),
+               "kennfeld": ({"modell": s(wp.get("Kennfeld-Modell (optional)")),
+                             "steigung": float(wp.get("Heizkurz Steigung") or 0.5),
+                             "niveau": float(wp.get("Heizkurz Niveau") or 25.0)}
+                            if s(wp.get("Kennfeld-Modell (optional)")) else None)},
         "wallbox": {"p_min": _lim(wb.get("Mindestleistung in kW"), 1.0),
                     "p_max": _lim(wb.get("Höchstleistung in kW"), 11.0)},
         # Gerät ohne Sensor => existiert für das Optimum nicht (Grenzen 0)
@@ -381,6 +388,35 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
         act = sig[sig > 0.05]
         if act.size and dev.p_min > 0:
             dev.p_min = min(dev.p_min, float(np.min(act)))
+
+    # Kennfeld-Schaerfe (optional): COP(t) exogen aus WP-Datenblatt + Heizkurz.
+    # Fester Tagesanker wird dann die Waermemenge sum(h*cop*dt) statt der
+    # elektrischen Energie — das Optimum verschiebt Waerme in COP-starke
+    # Stunden. Alles bleibt linear; ohne Konfiguration aendert sich nichts.
+    kf = o["hp"].get("kennfeld")
+    if kf and on["hp"] and tr.get("t_amb") is not None \
+            and np.any(np.isfinite(tr["t_amb"])):
+        try:
+            tf = tr.get("t_flow")
+            if tf is None or not np.any(np.isfinite(tf)):
+                tf = None
+            cop = kennfeld.cop_series(kf["modell"], tr["t_amb"],
+                                      kf["steigung"], kf["niveau"],
+                                      t_flow=tf)
+            dd.hp_cop = cop
+            dd.hp_heat_kwh = float(np.sum(tr["hp"] * cop)) * dt_h
+            mod = kennfeld.modulation(kf["modell"])
+            if mod:
+                # thermische Modulationsgrenzen / COP(t) -> elektrische Grenzen;
+                # Messwerte muessen innerhalb bleiben, sonst waere der Tag
+                # im Modell "unmoeglich" (gleiche Philosophie wie oben)
+                dd.hp_p_max_t = np.maximum(mod[1] / cop, tr["hp"])
+                dd.hp_p_min_t = np.minimum(mod[0] / cop, max(cfg.hp.p_min, 1e-6))
+            print(f"{day}: Kennfeld {kf['modell']}: COP {cop.min():.2f}-"
+                  f"{cop.max():.2f}, Waerme {dd.hp_heat_kwh:.1f} kWh"
+                  + (", Modulationsgrenzen aktiv" if mod else ""))
+        except ValueError as e:
+            print(f"{day}: Kennfeld verworfen ({e}) — Modell laeuft ohne")
 
     t0 = time.time()
     result = run_day(dd, cfg)

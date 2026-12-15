@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wp_kennfelder.schema.json",
+  "title": "Wärmepumpen-Kennfelder für den EMS-Benchmark",
+  "type": "object",
+  "required": ["schema_version", "generated", "modelle"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "generated": {"type": "string", "description": "ISO-Datum der letzten Zusammenführung"},
+    "hinweise": {"type": "string"},
+    "modelle": {"type": "array", "items": {"$ref": "#/$defs/modell"}}
+  },
+  "$defs": {
+    "modell": {
+      "type": "object",
+      "required": ["id", "hersteller", "modell", "typ", "leistungsklasse_kW",
+                   "testpunkte", "modulation", "max_vorlauftemperatur_C", "quelle", "quality"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+        "hersteller": {"type": "string"},
+        "modell": {"type": "string", "description": "Verkaufsname inkl. Typenschlüssel, z. B. 'Vitocal 250-A AWM-A 250.A.12'"},
+        "baureihe": {"type": ["string", "null"]},
+        "typ": {"enum": ["luft/wasser", "sole/wasser"]},
+        "bauform": {"enum": ["monoblock", "split", "innen", null]},
+        "kaeltemittel": {"type": ["string", "null"]},
+        "leistungsklasse_kW": {"type": ["number", "null"], "description": "Nennwärmeleistung der gewählten Leistungsklasse; Bezugspunkt in bezugspunkt"},
+        "bezugspunkt": {"type": ["string", "null"], "description": "Worauf sich leistungsklasse_kW bezieht, z. B. 'A7/W35' oder 'A-7/W35' (Viessmann-Namenspraxis)"},
+        "testpunkte": {"type": "array", "items": {"$ref": "#/$defs/testpunkt"}},
+        "modulation": {
+          "type": "object",
+          "required": ["p_min_kW", "p_max_kW"],
+          "properties": {
+            "p_min_kW": {"type": ["number", "null"]},
+            "p_max_kW": {"type": ["number", "null"]},
+            "quelle": {"type": ["string", "null"], "description": "Fundstelle min/max, z. B. 'Datenblatt S.2' oder 'App-Screenshot (Community)'"}
+          },
+          "additionalProperties": false
+        },
+        "max_vorlauftemperatur_C": {"type": ["number", "null"]},
+        "quelle": {
+          "type": "object",
+          "required": ["url", "dokumenttyp", "abrufdatum"],
+          "properties": {
+            "url": {"type": "string"},
+            "dokumenttyp": {"enum": ["datenblatt", "prüfbericht", "community-messung"]},
+            "abrufdatum": {"type": "string"},
+            "hinweis": {"type": ["string", "null"], "description": "Fundstelle im Dokument (Seite/Tabelle)"}
+          },
+          "additionalProperties": false
+        },
+        "quality": {"enum": ["datenblatt", "prüfbericht", "community", "interpoliert"]},
+        "flags": {"type": "array", "items": {"type": "string"}},
+        "kommentar": {"type": ["string", "null"]}
+      }
+    },
+    "testpunkt": {
+      "type": "object",
+      "required": ["bezeichnung", "T_amb_C", "T_flow_C", "P_th_kW", "cop", "P_el_kW"],
+      "additionalProperties": false,
+      "properties": {
+        "bezeichnung": {"type": "string", "description": "z. B. 'A7/W35', 'A-7/W50', 'B0/W35' (Sole: T_amb_C = Sole-Eintrittstemperatur)"},
+        "T_amb_C": {"type": ["number", "null"]},
+        "T_flow_C": {"type": ["number", "null"]},
+        "P_th_kW": {"type": ["number", "null"]},
+        "cop": {"type": ["number", "null"]},
+        "P_el_kW": {"type": ["number", "null"]},
+        "P_el_abgeleitet": {"type": "boolean", "description": "true = P_el = P_th/cop gerechnet, nicht abgedruckt"},
+        "flags": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

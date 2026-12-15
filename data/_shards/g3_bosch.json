@@ -1,0 +1,122 @@
+{
+  "gruppe": "G3",
+  "modelle": [
+    {
+      "id": "bosch-cs5800i-aw-7",
+      "hersteller": "Bosch",
+      "modell": "Bosch CS5800i AW 7 (Compress 5800i AW, Außeneinheit AW 7 OR-S)",
+      "baureihe": "CS5800i AW",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 7.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {"bezeichnung": "A7/W35", "T_amb_C": 7.0, "T_flow_C": 35.0, "P_th_kW": 2.84, "cop": 4.85, "P_el_kW": 0.59, "P_el_abgeleitet": true, "flags": []},
+        {"bezeichnung": "A7/W55", "T_amb_C": 7.0, "T_flow_C": 55.0, "P_th_kW": 7.45, "cop": 2.64, "P_el_kW": 2.82, "P_el_abgeleitet": true, "flags": []},
+        {"bezeichnung": "A2/W35", "T_amb_C": 2.0, "T_flow_C": 35.0, "P_th_kW": 2.87, "cop": 4.06, "P_el_kW": 0.71, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A2/W50", "T_amb_C": 2.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A-7/W35", "T_amb_C": -7.0, "T_flow_C": 35.0, "P_th_kW": 6.71, "cop": 2.36, "P_el_kW": 2.84, "P_el_abgeleitet": true, "flags": []},
+        {"bezeichnung": "A-7/W50", "T_amb_C": -7.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": []}
+      ],
+      "modulation": {"p_min_kW": 1.8, "p_max_kW": 7.1, "quelle": "Planungsunterlage 6721891866, Modulationsbereich bei A+2/W35"},
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://bosch-de-de.boschhc-documents.com/download/pdf/file/6721891866.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Planungsunterlage Compress CS5800iAW/CS6800iAW (6721891866, 2025/04), Techn. Daten Außeneinheiten AW 4/5/7 OR-S + EVU-Tabelle"
+      },
+      "quality": "datenblatt",
+      "flags": ["punkt_fehlt:A2/W50", "punkt_fehlt:A-7/W50"],
+      "kommentar": "Außeneinheit-Daten laut gemeinsamer Planungsunterlage CS5800iAW/CS6800iAW: A7/W35 und A2/W35 = Nennwerte (Teillast, EN 14825-Nennpunkte), A-7/W35 und A7/W55 = Maximalwerte Volllast. P_el nur für A2/W35 nominell abgedruckt (0,71 kW), übrige P_el = P_th/COP (2 Nk). A2/W50 und A-7/W50 in den Unterlagen nicht tabelliert (nur Kennlinien-Diagramme). Max. Vorlauf 60 °C im Heizbetrieb (75 °C nur Warmwasserbereitung)."
+    },
+    {
+      "id": "bosch-cs6800i-aw-10",
+      "hersteller": "Bosch",
+      "modell": "Bosch CS6800i AW 10 (Compress 6800i AW, Außeneinheit AW 10 OR-T)",
+      "baureihe": "CS6800i AW",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 10.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {"bezeichnung": "A7/W35", "T_amb_C": 7.0, "T_flow_C": 35.0, "P_th_kW": 5.58, "cop": 4.84, "P_el_kW": 1.15, "P_el_abgeleitet": true, "flags": []},
+        {"bezeichnung": "A7/W55", "T_amb_C": 7.0, "T_flow_C": 55.0, "P_th_kW": 12.07, "cop": 2.26, "P_el_kW": 5.34, "P_el_abgeleitet": true, "flags": []},
+        {"bezeichnung": "A2/W35", "T_amb_C": 2.0, "T_flow_C": 35.0, "P_th_kW": 4.59, "cop": 4.48, "P_el_kW": 1.02, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A2/W50", "T_amb_C": 2.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A-7/W35", "T_amb_C": -7.0, "T_flow_C": 35.0, "P_th_kW": 9.57, "cop": 2.47, "P_el_kW": 3.87, "P_el_abgeleitet": true, "flags": []},
+        {"bezeichnung": "A-7/W50", "T_amb_C": -7.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": []}
+      ],
+      "modulation": {"p_min_kW": 2.1, "p_max_kW": 11.7, "quelle": "Planungsunterlage 6721891866, Modulationsbereich bei A+2/W35"},
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://bosch-de-de.boschhc-documents.com/download/pdf/file/6721891866.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Planungsunterlage Compress CS5800iAW/CS6800iAW (6721891866, 2025/04), Techn. Daten Außeneinheiten AW 10/12 OR-T + EVU-Tabelle"
+      },
+      "quality": "datenblatt",
+      "flags": ["punkt_fehlt:A2/W50", "punkt_fehlt:A-7/W50"],
+      "kommentar": "Außeneinheit-Daten laut gemeinsamer Planungsunterlage CS5800iAW/CS6800iAW: A7/W35 und A2/W35 = Nennwerte (Teillast, EN 14825-Nennpunkte), A-7/W35 und A7/W55 = Maximalwerte Volllast. P_el nur für A2/W35 nominell abgedruckt (1,02 kW), übrige P_el = P_th/COP (2 Nk). A2/W50 und A-7/W50 in den Unterlagen nicht tabelliert (nur Kennlinien-Diagramme). Max. Vorlauf 75 °C (65 °C bei A-10)."
+    },
+    {
+      "id": "buderus-logatherm-wpls8-2",
+      "hersteller": "Buderus",
+      "modell": "Buderus Logatherm WPLS8.2 (WPLS.2 Split-Außeneinheit ODU Split 8)",
+      "baureihe": "Logatherm WPLS.2",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {"bezeichnung": "A7/W35", "T_amb_C": 7.0, "T_flow_C": 35.0, "P_th_kW": 5.4, "cop": 4.8, "P_el_kW": 1.1, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A7/W55", "T_amb_C": 7.0, "T_flow_C": 55.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A2/W35", "T_amb_C": 2.0, "T_flow_C": 35.0, "P_th_kW": 5.2, "cop": 3.48, "P_el_kW": 1.5, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A2/W50", "T_amb_C": 2.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A-7/W35", "T_amb_C": -7.0, "T_flow_C": 35.0, "P_th_kW": 7.2, "cop": 2.61, "P_el_kW": 2.8, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "A-7/W50", "T_amb_C": -7.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": []}
+      ],
+      "modulation": {"p_min_kW": 2.0, "p_max_kW": 8.0, "quelle": "Prospekt/Planungsunterlage WPLS.2, Modulationsbereich WPLS8.2"},
+      "max_vorlauftemperatur_C": 55.0,
+      "quelle": {
+        "url": "https://www.heima24.de/shop/images/products/media/pu-buderus-Waermepumpe-Split-Logatherm-WPLS6-2-13-2-RE-RB-RT-RTS.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Buderus Planungsunterlage Logatherm WPLS6.2...13.2 (2019/05), Tab. Technische Daten Außeneinheit ODU Split 6/8: Nennwärmeleistung + elektr. Leistungsaufnahme + COP bei A7/A2/A-7/W35"
+      },
+      "quality": "datenblatt",
+      "flags": ["punkt_fehlt:A7/W55", "punkt_fehlt:A2/W50", "punkt_fehlt:A-7/W50"],
+      "kommentar": "Älteres Split-Gerät (R410A). Alle drei W35-Punkte inkl. elektr. Leistungsaufnahme als Tabelle abgedruckt (EN 14511). W55-/W50-Punkte existieren nur als Kennlinien-Diagramme bzw. Schallleistungs-Fußnote, keine Wertetabelle → nicht übernommen. A-7/W35 > A7/W35 rührt daher, dass A7/A2-Nennwerte bei Teillast (EN 14825-Modulation) angegeben sind. Max. Vorlauftemperatur laut PL 55 °C (ErP-WTOL 57 °C)."
+    },
+    {
+      "id": "buderus-logatherm-wps6-1",
+      "hersteller": "Buderus",
+      "modell": "Buderus Logatherm WPS 6-1 (Generation -1, Copeland Festdrehzahl-Scroll)",
+      "baureihe": "Logatherm WPS",
+      "typ": "sole/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 6.0,
+      "bezugspunkt": "B0/W35",
+      "testpunkte": [
+        {"bezeichnung": "B0/W35", "T_amb_C": 0.0, "T_flow_C": 35.0, "P_th_kW": 5.8, "cop": 4.4, "P_el_kW": 1.32, "P_el_abgeleitet": false, "flags": []},
+        {"bezeichnung": "B0/W45", "T_amb_C": 0.0, "T_flow_C": 45.0, "P_th_kW": 5.6, "cop": 3.4, "P_el_kW": 1.65, "P_el_abgeleitet": true, "flags": []},
+        {"bezeichnung": "B0/W50", "T_amb_C": 0.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": []}
+      ],
+      "modulation": {"p_min_kW": null, "p_max_kW": null, "quelle": null},
+      "max_vorlauftemperatur_C": 62.0,
+      "quelle": {
+        "url": "https://documents.unidomo.de/de/buderus/6720820777.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Buderus Planungsunterlage Logatherm WPS .. K-1, WPS ..-1 und WSW196i-12 T/TS (2019/01), Tab. 13 Techn. Daten WPS 6-1: Wärmeleistung/COP B0/W35 + B0/W45, Nennleistungsaufnahme Kompressor B0/W35"
+      },
+      "quality": "datenblatt",
+      "flags": ["punkt_fehlt:B0/W50", "modulation_unvollstaendig"],
+      "kommentar": "Verbreitete Generation '-1' (ohne integrierten Warmwasserspeicher; baugleich WPS 6 K-1 mit 185-l-Speicher). Festdrehzahl-Scroll (Copeland fixed scroll) → kein Modulationsbereich im Dokument. B0/W45 als Zusatzpunkt übernommen (liegt außerhalb der B0/W50-Toleranz); B0/W50 nicht ausgewiesen. P_el B0/W35 abgedruckt (1,32 kW), P_el B0/W45 = P_th/COP abgeleitet. Max. Vorlauf 62 °C. Hinweis: Check-Script-Flag 'punkt_fehlt:B0/W35' ist ein Artefakt der ±2-K-Toleranz (B0=0 °C wird vorab als A2/W35 klassifiziert), B0/W35-Datensatz ist vorhanden."
+    }
+  ]
+}

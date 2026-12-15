@@ -1,0 +1,447 @@
+{
+  "gruppe": "G8",
+  "modelle": [
+    {
+      "id": "lg-therma-v-r32-monobloc-s-hm161mr",
+      "hersteller": "LG",
+      "modell": "THERMA V R32 Monobloc S HM161MR U34",
+      "baureihe": "Therma V Monobloc S",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 16.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 16.0,
+          "cop": 4.7,
+          "P_el_kW": 3.4,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 13.8,
+          "cop": 3.6,
+          "P_el_kW": 3.83,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 12.0,
+          "cop": 2.8,
+          "P_el_kW": 4.29,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "quelle": {
+        "url": "https://www.lg.com/rs/business/download/airsolution/THERMA%20V%20%28AWHP%29%20R32%20Monobloc%20S%20leaflet%5B20240322_200524685%5D.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "LG Leaflet 'THERMA V (AWHP) R32 Monobloc S', Technical Data Table: 'Nominal capacity and COP/EER' Spalte HM161MR U34; P_el nicht abgedruckt, aus P_th/COP abgeleitet"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W35",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Datenblatt nennt nur A7/W35, A2/W35, A7/W55 (Heizung); A2/W50 und A-7-Punkte nicht abgedruckt. Modulationsbereich im Leaflet nicht angegeben. Max. Vorlauf 65 °C (Betriebsbereich Wasser 15~65 °C)."
+    },
+    {
+      "id": "samsung-ehs-mono-r290-ae080cxydek",
+      "hersteller": "Samsung",
+      "modell": "EHS Mono R290 AE080CXYDEK/EU",
+      "baureihe": "EHS Mono",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 4.91,
+          "P_el_kW": 1.63,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 8.0,
+          "cop": 3.7,
+          "P_el_kW": 2.16,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W50",
+          "T_amb_C": 7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 8.0,
+          "cop": 3.35,
+          "P_el_kW": 2.39,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.0,
+          "cop": 3.0,
+          "P_el_kW": 2.67,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 4.2,
+          "P_el_kW": 1.9,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 8.0,
+          "cop": 2.94,
+          "P_el_kW": 2.72,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 3.0,
+          "P_el_kW": 2.67,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 8.0,
+          "cop": 2.22,
+          "P_el_kW": 3.6,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.0,
+          "cop": 2.04,
+          "P_el_kW": 3.92,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://www.climamarket.bg/wp-content/uploads/TDB-2024-EHS-Mono-for-Europe-50Hz-HP-Ver.1.2_250522.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Samsung 'EHS Mono for Europe (R32, R290, 50Hz, HP)' Technical Data Book Ver.1.2 (22.05.2025), Spec 2-1 + Kapazitätstabelle 2-9 (Peak Value, EN14511, ohne Abtauung); Spiegel-URL, Original Samsung TDB. COP bei W50/W55(A-7) aus HC/PI berechnet"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Alle 6 Pflichtpunkte belegt (A7/W45/A7/W50/A-7/W55 zusätzlich). HC bei A-7 wie Nenn 8 kW (Peak-Tabelle, R290 hält Nennleistung bis -7 °C); daher Flag pth_a7_nicht_groesser_a-7 vom Checker. Modulations-min nicht im TDB. Max. Vorlauf 75 °C (AU-Austritt, AT -10~35 °C). Hinweis: 'RT'-Baureihe (AE080BNYDRTG, 2022) hat kein öffentliches TDB mehr; dokumentiert ist die aktuelle C-Generation (Nachfolger, Version 'C'=2023)."
+    },
+    {
+      "id": "toshiba-estia-bibloc-r290-hwp-801hw-e",
+      "hersteller": "Toshiba",
+      "modell": "Estia BiBloc R290 Hydrobox (Außengerät HWP-801HW-E)",
+      "baureihe": "Estia",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.6,
+          "cop": 4.7,
+          "P_el_kW": 1.19,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.5,
+          "cop": 2.7,
+          "P_el_kW": 2.41,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-15/W35",
+          "T_amb_C": -15.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.2,
+          "cop": 2.3,
+          "P_el_kW": 2.26,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.1,
+        "p_max_kW": 8.0,
+        "quelle": "Datenblatt: Heizleistungsbereich @A+7/W+35 (min.–max.) 2,10–8,00 kW"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://data.toshiba-klima.at/de/ESTIA%20BiBloc%20R290%20Hydrobox%20-%20R410%20-%20SET157%20-%20Estia%20HWP-1601XWHT8W-E%20-%20HWP-801HW-E%20de.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Toshiba-Datenblatt SET157 (A7/W35 nom. inkl. P_el); A-7/W35 und A-15/W35 nom. aus Toshiba Techn. Bulletin BT-03/2026 (https://www.toshibaclima.it/prodotti/riscaldamento/estia/estia-bi-bloc-r290/BollettinoTecnicoEstiaBiBlocR290.pdf), P_el dort nicht abgedruckt -> abgeleitet"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W35",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50"
+      ],
+      "kommentar": "Modellvorgabe 'WWK-V08D3E8E' existiert nicht (Exakt-Suche ergebnislos); Toshiba hat kein Monobloc-L/W außer DHW-Mono, aktuellstes Produkt ist die als 'Monobloc A2W' vermarktete ESTIA BiBloc R290 (AU+Hydrobox, daher bauform split). A7/W55: nur Max-Kapazität 8,4 kW ohne COP abgedruckt, nicht übernommen. DE-Datenblatt listet 'A+2/W+35 (max.) 4,00 kW/1,08 kW/COP 3,70' — widerspricht Bulletin BT-03/2026 (A-7 nom. 6,5 kW) und ist unplausibel (A2-Max < A7-Nom), daher nicht übernommen."
+    },
+    {
+      "id": "hitachi-yutaki-s-combi-rwd-40nw1e",
+      "hersteller": "Hitachi",
+      "modell": "Yutaki S Combi RWD-4.0NW1E (Monobloc mit DHW-Speicher 200/260 l)",
+      "baureihe": "Yutaki S Combi",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 11.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 11.0,
+          "cop": 5.0,
+          "P_el_kW": 2.2,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 11.0,
+          "cop": 3.98,
+          "P_el_kW": 2.76,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 11.0,
+          "cop": 3.0,
+          "P_el_kW": 3.67,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.5,
+          "cop": 3.61,
+          "P_el_kW": 2.63,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.7,
+          "cop": 2.74,
+          "P_el_kW": 3.54,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W45",
+          "T_amb_C": -7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 10.0,
+          "cop": 2.45,
+          "P_el_kW": 4.08,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.7,
+          "cop": 1.78,
+          "P_el_kW": 4.89,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 4.3,
+        "p_max_kW": 15.2,
+        "quelle": "Techn. Katalog 2016, Kapazitätstabelle A7/W35 min/max (4,3/11,0/15,2 kW)"
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://library.e.abb.com/public/d0a7e9c3f14640f1ab3e763836a202d7/Technical_Ctlg_Yutaki%20Series_2016.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Hitachi Yutaki Technical Catalogue 2016, Kapazitäts-/COP-Tabelle 'YUTAKI S COMBI' Spalte RWD-4.0NW(S)E-(220)S; Nenn-COPs abgedruckt, P_el nicht abgedruckt -> aus CAP/COP abgeleitet"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50"
+      ],
+      "kommentar": "Modellvorgabe 'Yutampo RWD' passt nicht: Yutampo ist Hitachis Brauchwasser-WP (EN16147, kein EN14511-Kennfeld); die RWD-Baureihe ist der Yutaki-S-Combi-Monobloc. Datenstand 2016 (R410A-Generation); neuere Broschüren (airH2O 600 S Combi, RWD-...RW3E) nennen keine vollständige EN14511-Matrix. WIT/WOT 30/35 bzw. 47/55 -> T_flow 35/55 gewertet."
+    }
+  ]
+}

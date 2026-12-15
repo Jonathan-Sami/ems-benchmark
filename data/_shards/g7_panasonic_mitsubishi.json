@@ -1,0 +1,576 @@
+{
+  "gruppe": "G7",
+  "modelle": [
+    {
+      "id": "panasonic-aquarea-hp-monobloc-h-wh-mdc07h3e5",
+      "hersteller": "Panasonic",
+      "modell": "Aquarea High Performance Monobloc H Generation WH-MDC07H3E5",
+      "baureihe": "Aquarea High Performance Monobloc H Generation (R410A)",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 7.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.0,
+          "cop": 4.52,
+          "P_el_kW": 1.55,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.0,
+          "cop": 2.83,
+          "P_el_kW": 2.47,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.6,
+          "cop": 3.3,
+          "P_el_kW": 2.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 6.4,
+          "cop": 2.43,
+          "P_el_kW": 2.64,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.5,
+          "cop": 2.7,
+          "P_el_kW": 2.04,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 5.15,
+          "cop": 2.01,
+          "P_el_kW": 2.56,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W50",
+          "T_amb_C": 7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 7.0,
+          "cop": 3.13,
+          "P_el_kW": 2.24,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W55",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 6.3,
+          "cop": 2.22,
+          "P_el_kW": 2.84,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.0,
+          "cop": 1.82,
+          "P_el_kW": 2.75,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 55.0,
+      "quelle": {
+        "url": "https://www.panasonicproclub.com/uploads/FR/catalogues/Catalogue%20PAC%20Air-Eau%20Aquarea%202018-2019.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Panasonic Aquarea Katalog 2018/19: Produktdaten + 'Tableau des capacités de chauffage' WH-MDC07H3E5 (Tamb×LWC mit HC/IP/COP, EN14511); alle P_el abgedruckt. Deckungsgleich mit Feuillet Monobloc Haute Performance (panasonicproclub)"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Im Auftrag genanntes Modell 'WH-MDC07F3E5' hat kein Datenblatt: die F-Generation der HP-Monoblocs hatte kein 7-kW-Modell (nur 05F u.a.), aircon.panasonic.eu-Seite existiert nicht mehr (404, kein Wayback-Snapshot). Erfasst ist das dokumentierte 7-kW-Monobloc der R410A-Ära: H Generation WH-MDC07H3E5 (zum Auftrag 'H Monobloc' passend). Wasseraustritt 20~55 °C. A-7/W55: 5,00 kW/1,82 (COP unterhalb Plausi-Band A7/W55, aber zulässig für -7 °C)."
+    },
+    {
+      "id": "mitsubishi-ecodan-puhz-shw80-ehsd",
+      "hersteller": "Mitsubishi Electric",
+      "modell": "Ecodan PUHZ-SHW80 + Hydrobox",
+      "baureihe": "Ecodan Zubadan Inverter (PUHZ-SHW)",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 4.65,
+          "P_el_kW": 1.72,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.0,
+          "cop": 2.73,
+          "P_el_kW": 2.93,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 3.55,
+          "P_el_kW": 2.25,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 8.0,
+          "cop": 2.47,
+          "P_el_kW": 3.24,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 3.13,
+          "P_el_kW": 2.56,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 8.0,
+          "cop": 2.13,
+          "P_el_kW": 3.76,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W50",
+          "T_amb_C": 7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 8.0,
+          "cop": 3.08,
+          "P_el_kW": 2.6,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W55",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.0,
+          "cop": 2.09,
+          "P_el_kW": 3.83,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.0,
+          "cop": 1.85,
+          "P_el_kW": 4.32,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 5.76,
+        "p_max_kW": 12.11,
+        "quelle": "Datenblatt PUHZ-SHW80VHA Leistungstabelle, Min/Max-Zeilen bei A2/W35"
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://www.zubadan.info.hu/aruhaz/media/pdf/zubadan_puhz_shw80vha_muszaki_adatok_en.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Mitsubishi Zubadan Datenblatt PUHZ-SHW80VHA (EN14511); Nennwerte A7/W35 u. A2/W35 inkl. aufgedruckter Power input; W50/W55-Punkte aus Leistungsdatentabelle (Zeile 'Nominal'), COP abgedruckt, P_el abgeleitet"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "p_th_gleich_A7_A-7"
+      ],
+      "kommentar": "Kombination Außengerät PUHZ-SHW80 (R410A, Zubadan) + EHSD-Hydrobox. Datenblattwerte gelten für Außengerät mit empfohlenem Plattenwärmetauscher MWA2-38PA/ACH70-40 (derselbe WT wie im EHSD-Hydrobox); Pumpenleistung nach EN14511 nicht enthalten. P_th bei allen Punkten 8,00 kW (Zubadan hält Nennleistung bis -7 °C), daher kein Rückgang A7→A-7."
+    },
+    {
+      "id": "mitsubishi-ecodan-puz-wm85yaa",
+      "hersteller": "Mitsubishi Electric",
+      "modell": "Ecodan PUZ-WM85YAA (Ersatz für RTHW)",
+      "baureihe": "Ecodan R32 Monobloc (Power Inverter PUZ-WM)",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 6.5,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.5,
+          "cop": 4.9,
+          "P_el_kW": 1.33,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.5,
+          "cop": 3.51,
+          "P_el_kW": 2.42,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.4,
+        "p_max_kW": 9.7,
+        "quelle": "Ecodan ATW Databook Vol.6.0, Heiz-Leistungsdaten PUZ-WM85YAA, Min/Max-Zeilen bei A2/W35 (W35)"
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://library.mitsubishielectric.co.uk/pdf/book/Ecodan_ATW_Databook_Vol.6_.0_.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Lokale Kopie des Ecodan ATW Databook Vol.6.0 (dl4966): Spezifikationstabelle PUZ-WM85YAA (A7/W35, A2/W35 mit Power input) + Heiz-Leistungsdaten 5.2 (Min/Max für Modulation); max. Vorlauf 60 °C laut Datenblatt-Betriebereich"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W35",
+        "punkt_fehlt:A-7/W50"
+      ],
+      "kommentar": "Ersatzmodell laut Auftrag: die gesuchte R32-Monobloc-Baureihe 'RTHW' hat kein auffindbares Datenblatt (im Mitsubishi-Portfolio heißen die R32-Monoblocs PUZ-WM; PUZ-WM85YAA war das Warentest-Modell). Nenn-Wärmepreisistung 8,5 kW bei A2/W35, Baureihen-Klasse '85'. A7/W55, A2/W50 und A-7-Punkte im Databook nur als Max/Partload-Tabellenwerte (nicht EN14511-Nennpunkte) vorhanden → nicht als Nennpunkte übernommen."
+    },
+    {
+      "id": "panasonic-aquarea-hydraulic-l-wh-wdg07le5",
+      "hersteller": "Panasonic",
+      "modell": "Aquarea High Performance Hydraulic L Series WH-WDG07LE5",
+      "baureihe": "Aquarea Hydraulic L Series (R290)",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 7.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.0,
+          "cop": 4.93,
+          "P_el_kW": 1.42,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.0,
+          "cop": 2.98,
+          "P_el_kW": 2.35,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.85,
+          "cop": 3.43,
+          "P_el_kW": 2.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.8,
+          "cop": 3.01,
+          "P_el_kW": 1.93,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W55",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 6.25,
+          "cop": 2.34,
+          "P_el_kW": 2.67,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.8,
+          "cop": 2.12,
+          "P_el_kW": 2.74,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://www.panasonicproclub.com/uploads/LT/catalogues/Aquarea_range_2025-2026.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Panasonic Aquarea Katalog 2025/26: Produktdaten WH-WDG07LE5 (A7/W35 7,00/4,93 usw.) + Heiz-Leistungstabelle S.140 (Tamb×LWC mit HC/IP/COP, EN14511-2); alle Werte inkl. aufgedruckter Input Power"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Aktuelle R290-Generation von Panasonic = 'Aquarea Hydraulic' L Series (Außengerät WH-WDG05/07/09LE5, hermetisch geschlossener R290-Kreis = Monobloc-Prinzip, hydraulische Anbindung an Innenmodul WH-SDC0509L3E5 bzw. All-in-One WH-ADC0509L3E5). W50-Punkte im Katalog nicht abgedruckt (LWC-Spalten 35/45/55/65/75). Max. Vorlauf 75 °C (bei -10 °C Außentemp., ohne Heizstab bis -25 °C)."
+    },
+    {
+      "id": "panasonic-aquarea-j-wh-mdc07j3e5",
+      "hersteller": "Panasonic",
+      "modell": "Aquarea High Performance Monobloc WH-MDC07J3E5",
+      "baureihe": "Aquarea J-Serie Monobloc",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 7.0,
+      "bezugspunkt": "Heizleistung A7/W35 (EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.0,
+          "cop": 4.76,
+          "P_el_kW": 1.47,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.0,
+          "cop": 2.82,
+          "P_el_kW": 2.48,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.0,
+          "cop": 3.4,
+          "P_el_kW": 2.06,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.8,
+          "cop": 2.81,
+          "P_el_kW": 2.42,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W55",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 6.3,
+          "cop": 2.16,
+          "P_el_kW": 2.92,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 6.3,
+          "cop": 1.86,
+          "P_el_kW": 3.39,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": "Panasonic Handbuch: keine Modulationsgrenzen abgedruckt"
+      },
+      "max_vorlauftemperatur_C": null,
+      "quelle": {
+        "url": "https://www.panasonicproclub.com/uploads/AT/catalogues/2023/ii_A2W22_DE-02_150dpi.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Panasonic Planungs- und Installationshandbuch Aquarea (12/2022), Monoblock J-Gen R32, Werte nach EN 14511; deckungsgleich mit aircon.panasonic.eu Produktseite; max VL im Auszug nicht belegt → null"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "max_vl_unbekannt"
+      ],
+      "kommentar": "Ersatz für geplante F-Generation WH-MDC07F3E5 (R410A); J-Generation ist deren offizieller Nachfolger mit vollständiger EN-14511-Tabelle. P_el abgeleitet (nur P_th+COP abgedruckt)."
+    }
+  ]
+}

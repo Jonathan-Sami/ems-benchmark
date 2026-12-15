@@ -1,0 +1,551 @@
+{
+  "gruppe": "G6",
+  "modelle": [
+    {
+      "id": "wolf-cha-07-400v",
+      "hersteller": "Wolf",
+      "modell": "CHA-07/400V (CHA-Monoblock)",
+      "baureihe": "CHA-Monoblock",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 7.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.5,
+          "cop": 5.47,
+          "P_el_kW": 0.82,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.15,
+          "cop": 4.54,
+          "P_el_kW": 1.13,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.88,
+          "cop": 2.73,
+          "P_el_kW": 2.15,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A10/W35",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 2.97,
+          "cop": 5.88,
+          "P_el_kW": 0.51,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W45",
+          "T_amb_C": -7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 5.78,
+          "cop": 2.42,
+          "P_el_kW": 2.39,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.69,
+          "cop": 2.02,
+          "P_el_kW": 2.82,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W65",
+          "T_amb_C": -7.0,
+          "T_flow_C": 65.0,
+          "P_th_kW": 5.36,
+          "cop": 1.41,
+          "P_el_kW": 3.8,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.2,
+        "p_max_kW": 7.0,
+        "quelle": "Datenblatt 4801289 S.13, Leistungsbereich bei A2/W35 (2,2-7,0 kW)"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.glo24.de/mediafiles/PDF/Wolf/4801289_202408.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "WOLF Technische Broschüre CHA-07/10 (4801289, Stand 202408), Technische Daten S.11-13, Tabelle 'Heizleistung/COP Nennleistung nach EN14511'; Distributoren-Spiegel glo24.de da wolf.eu-Downloadcenter nur via Formular"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "cop_ausserhalb_band:A2/W35=4.54 (Soll 3.0-4.5)",
+        "pth_a7_nicht_groesser_a-7 (4.5 <= 5.88)"
+      ],
+      "kommentar": "Wolf weist A7/W35-Nennleistung am reduzierten Arbeitspunkt aus (4,5 kW), oberer Leistungsbereich A7/W35 = 7,0 kW (daher Leistungsklasse 7). SCOP 4,92 (W35) / 3,77 (W55) nach EN 14825. P_el nirgends abgedruckt, daher aus P_th/COP abgeleitet."
+    },
+    {
+      "id": "wolf-cha-10-400v",
+      "hersteller": "Wolf",
+      "modell": "CHA-10/400V (CHA-Monoblock)",
+      "baureihe": "CHA-Monoblock",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 10.0,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.1,
+          "cop": 5.72,
+          "P_el_kW": 0.72,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.75,
+          "cop": 4.65,
+          "P_el_kW": 1.24,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.95,
+          "cop": 2.88,
+          "P_el_kW": 2.76,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A10/W35",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.75,
+          "cop": 6.05,
+          "P_el_kW": 0.62,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W45",
+          "T_amb_C": -7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 7.62,
+          "cop": 2.45,
+          "P_el_kW": 3.11,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.66,
+          "cop": 2.06,
+          "P_el_kW": 3.72,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W65",
+          "T_amb_C": -7.0,
+          "T_flow_C": 65.0,
+          "P_th_kW": 7.68,
+          "cop": 1.45,
+          "P_el_kW": 5.3,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.0,
+        "p_max_kW": 10.0,
+        "quelle": "Datenblatt 4801289 S.13, Leistungsbereich bei A2/W35 (3,0-10,0 kW)"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.glo24.de/mediafiles/PDF/Wolf/4801289_202408.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "WOLF Technische Broschüre CHA-07/10 (4801289, Stand 202408), Technische Daten S.11-13, Tabelle 'Heizleistung/COP Nennleistung nach EN14511'; Distributoren-Spiegel glo24.de"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "cop_ausserhalb_band:A7/W35=5.72 (Soll 3.5-5.5)",
+        "cop_ausserhalb_band:A2/W35=4.65 (Soll 3.0-4.5)",
+        "pth_a7_nicht_groesser_a-7 (4.1 <= 7.95)"
+      ],
+      "kommentar": "Wie CHA-07: A7/W35-Nennleistung am reduzierten Arbeitspunkt (4,1 kW), Leistungsbereich A7/W35 bis 10,0 kW (Leistungsklasse 10). SCOP 4,86 (W35) / 3,60 (W55) nach EN 14825. Max. Leistungsaufnahme Verdichter A2/W35 laut Datenblatt 2,3 kW (nur Verdichter, nicht als P_el verwendet). P_el aus P_th/COP abgeleitet."
+    },
+    {
+      "id": "wolf-cha-16-20",
+      "hersteller": "Wolf",
+      "modell": "CHA-16/20-400V-M2 (CHA-Monoblock)",
+      "baureihe": "CHA-Monoblock",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 16.0,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.3,
+          "cop": 5.7,
+          "P_el_kW": 1.28,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.9,
+          "cop": 4.6,
+          "P_el_kW": 2.15,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 11.9,
+          "cop": 3.2,
+          "P_el_kW": 3.72,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35 Maxleistung",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 16.7,
+          "cop": 3.0,
+          "P_el_kW": 5.57,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "maxleistung_statt_nennleistung"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W45 Maxleistung",
+          "T_amb_C": -7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 16.1,
+          "cop": 2.5,
+          "P_el_kW": 6.44,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "maxleistung_statt_nennleistung"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W55 Maxleistung",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 15.9,
+          "cop": 2.1,
+          "P_el_kW": 7.57,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "maxleistung_statt_nennleistung"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W65 Maxleistung",
+          "T_amb_C": -7.0,
+          "T_flow_C": 65.0,
+          "P_th_kW": 14.3,
+          "cop": 1.6,
+          "P_el_kW": 8.94,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "maxleistung_statt_nennleistung"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 5.1,
+        "p_max_kW": 18.0,
+        "quelle": "Planungsinformation 4801847 S.47, Leistungsbereich bei A2/W35 (5,1-18,0 kW)"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.glo24.de/mediafiles/PDF/Wolf/4801847_202311.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "WOLF Planungsinformation CHA-16/20 (4801847, Stand 202311), Technische Daten S.46-48, Tabelle 'Heizleistung/COP Nennleistung/Maxleistung nach EN14511'; Distributoren-Spiegel glo24.de"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "cop_ausserhalb_band:A7/W35=5.7 (Soll 3.5-5.5)",
+        "cop_ausserhalb_band:A2/W35=4.6 (Soll 3.0-4.5)",
+        "pth_a7_nicht_groesser_a-7 (7.3 <= 16.7)"
+      ],
+      "kommentar": "Typenschlüssel 16/20 = Heizleistung kW bei kalten/warmen Außentemperaturen (Maxleistung A-7/W35 16,7 kW, A7/W35 bis 20,0 kW); Leistungsklasse daher 16 kW bei A-7/W35. Nennleistung A-7/W35 11,9 kW/COP 3,2, Maxleistung separat als Zusatzpunkt erfasst. Leistungsaufnahme Verdichter A2/W35 abgedruckt: 2,14 kW (nur Verdichter); P_el A2/W35 aus P_th/COP abgeleitet = 2,15 kW (plausibel). SCOP 5,46 (W35) / 3,92 (W55) nach EN 14825. A7/W55 nur als EN-14825-Teillastwert vorhanden (5,9 kW/COP 5,2, EU 813/2013-Tabelle S.72), nicht als EN-14511-Nennpunkt -> Pflichtpunkt mit null gewertet."
+    },
+    {
+      "id": "lambda-eureka-eu10l",
+      "hersteller": "Lambda",
+      "modell": "Eureka EU10L",
+      "baureihe": "Eureka EU-L",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 10.0,
+      "bezugspunkt": "Baureihen-Klasse 10 kW; Pdesignh kälteres Klima 8 kW",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.6,
+          "cop": 6.02,
+          "P_el_kW": 0.6,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 4.7,
+          "cop": 3.68,
+          "P_el_kW": 1.28,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.6,
+          "cop": 5.21,
+          "P_el_kW": 1.07,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.7,
+          "cop": 3.68,
+          "P_el_kW": 2.64,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 6.5,
+          "cop": 4.76,
+          "P_el_kW": 1.37,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 9.4,
+          "cop": 2.42,
+          "P_el_kW": 3.88,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-15/W35",
+          "T_amb_C": -15.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.8,
+          "cop": 2.82,
+          "P_el_kW": 2.77,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.1,
+        "p_max_kW": 13.7,
+        "quelle": "TEC-Datenblatt 2026/4: Heizleistung variabel A7W35 2,1–13,7 kW"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.lambda-wp.com/fileadmin/userdaten/docs/downloads/eu-l_serie/DE_TEC-Datenblatt_EU35L_.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Lambda TEC-Datenblatt Version 2026/4 (EU10L–EU35L), Kap. 1.3 Effizienzkennwerte EN14511 Spalte EU10L; Wassertemperatur Heizen +12 bis +70 °C; P_el abgeleitet (nur P_th+COP abgedruckt)"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "cop_a7w35_ueber_typischem_bereich",
+        "p_th_a7_kleiner_p_th_a-7"
+      ],
+      "kommentar": "Ersatz für geplante 'EU-L 7 LW' (Altgerät R410A, nicht mehr im Sortiment); EU10L = kleinste aktuelle Baugröße. Datenblatt weist Heizleistung mit fallender Außentemperatur steigend aus (A7 3,6 / A2 5,6 / A-7 9,7 kW) — vermutlich Modulationsmaximum je Punkt, so abgedruckt; COP A7/W35 6,02 über typischem Band → Flags. Sole-Modell 'EU-LW 7' nicht aufgenommen: aktuelle Lambda-Palette ist luftig, altes Sole-Datenblatt nicht auffindbar."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 name: EMS Benchmark
 description: Unabhängiger Blackbox-Benchmark für Heim-Energiemanagementsysteme
-version: "0.13.25"
+version: "0.14.3"
 slug: ems-benchmark
 url: https://github.com/Jonathan-Sami/ems-benchmark
 arch:
@@ -53,6 +53,11 @@ schema:
     Sensor: str?
     Mindestleistung in kW: float
     Höchstleistung in kW: float
+    Kennfeld-Modell (optional): list(alpha-innotec-hybrox-16|alpha-innotec-hybrox-8|bosch-cs5800i-aw-7|bosch-cs6800i-aw-10|buderus-logatherm-wpls8-2|buderus-logatherm-wps6-1|daikin-altherma-3-h-ht-epra16|daikin-altherma-3-h-mt-epra08|daikin-altherma-3-w-erga08|dimplex-la-1118cp|dimplex-si-11tu|hitachi-yutaki-s-combi-rwd-40nw1e|idm-terra-swm-3-13|kermi-x-change-dynamic-pro-m|lambda-eureka-eu10l|lg-therma-v-r32-monobloc-s-hm161mr|mitsubishi-ecodan-puhz-shw80-ehsd|mitsubishi-ecodan-puz-wm85yaa|nibe-f2120-16|nibe-s2125-12|ochsner-air-11-c11a|ochsner-gmsw-12-hk-plus|panasonic-aquarea-hp-monobloc-h-wh-mdc07h3e5|panasonic-aquarea-hydraulic-l-wh-wdg07le5|panasonic-aquarea-j-wh-mdc07j3e5|rotex-hpsu-compact-classic-6|samsung-ehs-mono-r290-ae080cxydek|stiebel-wpei-12-1-plus-h-400|stiebel-wpei-12-hkw-230-premium|stiebel-wpla-07-2-w-plus-hk-230|stiebel-wpla-07-hk-230-premium|toshiba-estia-bibloc-r290-hwp-801hw-e|vaillant-arotherm-plus-vwl-105-6-a-s2|vaillant-arotherm-plus-vwl-75-6-a-230v-s2|vaillant-arotherm-split-vwl-105-5-as-s2|vaillant-flexotherm-exclusive-vwf-87-4|viessmann-vitocal-151-a-06|viessmann-vitocal-200-s-08|viessmann-vitocal-250-a-13|viessmann-vitocal-252-a-13|waterkotte-ecotouch-ai-5014-5|wolf-cha-07-400v|wolf-cha-10-400v|wolf-cha-16-20)?
+    Außentemperatur (Sensor): str?
+    Vorlauf-Soll (Sensor): str?
+    Heizkurz Steigung: float?
+    Heizkurz Niveau: float?
   Wallbox:
     Hersteller: list(ABB|ABL|Alfen|Alphatec|alpitronic|Ambibox|Amina|Amperfied|AMPURE|APsystems|Audi|Autel|Autoaid|Bauer|Bender|Benning|Berger|Berner|Blaupunkt|BMW|cFos eMobility|Charge Amps|Clemap|Compleo|Compleo / Innogy|ctek|Cubos|Cupra|Dadapower|DaheimLaden|Dazebox|Delta|Dezony|E.ON|E3DC|easee|EATON|ebee|echarge|EcoHarmony|ECONG|ecotap|Edgetech|Elexon|Elinta Charge|Elli|Elli (VW)|Elmi Power|EM2GO|Enelion|Enercab|Enovates|Enphase|Ensto|Entratek|ESL|Eta Plus|Etrel|EV body|EVBox|Evect|EVSE|EVTAP|EVTEC AG|EWE Go|FBT New Energy|Fox ESS|Free2move|Fronius|GARO|getpower|GL Charge GlowBox|go-e|Hager|HAPO Energy|Hardy Barth|Heidelberg|Hesotech|Homecharge|Honda|i-CHARGE|ies|Innogy|INRO|IO Charger|Joint|JUICE|Juice Technology|Kathrein eMobility|Kathrein KWB|Kontron / Steca|KOSTAD UNITY|Kostal|KREISEL Electric|LADE|LadeFoxx|Lektri|Mennekes|Metron|myenergi|myenergy|NeCharge|neoom|NRGkick|OBO Bettermann|OCPP|Ohme|OpenEVSE|openWB|Optec|Optec / Garo|Orbis|PANTABOX|Partino|PCE|Peblar|Phoenix Contact|PION|Porsche|POWERJames|Pracht|Pulsares|PUMP|Raedian|Rheinmetall|RZB Energy|Scapo|Schneider Electric|Schrack|SENEC|Siemens|Sigenergy|Skoda|SMA|Smart-me|Smartfox|SolarEdge|SOLARWATT|Solax|Sonnen|Spelsberg|Stöhr|sun2wheel|Sungrow|Technagon|TechniSat|Technivolt|Teltonika|Tesla|Tigo|TinkerForge|Ubitricity|Vestel|Victron Energy|Viessmann|VOITAS|Volkswagen|VTS eCharge|Wallbe|Wallbox|wallbox GmbH|Walther-Werker|Webasto|WEEYU|Weidmüller|XCharge|Zaptec|Zerova)?
     Sensor: str?
@@ -87,6 +92,10 @@ options:
     Sensor: ""
     Mindestleistung in kW: 0.5
     Höchstleistung in kW: 2.0
+    Außentemperatur (Sensor): ""
+    Vorlauf-Soll (Sensor): ""
+    Heizkurz Steigung: 0.5
+    Heizkurz Niveau: 25.0
   Wallbox:
     Sensor: ""
     Auto anwesend (Binärsensor): ""
