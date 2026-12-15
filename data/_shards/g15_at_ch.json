@@ -1,0 +1,564 @@
+{
+ "gruppe": "G15",
+ "modelle": [
+  {
+   "id": "heliotherm-sensor-comfort-compact-s12l-m-cc",
+   "hersteller": "Heliotherm",
+   "modell": "Sensor Comfort Compact S12L-M-CC",
+   "baureihe": "Sensor Comfort Compact",
+   "typ": "luft/wasser",
+   "bauform": "monoblock",
+   "kaeltemittel": "R-410A",
+   "leistungsklasse_kW": 12.0,
+   "bezugspunkt": null,
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 6.21,
+     "cop": 4.82,
+     "P_el_kW": 1.29,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A7/W55"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 6.27,
+     "cop": 4.04,
+     "P_el_kW": 1.55,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 6.18,
+     "cop": 3.01,
+     "P_el_kW": 2.05,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    }
+   ],
+   "modulation": {
+    "p_min_kW": 4.1,
+    "p_max_kW": 16.5,
+    "quelle": "Datenblatt: Heizleistungsbereich je Messpunkt (min bei A-7/W35 4,1 kW, max bei A7/W35 16,5 kW)"
+   },
+   "max_vorlauftemperatur_C": 62.0,
+   "quelle": {
+    "url": "https://www.clima-maschine.ch/site/assets/files/3977/td_s08-25l-m-cc_de_20240911-1.pdf",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-15",
+    "hinweis": "Offizielles Heliotherm-Datenblatt (CH-Distribution TCA), Stand 2024-09; EN14511-Nennwerte inkl. elektr. Leistung direkt abgedruckt"
+   },
+   "quality": "datenblatt",
+   "flags": [
+    "punkt_fehlt:A7/W55",
+    "punkt_fehlt:A2/W50",
+    "punkt_fehlt:A-7/W50"
+   ],
+   "kommentar": "Datenblatt nennt nur W35-Messpunkte für EN14511; W55/W50-Werte fehlen (nur EN14825-Teillasten)."
+  },
+  {
+   "id": "oertli-aero-6-15a",
+   "hersteller": "Oertli",
+   "modell": "Aero 6-15a",
+   "baureihe": "Aero",
+   "typ": "luft/wasser",
+   "bauform": "split",
+   "kaeltemittel": "R-290",
+   "leistungsklasse_kW": 15.0,
+   "bezugspunkt": null,
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 16.09,
+     "cop": 4.37,
+     "P_el_kW": 3.68,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 14.86,
+     "cop": 3.02,
+     "P_el_kW": 4.92,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 14.51,
+     "cop": 3.23,
+     "P_el_kW": 4.49,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": 13.51,
+     "cop": 2.63,
+     "P_el_kW": 5.13,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 13.3,
+     "cop": 2.87,
+     "P_el_kW": 4.63,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": 12.25,
+     "cop": 2.24,
+     "P_el_kW": 5.47,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A7/W45",
+     "T_amb_C": 7.0,
+     "T_flow_C": 45.0,
+     "P_th_kW": 15.52,
+     "cop": 3.65,
+     "P_el_kW": 4.25,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W55",
+     "T_amb_C": 2.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 12.86,
+     "cop": 2.45,
+     "P_el_kW": 5.25,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-7/W55",
+     "T_amb_C": -7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 11.55,
+     "cop": 2.14,
+     "P_el_kW": 5.4,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-15/W35",
+     "T_amb_C": -15.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 10.79,
+     "cop": 2.32,
+     "P_el_kW": 4.65,
+     "P_el_abgeleitet": false,
+     "flags": []
+    }
+   ],
+   "modulation": {
+    "p_min_kW": 5.99,
+    "p_max_kW": 14.51,
+    "quelle": "Datenblatt: Modulationsbereich (A2/W35) 5.99–14.51 kW"
+   },
+   "max_vorlauftemperatur_C": 70.0,
+   "quelle": {
+    "url": "https://dokumente.meiertobler.ch/files/doc-portal/26427/lfuyajpjpo.pdf",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-15",
+    "hinweis": "Oertli/Meier Tobler Datenblatt Aero 6-15a; EN14511-MAX-Zeilen je Vorlaufniveau (35/45/50/55 °C); EHPA CH-HP-01612"
+   },
+   "quality": "datenblatt",
+   "flags": [],
+   "kommentar": "Werte der MAX-Modulationszeile (Nenn-Wärmeleistung A2/W35 14.51 kW laut Kopfdaten); A2/W50 und A-7/W50 direkt aus 50°C-Tabelle abgedruckt."
+  },
+  {
+   "id": "emcal-emcalair-lwa-modular-typ-16",
+   "hersteller": "emcal",
+   "modell": "emcalAIR LWA-modular Typ 16",
+   "baureihe": "emcalAIR LWA-modular",
+   "typ": "luft/wasser",
+   "bauform": "monoblock",
+   "kaeltemittel": null,
+   "leistungsklasse_kW": 16.0,
+   "bezugspunkt": null,
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 6.3,
+     "cop": 5.0,
+     "P_el_kW": 1.2,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A7/W55"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 8.8,
+     "cop": 4.3,
+     "P_el_kW": 2.0,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 12.9,
+     "cop": 3.2,
+     "P_el_kW": 4.1,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    }
+   ],
+   "modulation": {
+    "p_min_kW": 7.5,
+    "p_max_kW": 16.0,
+    "quelle": "Preisliste: Leistungsbereich bei A2/W35 7,5–16 kW"
+   },
+   "max_vorlauftemperatur_C": null,
+   "quelle": {
+    "url": "https://de.readkong.com/page/brutto-verkaufspreisliste-2020-emcal-8433977",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-15",
+    "hinweis": "Offizielle emcal Verkaufspreisliste 02/2020 (Stand 09/2021) mit EN-14511:2014-Messwerten; kein separates PDF-Datenblatt auffindbar"
+   },
+   "quality": "datenblatt",
+   "flags": [
+    "punkt_fehlt:A7/W55",
+    "punkt_fehlt:A2/W50",
+    "punkt_fehlt:A-7/W50",
+    "max_vl_unbekannt",
+    "plausi_pth_a7_kleiner_a-7"
+   ],
+   "kommentar": "Nur W35-Punkte abgedruckt; Nennwerte bei A7/W35 liegen unter A-7/W35 (Drehzahlvorgabe 20 vs. 65 rps, modulierend). Kältemittel im Dokument nicht genannt."
+  },
+  {
+   "id": "ygnis-aircalor-a-17-i-ht",
+   "hersteller": "Ygnis",
+   "modell": "AirCalor-A A-17-I-HT",
+   "baureihe": "AirCalor-A",
+   "typ": "luft/wasser",
+   "bauform": "monoblock",
+   "kaeltemittel": "R-290",
+   "leistungsklasse_kW": 17.0,
+   "bezugspunkt": null,
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 18.2,
+     "cop": 5.22,
+     "P_el_kW": 3.49,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 16.4,
+     "cop": 3.29,
+     "P_el_kW": 4.98,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 17.7,
+     "cop": 4.49,
+     "P_el_kW": 3.94,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 13.3,
+     "cop": 3.29,
+     "P_el_kW": 4.04,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W55",
+     "T_amb_C": 2.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 14.9,
+     "cop": 2.96,
+     "P_el_kW": 5.03,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-7/W55",
+     "T_amb_C": -7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 12.2,
+     "cop": 2.42,
+     "P_el_kW": 5.04,
+     "P_el_abgeleitet": true,
+     "flags": []
+    }
+   ],
+   "modulation": {
+    "p_min_kW": 3.1,
+    "p_max_kW": 18.2,
+    "quelle": "Datenblatt: Heizleistung A7/W35 3,1–18,2 kW (Modulationsbereich)"
+   },
+   "max_vorlauftemperatur_C": 70.0,
+   "quelle": {
+    "url": "https://docga.plateforme-services.com/api/download/variant_documents_0fb6078a-8a9d-442e-9d12-396e9b1b33b1/fEDcvUjCPf-hLmQnRu-ssPtGcRRaSJYK",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-15",
+    "hinweis": "Ygnis Tech. Dokumentation AirCalor-A Version 10/2025; Heizleistung als Bereich (min-max), COP 1VD lt. EN14825; P_th = Max des abgedruckten Bereichs"
+   },
+   "quality": "datenblatt",
+   "flags": [
+    "punkt_fehlt:A2/W50",
+    "punkt_fehlt:A-7/W50"
+   ],
+   "kommentar": "Dokument nennt Heizleistungs-Bereiche statt Einzel-Nennwerte; P_th als Max-Wert des Bereichs angesetzt, P_el abgeleitet (P_th/COP). COP-Angaben als EN14825-1VD ausgewiesen."
+  },
+  {
+   "id": "kronoterm-adapt-2-m",
+   "hersteller": "Kronoterm",
+   "modell": "ADAPT 2 M",
+   "baureihe": "ADAPT 2",
+   "typ": "luft/wasser",
+   "bauform": "split",
+   "kaeltemittel": null,
+   "leistungsklasse_kW": 12.0,
+   "bezugspunkt": null,
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 13.16,
+     "cop": 4.84,
+     "P_el_kW": 2.72,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "messpunkt_laut_dbl_bereich_W30-35_bzw_W47-55"
+     ]
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 12.95,
+     "cop": 3.33,
+     "P_el_kW": 3.88,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "messpunkt_laut_dbl_bereich_W30-35_bzw_W47-55"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 8.44,
+     "cop": 4.41,
+     "P_el_kW": 1.91,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "messpunkt_laut_dbl_bereich_W30-35_bzw_W47-55",
+      "nur_teillast_wert"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 12.66,
+     "cop": 3.1,
+     "P_el_kW": 4.08,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "messpunkt_laut_dbl_bereich_W30-35_bzw_W47-55"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W55",
+     "T_amb_C": -7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 12.18,
+     "cop": 2.27,
+     "P_el_kW": 5.36,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "messpunkt_laut_dbl_bereich_W30-35_bzw_W47-55"
+     ]
+    }
+   ],
+   "modulation": {
+    "p_min_kW": 3.5,
+    "p_max_kW": 13.0,
+    "quelle": "Kronoterm Data Sheet ADAPT 2 (portal.kronoterm.com/portal-document/5233): 'Capacity modulation range for heating' ADAPT 2 M 1F/3F = 3,5–13 kW"
+   },
+   "max_vorlauftemperatur_C": null,
+   "quelle": {
+    "url": "https://portal.kronoterm.com/portal-document/5225",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-15",
+    "hinweis": "Kronoterm Data Sheet ADAPT 2 EN (98-25-46-220241-03, 05_2026); EN14511-Werte für W30-35/W47-55-Bänder; A2/W35 nur als Teillast-Nennwert abgedruckt; Variante 1F; Ergänzung Datenblatt ADAPT 2 (Ausgabe 04/2026): https://portal.kronoterm.com/portal-document/5233"
+   },
+   "quality": "datenblatt",
+   "flags": [
+    "punkt_fehlt:A2/W50",
+    "punkt_fehlt:A-7/W50",
+    "max_vl_unbekannt",
+    "messpunkt_waermeband_w30-35_w47-55"
+   ],
+   "kommentar": "Datenblatt fasst Vorlauftemperaturen als Bänder W30-35 bzw. W47-55 zusammen; zugeordnet auf W35/W55. A7/W35 und A-7/W35 = Max-Kapazitätszeile, A2/W35 = Teillast-Nennwert (einziger A2-Wert). Kältemittel im Exzerpt nicht genannt."
+  }
+ ]
+}

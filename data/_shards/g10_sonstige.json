@@ -1,0 +1,429 @@
+{
+  "gruppe": "G10",
+  "modelle": [
+    {
+      "id": "kermi-x-change-dynamic-pro-m",
+      "hersteller": "Kermi",
+      "modell": "x-change dynamic pro M",
+      "baureihe": "x-change dynamic",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 3.9,
+      "bezugspunkt": "A7/W35, 5K",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.9,
+          "cop": 5.9,
+          "P_el_kW": 0.66,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.97,
+          "cop": 4.95,
+          "P_el_kW": 1.01,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.91,
+          "cop": 3.37,
+          "P_el_kW": 2.64,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.9,
+        "p_max_kW": 9.4,
+        "quelle": "Datenblatt Hardfacts, Heizleistungsbereich A7/W35 3,9-9,4 kW"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.denk-energy.de/wp-content/uploads/2026/04/Flyer_Hardfacts_Waermepumpe_dynamic_pro.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Kermi Hardfacts-Flyer (DE/8158878/01.26), Technische Daten Spalte pro M (W20502); identische Werte auch auf buderus.com (Kermi-Broschüre 2025/04)"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50"
+      ],
+      "kommentar": "Datenblatt nennt Nennwärmeleistung bei 5K-Spreizung (A7/W35-Wert 3,90 kW entspricht Untergrenze des Modulationsbereichs, daher COP 5,90 ungewöhnlich hoch und P_th(A7)<P_th(A-7)); W55/W50-Punkte im öffentlichen Datenblatt nicht tabelliert."
+    },
+    {
+      "id": "dimplex-la-1118cp",
+      "hersteller": "Dimplex",
+      "modell": "LA 1118CP",
+      "baureihe": "LA ...CP (R290)",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 11.2,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.4,
+          "cop": 5.6,
+          "P_el_kW": 0.96,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.6,
+          "cop": 4.3,
+          "P_el_kW": 1.3,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 11.2,
+          "cop": 2.9,
+          "P_el_kW": 3.86,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 4.65,
+        "p_max_kW": 10.45,
+        "quelle": "Dimplex Projektierungshandbuch (Online), LA 1118CP Kennlinientabelle Heizwasseraustritt W35: Qh min/max bei Luft +7 °C = 4,65/10,45 kW"
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "quelle": {
+        "url": "https://www.dimplex.eu/sites/g/files/emiian586/files/media_import/medias/docus/16/Dimplex_LA1118CP_Factsheet_fd0506_de.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Dimplex Factsheet LA 1118CP (06/25); A2/W35-Wert laut Datenblatt 'optimiert'; Ergänzung Projektierungshandbuch Online (Abruf 2026-12-15): https://dimplex.atlassian.net/wiki/spaces/PRO/pages/3215392928/Technische+Produktinformationen+LA+1118CP"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50"
+      ],
+      "kommentar": "Aktuelle R290-Monoblock-Linie (Gebäudeheizlast bis 18 kW); Factsheet nennt nur A7/A2/A-7 bei W35, keine W50/W55-Punkte. Modulationsgrenzen laut Projektierungshandbuch-Kennlinientabelle Heizwasseraustritt W35: 4,65–10,45 kW bei A7 (Geräteinformation: Leistungsstufe modulierend). P_el jeweils aus P_th/COP abgeleitet (nicht abgedruckt). A7/W35-Nennwert 5,4 kW liegt deutlich unter A-7/W35 (11,2 kW) - Datenblatt weist teillast-/schalloptimierte Nennwerte aus."
+    },
+    {
+      "id": "dimplex-si-11tu",
+      "hersteller": "Dimplex",
+      "modell": "SI 11TU",
+      "baureihe": "SI ...TU",
+      "typ": "sole/wasser",
+      "bauform": "innenaufstellung",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 10.9,
+      "bezugspunkt": "B0/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.9,
+          "cop": 4.9,
+          "P_el_kW": 2.22,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W45",
+          "T_amb_C": 0.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 10.4,
+          "cop": 3.7,
+          "P_el_kW": 2.81,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W55",
+          "T_amb_C": 0.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 10.0,
+          "cop": 2.9,
+          "P_el_kW": 3.45,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B-5/W45",
+          "T_amb_C": -5.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 9.1,
+          "cop": 3.2,
+          "P_el_kW": 2.84,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:B0/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 62.0,
+      "quelle": {
+        "url": "https://www.hsb.ch/app/uploads/2025/01/HSB_DIMPLEX_SI_11TU_Produktdatenblatt.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Dimplex Produktdatenblatt SI 11TU (HSB-Spiegel); Nennaufnahme B0/W35 2,22 kW abgedruckt"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:B0/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Auftrag nannte Sole-Baureihe 'LD/LDS ... TW' - diese Altbau-Reihe hat kein öffentliches Datenblatt mehr; SI ...TU ist die aktuelle Sole/Wasser-Baureihe (Ersatz). Datenblatt nennt Leistungsaufnahme min/max 2,22/4,30 kW bei B0/W35, aber keine Heizleistungs-Modulationsgrenzen -> modulation null. P_el für W45/W55/B-5 aus COP abgeleitet."
+    },
+    {
+      "id": "waterkotte-ecotouch-ai-5014-5",
+      "hersteller": "Waterkotte",
+      "modell": "EcoTouch 5014.5 Ai",
+      "baureihe": "EcoTouch Ai (5029 Ai)",
+      "typ": "sole/wasser",
+      "bauform": "innenaufstellung",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 10.4,
+      "bezugspunkt": "B0/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.4,
+          "cop": 5.1,
+          "P_el_kW": 2.1,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "W10/W35",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 14.0,
+          "cop": 6.4,
+          "P_el_kW": 2.1,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:B0/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 63.0,
+      "quelle": {
+        "url": "https://content.waterkotte.eu/assets/0199e279-4261-79f2-8db7-7c9218eab13d/Z23945_EcoTouch_5029_Ai_D_0324.2.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Waterkotte Datenblatt EcoTouch 5029 Ai (Z23945, 03/2024), Spalte 5014.5Ai; Leistung Aufnahme/Abgabe abgedruckt"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:B0/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Festdrehzahl-Scrollverdichter, Modulationsangaben fehlen im Datenblatt. Einsatzgrenze B0/W63 -> max Vorlauf 63 °C. W10/W35 (Grundwasser) als Zusatzpunkt; höhere COP bei wärmerer Quelle ist bei Sole/Grundwasser physikalisch korrekt (Check-Flag 'cop_faellt_nicht_mit_abstand' hier Fehlalarm des Luft-/Luft-Checks). B0/W50 im Datenblatt nicht tabelliert."
+    },
+    {
+      "id": "idm-terra-swm-3-13",
+      "hersteller": "iDM Energiesysteme",
+      "modell": "TERRA SWM 3-13",
+      "baureihe": "TERRA SWM",
+      "typ": "sole/wasser",
+      "bauform": "innenaufstellung",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 6.6,
+      "bezugspunkt": "B0/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.6,
+          "cop": 5.01,
+          "P_el_kW": 1.32,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W45",
+          "T_amb_C": 0.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 6.14,
+          "cop": 3.8,
+          "P_el_kW": 1.62,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W55",
+          "T_amb_C": 0.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.76,
+          "cop": 3.0,
+          "P_el_kW": 1.92,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W62",
+          "T_amb_C": 0.0,
+          "T_flow_C": 62.0,
+          "P_th_kW": 5.4,
+          "cop": 2.47,
+          "P_el_kW": 2.19,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:B0/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.0,
+        "p_max_kW": 13.0,
+        "quelle": "iDM Produktblatt: Leistungsbereich 3-13 kW (invertergeregelt)"
+      },
+      "max_vorlauftemperatur_C": 62.0,
+      "quelle": {
+        "url": "https://www.siblik.com/fileadmin/mam/medias/docus/147/IDM191162u63_TERRA%20SWM%203-13_6-17.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "iDM TERRA SWM 3-13/6-17 Produktunterlage, Abschnitt 2.9 'Leistungsdaten TERRA SWM 3-13 - Sole nach EN14511' (Nennreihe, Sole-Eintritt 0 °C); B0/W35-Werte deckungsgleich mit iDM Produktblatt"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:B0/W50"
+      ],
+      "kommentar": "Auftrag nannte 'WPM-Baureihe' - iDM Energiesysteme (AT) führt keine Baureihe 'WPM'; TERRA SWM ist die Sole/Wasser-Baureihe mit abgedruckter Kennfeld-Tabelle (Sole-Eintritt 15...-5 °C x Vorlauf 35/45/55/62 °C, MAX/NENN/MIN). Hier Nennreihe bei Sole 0 °C. Kennfeld hat W45/W55 statt W50 -> B0/W50 nicht abgedruckt."
+    }
+  ]
+}

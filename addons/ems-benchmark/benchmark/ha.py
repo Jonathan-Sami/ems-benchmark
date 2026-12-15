@@ -166,6 +166,22 @@ def build_day_traces(hist, entities, bin_start, n_slots, dt_h, units=None):
     if "soc" in entities and entities["soc"]:
         soc = rs("soc")
 
+    t_amb = None
+    if "t_amb" in entities and entities["t_amb"]:
+        t_amb = rs("t_amb")
+        bad = ~np.isfinite(t_amb)          # Lücken über Zeitachse interpolieren
+        if bad.any() and (~bad).sum() >= 2:
+            idx = np.arange(len(t_amb))
+            t_amb[bad] = np.interp(idx[bad], idx[~bad], t_amb[~bad])
+
+    t_flow = None
+    if "t_flow" in entities and entities["t_flow"]:
+        t_flow = rs("t_flow")
+        bad = ~np.isfinite(t_flow)
+        if bad.any() and (~bad).sum() >= 2:
+            idx = np.arange(len(t_flow))
+            t_flow[bad] = np.interp(idx[bad], idx[~bad], t_flow[~bad])
+
     if "wb_connected" in entities and entities["wb_connected"]:
         conn = rs("wb_connected")
         window = conn > 0.5
@@ -178,6 +194,6 @@ def build_day_traces(hist, entities, bin_start, n_slots, dt_h, units=None):
         "pv": pv0, "base_load": base_load,
         "price_imp": np.nan_to_num(price_imp), "price_exp": np.nan_to_num(price_exp),
         "hp": hp0, "wb": wb0, "imp": imp, "exp": exp,
-        "soc": soc, "window": window,
+        "soc": soc, "window": window, "t_amb": t_amb, "t_flow": t_flow,
         "nan_mask": nan_mask,
     }

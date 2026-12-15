@@ -1,0 +1,707 @@
+{
+  "gruppe": "G9",
+  "modelle": [
+    {
+      "id": "nibe-f2120-16",
+      "hersteller": "Nibe",
+      "modell": "F2120-16",
+      "baureihe": "F2120",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 7.8,
+      "bezugspunkt": "A2/W35 (Normpunkt EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35 Teillast",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.17,
+          "cop": 5.11,
+          "P_el_kW": 1.01,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35 Nennleistung",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.8,
+          "cop": 4.36,
+          "P_el_kW": 1.79,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35 Volllast 81Hz",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 12.0,
+          "cop": 3.85,
+          "P_el_kW": 3.12,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35 Nachtbetrieb 45Hz",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.0,
+          "cop": 3.35,
+          "P_el_kW": 1.79,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35 Volllast 90Hz",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.13,
+          "cop": 3.04,
+          "P_el_kW": 3.33,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W55 Volllast 81Hz",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 12.7,
+          "cop": 2.8,
+          "P_el_kW": 4.54,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55 Volllast 90Hz",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 10.85,
+          "cop": 2.35,
+          "P_el_kW": 4.62,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 5.0,
+        "p_max_kW": 12.0,
+        "quelle": "Technisches Handbuch F2120/S2125 (Schmid, V01/24): Leistungsbereich bei A2/W35 min-max 5.0-12.0 kW"
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "quelle": {
+        "url": "https://schmid-mawera.ch/app/uploads/2026/03/Technisches-Handbuch-F2120-S2125-DE.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Technisches Handbuch F2120/S2125 (Schmid AG, V01/24), Abschnitt F2120-16 Technische Daten, EN14511-Tabelle; Max. Vorlauftemperatur 65 C aus Nibe-DE-Datenblatt dbf2120.pdf (Max. Ladetemperatur Heizmedium 65 C)"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Handbuch nennt nur Teillast fuer A7 und Volllast fuer A-7 (EN-14511-Konvention), daher P_th(A7)=5.17 < P_th(A-7)=10.13 -> Plausi-Flag ist Artefakt, keine Datenpanne. P_el nirgends abgedruckt -> aus P_th/COP abgeleitet. Aufgabe schlug F2120-12 vor; dessen oeffentliche Datenblaetter enthalten keine EN14511-COP-Tabelle fuer W55/A-7 (nur poln. Karta katalogowa mit A7/A2-W35), daher F2120-16 mit vollstaendiger Handtabelle erfasst."
+    },
+    {
+      "id": "nibe-s2125-12",
+      "hersteller": "Nibe",
+      "modell": "S2125-12",
+      "baureihe": "S2125",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 3.67,
+      "bezugspunkt": "A2/W35 (Normpunkt EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35 Teillast",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.67,
+          "cop": 5.21,
+          "P_el_kW": 0.7,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35 Nennleistung",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.67,
+          "cop": 4.33,
+          "P_el_kW": 0.85,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35 Volllast",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.65,
+          "cop": 3.85,
+          "P_el_kW": 2.51,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35 Nachtbetrieb",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.25,
+          "cop": 3.05,
+          "P_el_kW": 1.39,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35 Volllast",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.34,
+          "cop": 2.88,
+          "P_el_kW": 2.9,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W55 Volllast",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 9.6,
+          "cop": 2.6,
+          "P_el_kW": 3.69,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55 Volllast",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.18,
+          "cop": 2.19,
+          "P_el_kW": 3.38,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "pel_datenblatt_widerspricht_cop"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.2,
+        "p_max_kW": 9.5,
+        "quelle": "Technisches Handbuch F2120/S2125 (Schmid, V01/24): Leistungsbereich bei A2/W35 min-max 2.2-9.5 kW"
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://schmid-mawera.ch/app/uploads/2026/03/Technisches-Handbuch-F2120-S2125-DE.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Technisches Handbuch F2120/S2125 (Schmid AG, V01/24), Abschnitt S2125-12; Gegencheck nibe.eu/nibe.at-Datenblatt S2125 (A7/W35 nominal 3.67/5.24, A2/W35 3.67/4.32, A-7/W35 7.23/2.65) — geringfuegig abweichende Version, Handbuch-Werte verwendet"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "ABWEICHUNG ZUM AUFTTRAG: Die aktuelle Nibe S2125 (R290-Generation) ist laut nibe.eu und Technischem Handbuch eine LUFT/Wasser-Ausseneinheit, keine Sole/Wasser-Waermepumpe; Nibes Sole-Linie heisst S1155/S1255. Ein Datenblatt einer aelteren Sole-S2125 war nicht auffindbar, daher Typ aus Datenblatt uebernommen (luft/wasser). A-7/W55: Handbuch druckt P_el 3.38 kW, das widerspricht COP 2.19 bei 8.18 kW (erwartet 3.74) -> abgedruckter Wert behalten, Flag pel_datenblatt_widerspricht_cop. P_el uebrigens abgeleitet (nicht abgedruckt)."
+    },
+    {
+      "id": "ochsner-gmsw-12-hk-plus",
+      "hersteller": "Ochsner",
+      "modell": "GMSW 12 HK plus",
+      "baureihe": "GMSW (OCHSNER TERRA)",
+      "typ": "sole/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R407C",
+      "leistungsklasse_kW": 12.1,
+      "bezugspunkt": "B0/W35 (Normpunkt S0/W35 EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 12.1,
+          "cop": 4.5,
+          "P_el_kW": 2.7,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": 0.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 10.5,
+          "cop": 3.2,
+          "P_el_kW": 3.3,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W60",
+          "T_amb_C": 0.0,
+          "T_flow_C": 60.0,
+          "P_th_kW": 10.1,
+          "cop": 2.5,
+          "P_el_kW": 4.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": "Datenblatt: Verdichter Scroll, Leistungsstufen 1 (festdrehzahl), Leistungssteuerung 'fest' -> kein Modulationsbereich angegeben"
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "flags": [
+        "modulation_unvollstaendig"
+      ],
+      "quelle": {
+        "url": "https://www.c-o-k.ru/library/document/29223/107799.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "OCHSNER-Datenblatt GMSW 12 HK PLUS (Best.-Nr. 264658), Spiegel c-o-k.ru; Werte deckungsgleich mit OCHSNER-Broschuere High-Tech 2016 (ochsner.com fileadmin, S0/W35 12.1/4.5, S0/W50 10.5/3.2)"
+      },
+      "quality": "datenblatt",
+      "kommentar": "AUFTTRAG nannte 'GMSW-12 Pro': ein Modell 'GMSW 12 Pro' existiert nicht (weder aktuelle Ochsner-Linie TERRA/TERRA FOX noch Altsortiment); das 12-kW-Sole-Modell der GMSW-Linie ist 'GMSW 12 HK plus' — Typ sole/wasser aus Datenblatt bestaetigt (GMS* = Sole-Linie). S0-Notation im Datenblatt = B0 (Sole-Eintritt 0 °C)."
+    },
+    {
+      "id": "ochsner-air-11-c11a",
+      "hersteller": "Ochsner",
+      "modell": "AIR 11 C11A",
+      "baureihe": "AIR",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R407C",
+      "leistungsklasse_kW": 8.8,
+      "bezugspunkt": "A2/W35 (Normpunkt L2/W35 EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A10/W35",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 11.0,
+          "cop": 4.9,
+          "P_el_kW": 2.3,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.2,
+          "cop": 4.5,
+          "P_el_kW": 2.3,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.8,
+          "cop": 4.0,
+          "P_el_kW": 2.2,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 7.9,
+          "cop": 2.8,
+          "P_el_kW": 2.8,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W60",
+          "T_amb_C": 2.0,
+          "T_flow_C": 60.0,
+          "P_th_kW": 7.6,
+          "cop": 2.4,
+          "P_el_kW": 3.2,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.8,
+          "cop": 3.3,
+          "P_el_kW": 2.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-10/W35",
+          "T_amb_C": -10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.2,
+          "cop": 3.1,
+          "P_el_kW": 2.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": "Datenblatt: Verdichter Scroll, Leistungsstufen 1, 2900 UpM (festdrehzahl) -> kein Modulationsbereich angegeben"
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "flags": [
+        "modulation_unvollstaendig"
+      ],
+      "quelle": {
+        "url": "https://www.c-o-k.ru/library/document/29189/107754.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "OCHSNER-Datenblatt AIR 11 C11A (Best.-Nr. 287020), Spiegel c-o-k.ru (vollstaendigste EN14511-Tabelle inkl. L2/W50, L10, L-10); Kernwerte identisch auf zup24.de/muropo.ch (MDB_287020V). L-Notation = A-Notation"
+      },
+      "quality": "datenblatt",
+      "kommentar": "Zusatzaufnahme: verbreitete Ochsner-Luft/Wasser-Baureihe 'AIR' (Horizontal-Split). A7/W55 und A-7/W50 im Datenblatt nicht abgedruckt (nur W60-Punkte). Festdrehzahl-Scroll -> keine Modulation."
+    },
+    {
+      "id": "alpha-innotec-hybrox-8",
+      "hersteller": "Alpha Innotec",
+      "modell": "Hybrox 8",
+      "baureihe": "Hybrox",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 4.61,
+      "bezugspunkt": "A2/W35 (Teillast EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A10/W35 Teillast",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.07,
+          "cop": 5.25,
+          "P_el_kW": 0.58,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W35 Teillast",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.14,
+          "cop": 5.24,
+          "P_el_kW": 0.58,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55 Teillast",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 2.72,
+          "cop": 3.05,
+          "P_el_kW": 0.89,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35 Teillast",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.61,
+          "cop": 4.2,
+          "P_el_kW": 1.1,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35 Nachtbetrieb",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.62,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "cop_fehlt_datenblatt"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35 Volllast",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.33,
+          "cop": 3.0,
+          "P_el_kW": 2.44,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55 Volllast",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 6.87,
+          "cop": 2.3,
+          "P_el_kW": 2.99,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.14,
+        "p_max_kW": 8.0,
+        "quelle": "Datenblatt Hybrox 8: Heizleistung A7/W35 min./max. 3.14-8.00 kW"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.alpha-innotec.ch/fileadmin/content/documents/deutsch/03%20Luft-Wasser%20Aussen/01%20Technische%20Daten/Technische_Daten_Hybrox_8.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Offizielles TD-Blatt (Stand 2024-08). A7/W55- und A10/W35-Werte zusaetzlich aus 'Technische Zusatzinformation Hybrox 5/8' (homeperfect.de/media/g0/48/4b/1791193267/alpha-innotec_technische-zusatzinformation_hybrox5-8.pdf). P_el A7/W35 Teillast 0.58 kW abgedruckt. Max. Vorlauf 70 °C (Heizkreisvorlauf max. bei A > -7)"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Kaeltemittel R290 (nicht R454C wie im Schema-Beispiel) — Datenblatt massgeblich. Nachtaufschlag: A-7/W35 Nachtbetrieb 3.62 kW ohne COP abgedruckt. P_th(A7)=3.14 < P_th(A-7)=7.33 ist EN-14511-Konvention (A7 Teillast, A-7 Volllast), Flag ist Artefakt."
+    },
+    {
+      "id": "alpha-innotec-hybrox-16",
+      "hersteller": "Alpha Innotec",
+      "modell": "Hybrox 16",
+      "baureihe": "Hybrox",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 10.1,
+      "bezugspunkt": "A2/W35 (Teillast EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A10/W35 Teillast",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.61,
+          "cop": 5.9,
+          "P_el_kW": 0.95,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W35 Teillast",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.13,
+          "cop": 5.55,
+          "P_el_kW": 1.12,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55 Teillast",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 4.94,
+          "cop": 3.29,
+          "P_el_kW": 1.5,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35 Teillast",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.1,
+          "cop": 4.2,
+          "P_el_kW": 2.4,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35 Nachtbetrieb",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.3,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "cop_fehlt_datenblatt"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35 Volllast",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 13.0,
+          "cop": 2.74,
+          "P_el_kW": 4.74,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55 Volllast",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 12.69,
+          "cop": 2.15,
+          "P_el_kW": 5.9,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 5.47,
+        "p_max_kW": 13.0,
+        "quelle": "Datenblatt Hybrox 16: Heizleistung A7/W35 min./max. 5.47-13.00 kW"
+      },
+      "max_vorlauftemperatur_C": 78.0,
+      "quelle": {
+        "url": "https://www.alpha-innotec.ch/fileadmin/content/documents/deutsch/03%20Luft-Wasser%20Aussen/01%20Technische%20Daten/Technische_Daten_Hybrox_16.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Offizielles TD-Blatt (Stand 2024-07). A7/W55- und A10/W35-Werte aus 'Technische Zusatzinformation Hybrox 11/16' (homeperfect.de/media/43/e9/90/1791193267/alpha-innotec_technische-zusatzinformation_hybrox11-16.pdf). P_el A7/W35 Teillast 1.12 kW abgedruckt. Max. Vorlauf 78 °C (Heizkreisvorlauf max. bei A > 0)"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "COP A7/W35 5.55 liegt knapp ueber dem Plausi-Band 3.5-5.5 (Zusatzinfo-Blatt nennt aeltererweise 5.48 kW/5.68) — Datenblatt-Versionen leicht abweichend, TD-PDF (2024-07) verwendet. P_th(A7)=6.13 < P_th(A-7)=13.00: Teillast-/Volllast-Konvention, Flag ist Artefakt."
+    }
+  ]
+}

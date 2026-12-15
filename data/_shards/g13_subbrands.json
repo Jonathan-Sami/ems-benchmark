@@ -1,0 +1,519 @@
+{
+ "gruppe": "G13",
+ "modelle": [
+  {
+   "id": "junkers-supraeco-a-sas-8-2",
+   "hersteller": "Junkers (Bosch)",
+   "modell": "Junkers Supraeco A SAS 8-2 (Außeneinheit ODU Split 8)",
+   "baureihe": "Supraeco A SAS-2",
+   "typ": "luft/wasser",
+   "bauform": "split",
+   "kaeltemittel": "R410A",
+   "leistungsklasse_kW": 8.0,
+   "bezugspunkt": "A7/W35",
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 5.4,
+     "cop": 4.8,
+     "P_el_kW": 1.1,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "pel_datenblatt_widerspricht_cop"
+     ]
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A7/W55"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 5.2,
+     "cop": 3.48,
+     "P_el_kW": 1.5,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 7.2,
+     "cop": 2.61,
+     "P_el_kW": 2.8,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    }
+   ],
+   "modulation": {
+    "p_min_kW": null,
+    "p_max_kW": null,
+    "quelle": null
+   },
+   "max_vorlauftemperatur_C": 55.0,
+   "quelle": {
+    "url": "https://www.bosch-homecomfort.com/web-etk/documents/doc?id=303425",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-14",
+    "hinweis": "Planungsunterlage Supraeco A SAS 4...13-2, Dok 6 720 818 318 (2019/05), Tab. 4 Außeneinheit ODU Split 8"
+   },
+   "quality": "datenblatt",
+   "flags": [
+    "modulation_unvollstaendig",
+    "p_th_a7_kleiner_als_p_th_a-7_wie_abgedruckt"
+   ],
+   "kommentar": "Letzte Junkers-eigene WP-Generation (SAS-2, 2019/05); Außendaten ODU Split 8. Alle drei Nennpunkte mit abgedruckter el. Leistung. COP A7/W35 laut Fußnote 'Optimale COP laut EHPA-Messung (40 % Inverterleistung)', COP A2/W35 bei 60 % / A-7/W35 bei 100 % Inverterleistung — deshalb P_th/P_el=4,91 vs. COP 4,80 (Flag). A-7/W35 heizt laut Datenblatt höher als A7/W35 (Volllast- vs. Teillast-Angabe) → Flag. Max. Vorlauf 55 °C nur Außeneinheit (Zuheizer 80 °C). A7/W55, A2/W50, A-7/W50 nicht tabelliert. Nachsuche 2026-12-15: A7/W55 auch nach EPREL-/Datenblatt-Recherche nicht als belastbarer EN-14511-Punkt gefunden (ErP-COPd-Werte nicht plausibel für 55 °C); Modulation nicht beziffert — Lücken bleiben."
+  },
+  {
+   "id": "nefit-enviline-aw-monoblock-7",
+   "hersteller": "Nefit (Bosch NL)",
+   "modell": "Nefit EnviLine A/W Monoblock 7.0 (ODU Monoblock 7s)",
+   "baureihe": "EnviLine A/W Monoblock",
+   "typ": "luft/wasser",
+   "bauform": "monoblock",
+   "kaeltemittel": "R410A",
+   "leistungsklasse_kW": 7.0,
+   "bezugspunkt": "A7/W35",
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 2.28,
+     "cop": 5.31,
+     "P_el_kW": 0.43,
+     "P_el_abgeleitet": true,
+     "flags": [
+      "teillast_punkt_wie_abgedruckt"
+     ]
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A7/W55"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 3.35,
+     "cop": 4.16,
+     "P_el_kW": 0.81,
+     "P_el_abgeleitet": true,
+     "flags": [
+      "teillast_punkt_wie_abgedruckt"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 5.93,
+     "cop": 2.79,
+     "P_el_kW": 2.13,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    }
+   ],
+   "modulation": {
+    "p_min_kW": 2.0,
+    "p_max_kW": 6.0,
+    "quelle": "Modulatiebereik bij A+2/W35, Installatie-instructie 6721824770 (bei A-7/W35: 1,5-5,9 kW)"
+   },
+   "max_vorlauftemperatur_C": 62.0,
+   "quelle": {
+    "url": "https://nefit-nl-nl-b.boschhc-documents.com/download/pdf/file/6721824770.pdf",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-14",
+    "hinweis": "Installatie-instructie EnviLine A/W Monoblock ODU 5s-9s/13t-17t, Dok 6721824770 (2022/03), Kap. 9.1 Technische gegevens"
+   },
+   "quality": "datenblatt",
+   "flags": [
+    "p_th_a7_kleiner_als_p_th_a-7_wie_abgedruckt"
+   ],
+   "kommentar": "Datenblatt-Werte: A-7/W35 nominaal (P_th 5,93 kW, COP 2,79, P_el 2,13 kW abgedruckt); A7/W35 und A2/W35 sind im Dokument als 'deellast' (Teillast) ausgewiesen — A2/W35 mit 100 % Verdichterdrehern zusätzlich 6,26 kW ohne COP. P_el für Teillastpunkte aus P_th/COP abgeleitet. R410A 1,75 kg, Monoblock-Außeneinheit, max. Vorlauf 62 °C (nur Außeneinheit). A7/W55, A2/W50, A-7/W50 nicht tabelliert. Nachsuche 2026-12-15: A7/W55 auch in Systeeminformatie/ErP-Daten nicht als belastbarer Punkt gefunden (nur W35-Punkte + ErP-Pdh/COPd) — Lücke bleibt."
+  },
+  {
+   "id": "worcester-bosch-cs2000-awf-8-r-s",
+   "hersteller": "Worcester Bosch (Bosch-Gruppe)",
+   "modell": "Bosch Compress 2000 AWF 8 R-S (CS2000AWF 8 R-S, über Worcester Bosch UK vertrieben)",
+   "baureihe": "Compress 2000 AWF",
+   "typ": "luft/wasser",
+   "bauform": "monoblock",
+   "kaeltemittel": "R32",
+   "leistungsklasse_kW": 8.0,
+   "bezugspunkt": "A7/W35",
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 8.4,
+     "cop": 5.15,
+     "P_el_kW": 1.63,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 7.8,
+     "cop": 3.12,
+     "P_el_kW": 2.5,
+     "P_el_abgeleitet": true,
+     "flags": [
+      "nur_max_output_abgedruckt"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 7.1,
+     "cop": 4.1,
+     "P_el_kW": 1.73,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 7.0,
+     "cop": 3.2,
+     "P_el_kW": 2.19,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    }
+   ],
+   "modulation": {
+    "p_min_kW": null,
+    "p_max_kW": null,
+    "quelle": null
+   },
+   "max_vorlauftemperatur_C": 65.0,
+   "quelle": {
+    "url": "https://www.worcester-bosch.co.uk/support/literature/download/6721859133",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-14",
+    "hinweis": "Worcester Bosch Installer Guide 'Compress 2000 AWF' 6721859133 (2025/10 GB/IE), Sec. 4.3 Technical data, Rating EN 14511 (rated output); Ergänzung Scheda Tecnica Bosch Italia (Cod. 8738400410 v2, 06/2024, abgerufen 2026-12-15): A7/W55 max. 7,80 kW / COP 3,12, P_el abgeleitet"
+   },
+   "quality": "datenblatt",
+   "flags": [
+    "modulation_unvollstaendig"
+   ],
+   "kommentar": "Aktuelles Worcester-Bosch-UK-Vertriebsprodukt (Full-Monoblock, R32). EN-14511-Nennwerte (rated output) mit COP abgedruckt; P_el nicht abgedruckt → aus P_th/COP abgeleitet. Zusätzl. 100-%-Drehzahl-Werte im Dokument (A7/W35 9,11 kW etc.) — hier nur rated output verwendet. Max. Vorlauf 65 °C. A7/W55 als Maximal-Leistungspunkt aus IT-Scheda ergänzt (rated-W55-Punkt nicht publiziert); A2/W50, A-7/W50 nicht tabelliert; Modulation nach 3 Suchrunden nicht im Herstellerdokument beziffert (nur Händlerangabe 20-100 %, nicht übernommen)."
+  },
+  {
+   "id": "broetje-blw-neo-8",
+   "hersteller": "Brötje (BDR Thermea)",
+   "modell": "Brötje BLW NEO 8",
+   "baureihe": "BLW NEO",
+   "typ": "luft/wasser",
+   "bauform": "monoblock",
+   "kaeltemittel": "R410A",
+   "leistungsklasse_kW": 8.0,
+   "bezugspunkt": "A7/W35",
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 6.87,
+     "cop": 5.05,
+     "P_el_kW": 1.36,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 6.42,
+     "cop": 2.5,
+     "P_el_kW": 2.57,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 6.34,
+     "cop": 4.27,
+     "P_el_kW": 1.48,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 4.86,
+     "cop": 3.05,
+     "P_el_kW": 1.59,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A10/W35",
+     "T_amb_C": 10.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 9.32,
+     "cop": 5.65,
+     "P_el_kW": 1.65,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W55",
+     "T_amb_C": 2.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 5.47,
+     "cop": 2.29,
+     "P_el_kW": 2.39,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-7/W55",
+     "T_amb_C": -7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 3.2,
+     "cop": 1.44,
+     "P_el_kW": 2.22,
+     "P_el_abgeleitet": true,
+     "flags": []
+    }
+   ],
+   "modulation": {
+    "p_min_kW": 3.1,
+    "p_max_kW": 11.1,
+    "quelle": "Installationshandbuch BLW NEO 8-18 (Dok 7709597), Tab.2 Gerätedaten: Heizleistung variabel A2/W35 3,1-11,1 kW"
+   },
+   "max_vorlauftemperatur_C": 62.0,
+   "quelle": {
+    "url": "https://polo.broetje.de/pdf/c0037532ge_ti_blw_neo_ebook_v5_lang.pdf",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-14",
+    "hinweis": "Brötje Technische Information BLW NEO 8-18, Dok 7701138-05 (07.2020), Tab.1 Normleistungsdaten nach DIN 14511 (COP bei Teillast); Ergänzung Installationshandbuch BLW NEO 8-18 (Dok 7709597, polo.broetje.de, abgerufen 2026-12-15), Tab.2 Gerätedaten: Heizleistung variabel A2/W35 3,1-11,1 kW"
+   },
+   "quality": "datenblatt",
+   "flags": [],
+   "kommentar": "Vollständige EN-14511-Teillast-Tabelle (kW/COP) für BLW NEO 8; P_el nirgends abgedruckt → alle aus P_th/COP abgeleitet. Zusatzpunkte A10/W35, A2/W55, A-7/W55 mitgenommen. A2/W50 und A-7/W50 nicht tabelliert. Modulation: Heizleistung variabel A2/W35 3,1-11,1 kW (Installationshandbuch 7709597, Tab.2). R410A 4,90 kg, Monoblock-Außeneinheit (Hydrobox separat), max. Vorlauf 62 °C, Einsatzgrenze -25..+45 °C."
+  },
+  {
+   "id": "saunier-duval-genia-air-max-5",
+   "hersteller": "Saunier Duval (Vaillant-Gruppe)",
+   "modell": "Saunier Duval Genia Air Max 5 (baugleich Vaillant aroTHERM plus VWL 55/8.1)",
+   "baureihe": "Genia Air Max (aroTHERM plus)",
+   "typ": "luft/wasser",
+   "bauform": "monoblock",
+   "kaeltemittel": "R290",
+   "leistungsklasse_kW": 5.0,
+   "bezugspunkt": "A7/W35",
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 2.67,
+     "cop": 4.94,
+     "P_el_kW": 0.54,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "teillast_punkt_wie_abgedruckt"
+     ]
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 2.76,
+     "cop": 2.92,
+     "P_el_kW": 0.95,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 4.2,
+     "cop": 4.1,
+     "P_el_kW": 1.03,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 5.59,
+     "cop": 2.67,
+     "P_el_kW": 2.09,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    }
+   ],
+   "modulation": {
+    "p_min_kW": null,
+    "p_max_kW": null,
+    "quelle": null
+   },
+   "max_vorlauftemperatur_C": 75.0,
+   "quelle": {
+    "url": "https://www.vaillant.de/api/download/document/de/1429692.pdf",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-14",
+    "hinweis": "Vaillant-Portal 'aroTHERM plus' Technische Daten (Ausgabe 10/2025), Triple Heizleistung/el. Leistung/COP; SD-Vertriebsname Genia(Genia)Air Max, Schwestereinheit VWL 55/8.1; max. Vorlauf 75 °C laut UK-Spec-Sheet 1892564; Ergänzung vaillant.de Produktseite aroTHERM plus, Technische Daten (Stand 07/26, abgerufen 2026-12-15): A7/W55 ΔT=8 K EN 14511: 2,76 kW / 0,95 kW / COP 2,92 (VWL 55/8.1)"
+   },
+   "quality": "datenblatt",
+   "flags": [
+    "p_th_a7_kleiner_als_p_th_a-7_wie_abgedruckt",
+    "modulation_unvollstaendig"
+   ],
+   "kommentar": "Daten vom Vaillant-Portal für die baugleiche Einheit (laut Task Vorgabe bei Schwestermarken erlaubt). Alle drei Punkte mit abgedruckter el. Leistung; A7/W35 ist dort ein Teillast-Punkt (2,67 kW) — deshalb P_th(A7)<P_th(A-7) wie abgedruckt (Flag). SD-Kataloge (saunierduval.es Genia Air Max / GeniaAir Max ES) nennen nur COP (z. B. Alt-Gen 6: A7/W35 4,79 / A7/W45 3,55 / A7/W55 2,93) ohne Leistungswerte, daher nicht als Punkte verwendet. R290 (GWP 3), Monoblock, max. Vorlauf 75 °C. A2/W50, A-7/W50 im Dokument nicht tabelliert; A7/W55 via Vaillant-Portal ergänzt (P_el abgedruckt). Nachsuche 2026-12-15: Modulation nicht im Herstellerdokument beziffert (nur Nutzerforum-Werte, nicht übernommen)."
+  }
+ ]
+}

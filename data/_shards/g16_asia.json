@@ -1,0 +1,542 @@
+{
+  "gruppe": "G16",
+  "modelle": [
+    {
+      "id": "midea-mhc-v8wd2n7",
+      "hersteller": "Midea",
+      "modell": "MHC V8WD2N7",
+      "baureihe": "M-Thermal Arctic R290 (Monoblock)",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 8,
+      "bezugspunkt": null,
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.4,
+          "cop": 5.0,
+          "P_el_kW": 1.68,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 8.2,
+          "cop": 3.85,
+          "P_el_kW": 2.13,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.8,
+          "cop": 3.2,
+          "P_el_kW": 2.44,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.1,
+          "cop": 3.85,
+          "P_el_kW": 1.84,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.0,
+          "cop": 3.0,
+          "P_el_kW": 2.33,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 6.9,
+          "cop": 2.15,
+          "P_el_kW": 3.21,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 75,
+      "quelle": {
+        "url": "https://www.midea.com/content/dam/midea-aem/de/hvac/luft-wasser-w%C3%A4rmepumpen/r290-m-thermal-arctic-mono/M-thermal-Arctic-HT-OBM-Brochure-EN.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Offizielles Midea-R290-Arctic-Mono-Datenblatt (EN14511/EN14825). A-7/W55 (6,9 kW/2,15/3209 W) u. max 75°C aus Mideahvac-Fr-Catalogue M-Thermon HT (gleiche Maschine). P_el in W abgedruckt, auf kW gerundet."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig",
+        "plausi_cop_monotonie: A7/W55(COP3.20) > A-7/W35(COP3.00) bei groesserem Abstand"
+      ],
+      "kommentar": null
+    },
+    {
+      "id": "hisense-ahz-120heds1",
+      "hersteller": "Hisense",
+      "modell": "AHZ-120HEDS1",
+      "baureihe": "Hi-Therma Monobloc",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 12,
+      "bezugspunkt": null,
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 12.0,
+          "cop": 4.95,
+          "P_el_kW": 2.42,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 12.0,
+          "cop": 3.05,
+          "P_el_kW": 3.93,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.8,
+          "cop": 3.0,
+          "P_el_kW": 3.6,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.5,
+          "cop": 2.1,
+          "P_el_kW": 4.05,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.8,
+        "p_max_kW": 14.5,
+        "quelle": "Min./Nom./Max. bei A7/W35 laut Hi-Therma Global Catalog 2024 (hisense-klima.hu)"
+      },
+      "max_vorlauftemperatur_C": 65,
+      "quelle": {
+        "url": "https://klimango.de/cdn/shop/files/Hisense_Prospekt_HiTherma_HiWater_2023.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Hi-Therma Prospekt (EN 14511 Volllast, inkl. Abtauung); Modulation aus Hisense Hi-Therma Global Catalog 2024 (hisense-klima.hu); max 65°C Wasseraustritt aus Prospekt 10-16kW. P_el nirgends abgedruckt, daher abgeleitet P_th/COP."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W35",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50"
+      ],
+      "kommentar": null
+    },
+    {
+      "id": "haier-aw122mxgha",
+      "hersteller": "Haier",
+      "modell": "AW122MXGHA",
+      "baureihe": "Super Aqua Monobloc R290 (A2W)",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 12,
+      "bezugspunkt": null,
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 12.0,
+          "cop": 5.1,
+          "P_el_kW": 2.35,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 11.5,
+          "cop": 3.3,
+          "P_el_kW": 3.48,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 80,
+      "quelle": {
+        "url": "https://haierhvac.eu/sites/haierhvac-eu/files/2026-07/Haier_ATW_2026_BROCHURE_ENG_V14_digital.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Haier ATW Broschüre 2026 (EN14511-2018), Monobloc 12kW-1Ph. EU-Prospekte nennen nur A7/W35 u. A7/W55; A2/A-7-Punkte nirgends abgedruckt (ProWarm-Datenblatt ebenfalls nur A7). Max 80°C Wasseraustritt abgedruckt."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W35",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W35",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "EU-Doku der Haier Group (haierhvac.eu); kein Datenblatt mit A-7/A2-Punkten auffindbar."
+    },
+    {
+      "id": "newntide-ne-f130hcr5tinvmv2",
+      "hersteller": "Newntide (Guangdong New Energy Technology)",
+      "modell": "NE-F130HCR5TINVMV2",
+      "baureihe": "Hi-Master V R290",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 13,
+      "bezugspunkt": null,
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.7,
+          "cop": 4.82,
+          "P_el_kW": 2.22,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.52,
+          "cop": 4.06,
+          "P_el_kW": 2.59,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.04,
+          "cop": 3.09,
+          "P_el_kW": 3.25,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 9.55,
+          "cop": 2.3,
+          "P_el_kW": 4.15,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 75,
+      "quelle": {
+        "url": "https://scdi.ch/de/amfile/file/download/file/871/product/9335/",
+        "dokumenttyp": "prospekt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "SCDI-Prospekt Okt.2026: 'Leistungen und COP gemäss EN 14511 (Zertifizierungsprüfungen)'. Max 75°C Vorlauf u. SCOP aus newntide.de-Datenblatt (Stand 20.03.2026). P_el nirgends je Punkt abgedruckt, daher abgeleitet P_th/COP."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": null
+    },
+    {
+      "id": "gorenje-aerogor-eco-inverter-13-as",
+      "hersteller": "Gorenje",
+      "modell": "Aerogor ECO Inverter 13 AS",
+      "baureihe": "Aerogor ECO Inverter (Split)",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 13,
+      "bezugspunkt": null,
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 11.62,
+          "cop": 4.1,
+          "P_el_kW": 2.83,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.25,
+          "cop": 3.6,
+          "P_el_kW": 2.85,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": null,
+          "T_flow_C": null,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 4.1,
+        "p_max_kW": 12.2,
+        "quelle": "Heizleistung min/max bei A7/W35 (EN 14511), Datenblatt; Nennwerte bei 96%/82 Hz, max 85 Hz"
+      },
+      "max_vorlauftemperatur_C": 55,
+      "quelle": {
+        "url": "https://www.verwarmingaktie.nl/images/Product%20data%20Aerogor%20ECO%20Inverter%2013%20AS_EN.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Gorenje Product Information Aerogor ECO Inverter 13 AS (EN 14511): A7/W35 11,62 kW/COP 4,1 u. A2/W35 10,25 kW/COP 3,6 abgedruckt; P_el je Punkt nicht abgedruckt (nur Bereich 0,85-2,99 kW), daher abgeleitet. Max Heizwassertemp 55°C abgedruckt."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W35",
+        "punkt_fehlt:A-7/W50"
+      ],
+      "kommentar": null
+    }
+  ]
+}

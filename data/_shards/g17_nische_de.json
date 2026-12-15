@@ -1,0 +1,313 @@
+{
+  "gruppe": "G17",
+  "modelle": [
+    {
+      "id": "ratiotherm-wp-max-airmono-f17",
+      "hersteller": "ratiotherm GmbH & Co. KG",
+      "modell": "WP Max-AirMono F17",
+      "baureihe": "WP Max-AirMono",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 17.6,
+      "bezugspunkt": "max. Heizleistung A2/W35 (Datenbereich 2,5-17,6 kW)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.2,
+          "cop": 4.75,
+          "P_el_kW": 1.72,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "drehzahl_40pct"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.8,
+          "cop": 4.32,
+          "P_el_kW": 2.5,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "drehzahl_65pct"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.28,
+          "cop": 2.58,
+          "P_el_kW": 2.82,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "drehzahl_75pct"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.5,
+        "p_max_kW": 17.6,
+        "quelle": "Flyer/Datenblatt WP Max-AirMono: Heizleistung A2/W35 2,5 bis 17,6 kW (Inverter)"
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://ratiotherm.de/wp-content/uploads/betriebsanleitung-d-wp-max-airmono-en-US.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Technischer-Daten-Abschnitt der Betriebsanleitung (Stand 2025-04), EN 14511; Punkte bei 40/65/75% Drehzahl; max. Vorlauf 75°C laut Produkt-Flyer; Recherche 15.12.2026: A7/W55 nirgends abgedruckt — Anhang Betriebsanleitung (Stand 2023.10) zeigt F17-W55 nur als COP-Diagramm (100/75/50/Min %) ohne Zahlenwerte; Betriebsanleitung 2025-04, Flyer und Gesamtkatalog 2026 enthalten nur W35-Leistungspunkte"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Aktuelles Volumenmodell (Yucca ist Altserie). COP A-7/W35=2.58 an unterer Plausi-Grenze (2.5-4.0), noch im Bereich. Leistungen wegen fester Drehzahlzuordnung nicht monoton über Außentemperatur."
+    },
+    {
+      "id": "novelan-lavs-12.2r3",
+      "hersteller": "Novelan (ait-deutschland GmbH / Vaillant-Gruppe)",
+      "modell": "LAVS 12.2R3",
+      "baureihe": "LAV/LAVS",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 11.0,
+      "bezugspunkt": "max. Heizleistung A7/W35 (min/max-Tabelle 5,40-11,0 kW)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.29,
+          "cop": 4.71,
+          "P_el_kW": 1.12,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "teillastbetrieb"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 9.36,
+          "cop": 2.65,
+          "P_el_kW": 3.53,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "teillastbetrieb"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.0,
+          "cop": 4.01,
+          "P_el_kW": 1.25,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "teillastbetrieb"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.5,
+          "cop": 2.63,
+          "P_el_kW": 3.23,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "volllastbetrieb"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.46,
+          "cop": 2.05,
+          "P_el_kW": 4.13,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "volllastbetrieb"
+          ]
+        },
+        {
+          "bezeichnung": "A10/W35",
+          "T_amb_C": 10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.5,
+          "cop": 5.1,
+          "P_el_kW": 1.08,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "teillastbetrieb",
+            "zusatzpunkt"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 5.4,
+        "p_max_kW": 11.0,
+        "quelle": "Datenblatt LAVS: Heizleistung A7/W35 min/max 5,40-11,0 kW"
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://kundendienst.ait-group.net/novelan/218bbc0a-c03f-eb11-bf68-000d3a2c5ed7/83024003aDE%20LAVS.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Betriebsanleitung LAVS-Serie, Technischer-Daten-Seite (EN 14511); P_el nur für A7/W35 abgedruckt (1,12 kW), übrige abgeleitet; max. Vorlauf 60°C laut novelan.com LAV-Serien-Seite (aktuelle Typenbezeichnung LAV 12-WR)"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "plausi_p_th_a7_kleiner_a-7"
+      ],
+      "kommentar": "Aktueller Nachfolger LAV 12-WR (gleiche Werte lt. novelan.com). P_th(A7/W35)=5,29 < P_th(A-7/W35)=8,50, da Teillast- vs. Volllastangabe gemischt — markiert, nicht korrigiert. A-7/W55 COP 2,05 unterhalb typischer Bandbreite, aber abgedruckt."
+    },
+    {
+      "id": "smartheat-bravour-008-bwi",
+      "hersteller": "SmartHeat Deutschland GmbH",
+      "modell": "bravour 008 BWi",
+      "baureihe": "bravour i",
+      "typ": "sole/wasser",
+      "bauform": "innen",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 7.84,
+      "bezugspunkt": "max. Heizleistung B0/W35 bei 110 rps (Katalog 2017/18); aktuelle Website: Bereich 1,87-9,36 kW",
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.24,
+          "cop": 4.57,
+          "P_el_kW": 0.93,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "nominal_65rps"
+          ]
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": 0.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:B0/W50"
+          ]
+        },
+        {
+          "bezeichnung": "B0/W55",
+          "T_amb_C": 0.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 3.81,
+          "cop": 2.84,
+          "P_el_kW": 1.34,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "nominal_65rps",
+            "zusatzpunkt"
+          ]
+        },
+        {
+          "bezeichnung": "B0/W35_max",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.84,
+          "cop": 4.37,
+          "P_el_kW": 1.79,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "max_110rps",
+            "zusatzpunkt"
+          ]
+        },
+        {
+          "bezeichnung": "B0/W55_max",
+          "T_amb_C": 0.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.2,
+          "cop": 2.77,
+          "P_el_kW": 2.6,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "max_110rps",
+            "zusatzpunkt"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 1.89,
+        "p_max_kW": 7.84,
+        "quelle": "Katalog 2017/18: Leistungsbereich B0/W35 min (30 rps) 1,89 kW bis max (110 rps) 7,84 kW"
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://www.yumpu.com/de/document/view/59714333/smartheat-produktkatalog-2017-18",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Hersteller-Prospekt SmartHeat Produktkatalog 2017/18, Tabelle bravour i 'nach DIN EN 14511' (Werte intern konsistent P_th/P_el=COP); Serie bravour i laut smartheat.de weiter im Programm, dort Bereich 1,87-9,36 kW COP 4,45/60rps (neuere Auslegung); max. Vorlauf 60°C laut Montagehinweisen BWi (25-60°C); Recherche 15.12.2026: B0/W50 nirgends abgedruckt — Katalog 2017/18 nur B0/W35 und B0/W55; Produktseite smartheat.de (bravour i) nur B0/W35-Bereich 1,87–9,36 kW COP 4,45 bei 60 rps; Energielabel-PDFs nur EN-14825-Daten"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "datenstand_katalog_2017_18"
+      ],
+      "kommentar": "Einziger deutscher Nischen-Hersteller der Gruppe mit Sole/Wasser-Standardserie; keine A7-Punkte da Sole/Wasser. B0/W50 nirgends abgedruckt (nur W35/W55). Aktuelle Website-Werte weichen ab (höhere Max-Leistung), daher Datenstand markiert."
+    }
+  ]
+}

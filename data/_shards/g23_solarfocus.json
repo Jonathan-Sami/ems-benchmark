@@ -1,0 +1,37 @@
+{
+  "gruppe": "G23",
+  "modelle": [
+    {
+      "id": "solarfocus-vampair-eco-08-1",
+      "hersteller": "SOLARFOCUS",
+      "modell": "vampair ECO 08/1",
+      "baureihe": "vampair ECO",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "Pdesignh 35°C = 7,34 kW",
+      "testpunkte": [
+        {"bezeichnung": "A7/W35", "T_amb_C": 7.0, "T_flow_C": 35.0, "P_th_kW": 5.97, "cop": 4.70, "P_el_kW": 1.27, "P_el_abgeleitet": true, "flags": ["pth_a7_nicht_groesser_a-7"]},
+        {"bezeichnung": "A7/W55", "T_amb_C": 7.0, "T_flow_C": 55.0, "P_th_kW": 5.64, "cop": 2.56, "P_el_kW": 2.20, "P_el_abgeleitet": true, "flags": []},
+        {"bezeichnung": "A2/W35", "T_amb_C": 2.0, "T_flow_C": 35.0, "P_th_kW": 3.60, "cop": 4.40, "P_el_kW": 0.82, "P_el_abgeleitet": true, "flags": []},
+        {"bezeichnung": "A2/W50", "T_amb_C": 2.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": null, "flags": ["punkt_fehlt:A2/W50"]},
+        {"bezeichnung": "A-7/W35", "T_amb_C": -7.0, "T_flow_C": 35.0, "P_th_kW": 6.25, "cop": 3.36, "P_el_kW": 1.86, "P_el_abgeleitet": true, "flags": []},
+        {"bezeichnung": "A-7/W50", "T_amb_C": -7.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": null, "flags": ["punkt_fehlt:A-7/W50"]},
+        {"bezeichnung": "A-10/W35", "T_amb_C": -10.0, "T_flow_C": 35.0, "P_th_kW": 7.34, "cop": 2.95, "P_el_kW": 2.49, "P_el_abgeleitet": true, "flags": []},
+        {"bezeichnung": "A-10/W55", "T_amb_C": -10.0, "T_flow_C": 55.0, "P_th_kW": 7.31, "cop": 2.13, "P_el_kW": 3.43, "P_el_abgeleitet": true, "flags": []}
+      ],
+      "modulation": {"p_min_kW": 2.9, "p_max_kW": 9.6, "quelle": "Datenblatt vampair ECO: Heizleistung bei A7/W35 2,9–9,6 kW (08/1)"},
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.solarfocus.com/prospekte/Waermepumpe/de/luftwaermepumpe_vampair_eco.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Tabelle 'Heizleistungen und Leistungszahlen nach EN 14511', Spalte 08/1; Gegenprobe über Technischer Report DR-0265-DE (raleo.de-Datenblattspiegel) — Werte identisch. A-10/W35/A-10/W55 als Zusatzpunkte."
+      },
+      "quality": "datenblatt",
+      "flags": ["pth_a7_kleiner_als_p_th_a-7_wie_abgedruckt"],
+      "kommentar": "P_th(A7/W35)=5,97 < P_th(A-7/W35)=6,25 wie abgedruckt (A-7 als Volllast-Nennpunkt, A7 als Teillast-Nennpunkt)."
+    }
+  ]
+}
