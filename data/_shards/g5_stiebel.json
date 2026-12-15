@@ -13,23 +13,23 @@
       "bezugspunkt": "A-7/W35",
       "testpunkte": [
         {"bezeichnung": "A7/W35", "T_amb_C": 7.0, "T_flow_C": 35.0, "P_th_kW": 3.31, "cop": 5.42, "P_el_kW": 0.61, "P_el_abgeleitet": true, "flags": []},
-        {"bezeichnung": "A7/W55", "T_amb_C": 7.0, "T_flow_C": 55.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A7/W55"]},
+        {"bezeichnung": "A7/W55", "T_amb_C": 7.0, "T_flow_C": 55.0, "P_th_kW": 2.7, "cop": 3.29, "P_el_kW": 0.82, "P_el_abgeleitet": false, "flags": []},
         {"bezeichnung": "A2/W35", "T_amb_C": 2.0, "T_flow_C": 35.0, "P_th_kW": 4.3, "cop": 4.3, "P_el_kW": 1.0, "P_el_abgeleitet": true, "flags": []},
         {"bezeichnung": "A2/W50", "T_amb_C": 2.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A2/W50"]},
         {"bezeichnung": "A-7/W35", "T_amb_C": -7.0, "T_flow_C": 35.0, "P_th_kW": 6.87, "cop": 2.93, "P_el_kW": 2.34, "P_el_abgeleitet": true, "flags": []},
         {"bezeichnung": "A-7/W50", "T_amb_C": -7.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": false, "flags": ["punkt_fehlt:A-7/W50"]}
       ],
-      "modulation": {"p_min_kW": null, "p_max_kW": null, "quelle": null},
+      "modulation": {"p_min_kW": 2.05, "p_max_kW": 10.75, "quelle": "Techdata 200123 (Fachkunden-Fassung): Wärmeleistung A-7/W35 min 2,05 kW / A7/W35 max 10,75 kW"},
       "max_vorlauftemperatur_C": 75.0,
       "quelle": {
         "url": "https://www.stiebel-eltron.de/de/produkte/200123.techdata.pdf",
         "dokumenttyp": "datenblatt",
         "abrufdatum": "2026-12-14",
-        "hinweis": "Technisches Datenblatt Best.-Nr. 200123, Tabellen Wärmeleistungen/Leistungszahlen; Einsatzgrenze heizungsseitig max 75 °C"
+        "hinweis": "Technisches Datenblatt Best.-Nr. 200123, Tabellen Wärmeleistungen/Leistungszahlen; Einsatzgrenze heizungsseitig max 75 °C; Ergänzung Technisches Datenblatt (Fachkunden-Fassung mit erweiterter Messtabelle inkl. W45/W55 und min/max) 2026-12-15: https://www.stiebel-eltron.de/de/fachkunden/produkte/200123.techdata.pdf"
       },
       "quality": "datenblatt",
-      "flags": ["modulation_unvollstaendig", "a7_w35_p_th_unter_a-7_w35_wie_abgedruckt"],
-      "kommentar": "Gerät des Stiftung-Warentest-Tests 10/2023 (WPL-A 07 Premium, Split mit Hydrobox). Datenblatt druckt nur drei Heiz-Messpunkte (alle W35); A7/W55, A2/W50, A-7/W50 nicht abgedruckt → null-Einträge. P_el nirgends abgedruckt, daher abgeleitet (P_th/COP, 2 Nachkommastellen). Auffällig: A7/W35-Wärmeleistung (3,31 kW) laut Datenblatt KLEINER als A-7/W35 (6,87 kW) — wie abgedruckt übernommen, nicht korrigiert."
+      "flags": ["a7_w35_p_th_unter_a-7_w35_wie_abgedruckt", "pth_a7_nicht_groesser_a-7"],
+      "kommentar": "Gerät des Stiftung-Warentest-Tests 10/2023 (WPL-A 07 Premium, Split mit Hydrobox). Prod-Datenblatt druckt nur drei Heiz-Messpunkte (alle W35); die Fachkunden-Fassung desselben Datenblatts (2026-12-15 nachgeladen) enthält die volle Messtabelle: A7/W55 damit gefüllt (2,70 kW / COP 3,29 / 0,82 kW Leistungsaufnahme, alles abgedruckt); A2/W50 und A-7/W50 auch dort nicht abgedruckt → null-Einträge. Modulation aus min/max-Zeilen der Fachkunden-Fassung (A-7/W35 min 2,05 / A7/W35 max 10,75 kW). Hinweis: Fachkunden-Fassung druckt auch P_el der W35-Punkte (A-7/W35: 2,36 kW statt abgeleitet 2,34 kW) — Nicht-null-Werte gemäß Regel nicht überschrieben. Auffällig: A7/W35-Wärmeleistung (3,31 kW) laut Datenblatt KLEINER als A-7/W35 (6,87 kW) — wie abgedruckt übernommen, nicht korrigiert."
     },
     {
       "id": "stiebel-wpla-07-2-w-plus-hk-230",
@@ -89,7 +89,7 @@
       },
       "quality": "datenblatt",
       "flags": [],
-      "kommentar": "Aktuelle Sole/Wasser-Baureihe 'wpnext' WPE-I x.1 Plus (R290, 7/12/17 kW bei B0/W35). Techdata der Plus-Serie druckt nur den Punkt B0/W35; B0/W50/B0/W55 nicht abgedruckt → null-Eintrag mit Flag. P_el nicht abgedruckt, abgeleitet (6,20/4,87=1,27 kW)."
+      "kommentar": "Aktuelle Sole/Wasser-Baureihe 'wpnext' WPE-I x.1 Plus (R290, 7/12/17 kW bei B0/W35). Techdata der Plus-Serie druckt nur den Punkt B0/W35; B0/W50/B0/W55 nicht abgedruckt → null-Eintrag mit Flag. P_el nicht abgedruckt, abgeleitet (6,20/4,87=1,27 kW). B0/W50-Nachrecherche 15.12.: auch in Fachkunden-Techdata, dt. Installationsanleitung-Datentabelle (DM0000121176; dort B0/W35 6,20/1,27/4,87 abgedruckt, B0/W55 5,33/1,78/3,00, B10/W35 — aber kein B0/W50) und CH-Leistungszusammenstellung (nur Stufenleistung max ohne COP/P_el je Spalte, anderer Bezugspunkt) nicht abgedruckt → null + Flag belassen."
     },
     {
       "id": "stiebel-wpei-12-hkw-230-premium",
@@ -116,7 +116,7 @@
       },
       "quality": "datenblatt",
       "flags": [],
-      "kommentar": "Zusatz-Eintrag: parallel zur R290-Plus-Linie weiterhin aktuelle Sole/Wasser-Linie WPE-I 04–15 H/HK/HW/HKW 230 Premium (R454C) mit Innenaufstellung und integriertem Warmwasserspeicher. Datenblatt druckt B0/W35 und B0/W55 (nicht B0/W50) inkl. Leistungsaufnahme → P_el abgedruckt."
+      "kommentar": "Zusatz-Eintrag: parallel zur R290-Plus-Linie weiterhin aktuelle Sole/Wasser-Linie WPE-I 04–15 H/HK/HW/HKW 230 Premium (R454C) mit Innenaufstellung und integriertem Warmwasserspeicher. Datenblatt druckt B0/W35 und B0/W55 (nicht B0/W50) inkl. Leistungsaufnahme → P_el abgedruckt. B0/W50-Nachrecherche 15.12.: auch in Fachkunden-Techdata, dt. Planungshandbuch WPE-I 04-15 Premium und Installationsanleitung-Datentabelle (sima_doc-00082612) nicht abgedruckt; CH-Leistungszusammenstellung nennt B0/W50 nur als Stufenleistung max (10,8 kW, ohne COP/P_el, Bezug nicht EN-14511-Nennwert) → nicht verwendet, null + Flag belassen."
     }
   ]
 }

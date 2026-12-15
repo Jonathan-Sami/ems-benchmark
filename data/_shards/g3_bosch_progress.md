@@ -59,3 +59,7 @@ nicht zu überschreiben). Erwartete Flags:
 - cop_faellt_nicht_mit_abstand:W35: Skript-Artefakt (greift bei allen luft/wasser-Shards, auch Fremd-Shards).
 - punkt_fehlt:B0/W35 beim WPS: Skript-Artefakt, B0 (0 °C) fällt in die ±2-K-Toleranz von A2 → wird als
   A2/W35 klassifiziert; B0/W35-Datensatz ist vorhanden (betrifft alle sole/wasser-Shards).
+
+## Nachverdichtung 2026-12-15 (Lücken-Nachrecherche, keine Änderungen an g3_bosch.json)
+- buderus-logatherm-wpls8-2 — A7/W55: nichts gefunden (4 Suchen: extended Datenblatt/EN 14825, GEG-Kennwerte-PDF, ErP-Datenblatt, Prospekt). GEG-Kennwerte-Tabelle (buderus.de, Produkt-Kennwerte Jahresprimärenergiebedarf) weist WPLS8.2 nur bei −7 °C und +10 °C aus (W55: 6,36 kW/1,55 bei −7 °C; 8,50/2,44 bei +10 °C), 7-°C-Spalte leer → kein A7/W55 abgedruckt → bleibt null + Flag.
+- buderus-logatherm-wps6-1 — Modulation + B0/W50: Copeland-Festdrehzahl-Scroll, nirgends Modulationsbereich abgedruckt; GEG-Kennwerte-PDF bestätigt B0 nur W35/W45/W55 (5,7/4,23 · 5,3/3,24 · 5,2/2,7), kein W50 → beide Lücken bleiben null + Flags.

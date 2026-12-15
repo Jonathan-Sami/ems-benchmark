@@ -106,7 +106,7 @@
       "modulation": {
         "p_min_kW": null,
         "p_max_kW": null,
-        "quelle": null
+        "quelle": "Keine Modulationsgrenzen abgedruckt (Katalog 2018/19, Planungs-/Installationshandbuch 2018, Installationsanleitung ACXF60-17020-AA: nur Max-Kapazitätstabellen)"
       },
       "max_vorlauftemperatur_C": 55.0,
       "quelle": {
@@ -266,13 +266,11 @@
           "bezeichnung": "A7/W55",
           "T_amb_C": 7.0,
           "T_flow_C": 55.0,
-          "P_th_kW": null,
-          "cop": null,
-          "P_el_kW": null,
-          "P_el_abgeleitet": false,
-          "flags": [
-            "punkt_fehlt:A7/W55"
-          ]
+          "P_th_kW": 9.4,
+          "cop": 2.65,
+          "P_el_kW": 3.55,
+          "P_el_abgeleitet": true,
+          "flags": []
         },
         {
           "bezeichnung": "A2/W35",
@@ -300,12 +298,12 @@
           "bezeichnung": "A-7/W35",
           "T_amb_C": -7.0,
           "T_flow_C": 35.0,
-          "P_th_kW": null,
-          "cop": null,
-          "P_el_kW": null,
-          "P_el_abgeleitet": false,
+          "P_th_kW": 8.8,
+          "cop": 2.45,
+          "P_el_kW": 3.59,
+          "P_el_abgeleitet": true,
           "flags": [
-            "punkt_fehlt:A-7/W35"
+            "cop_ausserhalb_band"
           ]
         },
         {
@@ -331,16 +329,15 @@
         "url": "https://library.mitsubishielectric.co.uk/pdf/book/Ecodan_ATW_Databook_Vol.6_.0_.pdf",
         "dokumenttyp": "datenblatt",
         "abrufdatum": "2026-12-14",
-        "hinweis": "Lokale Kopie des Ecodan ATW Databook Vol.6.0 (dl4966): Spezifikationstabelle PUZ-WM85YAA (A7/W35, A2/W35 mit Power input) + Heiz-Leistungsdaten 5.2 (Min/Max für Modulation); max. Vorlauf 60 °C laut Datenblatt-Betriebereich"
+        "hinweis": "Lokale Kopie des Ecodan ATW Databook Vol.6.0 (dl4966): Spezifikationstabelle PUZ-WM85YAA (A7/W35, A2/W35 mit Power input) + Heiz-Leistungsdaten 5.2 (Min/Max für Modulation); max. Vorlauf 60 °C laut Datenblatt-Betriebereich; Ergänzung Datenbuch (Performance data 5.2, Max-Zeilen) 2026-12-15: https://library.mitsubishielectric.co.uk/pdf/download_full/4966"
       },
       "quality": "datenblatt",
       "flags": [
-        "punkt_fehlt:A7/W55",
         "punkt_fehlt:A2/W50",
-        "punkt_fehlt:A-7/W35",
-        "punkt_fehlt:A-7/W50"
+        "punkt_fehlt:A-7/W50",
+        "pth_a7_nicht_groesser_a-7"
       ],
-      "kommentar": "Ersatzmodell laut Auftrag: die gesuchte R32-Monobloc-Baureihe 'RTHW' hat kein auffindbares Datenblatt (im Mitsubishi-Portfolio heißen die R32-Monoblocs PUZ-WM; PUZ-WM85YAA war das Warentest-Modell). Nenn-Wärmepreisistung 8,5 kW bei A2/W35, Baureihen-Klasse '85'. A7/W55, A2/W50 und A-7-Punkte im Databook nur als Max/Partload-Tabellenwerte (nicht EN14511-Nennpunkte) vorhanden → nicht als Nennpunkte übernommen."
+      "kommentar": "Ersatzmodell laut Auftrag: die gesuchte R32-Monobloc-Baureihe 'RTHW' hat kein auffindbares Datenblatt (im Mitsubishi-Portfolio heißen die R32-Monoblocs PUZ-WM; PUZ-WM85YAA war das Warentest-Modell). Nenn-Wärmepreisistung 8,5 kW bei A2/W35, Baureihen-Klasse '85'. A7/W55 (9,4 kW/2,65) und A-7/W35 (8,8 kW/2,45) aus Datenbuch-Sektion 5.2 'Heating performance data', Max-Zeile (geteilte Tabelle PUZ-WM85VAA/YAA; keine separaten EN14511-Nennpunkte im Datenbuch) → P_el abgeleitet. A-7/W35-COP 2,45 knapp unter Plausi-Band 2,5–4,0 (Flag cop_ausserhalb_band, Wert behalten). A7/W35-Nennwert 6,5 kW (Spezifikationstabelle) < A-7/W35-Maximum 8,8 kW → Flag pth_a7_nicht_groesser_a-7. A2/W50 und A-7/W50 bleiben punkt_fehlt (in diesem Durchlauf nicht angefordert; Max-Zeile der 5.2-Tabelle hätte 9,3 kW/2,45 bzw. 8,3 kW/2,05 bereitgehalten)."
     },
     {
       "id": "panasonic-aquarea-hydraulic-l-wh-wdg07le5",
@@ -441,7 +438,7 @@
       "modulation": {
         "p_min_kW": null,
         "p_max_kW": null,
-        "quelle": null
+        "quelle": "Keine Modulationsgrenzen abgedruckt (Katalog 2025/26, Service Manual PAPAMY2307068CE, Installationsanleitung WH-WDG05-09LE5: nur Max-Kapazitätstabellen)"
       },
       "max_vorlauftemperatur_C": 75.0,
       "quelle": {

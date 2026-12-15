@@ -47,3 +47,11 @@ Stand: 2026-12-14. Shard: `g9_nibe_ochsner_alpha.json` (6 Modelle, 0 Strukturfeh
 ## Nicht geschafft / offen
 - Kein Modell „GMSW-12 Pro" (existiert nicht) — nächstbestes 12-kW-Sole-Modell GMSW 12 HK plus dokumentiert.
 - Sole-S2125 (Altgeneration) ohne Datenblatt-Auffindbarkeit; aktuelle S2125 = luft/wasser.
+
+## Nachverdichtung 2026-12-15 (Lücken-Füllung, Shard unverändert — nichts abgedruckt auffindbar)
+- nibe-f2120-16: A7/W35/A2/W35/A-7/W35 waren bereits durch Schmid-Handbuch belegt; A7/W55 auch im nibe.de-Produktdatenblatt NICHT abgedruckt (NIBE führt 7/45 statt 7/55: EN14511-Punkte 7/35, 7/45, 2/35, 2/45 laut PBD DE 1703-2/CIL DE 2012-4, nibe.de-Blatt assetstore 22382; Flyer nur A-7/W55) → bleibt null, Flag bleibt.
+- nibe-s2125-12: A7/W55 in keinem offiziellen Blatt (nibe.at-Datenblatt, NAU-TD-Blatt V01/22, Schmid-Handbuch V01/24 — alle exakt 7 Punkte ohne A7/W55) → bleibt null, Flag bleibt.
+- ochsner-air-11-c11a: A7/W55 nirgends abgedruckt (Datenblatt 287020: nur L2/W50+W60; MDB 287020V: A2/W60; BIA AIR M2/M4-Datentabelle: A7/W55 nur für AIR 23/29/41); Modulation nicht möglich — ochsner.com sagt explizit „On/Off compressor", Datenblatt „Leistungsstufen 1, 2900 UpM" → beides bleibt null, Flag bleibt.
+- ochsner-gmsw-12-hk-plus: Modulation nicht abgedruckt und physikalisch nicht vorhanden (Festdrehzahl-Scroll, Leistungsstufen 1; Datenblatt + High-Tech-2016-Broschüre ochsner.com nennen nur S0-Punkte) → bleibt null, Flag bleibt.
+- alpha-innotec-hybrox-8: alle Auftragspunkte bereits belegt; Betriebsanleitung Hybrox 5/8 (alpha-innotec.com) als zusätzliches Planungsdokument geprüft — bestätigt nur vorhandene Punkte (A7/W55 2.72/3.05, A2/W35 4.61/4.20, A-7/W35 Volllast 7.33/3.00), keine W50-Punkte → keine Änderung.
+- alpha-innotec-hybrox-16: wie Hybrox 8 — BA Hybrox 11/16 und Produktseite zeigen keine über die vorhandenen TD/Zusatzinfo-Punkte hinausgehenden Nennpunkte → keine Änderung.

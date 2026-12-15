@@ -24,10 +24,22 @@ def check(name, cond, info=""):
 
 # --- 1) Kennfeld-Bibliothek laedt, Hybrox 8 vorhanden
 ids = kennfeld.model_ids()
-check("44+ Modelle geladen", len(ids) >= 44, f"{len(ids)}")
+check("90+ Modelle geladen", len(ids) >= 90, f"{len(ids)}")
 check("Hybrox 8 dabei", "alpha-innotec-hybrox-8" in ids)
 
-# --- 2) COP-Interpolation gegen Handwerte (Hybrox 8, Heizkurz konstant W35)
+# --- 1b) Dropdown-Auswahl: Labels, Sole/Wasser und Punkt-Lücken ausgeschlossen
+sel = dict(kennfeld.selectable())
+check("Dropdown 70+ Modelle", len(sel) >= 70, f"{len(sel)}")
+check("Label findet Hybrox 8", sel.get("Alpha Innotec Hybrox 8") == "alpha-innotec-hybrox-8")
+check("resolve per Label", kennfeld.resolve_model("Alpha Innotec Hybrox 8") == "alpha-innotec-hybrox-8")
+check("resolve per alt-ID", kennfeld.resolve_model("alpha-innotec-hybrox-8") == "alpha-innotec-hybrox-8")
+check("resolve Müll -> leer", kennfeld.resolve_model("XYZ Fantasiewp 999") == "")
+check("Hersteller aus Modell", kennfeld.model_brand("alpha-innotec-hybrox-8") == "Alpha Innotec")
+sole = [m for m in kennfeld._load().values() if m.get("typ") == "sole/wasser"]
+check("Sole/Wasser nicht im Dropdown",
+      all(m['hersteller'] + ' ' + m['modell'] not in sel for m in sole))
+
+# --- 2) COP-Interpolation gegen Handwerte (Hybrox 8, Heizkurve konstant W35)
 #     Niveau=35, Steigung=0 -> T_flow immer 35. Punkte: A7/W35 5.24, A2/W35 4.2, A-7/W35 3.0
 t = np.array([7.0, 2.0, -7.0, 4.5])
 cop = kennfeld.cop_series("alpha-innotec-hybrox-8", t, steigung=0.0, niveau=35.0)
@@ -37,16 +49,16 @@ check("COP A-7/W35 = 3.00", abs(cop[2] - 3.00) < 0.05, f"{cop[2]:.2f}")
 check("COP sinkt mit T_amb", cop[0] > cop[1] > cop[2])
 check("COP Mitte interpoliert", cop[2] < cop[3] < cop[0], f"{cop[3]:.2f}")
 
-# Heizkurz: kalter Tag -> hoeherer Vorlauf -> schlechterer COP
+# Heizkurve: kalter Tag -> hoeherer Vorlauf -> schlechterer COP
 cop_kalt = kennfeld.cop_series("alpha-innotec-hybrox-8", np.array([-7.0]), 0.6, 3.0)
 cop_mild = kennfeld.cop_series("alpha-innotec-hybrox-8", np.array([10.0]), 0.6, 3.0)
-check("Heizkurz: kalt schlechter als mild", cop_kalt[0] < cop_mild[0],
+check("Heizkurve: kalt schlechter als mild", cop_kalt[0] < cop_mild[0],
       f"{cop_kalt[0]:.2f} < {cop_mild[0]:.2f}")
 
-# gemessener Vorlauf-Soll überschreibt Heizkurz: W50 statt W35 -> schlechterer COP
+# gemessener Vorlauf-Soll überschreibt Heizkurve: W50 statt W35 -> schlechterer COP
 cop_w50 = kennfeld.cop_series("alpha-innotec-hybrox-8", np.array([7.0]),
                               steigung=0.0, niveau=35.0, t_flow=np.array([50.0]))
-check("Vorlauf-Soll-Messwert schlägt Heizkurz", cop_w50[0] < cop[0],
+check("Vorlauf-Soll-Messwert schlägt Heizkurve", cop_w50[0] < cop[0],
       f"{cop_w50[0]:.2f} < {cop[0]:.2f}")
 
 # Modulationsgrenzen

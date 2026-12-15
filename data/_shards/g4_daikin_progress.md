@@ -38,3 +38,8 @@ Stand: 2026-12-14, Shard: `g4_daikin.json` (4 Modelle, alle mit offiziellen Quel
 - P_el überwiegend abgeleitet (P_th/COP, 2 Nachkommastellen, `P_el_abgeleitet=true`); nur HT A7/W35 (1,80 kW) und ERGA A7/W35/A7/W45 (1,63/2,23 kW) abgedruckt.
 - Prüfskript: `cop_faellt_nicht_mit_abstand`-Flag bei W35-Serien scheint invertiert (markiert physikalisch korrekte Zunahme des COP mit steigender Außentemperatur) — Daten nicht verbogen, Flag hingenommen.
 - Keine git-Aktionen, nur `g4_daikin.json` + diese Datei geändert.
+
+## Nachverdichtung 2026-12-15
+- **EPRA08EW1**: Modulation gefüllt 3,44–7,95 kW (A7, EN 14511 ΔT 3–8 K) aus offizieller Daikin Spec-Table daikin.co.uk (ETBH12E9W/EPRA08-12EW), deckungsgleich daikin.dk-Prospekt 2025/1 → Flag `modulation_unvollständig` entfernt; Plausi neu: `pth_a7_nicht_groesser_a-7` gesetzt (6,17 ≤ 7,49 wie abgedruckt).
+- **ERGA08EAV3**: Modulation auch in EEDEN20-Volltext (Spezifikationen + Certification-Tabelle), EEDEN23 (EVA-Rev.) und Produktbroschüren nur als Nominalwert abgedruckt, kein Min/Max → null gelassen + Flag behalten (3 Suchversuche).
+- **Rotex HPSU compact 6**: A7/W55 gefüllt 7,1 kW / P_el 2,5 kW (abgedruckt, `P_el_abgeleitet=false`) / COP 2.84 aus ROTEX Planungshandbuch 10/2016 Kap. 5.4.1 (einziger dokumentierter W55-Wert: HC max bei maximaler Betriebsfrequenz) → Flag `punkt_fehlt:A7/W55` entfernt; Modulations-Minimum in Handbuch 07/2017, Planungshandbuch 10/2016, Prospekten und RRLQ-Bi-Bloc-Guide nirgends abgedruckt → `modulation_unvollständig` behalten.

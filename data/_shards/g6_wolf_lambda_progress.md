@@ -63,3 +63,8 @@ python3 scripts/wp_kennfeld_check.py --shards data/_shards → Ergebnis siehe Ab
 (CSV-Export nach scratch umgeleitet, um daten/wp_kennfelder.csv nicht zu überschreiben).
 - [x] Lambda Eureka EU10L — Kai-Nachtrag: geplante "EU-L 7 LW" ist Altgerät ohne aktuelle Datenblatt-Quelle; EU10L (TEC-Datenblatt 2026/4) als Nachfolger dokumentiert, Plausi-Flags wegen steigender P_th bei sinkender AT
 - [ ] Lambda Sole "EU-LW 7": offen — aktuelle Lambda-Palette luftig, Altdatenblatt nicht auffindbar
+
+## Nachverdichtung A7/W55 (2026-12-15)
+- Wolf CHA-07/400V — A7/W55 gefüllt: 7,0 kW / COP 3,0 / P_el 2,3 kW (abgedruckt, P_el_abgeleitet=false); Quelle: Wolf-Kennfeld „Výkonové parametry CHA 07/400V" (wolf.eu Downloadcenter, Stand 11/2020), 100%-Last-Zeile; Flag maxleistung_statt_nennleistung gesetzt (kein EN14511-Nennpunkt abgedruckt); Plausi ok (7,0 > 5,69; COP in Band 2,4–3,5).
+- Wolf CHA-10/400V — A7/W55 gefüllt: 10,1 kW / COP 3,0 / P_el 3,3 kW (abgedruckt, P_el_abgeleitet=false); Quelle: Wolf-Kennfeld „Výkonové parametry CHA 10/400V" (wolf.eu Downloadcenter, Stand 11/2020), 100%-Last-Zeile; Flag maxleistung_statt_nennleistung; Plausi ok (10,1 > 7,66; COP in Band).
+- Wolf CHA-16/20 — A7/W55 gefüllt: 20,0 kW / COP 2,9 / P_el 6,8 kW (abgedruckt, P_el_abgeleitet=false); Quelle: Wolf-Kennfeld „Výkonové parametry CHA 16/20" (wolf.eu Downloadcenter, Stand 09.11.2022), max-Zeile; Flag maxleistung_statt_nennleistung; Plausi ok (20,0 > 15,9 Max A-7/W55; COP in Band).

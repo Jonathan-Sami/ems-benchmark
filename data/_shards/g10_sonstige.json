@@ -178,25 +178,24 @@
         }
       ],
       "modulation": {
-        "p_min_kW": null,
-        "p_max_kW": null,
-        "quelle": null
+        "p_min_kW": 4.65,
+        "p_max_kW": 10.45,
+        "quelle": "Dimplex Projektierungshandbuch (Online), LA 1118CP Kennlinientabelle Heizwasseraustritt W35: Qh min/max bei Luft +7 °C = 4,65/10,45 kW"
       },
       "max_vorlauftemperatur_C": 65.0,
       "quelle": {
         "url": "https://www.dimplex.eu/sites/g/files/emiian586/files/media_import/medias/docus/16/Dimplex_LA1118CP_Factsheet_fd0506_de.pdf",
         "dokumenttyp": "datenblatt",
         "abrufdatum": "2026-12-14",
-        "hinweis": "Dimplex Factsheet LA 1118CP (06/25); A2/W35-Wert laut Datenblatt 'optimiert'"
+        "hinweis": "Dimplex Factsheet LA 1118CP (06/25); A2/W35-Wert laut Datenblatt 'optimiert'; Ergänzung Projektierungshandbuch Online (Abruf 2026-12-15): https://dimplex.atlassian.net/wiki/spaces/PRO/pages/3215392928/Technische+Produktinformationen+LA+1118CP"
       },
       "quality": "datenblatt",
       "flags": [
         "punkt_fehlt:A7/W55",
         "punkt_fehlt:A2/W50",
-        "punkt_fehlt:A-7/W50",
-        "modulation_unvollstaendig"
+        "punkt_fehlt:A-7/W50"
       ],
-      "kommentar": "Aktuelle R290-Monoblock-Linie (Gebäudeheizlast bis 18 kW); Factsheet nennt nur A7/A2/A-7 bei W35, keine W50/W55-Punkte und keine Modulationsgrenzen. P_el jeweils aus P_th/COP abgeleitet (nicht abgedruckt). A7/W35-Nennwert 5,4 kW liegt deutlich unter A-7/W35 (11,2 kW) - Datenblatt weist teillast-/schalloptimierte Nennwerte aus."
+      "kommentar": "Aktuelle R290-Monoblock-Linie (Gebäudeheizlast bis 18 kW); Factsheet nennt nur A7/A2/A-7 bei W35, keine W50/W55-Punkte. Modulationsgrenzen laut Projektierungshandbuch-Kennlinientabelle Heizwasseraustritt W35: 4,65–10,45 kW bei A7 (Geräteinformation: Leistungsstufe modulierend). P_el jeweils aus P_th/COP abgeleitet (nicht abgedruckt). A7/W35-Nennwert 5,4 kW liegt deutlich unter A-7/W35 (11,2 kW) - Datenblatt weist teillast-/schalloptimierte Nennwerte aus."
     },
     {
       "id": "dimplex-si-11tu",

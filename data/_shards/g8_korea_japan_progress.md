@@ -37,3 +37,8 @@ Stand: 2026-12-14. Shard: `g8_korea_japan.json` (4 Modelle).
 
 ## Checker-Hinweis (Skript nicht geändert)
 `wp_kennfeld_check.py` prüft die Amb-Monotonie invertiert (`b.cop > a.cop*1.02` auf aufsteigend nach T_amb sortierter Liste) → erzeugt bei physikalisch korrekten Daten Schein-Flags `cop_faellt_nicht_mit_abstand:W… A-7->A2->A7`. Daten bewusst nicht verbogen; Flag ist Markierung, kein Strukturfehler.
+
+## Nachverdichtung 2026-12-15 (Restmenge: LG Modulation+A-7/W35, Samsung Modulation)
+- **Samsung AE080CXYDEK — Modulation GEFÜLLT:** p_min 2,07 / p_max 10,4 kW (A7/W35). Quelle: MTF-Sortimentsprospekt „Mono HT R290" 2025 (Update 09.12.2025), „Kapazität Heizen A7/W35/A7/W55: 8.000 (2.070-10.400)/8.000 W", Spalte 1-phasig 220–240 V = AE080CXYDEK. MTF = exklusiver Samsung-EHS-Vertriebspartner DACH; Samsung-eigene Dokumente (TDB, IM AE***CXYD**, IRG, EU-Spec-Sheet) nennen min/max nicht. Flag `modulation_unvollstaendig` entfernt. https://mtf-online.net/wp-content/uploads/2025/02/Prospekt_MONO_HT-R290_2025.pdf
+- **LG HM161MR.U34 — A-7/W35 + Modulation NICHT GEFÜLLT (nichts abgedruckt, nicht geschätzt):** offizielles IM MFL68026705 (07/2026, Download gscs-b2c.lge.com/open/downloadFile?fileId=b0pz0TI1wqCSr7tZIPXRg) ohne Kapazitätstabelle; Monobloc-S-Leaflet (2024-03) nur Nennpunkte; LG Therma V Katalog 2024 (DE) hat TC-Kennfeldtabellen nur für S II (HM163MR.U34); Application-Guide/MCS-Suche ergebnislos. Flags bleiben, Kommentar ergänzt.
+- JSON validiert; keine Nicht-null-Werte überschrieben; Toshiba/Hitachi nicht angefasst.

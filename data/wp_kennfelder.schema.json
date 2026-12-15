@@ -43,7 +43,7 @@
           "required": ["url", "dokumenttyp", "abrufdatum"],
           "properties": {
             "url": {"type": "string"},
-            "dokumenttyp": {"enum": ["datenblatt", "prüfbericht", "community-messung"]},
+            "dokumenttyp": {"enum": ["datenblatt", "prüfbericht", "community-messung", "katalog", "prospekt", "förderliste"]},
             "abrufdatum": {"type": "string"},
             "hinweis": {"type": ["string", "null"], "description": "Fundstelle im Dokument (Seite/Tabelle)"}
           },

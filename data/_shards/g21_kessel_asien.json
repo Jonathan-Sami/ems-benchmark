@@ -1,0 +1,260 @@
+{
+  "gruppe": "G21",
+  "modelle": [
+    {
+      "id": "austria-email-lwpm-8-pro",
+      "hersteller": "Austria Email",
+      "modell": "LWPM 8 PRO",
+      "baureihe": "LWPM/K PRO",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": null,
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.1,
+          "cop": 5.92,
+          "P_el_kW": 0.86,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "cop_ausserhalb_plausi_A7W35"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.3,
+          "cop": 4.66,
+          "P_el_kW": 0.92,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "cop_ausserhalb_plausi_A2W35"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.0,
+          "cop": 3.11,
+          "P_el_kW": 2.25,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.5,
+        "p_max_kW": 8.0,
+        "quelle": "datenblatt"
+      },
+      "max_vorlauftemperatur_C": 70,
+      "quelle": {
+        "url": "https://www.fachklima24.de/artikelpdfs/austria-email-wp/Austria-Email-WP_Gesamtkatalog.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Leistungen+COPs aus Fachhandels-Gesamtkatalog (Stand 01/2026); COPs deckungsgleich mit offiziellem AE-Datenblatt LWPM_K_PRO_DE_V0926.pdf, dort nur COPs ohne Leistungen abgedruckt; Ergänzung Datenblatt V0926 + Produktseite 2026-12-15: https://www.austria-email.de/fileadmin/content-de-de/02_Technische_Unterlagen/01_Waermepumpensysteme/Heizungswaermepumpe/LWPM_PRO/LWPM_K_PRO_DE_V0926.pdf — dort nur COPd bei W35 (A-7: 3,11 / A2: 4,66 / A7: 5,92), kein A7/W55-Leistungspunkt abgedruckt, A7/W55 bleibt leer"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "p_th_A7_kleiner_p_th_A-7"
+      ],
+      "kommentar": "R290-Monoblock-Split-System (Außeneinheit + Inneneinheit); COPs leicht über Plausiband (3.5-5.5 bzw. 3.0-4.5), Inverter hebt Leistung bei A-7 auf 7 kW an (P_th A7 < P_th A-7)"
+    },
+    {
+      "id": "yanmar-aerya-2hp.52.a.11.s.1",
+      "hersteller": "Yanmar",
+      "modell": "AerYa 2HP.52.A.11.S.1",
+      "baureihe": "AerYa 2HP (reversibel)",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 45.0,
+      "bezugspunkt": null,
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 45.3,
+          "cop": 4.12,
+          "P_el_kW": 9.6,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": null,
+      "quelle": {
+        "url": "https://www.energysystem-yanmar.com/wp-content/uploads/Yanmar_Datenblatt_Reversible-Luft-Wasser-Waermepumpe_AerYa-2HP-52-A-11-S-1_AerYa-2HP-59-A-11-S-1.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Yanmar Energy System (DE); Datenblatt nennt nur Heizpunkt A7/W35 (P_el Verdichter abgedruckt) + Kühlpunkt A35/W7; YHN-Serie nicht mehr im aktuellen Programm, AerYa ist aktuelle Baureihe; Ergänzung Recherche 2026-12-15: keine öffentliche Installations-/Servicehandbuch-PDF mit LWT-Tabelle auffindbar (Downloads-Seite energysystem-yanmar.com führt nur Broschüren/Datenblätter, yanmar-decarbon.com nicht erreichbar); Datenblatt nennt weiterhin nur A7/W35 + A35/W7; Leistungsregelung 'stufenlos, FU' ohne abgedruckte kW-Grenzen → A7/W55, A2/W35, A-7/W35 und Modulation bleiben leer"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "modulation_unvollstaendig",
+        "max_vl_unbekannt"
+      ],
+      "kommentar": "Großgewerbe-Gerät 45-53 kW, R290, halbhermetischer Hubkolbenverdichter, stufenlose Regelung ohne abgedruckte kW-Grenzen; nur 1 von 6 Pflichtpunkten im Datenblatt"
+    },
+    {
+      "id": "beglau-divdik-r290-54",
+      "hersteller": "Beglau",
+      "modell": "DIVDIK-R290 54",
+      "baureihe": "DIVDIK-R290 (Direktkondensation)",
+      "typ": "sole/wasser",
+      "bauform": null,
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 12.9,
+      "bezugspunkt": null,
+      "testpunkte": [
+        {
+          "bezeichnung": "B0/W35",
+          "T_amb_C": 0.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 12.9,
+          "cop": 5.28,
+          "P_el_kW": 2.44,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "B0/W50",
+          "T_amb_C": 0.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:B0/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": null,
+      "quelle": {
+        "url": "https://contracting.green/ranglisten/waermepumpen-hersteller/beglau",
+        "dokumenttyp": "förderliste",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "BAFA BEG-Wärmeerzeugerliste (Herstellerangabe mit Prüfnachweis unabhängigen Instituts); Prated 35°C=12.9 kW über contracting.green-Tabelle, COP B0/W35=5.28 aus BAFA-Feld copBeiA2W35B0W35W10W35 via db.n84.dev/model/mdl_wgf7jyce; kein öffentliches Herstellerdatenblatt; Ergänzung BAFA-Liste 2026-12-15: BAFA-Felder nur Prated 35°C/55°C (=Pdesignh), kein B0/W50-Punkt und keine Modulationsangaben; beglau.de ohne Datenblatt → B0/W50 und Modulation bleiben leer"
+      },
+      "quality": "prüfbericht",
+      "flags": [
+        "quelle_förderliste_statt_datenblatt",
+        "modulation_unvollstaendig",
+        "max_vl_unbekannt"
+      ],
+      "kommentar": "Direktverdampfung/-kondensation in Flächenheizung (Sonderbauform, BAFA-Klasse Sole/Wasser); P_th = Prated 35°C (Nennpunkt B0/W35 nach EN 14511)"
+    }
+  ]
+}

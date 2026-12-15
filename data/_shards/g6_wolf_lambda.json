@@ -26,12 +26,12 @@
           "bezeichnung": "A7/W55",
           "T_amb_C": 7.0,
           "T_flow_C": 55.0,
-          "P_th_kW": null,
-          "cop": null,
-          "P_el_kW": null,
+          "P_th_kW": 7.0,
+          "cop": 3.0,
+          "P_el_kW": 2.3,
           "P_el_abgeleitet": false,
           "flags": [
-            "punkt_fehlt:A7/W55"
+            "maxleistung_statt_nennleistung"
           ]
         },
         {
@@ -129,7 +129,7 @@
         "url": "https://www.glo24.de/mediafiles/PDF/Wolf/4801289_202408.pdf",
         "dokumenttyp": "datenblatt",
         "abrufdatum": "2026-12-14",
-        "hinweis": "WOLF Technische Broschüre CHA-07/10 (4801289, Stand 202408), Technische Daten S.11-13, Tabelle 'Heizleistung/COP Nennleistung nach EN14511'; Distributoren-Spiegel glo24.de da wolf.eu-Downloadcenter nur via Formular"
+        "hinweis": "WOLF Technische Broschüre CHA-07/10 (4801289, Stand 202408), Technische Daten S.11-13, Tabelle 'Heizleistung/COP Nennleistung nach EN14511'; Distributoren-Spiegel glo24.de da wolf.eu-Downloadcenter nur via Formular; Ergänzung Kennfeld-Tabelle 'Výkonové parametry' (wolf.eu Downloadcenter, offizielles Wolf-Leistungsdatenblatt, Stand 2020-11): A7/W55 100%-Last 7.0 kW / COP 3.0 / P_el 2.3 kW abgedruckt — https://www.wolf.eu/download-asset/UWFMcEVkcS9NYWdka21abkVaaVNRUT09"
       },
       "quality": "datenblatt",
       "flags": [
@@ -163,12 +163,12 @@
           "bezeichnung": "A7/W55",
           "T_amb_C": 7.0,
           "T_flow_C": 55.0,
-          "P_th_kW": null,
-          "cop": null,
-          "P_el_kW": null,
+          "P_th_kW": 10.1,
+          "cop": 3.0,
+          "P_el_kW": 3.3,
           "P_el_abgeleitet": false,
           "flags": [
-            "punkt_fehlt:A7/W55"
+            "maxleistung_statt_nennleistung"
           ]
         },
         {
@@ -266,7 +266,7 @@
         "url": "https://www.glo24.de/mediafiles/PDF/Wolf/4801289_202408.pdf",
         "dokumenttyp": "datenblatt",
         "abrufdatum": "2026-12-14",
-        "hinweis": "WOLF Technische Broschüre CHA-07/10 (4801289, Stand 202408), Technische Daten S.11-13, Tabelle 'Heizleistung/COP Nennleistung nach EN14511'; Distributoren-Spiegel glo24.de"
+        "hinweis": "WOLF Technische Broschüre CHA-07/10 (4801289, Stand 202408), Technische Daten S.11-13, Tabelle 'Heizleistung/COP Nennleistung nach EN14511'; Distributoren-Spiegel glo24.de; Ergänzung Kennfeld-Tabelle 'Výkonové parametry' (wolf.eu Downloadcenter, offizielles Wolf-Leistungsdatenblatt, Stand 2020-11): A7/W55 100%-Last 10.1 kW / COP 3.0 / P_el 3.3 kW abgedruckt — https://www.wolf.eu/download-asset/bGpma2N4akt5b3J1MGFNQzhJS3dwdz09"
       },
       "quality": "datenblatt",
       "flags": [
@@ -301,12 +301,12 @@
           "bezeichnung": "A7/W55",
           "T_amb_C": 7.0,
           "T_flow_C": 55.0,
-          "P_th_kW": null,
-          "cop": null,
-          "P_el_kW": null,
+          "P_th_kW": 20.0,
+          "cop": 2.9,
+          "P_el_kW": 6.8,
           "P_el_abgeleitet": false,
           "flags": [
-            "punkt_fehlt:A7/W55"
+            "maxleistung_statt_nennleistung"
           ]
         },
         {
@@ -412,7 +412,7 @@
         "url": "https://www.glo24.de/mediafiles/PDF/Wolf/4801847_202311.pdf",
         "dokumenttyp": "datenblatt",
         "abrufdatum": "2026-12-14",
-        "hinweis": "WOLF Planungsinformation CHA-16/20 (4801847, Stand 202311), Technische Daten S.46-48, Tabelle 'Heizleistung/COP Nennleistung/Maxleistung nach EN14511'; Distributoren-Spiegel glo24.de"
+        "hinweis": "WOLF Planungsinformation CHA-16/20 (4801847, Stand 202311), Technische Daten S.46-48, Tabelle 'Heizleistung/COP Nennleistung/Maxleistung nach EN14511'; Distributoren-Spiegel glo24.de; Ergänzung Kennfeld-Tabelle 'Výkonové parametry' (wolf.eu Downloadcenter, offizielles Wolf-Leistungsdatenblatt, Stand 2022-11-09): A7/W55 100%-Last 20.0 kW / COP 2.9 / P_el 6.8 kW abgedruckt — https://www.wolf.eu/download-asset/OG9HeGhFajZueEZuV3h3TExNUms4QT09"
       },
       "quality": "datenblatt",
       "flags": [

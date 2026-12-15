@@ -1,0 +1,255 @@
+{
+ "gruppe": "G22",
+ "modelle": [
+  {
+   "id": "knv-topline-s2125-16",
+   "hersteller": "KNV Energietechnik GmbH (NIBE-Konzern)",
+   "modell": "Topline S2125-16",
+   "baureihe": "Topline S2125",
+   "typ": "luft/wasser",
+   "bauform": "monoblock",
+   "kaeltemittel": "R-290",
+   "leistungsklasse_kW": 11.0,
+   "bezugspunkt": "Pdesignh 11 kW (EN 14825, mittleres Klima, W35)",
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 5.1,
+     "cop": 5.55,
+     "P_el_kW": 0.92,
+     "P_el_abgeleitet": true,
+     "flags": [
+      "cop_a7w35_5.55_ueber_plausi_3.5-5.5"
+     ]
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A7/W55"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 6.58,
+     "cop": 4.66,
+     "P_el_kW": 1.41,
+     "P_el_abgeleitet": true,
+     "flags": [
+      "cop_a2w35_4.66_ueber_plausi_3.0-4.5"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 10.31,
+     "cop": 2.77,
+     "P_el_kW": 3.72,
+     "P_el_abgeleitet": true,
+     "flags": [
+      "p_th_a7w35_kleiner_a-7w35"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    }
+   ],
+   "modulation": {
+    "p_min_kW": 5.05,
+    "p_max_kW": 15.27,
+    "quelle": "Datenblatt NIBE S2125 (baugleich): Heizleistung min./max. bei A7/W35"
+   },
+   "max_vorlauftemperatur_C": 75.0,
+   "quelle": {
+    "url": "https://assetstore.nibe.se/hcms/v2.3/entity/document/120943/storage/MTIwOTQzLzAvbWFzdGVy",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-15",
+    "hinweis": "NIBE S2125 Datenblatt (M12972), Spalte S2125-16; KNV Topline S2125 ist baugleich (NIBE-Konzern) — nibe.at-Datenblatt zeigt Typenschild-Muster 'KNV TOPLINE S2125-16'. P_el aus P_th/COP abgeleitet. Max-VL 75°C aus nibe.at-Datenblatt (Betriebsbereich Vorlauf 25-75°C). Ergänzung Recherche 2026-12-15: A7/W55 weder im Datenblatt M12972, im Installateurhandbuch (831881) noch im techn. Handbuch F2120/S2125 (CH) abgedruckt — dort nur A2/W55-/A-7/W55-Volllastpunkte; A7/W55 nur als Schallleistungs-Referenz (nibe.at) → A7/W55 bleibt leer."
+   },
+   "quality": "datenblatt",
+   "flags": [],
+   "kommentar": "KNV Energietechnik GmbH (Schörfling/Attersee, AT; NIBE-Konzern, Umbenennung zu NIBE GmbH 04/2026). Nicht zu verwechseln mit KNV Mainz (Kraft-Nah-Versorgung, Fernwärmeversorger ohne eigene WP-Produktion). EN14511-Nennwerte: A7/W35 5,10/5,55; A2/W35 6,58/4,66; A-7/W35 10,31/2,77."
+  },
+  {
+   "id": "michl-smp1-v2",
+   "hersteller": "Michl Technik GmbH",
+   "modell": "SMP1/V2",
+   "baureihe": "SMP/V2",
+   "typ": "luft/wasser",
+   "bauform": "monoblock",
+   "kaeltemittel": "R-290",
+   "leistungsklasse_kW": 6.0,
+   "bezugspunkt": "EN 14825 Wärmenennleistung 6 kW (mittleres Klima, Niedertemperatur); Pdesignh 5,821 kW",
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 4.988,
+     "cop": 5.08,
+     "P_el_kW": 0.981,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 4.984,
+     "cop": 3.24,
+     "P_el_kW": 1.539,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W35"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W35"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W34 (EN14825)",
+     "T_amb_C": -7.0,
+     "T_flow_C": 34.0,
+     "P_th_kW": 5.15,
+     "cop": 3.33,
+     "P_el_kW": 1.546,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "p_th_a7w35_kleiner_a-7_zusatzpunkt"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W30 (EN14825)",
+     "T_amb_C": 2.0,
+     "T_flow_C": 30.0,
+     "P_th_kW": 3.213,
+     "cop": 4.55,
+     "P_el_kW": 0.706,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A7/W27 (EN14825)",
+     "T_amb_C": 7.0,
+     "T_flow_C": 27.0,
+     "P_th_kW": 3.29,
+     "cop": 6.11,
+     "P_el_kW": 0.539,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A12/W24 (EN14825)",
+     "T_amb_C": 12.0,
+     "T_flow_C": 24.0,
+     "P_th_kW": 3.77,
+     "cop": 7.88,
+     "P_el_kW": 0.478,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-10/W35.3 (EN14825)",
+     "T_amb_C": -10.0,
+     "T_flow_C": 35.3,
+     "P_th_kW": 5.841,
+     "cop": 2.84,
+     "P_el_kW": 2.058,
+     "P_el_abgeleitet": false,
+     "flags": []
+    }
+   ],
+   "modulation": {
+    "p_min_kW": 3.3,
+    "p_max_kW": 8.3,
+    "quelle": "Techn. Daten Anleitung: Heizleistung 3,3–8,3 kW (A7, Wasser 30/35°C), Leistung 0,64–2,18 kW"
+   },
+   "max_vorlauftemperatur_C": 70.0,
+   "quelle": {
+    "url": "https://michl.com/bilder/intern/downloads/Anleitung%20SMP1-V2%2002-2026.pdf",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-15",
+    "hinweis": "Bedienungsanleitung mit EU-Produktdatenblatt (811/2013) + Anhang I EPREL-Testwerte (EPREL 2194352). EN14511-2-Nennpunkte: 30/35 (A7/W35) 4,988 kW/0,981 kW/COP 5,08 und 47/55 (A7/W55) 4,984 kW/1,539 kW/COP 3,24. Zusatzpunkte = gemessene EN-14825-Betriebspunkte (Niedertemperatur-Anwendung). Max-VL 70°C (Betriebsbereich Heizung 15–70°C). Ergänzung BAFA-Liste 2026-12-15: SMP1/V2 mit Prated 5,8 kW/35°C und 5,6 kW/55°C (=Pdesignh, kein EN14511-Punkt); A2/W35 und A-7/W35 nirgends abgedruckt (nur EN-14825-Punkte W30/W34) → bleiben leer."
+   },
+   "quality": "datenblatt",
+   "flags": [
+    "dokument_ist_bedienungsanleitung_mit_eprel_anhang"
+   ],
+   "kommentar": "Michl Technik GmbH, Öhringen (DE; laut EPREL Importeur). Baureihe SMP/V2 = R290-Monoblocks 3,3–24 kW (SMP1/V2 bis SMP6/V2); SMP1/V2 als Volumenmodell gewählt. A2-/A-7-Punkte bei 35/50°C Vorlauf sind im Dokument nicht abgedruckt (nur EN-14825-Punkte W30/W34/W27/W24)."
+  }
+ ]
+}

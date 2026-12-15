@@ -1,0 +1,552 @@
+{
+  "gruppe": "G14",
+  "modelle": [
+    {
+      "id": "remeha-mercuria-ace-e-6mr",
+      "hersteller": "Remeha",
+      "modell": "Mercuria Ace E 6 MR (AWHPR R32 6 MR)",
+      "baureihe": "Mercuria Ace",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 6.4,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.4,
+          "cop": 5.0,
+          "P_el_kW": 1.28,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.34,
+          "cop": 3.68,
+          "P_el_kW": 1.45,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.65,
+          "cop": 3.09,
+          "P_el_kW": 1.5,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://edge.sitecorecloud.io/bdrthermea1-platform-production-864a/media/Project/RemehaBE/RemehaBE/Documentatie/Zakelijk/Catalogi/2026/FR/06_Pompes-a-chaleur-domestique_BEFR_260123.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Remeha BE Katalog 2026 (FR), Mercuria Ace E: A7/W35, A-7/W35, A2/W35 laut EN 14511-2. Max-VL 60 °C aus Installatie-/servicehandleiding Mercuria Ace (Betriebsbereich Wasser -20/+60 °C). A7/W35-Werte Katalog 2026: COP 5,00 / 1,28 kWe (6 MR)."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "All-electric Split-Luft/Wasser-WP (R32), 4,5-8 kW einphasig; hier 6-MR-Variante. Keine W55-Punkte im Datenblatt abgedruckt. Nachsuche 2026-12-15: A7/W55 nicht publiziert (nur W35-Punkte EN 14511-2); Modulation im Installationshandbuch nur 'Vermogensregeling: Variabel', Händlerangabe 35-100 % nicht als Herstellerdokument übernommen — Lücken bleiben."
+    },
+    {
+      "id": "atlantic-alfea-extensa-ai-8-r32",
+      "hersteller": "Atlantic",
+      "modell": "Alféa Extensa A.I. 8 R32 (WOYA080KLT)",
+      "baureihe": "Alféa Extensa",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 7.5,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.5,
+          "cop": 4.43,
+          "P_el_kW": 1.69,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W45",
+          "T_amb_C": 7.0,
+          "T_flow_C": 45.0,
+          "P_th_kW": 7.25,
+          "cop": 3.35,
+          "P_el_kW": 2.16,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.0,
+          "cop": 2.66,
+          "P_el_kW": 2.63,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.56,
+          "cop": 3.46,
+          "P_el_kW": 1.61,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 5.85,
+          "cop": 2.36,
+          "P_el_kW": 2.48,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W55",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.94,
+          "cop": 2.15,
+          "P_el_kW": 2.77,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.7,
+          "cop": 2.68,
+          "P_el_kW": 2.13,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 5.52,
+          "cop": 1.98,
+          "P_el_kW": 2.79,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.3,
+          "cop": 1.9,
+          "P_el_kW": 2.79,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": null,
+      "quelle": {
+        "url": "http://server.bulclima.com/publicserver/ATLANTIC%20Heat%20Pumps%20&%20DHW%20Boilers/ATLANTIC%20ALFEA%20EXTENSA%20AI%20R32/ATLANTIC__ALFEA_EXTENSA_AI_R32_ALFEA_EXTENSA_DUO_AI_R32_TECHNICAL_DATA__EN.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Atlantic Technical Data 2177_EN_6 (24/08/2022), Performanztabellen Heizbetrieb ohne elektrischen Heizstab (EN 14825-Bedingungen, Normen EN 14511-1..4 + EN 14825). Werte aus Tabelle Alféa Extensa A.I. 8 R32, Zeilen 7/2/-7 °C, Spalten 35/45/50/55 °C."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "modulation_unvollstaendig",
+        "max_vl_unbekannt"
+      ],
+      "kommentar": "Split-Luft/Wasser-WP R32, Heizleistung + Warmwasser (Duo-Variante gleiche Außeneinheit). Alle 6 Pflichtpunkte + Zusatzpunkte A7/W45, A2/W55, A-7/W55 abgedruckt. Nachsuche 2026-12-15: Modulation nur als Inverter-Funktionsprinzip beschrieben (Notice d'installation), keine kW-Grenzen; Händlerangabe 20-100 % nicht übernommen — Lücke bleibt."
+    },
+    {
+      "id": "ctc-ecoair-510m",
+      "hersteller": "CTC",
+      "modell": "EcoAir 510M",
+      "baureihe": "EcoAir",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R410A",
+      "leistungsklasse_kW": 10.0,
+      "bezugspunkt": "A7/W35 max rps (EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 11.0,
+          "cop": 3.44,
+          "P_el_kW": 3.2,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "max_rps",
+            "cop_ausserhalb_plausi:A7/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.0,
+          "cop": 2.9,
+          "P_el_kW": 3.1,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "max_rps",
+            "cop_ausserhalb_plausi:A2/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.5,
+          "cop": 2.17,
+          "P_el_kW": 3.0,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "max_rps",
+            "cop_ausserhalb_plausi:A-7/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A-15/W35",
+          "T_amb_C": -15.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.5,
+          "cop": 1.96,
+          "P_el_kW": 2.8,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "max_rps"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.0,
+        "p_max_kW": 10.0,
+        "quelle": "CTC-Produkteblatt EcoAir 510M: 'Variable-speed air-to-water heat pump. 2-10 kW'"
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "quelle": {
+        "url": "https://ctc.no/file-download/dd23e0fc9a7b19f69674d3eff18583b1.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "CTC EcoAir 510M Produkteblatt 17003507-16 (2022-04-04): EN14511-Werte bei max Kompressordrehzahl (max rps), W35 & A +7/+2/-7/-15: 11.00/3.20/3.44, 9.00/3.10/2.90, 6.50/3.00/2.17, 5.50/2.80/1.96. 'produces water up to 65 °C', Heizung bis -22 °C."
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "CTC gehört zur NIBE-Gruppe, Hersteller-Eintrag hier separat (Aufgabenvorgabe). Monoblock-Außeneinheit, Regel-/Warmwassermodul (EcoZenith) separat. COP-Plausi-Flags durch Messung bei max rps. Nachsuche 2026-12-15: A7/W55 nach 3 Suchrunden (Produkteblatt, UK-Datasheet, SE-Material) nicht als belastbarer EN-14511-Punkt gefunden — Lücke bleibt."
+    },
+    {
+      "id": "aira-heat-pump-8kw-hpo-aw-8",
+      "hersteller": "Aira",
+      "modell": "Aira Heat Pump 8 kW (HPO-AW-8-230V-1.0)",
+      "baureihe": "Aira Heat Pump",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 9.0,
+      "bezugspunkt": "A7/W35 (Pdh/COPd, EN 14825)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.1,
+          "cop": 4.73,
+          "P_el_kW": 0.87,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "teillast_en14825"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.9,
+          "cop": 3.58,
+          "P_el_kW": 1.37,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "teillast_en14825"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.7,
+          "cop": 2.4,
+          "P_el_kW": 3.21,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "teillast_en14825",
+            "cop_ausserhalb_plausi:A-7/W35",
+            "p_th_widerspruch_a7_a-7"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://planning.welhat.gov.uk/Document/Download?fileName=Installation+Manual_Aira+Outdoor+Unit-1.5_Rev1.8+%28UK%29-compressed+1.pdf&imageId=5&isPlan=False&module=PLA&planId=2178333&recordNumber=111670",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Aira Installation Manual Outdoor Unit (Doc 100491140), Sec 5.4: deklarierte Pdh/COPd nach VO (EU) 813/2013, medium temperature application (W35): Tj=+7: 4.1 kW/4.73; +2: 4.9 kW/3.58; -7: 7.7 kW/2.40. P_el abgeleitet aus P_th/COP. Input power @A2/W35 (max) 2.83 kW abgedruckt. WTOL 70 °C. Prated 9 kW."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Online-Anbieter (SE), Außeneinheit wasserseitig angebunden (Monoblock) mit Indoor-Unit/Hydrobox. Pdh ist deklarierte Heizleistung bei Referenzlast (Teillast EN 14825), daher P_th(-7) > P_th(+7); keine Volllast-EN-14511-Punkte vom Hersteller publiziert. Nachsuche 2026-12-15: Installationsmanual Rev1.8 ohne Modulationsangabe und ohne W55-Punkt — Lücken bleiben."
+    },
+    {
+      "id": "thermia-itec-xtr-m",
+      "hersteller": "Thermia",
+      "modell": "iTec XTR M",
+      "baureihe": "iTec XTR",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A7/W35 (EN 14511)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 4.91,
+          "P_el_kW": 1.63,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-10/W35",
+          "T_amb_C": -10.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "nur_p_th_abgedruckt"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.3,
+          "cop": 4.7,
+          "P_el_kW": 0.91,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "teillast_en14825",
+            "cop_ausserhalb_plausi:A2/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.1,
+          "cop": 2.7,
+          "P_el_kW": 2.63,
+          "P_el_abgeleitet": true,
+          "flags": [
+            "teillast_en14825"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.0,
+        "p_max_kW": 8.0,
+        "quelle": "Thermia iTec XTR Datenblatt: 'Heating capacity 2-8 kW' (iTec XTR M)"
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "quelle": {
+        "url": "https://www.geotherma.be/wp-content/uploads/2025/04/thermia-itec-xtr-datasheet-en.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Thermia iTec XTR Datenblatt 20250220_EN: Power output 8 kW und COP A7/W35 4,91 (A7/W35 gemäß EN 14511), Power output A-10/W35 8 kW; P_el abgeleitet aus P_th/COP. Max-VL 65 °C laut Thermia iTec XTR Broschüre (Jan 2026): 'Even at -25°C, it provides heating at 65°C'. Ergänzung Produktdatablad thermia.se (itec_xtr_sv_20241206, EU 813/2013, abgerufen 2026-12-15): deklarierte Pdh/COPd lågtemperaturtillämpning (W35): Tj=-7: 7,1 kW/2,70; Tj=+2: 4,3 kW/4,70 (P_el abgeleitet, Teillast EN 14825). Mitteltemperatur-COPd(+7°C) 5,10 unplausibel für 55 °C → A7/W55 nicht übernommen."
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "Aktuelle Thermia Luft/Wasser-Baureihe (R290, Nachfolgerin der Atec); Datenblatt nennt nur A7/W35 (COP) und A-10/W35 (Leistung). A2/W35 und A-7/W35 aus SE-Produktdatablad ergänzt (EN 14825 deklarierte Teillastpunkte W35); A7/W55 weiterhin ohne belastbaren Wert (ErP-COPd bei 55 °C unplausibel)."
+    }
+  ]
+}

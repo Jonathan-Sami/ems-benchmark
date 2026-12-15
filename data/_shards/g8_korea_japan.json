@@ -98,7 +98,7 @@
         "punkt_fehlt:A-7/W50",
         "modulation_unvollstaendig"
       ],
-      "kommentar": "Datenblatt nennt nur A7/W35, A2/W35, A7/W55 (Heizung); A2/W50 und A-7-Punkte nicht abgedruckt. Modulationsbereich im Leaflet nicht angegeben. Max. Vorlauf 65 °C (Betriebsbereich Wasser 15~65 °C)."
+      "kommentar": "Datenblatt nennt nur A7/W35, A2/W35, A7/W55 (Heizung); A2/W50 und A-7-Punkte nicht abgedruckt. Modulationsbereich im Leaflet nicht angegeben. Max. Vorlauf 65 °C (Betriebsbereich Wasser 15~65 °C). Nachverdichtung 15.12.2026: offizielles Installationsmanual MFL68026705 (07/2026, lg.com, via gscs-b2c.lge.com/open/downloadFile?fileId=b0pz0TI1wqCSr7tZIPXRg) enthält keine Kapazitätstabelle; A-7/W35 und Modulation auch in LG Therma V Katalog 2024 (TC-Tabellen nur S II HM163MR.U34), UK-Leaflet und Application-Guide-Suche nicht abgedruckt -> bleiben leer (3+ Suchversuche ergebnislos, nicht geschätzt)."
     },
     {
       "id": "samsung-ehs-mono-r290-ae080cxydek",
@@ -203,21 +203,19 @@
         }
       ],
       "modulation": {
-        "p_min_kW": null,
-        "p_max_kW": null,
-        "quelle": null
+        "p_min_kW": 2.07,
+        "p_max_kW": 10.4,
+        "quelle": "MTF-Sortimentsprospekt 'Mono HT R290' 2025 (Update 09.12.2025; MTF = exklusiver Samsung-EHS-Vertriebspartner DACH): 'Kapazität Heizen A7/W35/A7/W55: 8.000 (2.070-10.400)/8.000 W', Spalte 1-phasig 220-240V = AE080CXYDEK"
       },
       "max_vorlauftemperatur_C": 75.0,
       "quelle": {
         "url": "https://www.climamarket.bg/wp-content/uploads/TDB-2024-EHS-Mono-for-Europe-50Hz-HP-Ver.1.2_250522.pdf",
         "dokumenttyp": "datenblatt",
         "abrufdatum": "2026-12-14",
-        "hinweis": "Samsung 'EHS Mono for Europe (R32, R290, 50Hz, HP)' Technical Data Book Ver.1.2 (22.05.2025), Spec 2-1 + Kapazitätstabelle 2-9 (Peak Value, EN14511, ohne Abtauung); Spiegel-URL, Original Samsung TDB. COP bei W50/W55(A-7) aus HC/PI berechnet"
+        "hinweis": "Samsung 'EHS Mono for Europe (R32, R290, 50Hz, HP)' Technical Data Book Ver.1.2 (22.05.2025), Spec 2-1 + Kapazitätstabelle 2-9 (Peak Value, EN14511, ohne Abtauung); Spiegel-URL, Original Samsung TDB. COP bei W50/W55(A-7) aus HC/PI berechnet; Ergänzung MTF-Sortimentsprospekt Mono HT R290 (Update 09.12.2025): https://mtf-online.net/wp-content/uploads/2025/02/Prospekt_MONO_HT-R290_2025.pdf"
       },
       "quality": "datenblatt",
-      "flags": [
-        "modulation_unvollstaendig"
-      ],
+      "flags": [],
       "kommentar": "Alle 6 Pflichtpunkte belegt (A7/W45/A7/W50/A-7/W55 zusätzlich). HC bei A-7 wie Nenn 8 kW (Peak-Tabelle, R290 hält Nennleistung bis -7 °C); daher Flag pth_a7_nicht_groesser_a-7 vom Checker. Modulations-min nicht im TDB. Max. Vorlauf 75 °C (AU-Austritt, AT -10~35 °C). Hinweis: 'RT'-Baureihe (AE080BNYDRTG, 2022) hat kein öffentliches TDB mehr; dokumentiert ist die aktuelle C-Generation (Nachfolger, Version 'C'=2023)."
     },
     {
@@ -265,25 +263,21 @@
           "bezeichnung": "A7/W55",
           "T_amb_C": 7.0,
           "T_flow_C": 55.0,
-          "P_th_kW": null,
-          "cop": null,
-          "P_el_kW": null,
+          "P_th_kW": 5.36,
+          "cop": 3.14,
+          "P_el_kW": 1.71,
           "P_el_abgeleitet": false,
-          "flags": [
-            "punkt_fehlt:A7/W55"
-          ]
+          "flags": []
         },
         {
           "bezeichnung": "A2/W35",
           "T_amb_C": 2.0,
           "T_flow_C": 35.0,
-          "P_th_kW": null,
-          "cop": null,
-          "P_el_kW": null,
+          "P_th_kW": 4.0,
+          "cop": 3.7,
+          "P_el_kW": 1.08,
           "P_el_abgeleitet": false,
-          "flags": [
-            "punkt_fehlt:A2/W35"
-          ]
+          "flags": []
         },
         {
           "bezeichnung": "A2/W50",
@@ -320,16 +314,15 @@
         "url": "https://data.toshiba-klima.at/de/ESTIA%20BiBloc%20R290%20Hydrobox%20-%20R410%20-%20SET157%20-%20Estia%20HWP-1601XWHT8W-E%20-%20HWP-801HW-E%20de.pdf",
         "dokumenttyp": "datenblatt",
         "abrufdatum": "2026-12-14",
-        "hinweis": "Toshiba-Datenblatt SET157 (A7/W35 nom. inkl. P_el); A-7/W35 und A-15/W35 nom. aus Toshiba Techn. Bulletin BT-03/2026 (https://www.toshibaclima.it/prodotti/riscaldamento/estia/estia-bi-bloc-r290/BollettinoTecnicoEstiaBiBlocR290.pdf), P_el dort nicht abgedruckt -> abgeleitet"
+        "hinweis": "Toshiba-Datenblatt SET157 (A7/W35 nom. inkl. P_el); A-7/W35 und A-15/W35 nom. aus Toshiba Techn. Bulletin BT-03/2026 (https://www.toshibaclima.it/prodotti/riscaldamento/estia/estia-bi-bloc-r290/BollettinoTecnicoEstiaBiBlocR290.pdf), P_el dort nicht abgedruckt -> abgeleitet; Ergänzung Technical Guide 'BI-BLOC R290' (6248472 GB, 4/2025) 4/2025: https://espacepro.toshiba-confort.fr/wp-content/uploads/2025/12/Databook-Bi-Bloc-R290.pdf"
       },
       "quality": "datenblatt",
       "flags": [
-        "punkt_fehlt:A7/W55",
-        "punkt_fehlt:A2/W35",
         "punkt_fehlt:A2/W50",
-        "punkt_fehlt:A-7/W50"
+        "punkt_fehlt:A-7/W50",
+        "pth_a7_nicht_groesser_a-7"
       ],
-      "kommentar": "Modellvorgabe 'WWK-V08D3E8E' existiert nicht (Exakt-Suche ergebnislos); Toshiba hat kein Monobloc-L/W außer DHW-Mono, aktuellstes Produkt ist die als 'Monobloc A2W' vermarktete ESTIA BiBloc R290 (AU+Hydrobox, daher bauform split). A7/W55: nur Max-Kapazität 8,4 kW ohne COP abgedruckt, nicht übernommen. DE-Datenblatt listet 'A+2/W+35 (max.) 4,00 kW/1,08 kW/COP 3,70' — widerspricht Bulletin BT-03/2026 (A-7 nom. 6,5 kW) und ist unplausibel (A2-Max < A7-Nom), daher nicht übernommen."
+      "kommentar": "Modellvorgabe 'WWK-V08D3E8E' existiert nicht (Exakt-Suche ergebnislos); Toshiba hat kein Monobloc-L/W außer DHW-Mono, aktuellstes Produkt ist die als 'Monobloc A2W' vermarktete ESTIA BiBloc R290 (AU+Hydrobox, daher bauform split). A7/W55 und A2/W35 nachträglich aus offiziellem Toshiba Technical Guide (BI-BLOC R290, 6248472 GB, 4/2025, Kap. 5.3 HWP-80) übernommen: Nennwerte EN 14511 inkl. P_el abgedruckt (A7/W55 5,36 kW/1,71 kW/COP 3,14; A2/W35 4,00 kW/1,08 kW/COP 3,70 — bestätigt DE-Datenblatt-Wert). A-7 nom. (6,5 kW) > A7 nom. (5,6 kW) wie vom Hersteller abgedruckt -> Flag pth_a7_nicht_groesser_a-7."
     },
     {
       "id": "hitachi-yutaki-s-combi-rwd-40nw1e",

@@ -1,0 +1,441 @@
+{
+ "gruppe": "G11",
+ "modelle": [
+  {
+   "id": "tecalor-ttl-7-1-acs-comfort",
+   "hersteller": "tecalor",
+   "modell": "TTL 7.1 ACS comfort",
+   "baureihe": "TTL comfort",
+   "typ": "luft/wasser",
+   "bauform": "monoblock",
+   "kaeltemittel": "R290",
+   "leistungsklasse_kW": 7.0,
+   "bezugspunkt": "Nennpunkte EN 14511 (A7/W35 3,05 kW); Baugröße ~7 kW",
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 3.05,
+     "cop": 5.5,
+     "P_el_kW": 0.55,
+     "P_el_abgeleitet": true,
+     "flags": []
+     },
+     {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 2.65,
+     "cop": 3.19,
+     "P_el_kW": 0.83,
+     "P_el_abgeleitet": false,
+     "flags": []
+     },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 3.29,
+     "cop": 4.57,
+     "P_el_kW": 0.72,
+     "P_el_abgeleitet": true,
+     "flags": [
+      "plausi:cop_a2_w35_ueber_4.5"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 7.09,
+     "cop": 3.25,
+     "P_el_kW": 2.18,
+     "P_el_abgeleitet": true,
+     "flags": [
+      "plausi:p_th_a7_kleiner_p_th_a-7"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    }
+   ],
+   "modulation": {
+    "p_min_kW": 2.76,
+    "p_max_kW": 8.47,
+    "quelle": "tecalor Bedienungs- und Installationsanleitung TTL AC(S) comfort, Kap. 15.7 Datentabelle: Wärmeleistung A7/W35 min./max. 2,76/8,47 kW"
+   },
+   "max_vorlauftemperatur_C": 75.0,
+   "quelle": {
+    "url": "https://www.tecalor.de/de/produkte/waermepumpe/luft-wasser-waermepumpen/ttl-comfort/ttl-7-1-acs-comfort/technische-daten.product.pdf",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-14",
+    "hinweis": "tecalor Produkt-PDF 'TTL 7.1 ACS comfort' (Best.-Nr. 191100); Wärmeleistung+COP bei A7/W35, A2/W35, A-7/W35 (EN 14511) abgedruckt; Einsatzgrenze heizungsseitig max 75 °C; keine W55-Punkte, keine Modulationsangaben, keine P_el-Werte abgedruckt; Ergänzung Bedienungs-/Installationsanleitung TTL AC(S) comfort, Datentabelle Kap. 15.7 (A7/W55 EN 14511: 2,65 kW / 0,83 kW / COP 3,19; Modulation A7/W35 2,76/8,47 kW), abgerufen via tecalor Produkseite 2026-12-15: https://www.tecalor.de/de/produkte/waermepumpe/luft-wasser-waermepumpen/ttl-comfort/ttl-7-1-acs-comfort.html"
+   },
+   "quality": "datenblatt",
+   "flags": [],
+   "kommentar": "P_el jeweils abgeleitet aus P_th/COP (2 Nachkommastellen). A7/W35-Nennpunkt (3,05 kW) liegt unter A-7/W35-Wert (7,09 kW), da A7/W35 als Teillast-Nennpunkt nach EN 14511 ausgewiesen ist — Flag nur markiert, Werte wie abgedruckt. COP A2/W35 4,57 minimal über Plausi-Obergrenze 4,5. A7/W55-Punkt und Modulation nachträglich aus Installationsanleitung Datentabelle ergänzt (dort P_el 0,83 kW abgedruckt)."
+  },
+  {
+   "id": "roth-thermoaura-fr-11-kw",
+   "hersteller": "Roth Werke",
+   "modell": "ThermoAura FR 11 kW",
+   "baureihe": "ThermoAura FR",
+   "typ": "luft/wasser",
+   "bauform": "monoblock",
+   "kaeltemittel": "R290",
+   "leistungsklasse_kW": 11.0,
+   "bezugspunkt": "A-7/W35 Volllast 9,41 kW; Baugröße 11 kW",
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 3.45,
+     "cop": 5.04,
+     "P_el_kW": 0.68,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 3.2,
+     "cop": 3.03,
+     "P_el_kW": 1.06,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": null,
+     "cop": 4.38,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "p_th_nicht_abgedruckt"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 9.41,
+     "cop": 3.04,
+     "P_el_kW": 3.1,
+     "P_el_abgeleitet": true,
+     "flags": [
+      "plausi:p_th_a7_kleiner_p_th_a-7"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    }
+   ],
+   "modulation": {
+    "p_min_kW": 3.58,
+    "p_max_kW": 10.0,
+    "quelle": "Roth Produktdatenblatt: Heizleistung bei A2/W35 min/max 3,58/10,00 kW"
+   },
+   "max_vorlauftemperatur_C": 78.0,
+   "quelle": {
+    "url": "https://kundenportal.ufer24.de/en/Roth-Waermepumpe-ThermoAura-FR-11kW-99903011418.html",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-14",
+    "hinweis": "Amtliches Roth-Datenblatt rwdb137017 (Art.-Nr. 1135010710) über Händlerportal ufer24; Text wortgleich mit Roth-Produktdaten (raleo/ausschreiben). Heizleistung A2/W35 3,58/10,00 kW, A-7/W35 3,56/9,41 kW; COP EN14511 A2/W35 Teillast 4,38, A-7/W35 Volllast 3,04; Heizleistung/COP 7/35 EN14511 3,45 kW/5,04; Max. Vorlauftemperatur 78 °C, Einsatzgrenze Heizkreis 20–75 °C; Ergänzung Montage- und Bedienungsanleitung 'ThermoAura FR 11 und 16 kW zur Außenaufstellung' (Dok rwma141478), Technische Daten/Leistungsdaten: A7/W55 nach DIN EN 14511 Teillast 3,20 kW / COP 3,03 — https://assets.heizung-billiger.de/documents/rwma141478.pdf (abgerufen 2026-12-15)"
+   },
+   "quality": "datenblatt",
+   "flags": [],
+   "kommentar": "A2/W35: COP (Teillast) abgedruckt, zugehörige Teillast-Heizleistung nicht abgedruckt (nur Modulationsmin/max) → P_th null, nicht geschätzt. P_el jeweils aus P_th/COP abgeleitet. A7/W35-Nennpunkt (Teillast 3,45 kW) < A-7/W35-Volllast (9,41 kW) — Flag nur markiert."
+  },
+  {
+   "id": "solvis-solvislea-7-pro",
+   "hersteller": "Solvis",
+   "modell": "SolvisLea 7 Pro",
+   "baureihe": "SolvisLea Pro",
+   "typ": "luft/wasser",
+   "bauform": "monoblock",
+   "kaeltemittel": "R290",
+   "leistungsklasse_kW": 7.0,
+   "bezugspunkt": "Nennpunkte EN 14511; Modulationsmax A7/W35 8,47 kW",
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 3.05,
+     "cop": 5.45,
+     "P_el_kW": 0.56,
+     "P_el_abgeleitet": false,
+     "flags": []
+    },
+    {
+      "bezeichnung": "A7/W55",
+      "T_amb_C": 7.0,
+      "T_flow_C": 55.0,
+      "P_th_kW": 3.7,
+      "cop": 3.33,
+      "P_el_kW": 1.11,
+      "P_el_abgeleitet": false,
+      "flags": []
+    },
+    {
+      "bezeichnung": "A2/W35",
+      "T_amb_C": 2.0,
+      "T_flow_C": 35.0,
+      "P_th_kW": 3.29,
+     "cop": 4.57,
+     "P_el_kW": 0.72,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "plausi:cop_a2_w35_ueber_4.5"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 7.09,
+     "cop": 3.25,
+     "P_el_kW": 2.18,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "plausi:p_th_a7_kleiner_p_th_a-7"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    }
+   ],
+   "modulation": {
+    "p_min_kW": 2.76,
+    "p_max_kW": 8.47,
+    "quelle": "Solvis-Broschüre: Modulationsbereich Wärmeleistung min/max bei A7/W35"
+   },
+   "max_vorlauftemperatur_C": 75.0,
+   "quelle": {
+    "url": "https://www.solvis.de/wp-content/uploads/2026/11/B-SOL-26008-004_Br_SolvisLeaPro_Pia_Web-2_LR.pdf",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-14",
+    "hinweis": "Solvis-Broschüre SolvisLea Pro/SolvisPia (Art.-Nr. 38393, Stand 09.2026), Tabelle 'Technische Fakten': COP (EN 14511) und elektr. Nennleistungsaufnahme bei A7/W35, A2/W35, A-7/W35; Modulationsbereich je Arbeitspunkt; Betriebstemperatur max Vorlauf 75 °C; Ergänzung Montageanleitung SolvisLea Pro (MAL-LEA-PRO, Dok 35081-2), Kap. 10 'Leistungsdaten am Arbeitspunkt' (A7/W55 EN 14511: 3,70 kW / 1,11 kW / COP 3,33): https://solvis-files.s3.eu-central-1.amazonaws.com/downloads-fk/solvislea/35081_MAL-LEA-PRO.pdf (abgerufen 2026-12-15)"
+   },
+   "quality": "datenblatt",
+   "flags": [],
+   "kommentar": "P_el abgedruckt ('typische elektr. Leistungsaufnahme bei Nennleistung'); P_th abgeleitet als COP×P_el (3,05/3,29/7,09 kW), A-7/W35-Wert 7,09 kW stimmt mit abgedrucktem Modulationsmax A-7/W35 (7,09) überein. A7/W35-Nennpunkt unter A-7/W35 (Teillast-Nennpunkt EN 14511) — Flag nur markiert. COP A2/W35 4,57 minimal über Plausi-Obergrenze 4,5."
+  },
+  {
+   "id": "m-tec-wplk-412",
+   "hersteller": "M-TEC Energy Systems",
+   "modell": "WPLK 412",
+   "baureihe": "WPLK (Air Source Heat Pumps)",
+   "typ": "luft/wasser",
+   "bauform": "monoblock",
+   "kaeltemittel": "R452b",
+   "leistungsklasse_kW": 12.0,
+   "bezugspunkt": "Leistungsbereich laut Datenblatt 2–12 kW",
+   "testpunkte": [
+    {
+     "bezeichnung": "A7/W35",
+     "T_amb_C": 7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 4.8,
+     "cop": 5.18,
+     "P_el_kW": 0.93,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A7/W55",
+     "T_amb_C": 7.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 5.4,
+     "cop": 3.2,
+     "P_el_kW": 1.69,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W35",
+     "T_amb_C": 2.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 6.6,
+     "cop": 4.56,
+     "P_el_kW": 1.45,
+     "P_el_abgeleitet": true,
+     "flags": [
+      "plausi:cop_a2_w35_ueber_4.5"
+     ]
+    },
+    {
+     "bezeichnung": "A2/W42",
+     "T_amb_C": 2.0,
+     "T_flow_C": 42.0,
+     "P_th_kW": 5.79,
+     "cop": 3.9,
+     "P_el_kW": 1.48,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A2/W50",
+     "T_amb_C": 2.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A2/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W35",
+     "T_amb_C": -7.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W35"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W34",
+     "T_amb_C": -7.0,
+     "T_flow_C": 34.0,
+     "P_th_kW": 9.1,
+     "cop": 3.22,
+     "P_el_kW": 2.83,
+     "P_el_abgeleitet": true,
+     "flags": [
+      "plausi:p_th_a7_kleiner_p_th_a-7"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W50",
+     "T_amb_C": -7.0,
+     "T_flow_C": 50.0,
+     "P_th_kW": null,
+     "cop": null,
+     "P_el_kW": null,
+     "P_el_abgeleitet": false,
+     "flags": [
+      "punkt_fehlt:A-7/W50"
+     ]
+    },
+    {
+     "bezeichnung": "A-7/W52",
+     "T_amb_C": -7.0,
+     "T_flow_C": 52.0,
+     "P_th_kW": 9.0,
+     "cop": 2.45,
+     "P_el_kW": 3.67,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-10/W35",
+     "T_amb_C": -10.0,
+     "T_flow_C": 35.0,
+     "P_th_kW": 8.23,
+     "cop": 3.12,
+     "P_el_kW": 2.64,
+     "P_el_abgeleitet": true,
+     "flags": []
+    },
+    {
+     "bezeichnung": "A-10/W55",
+     "T_amb_C": -10.0,
+     "T_flow_C": 55.0,
+     "P_th_kW": 8.3,
+     "cop": 2.22,
+     "P_el_kW": 3.74,
+     "P_el_abgeleitet": true,
+     "flags": []
+    }
+   ],
+   "modulation": {
+    "p_min_kW": 2.2,
+    "p_max_kW": 13.8,
+    "quelle": "M-TEC Broschüre 03/2023: A7/W35 Heizleistung min./max. 2,20/13,80 kW"
+   },
+   "max_vorlauftemperatur_C": 62.0,
+   "quelle": {
+    "url": "https://www.mtec-systems.com/wp-content/uploads/sites/21/2023/11/M-TEC_AirSourceHeatPumps_2-31KW_03.2023_EN_WEB.pdf",
+    "dokumenttyp": "datenblatt",
+    "abrufdatum": "2026-12-14",
+    "hinweis": "M-TEC Broschüre 'Air Source Heat Pumps 2–31 kW' 03/2023, Spalte WPLK 412: Performance Data acc. EN 14511 (Tabelle lt. Kopf EN 15879, Zeilen 'acc. EN14511'); A-7-Punkte als W34/W52 abgedruckt; Max. Vorlauftemperatur 'up to 62 °C'; Schall 45 dB(A); R452b; A-7/W35-Messpunkt für WPLK 412 (R452b) in keinem M-TEC-Dokument abgedruckt (Broschüre 03/2023, Magalog 2025/2026, Verkaufsblatt 10/2025 durchsucht 2026-12-15) — nur A-7/W34/W52 bzw. Modulationsmin/max A-7/W35 2,80/9,40 kW; A-7/W35 8,3 kW/COP 3,11 gilt dem älteren WPL 412 (R410a), anderes Modell → null"
+   },
+   "quality": "datenblatt",
+   "flags": [],
+   "kommentar": "Datenblatt weist A-7-Punkte bei W34/W52 statt W35/W50 aus → geforderte Punkte A-7/W35 und A-7/W50 als punkt_fehlt markiert, gedruckte Punkte als Zusatzpunkte mit Original-Bezeichnung übernommen. P_el aus P_th/COP abgeleitet. A7/W35-Teillastwert (4,80 kW) < A-7/W34-Volllast (9,10 kW) — Flag nur markiert. COP A2/W35 4,56 minimal über Plausi-Obergrenze 4,5."
+  }
+ ]
+}

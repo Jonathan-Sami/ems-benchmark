@@ -1,0 +1,411 @@
+{
+  "gruppe": "G20",
+  "modelle": [
+    {
+      "id": "thermotion-tmhp-9-290",
+      "hersteller": "Thermotion",
+      "modell": "TMHP 9-290",
+      "baureihe": "TMHP",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 7.8,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.8,
+          "cop": 4.08,
+          "P_el_kW": 1.91,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.9,
+          "cop": 2.71,
+          "P_el_kW": 2.18,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.35,
+          "cop": 3.38,
+          "P_el_kW": 1.88,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 5.0,
+          "cop": 2.42,
+          "P_el_kW": 2.07,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.5,
+          "cop": 2.56,
+          "P_el_kW": 2.15,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 4.59,
+          "cop": 2.1,
+          "P_el_kW": 2.19,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 4.38,
+          "cop": 1.92,
+          "P_el_kW": 2.28,
+          "P_el_abgeleitet": false,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.1,
+        "p_max_kW": 8.9,
+        "quelle": "Datenblatt Bereich Heizleistung 3,1~8,9 kW"
+      },
+      "max_vorlauftemperatur_C": 75,
+      "quelle": {
+        "url": "https://www.thermotion.eu/wp-content/uploads/Thermotion_Datenblatt_TMHP_9-290-1.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Leistungs-/Eingangsleistungs-/COP-Tabellen Vorlauf 35-65°C vs. Umgebung -20..20°C; alle P_el abgedruckt"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": null
+    },
+    {
+      "id": "heatrex-eco9-lw",
+      "hersteller": "heatrex",
+      "modell": "Eco9-lw",
+      "baureihe": "Eco",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 6.23,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.23,
+          "cop": 4.77,
+          "P_el_kW": 1.31,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 6.12,
+          "cop": 3.06,
+          "P_el_kW": 2.0,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.41,
+          "cop": 3.98,
+          "P_el_kW": 1.36,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 4.61,
+          "cop": 3.49,
+          "P_el_kW": 1.32,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W55",
+          "T_amb_C": 2.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.32,
+          "cop": 2.55,
+          "P_el_kW": 2.09,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 4.54,
+          "cop": 2.24,
+          "P_el_kW": 2.03,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.92,
+        "p_max_kW": 9.1,
+        "quelle": "Datenblatt ECO9-lw Heizleistung Min./Max."
+      },
+      "max_vorlauftemperatur_C": null,
+      "quelle": {
+        "url": "https://www.heatrex.de/wp-content/uploads/2023/11/Datenblatt-Deutsch.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Nennwerte je Punkt abgedruckt (P_th, COP); P_el nicht abgedruckt, abgeleitet; nur W55 statt W50 bei 2°C/-7°C"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "max_vl_unbekannt"
+      ],
+      "kommentar": null
+    },
+    {
+      "id": "ecoforest-ecoair-3-18-pro",
+      "hersteller": "Ecoforest",
+      "modell": "ecoAIR + 3-18 PRO",
+      "baureihe": "ecoAIR + PRO",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 18.0,
+      "bezugspunkt": "A7/W35 (max)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 18.0,
+          "cop": 5.1,
+          "P_el_kW": 3.53,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 15.9,
+          "cop": 3.4,
+          "P_el_kW": 4.68,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 12.9,
+          "cop": 3.4,
+          "P_el_kW": 3.79,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.5,
+        "p_max_kW": 18.0,
+        "quelle": "Datenblatt: Modulation 17-100%, Potencia A7W35 3,5-18,0 kW"
+      },
+      "max_vorlauftemperatur_C": 70,
+      "quelle": {
+        "url": "https://ecoforest.com/academy/wp-content/uploads/2024/08/DS_Ecoforest_ecoAIR_EN_v2024_01.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Datenblatt nennt nur A7W35/A7W55 (Min-Max-Leistung + COP, EN 14511 inkl. Pumpen); P_el abgeleitet; A2/A-7 nur als Diagramm ohne Zahlenwerte; Ergänzung technický list ecoAIR PRO (GT-Energy/PROTC) 10/2026: https://www.projektuj-tepelna-cerpadla.cz/?download=_/product.53/technicky-list_ecoair-pro.pdf — A-7/W35 bei 100%: 12,9 kW / COP 3,4 (EN 14511, P_el abgeleitet); A2/W35 nur als EN-14825-Teillastpunkt +2°C zertifiziert (5,76 kW / COP 3,97, HP KEYMARK 011-1W0442) — nicht als Nennpunkt übernommen, Punkt bleibt leer"
+      },
+      "quality": "datenblatt",
+      "flags": [],
+      "kommentar": "P_th am jeweiligen Max-Wert des Modulationsbands; COP bezieht sich laut Datenblatt auf EN-14511-Prüfung; A-7/W35 = 100%-Wert aus tschech. techn. Blatt (gleiche Konvention)"
+    },
+    {
+      "id": "hidros-wzt-252",
+      "hersteller": "HIDROS",
+      "modell": "WZT 252 (HE/NN/HH)",
+      "baureihe": "WZT",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": null,
+      "leistungsklasse_kW": 24.1,
+      "bezugspunkt": "A7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 24.1,
+          "cop": 4.86,
+          "P_el_kW": 5.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 65,
+      "quelle": {
+        "url": "https://areautenti.hidros.it/wp-content/uploads/2021/11/WZT_ENG.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-15",
+        "hinweis": "Nur Normpunkt A7/W35 (7°C DB/6°C WB, Wasser 30/35°C) mit P_th, P_el, COP abgedruckt; Kältemittelname nicht abgedruckt (nur GWP 2088); max 65°C Warmwasser, Betrieb bis -20°C; Split mit Kompressor in Innensektion; Ergänzung O&M Manual MTEC.5115 Rev. C 06/2023: https://areautenti.hidros.it/wp-content/uploads/2021/11/MTEC.5115.GB-C-1-Operation-and-maintenance-manual-WZT-series-English-Rev.-C-06-2023.pdf — nur Korrekturfaktor-Tabellen (Glykol/Spreizung), keine weiteren EN-14511-Punkte und kein Modulationsbereich abgedruckt; 3 Suchversuche ohne Ergebnis — Punkte/Modulation bleiben leer"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "modulation_unvollständig"
+      ],
+      "kommentar": "Kommerzielle Split-Baureihe; Datenblatt enthält keine weiteren EN-14511-Normpunkte"
+    }
+  ]
+}

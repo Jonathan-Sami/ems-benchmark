@@ -372,20 +372,20 @@
         }
       ],
       "modulation": {
-        "p_min_kW": null,
-        "p_max_kW": null,
-        "quelle": "Vaillant Produktseite: keine Modulationsgrenzen abgedruckt"
+        "p_min_kW": 5.3,
+        "p_max_kW": 10.2,
+        "quelle": "Vaillant CH Technische Daten aroTHERM Split (Dok. 1689466, Preise 06/2024): Leistungsbereich bei A-7/W35 5,3–10,2 kW (VWL 105/5 AS)"
       },
       "max_vorlauftemperatur_C": 55.0,
       "quelle": {
         "url": "https://www.vaillant.de/produkte/arotherm-split/",
         "dokumenttyp": "datenblatt",
         "abrufdatum": "2026-12-14",
-        "hinweis": "Hersteller-Produktseite, Daten nach EN 14511 mit aufgedruckter Leistungsaufnahme; Vorlauftemperatur Heizkreis 20–55 °C"
+        "hinweis": "Hersteller-Produktseite, Daten nach EN 14511 mit aufgedruckter Leistungsaufnahme; Vorlauftemperatur Heizkreis 20–55 °C; Ergänzung Technische Daten vaillant.ch (1689466) 2026-12-15: https://www.vaillant.ch/downloads/technische-daten/deutsch-10/arotherm-split-luft-wasser-technische-daten-1689466.pdf — Leistungsbereich A-7/W35 5,3–10,2 kW"
       },
       "quality": "datenblatt",
-      "flags": [],
-      "kommentar": "Ersatz für geplanten Alt-Bestseller 'aroTHERM VWL 5/6' (kein öffentliches Datenblatt auffindbar); aktuelle Split-Baureihe /5 dokumentiert. A7/W55 (10,35 kW) > A7/W35 (9,70 kW) und A-7/W35 > A7/W35 wie abgedruckt. Modulation nicht abgedruckt."
+      "flags": ["pth_a7_nicht_groesser_a-7"],
+      "kommentar": "Ersatz für geplanten Alt-Bestseller 'aroTHERM VWL 5/6' (kein öffentliches Datenblatt auffindbar); aktuelle Split-Baureihe /5 dokumentiert. A7/W55 (10,35 kW) > A7/W35 (9,70 kW) und A-7/W35 > A7/W35 wie abgedruckt. Modulation nicht abgedruckt. Nachtrag 2026-12-15: Modulation 5,3–10,2 kW (Leistungsbereich A-7/W35) aus vaillant.ch Technischen Daten 1689466 nachgeliefert."
     }
   ]
 }

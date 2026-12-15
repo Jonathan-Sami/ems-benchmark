@@ -85,7 +85,7 @@ def pruefe_modell(m):
     q = m.get("quelle") or {}
     if not q.get("url"):
         fehler.append("quelle.url fehlt")
-    if q.get("dokumenttyp") not in ("datenblatt", "prüfbericht", "community-messung"):
+    if q.get("dokumenttyp") not in ("datenblatt", "prüfbericht", "community-messung", "katalog", "prospekt", "förderliste"):
         fehler.append("quelle.dokumenttyp ungültig")
     if not q.get("abrufdatum"):
         fehler.append("quelle.abrufdatum fehlt")

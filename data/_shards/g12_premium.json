@@ -1,0 +1,405 @@
+{
+  "gruppe": "G12",
+  "modelle": [
+    {
+      "id": "hoval-belaria-pro-24",
+      "hersteller": "Hoval",
+      "modell": "Belaria pro (24)",
+      "baureihe": "Belaria pro",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 15.0,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 16.7,
+          "cop": 5.7,
+          "P_el_kW": 2.93,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 25.1,
+          "cop": 2.9,
+          "P_el_kW": 8.7,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 14.5,
+          "cop": 4.9,
+          "P_el_kW": 2.96,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 14.8,
+          "cop": 3.6,
+          "P_el_kW": 4.11,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 10.1,
+        "p_max_kW": 24.0,
+        "quelle": "Katalog: Modulationsbereich Heizleistung A2W35 10.1-24.0 kW (A-7W35: 10.5-22.1 kW)"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://cdn.hoval.com/belaria-pro-at-d-24-hybris_original.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Katalog Belaria pro (24), Technische Daten: Nennleistungsdaten Heizen nach EN 14511 (nur W35-Punkte abgedruckt); P_el nirgends für Nennpunkte abgedruckt, abgeleitet aus P_th/COP; Max. Vorlauftemperatur 70 °C, R290 4.4 kg; Ergänzung Produktdatenblatt 'Weitere Leistungsdaten - Heizung' (Angaben gemäss EN 14511, Maximal-/Minimalleistung): A7/W55 (tVL 55/tQ 7) Maximalleistung 25.1 kW / Aufnahmeleistung 8.7 kW / COP 2.9 — https://cdn.hoval.com/belaria-pro-at-d-24-hybris-original.pdf (abgerufen 2026-12-15)"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "a7_w35_cop_ausserhalb_3.5-5.5",
+        "a2_w35_cop_ausserhalb_3.0-4.5"
+      ],
+      "kommentar": "Aktuelle Belaria-pro-Generation (R290-Monoblock, ab 2024). Datenblatt druckt Nennpunkte nur bei W35; A2/W50 und A-7/W50 fehlen → null-Einträge. A7/W55 nachträglich aus EN-14511-Tabelle 'Weitere Leistungsdaten - Heizung' übernommen: Maximalleistung bei tVL 55/tQ 7 = 25.1 kW / 8.7 kW / COP 2.9 (Minimalleistung an diesem Punkt: 10.1 kW / COP 3.5) — Volllast-Messpunkt, keine Nennleistung im Sinne der W35-Nenntabelle. COP A7/W35=5.7 und A2/W35=4.9 leicht über den Plausi-Fenstern (R290-Gerät, wie abgedruckt)."
+    },
+    {
+      "id": "weishaupt-evoblock-web-7-10",
+      "hersteller": "Weishaupt",
+      "modell": "Evoblock WEB 7/10-A-RME-A",
+      "baureihe": "Evoblock WEB",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 7.0,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.05,
+          "cop": 5.5,
+          "P_el_kW": 0.55,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 2.65,
+          "cop": 3.19,
+          "P_el_kW": 0.83,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 3.29,
+          "cop": 4.57,
+          "P_el_kW": 0.72,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.09,
+          "cop": 3.25,
+          "P_el_kW": 2.18,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W55",
+          "T_amb_C": -7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.09,
+          "cop": 2.58,
+          "P_el_kW": 2.75,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.36,
+        "p_max_kW": 6.96,
+        "quelle": "Montage-/Betriebsanleitung 83335901 (2/2026): Leistungsbereich Heizen A2/W35 2,36…6,96 kW"
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://www.weishaupt.de/uploads/tx_weishaupt_documents/documents/83335901.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "Montage- und Betriebsanleitung Evoblock WEB Kap. 3.4 Technische Daten, Leistungsdaten nach EN 14511-3 (Norm-/Betriebs-Nennbedingungen); Einsatzgrenze heizungsseitig 75 °C; P_el nirgends abgedruckt, abgeleitet aus P_th/COP"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "a2_w35_cop_ausserhalb_3.0-4.5",
+        "p_th_a7_kleiner_als_p_th_a-7_wie_abgedruckt"
+      ],
+      "kommentar": "Aktuelle Evoblock-Generation (R290, KEYMARK 011-1W1219, EN 14511:2023). Datenblatt druckt A7/W35 mit 3,05 kW — kleiner als A-7/W35 (7,09 kW, Betriebs-Nennbed. mit Abtau-/Maximalleistung) — wie abgedruckt übernommen. A2/W50 und A-7/W50 nicht abgedruckt. Zusatzpunkt A-7/W55 mitgenommen. Fachinformation 83603813 (04/2026) bestätigt A2/A-7-Werte."
+    },
+    {
+      "id": "mhg-ecowp-2xe-8",
+      "hersteller": "MHG Heiztechnik",
+      "modell": "ecoWP 2Xe 8",
+      "baureihe": "ecoWP 2Xe",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.91,
+          "cop": 4.54,
+          "P_el_kW": 1.74,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.1,
+          "cop": 3.28,
+          "P_el_kW": 2.47,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.78,
+          "cop": 4.29,
+          "P_el_kW": 1.81,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.25,
+          "cop": 3.25,
+          "P_el_kW": 2.23,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 4.1,
+        "p_max_kW": 12.1,
+        "quelle": "MHG-Katalog 2026: ecoWP 2Xe 8 Heizleistung min.–max. 4,10–12,10 kW (Bezugspunkt im Katalog nicht spezifiziert)"
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://www.heizungsdiscount24.de/pdf/MHG-Katalog-2026.pdf",
+        "dokumenttyp": "katalog",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "MHG-Katalog 2026 (Stand 06.2026), ecoWP 2Xe: 'Heizleistung/COP bei A7/A2/A-7/W35 EN 14511 (Teillast)'; P_el nirgends abgedruckt, abgeleitet; Max. Vorlauftemperatur 75 °C, R290 1,05 kg; Einsatzgrenze Heizen -25…35 °C; Ergänzung MHG 'Anleitung zur Montage, Inbetriebnahme und Wartung ecoWP 2Xe' (Stand 28.10.2025), Kap. 7.3.1 'Leistungsdaten Heizen gemäß EN 14511': A7/W55 8,10 kW / COP 3,28 — https://intercal.de/wp-content/uploads/2026-01/IC_Anleitung_zur_Montage__Inbetriebnahme_und_Wartung_ecoWP_2Xe__de__Stand_10_2025.pdf (abgerufen 2026-12-15)"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "MHG (Buchholz i.d.N.) ist primär für Hallenbad-/Industrie-WP bekannt, hat aber mit ecoWP/ecoWP 2Xe eine aktuelle Wohngebäude-Luft/Wasser-Linie mit EN-14511-Angaben im Katalog. A7/W55 nachträglich aus Montage-/Inbetriebnahmeanleitung (Kap. 7.3.1, EN 14511: 8,10 kW / COP 3,28, P_el abgeleitet) ergänzt; A2/W50 und A-7/W50 nirgends abgedruckt → null-Einträge. Modulationsbereich ohne Bezugspunkt abgedruckt → Flag. Alle Plausi-COPs in den Fenstern."
+    },
+    {
+      "id": "remko-wkf-130-neo-compact",
+      "hersteller": "REMKO",
+      "modell": "WKF 130 Neo compact",
+      "baureihe": "WKF Neo compact",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 9.0,
+      "bezugspunkt": "A-7/W35",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.3,
+          "cop": 5.07,
+          "P_el_kW": 2.03,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.7,
+          "cop": 4.14,
+          "P_el_kW": 2.1,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.9,
+          "cop": 3.47,
+          "P_el_kW": 1.99,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-15/W35",
+          "T_amb_C": -15.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.1,
+          "cop": 2.69,
+          "P_el_kW": 1.9,
+          "P_el_abgeleitet": true,
+          "flags": []
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.0,
+        "p_max_kW": 12.5,
+        "quelle": "REMKO Wärmepumpen-Systeme 2026: WKF 130 Neo compact Heizleistung 9,0 (2,0–12,5) kW (Bezugspunkt nicht spezifiziert)"
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://www.siblik.com/fileadmin/mam/medias/docus/239/Artikel_RE264410_Datenblatt-2.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-14",
+        "hinweis": "REMKO-Datenblatt WKF 130 Neo comp (RE264410): Nennheizleistung/COP bei A12/A7/A2/A-7/A-15/W35 nach EN 14511 (VDE geprüft); P_el nirgends abgedruckt, abgeleitet; Vorlauftemperatur max 60 °C; Kältemittel R32 (GWP 675 lt. Katalog-Fußnote); Einsatzgrenze Heizen -20…+37 °C; A7/W55 auch nach Suche in Katalog 'Wärmepumpen-Systeme Ausgabe 2026', Datenblatt RE264410 und remko.de-Medienportal nicht abgedruckt (Stand 2026-12-15) → null"
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "REMKO Smart-Wärmepumpe WKF Neo compact (Singlesplit Luft/Wasser, R32). Datenblatt druckt nur W35-Punkte (A12…A-15), W55/W50 fehlen → null-Einträge; Zusatzpunkt A-15/W35 mitgenommen. Modulationsbereich ohne Bezugspunkt abgedruckt → Flag. Alle Plausi-COPs in den Fenstern; REMKO-Katalog 'Wärmepumpen-Systeme Ausgabe 2026' bestätigt die Werte."
+    }
+  ]
+}

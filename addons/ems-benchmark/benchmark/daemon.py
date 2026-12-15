@@ -116,6 +116,9 @@ def _run_opts_v6(raw: dict) -> dict:
     eff = float(sp.get("Wirkungsgrad in %", 100))
     if eff > 1.5:
         eff /= 100.0
+    # Kennfeld-Modell: Dropdown-Label (neu) oder alt: Modell-ID (Bestandsanlagen)
+    kf_modell = kennfeld.resolve_model(
+        s(wp.get("WP-Modell (Kennfeld)")) or s(wp.get("Kennfeld-Modell (optional)")))
     return {
         "resolution_sec": max(10, min(int(res), 600)),
         "mqtt": bool(raw.get("MQTT Sensoren", False)),
@@ -151,10 +154,12 @@ def _run_opts_v6(raw: dict) -> dict:
         },
         "hp": {"p_min": _lim(wp.get("Mindestleistung in kW"), 0.5),
                "p_max": _lim(wp.get("Höchstleistung in kW"), 2.0),
-               "kennfeld": ({"modell": s(wp.get("Kennfeld-Modell (optional)")),
-                             "steigung": float(wp.get("Heizkurz Steigung") or 0.5),
-                             "niveau": float(wp.get("Heizkurz Niveau") or 25.0)}
-                            if s(wp.get("Kennfeld-Modell (optional)")) else None)},
+               "kennfeld": ({"modell": kf_modell,
+                             "steigung": float(wp.get("Heizkurve Steigung")
+                                               or wp.get("Heizkurz Steigung") or 0.5),
+                             "niveau": float(wp.get("Heizkurve Niveau")
+                                             or wp.get("Heizkurz Niveau") or 25.0)}
+                            if kf_modell else None)},
         "wallbox": {"p_min": _lim(wb.get("Mindestleistung in kW"), 1.0),
                     "p_max": _lim(wb.get("Höchstleistung in kW"), 11.0)},
         # Gerät ohne Sensor => existiert für das Optimum nicht (Grenzen 0)
@@ -164,7 +169,8 @@ def _run_opts_v6(raw: dict) -> dict:
             "ems_product": norm_hems(s(h.get("Hersteller"))),
             "battery_brand": s(sp.get("Hersteller")),
             "pv_brand": s(wr.get("Hersteller") or h.get("Wechselrichter")),
-            "hp_brand": s(wp.get("Hersteller")),
+            "hp_brand": (kennfeld.model_brand(kf_modell) if kf_modell
+                         else s(wp.get("Hersteller"))),
             "wallbox_brand": s(wb.get("Hersteller")),
         },
     }
@@ -389,7 +395,7 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
         if act.size and dev.p_min > 0:
             dev.p_min = min(dev.p_min, float(np.min(act)))
 
-    # Kennfeld-Schaerfe (optional): COP(t) exogen aus WP-Datenblatt + Heizkurz.
+    # Kennfeld-Schaerfe (optional): COP(t) exogen aus WP-Datenblatt + Heizkurve.
     # Fester Tagesanker wird dann die Waermemenge sum(h*cop*dt) statt der
     # elektrischen Energie — das Optimum verschiebt Waerme in COP-starke
     # Stunden. Alles bleibt linear; ohne Konfiguration aendert sich nichts.

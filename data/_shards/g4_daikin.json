@@ -22,16 +22,16 @@
         {"bezeichnung": "A-2/W45", "T_amb_C": -2.0, "T_flow_C": 45.0, "P_th_kW": 8.58, "cop": 2.91, "P_el_kW": 2.95, "P_el_abgeleitet": true, "flags": []},
         {"bezeichnung": "A-7/W55", "T_amb_C": -7.0, "T_flow_C": 55.0, "P_th_kW": 7.55, "cop": 2.13, "P_el_kW": 3.54, "P_el_abgeleitet": true, "flags": []}
       ],
-      "modulation": {"p_min_kW": null, "p_max_kW": null, "quelle": null},
+      "modulation": {"p_min_kW": 3.44, "p_max_kW": 7.95, "quelle": "Daikin Spec-Table ETBH12E9W/EPRA08-12EW (daikin.co.uk): Heizleistung Min 3,44 / Nom 6,17 / Max 7,95 kW bei Ta 7 °C (EN 14511, Warmwasserbereich ΔT 3–8 °C); identisch im daikin.dk-Prospekt Altherma 3 H MT (2025/1)"},
       "max_vorlauftemperatur_C": 65.0,
       "quelle": {
         "url": "https://www.daikin.eu/content/dam/MDM/TechnicalDrawings/HEATING/EPRA08-12E(V_W)/EN/EPRA08-12EV.EPRA08-12EW_certification_4D133543C_1_EN.pdf",
         "dokumenttyp": "prüfbericht",
         "abrufdatum": "2026-12-14",
-        "hinweis": "Daikin Certification Document 4D133543C, Tabelle 'Rated data for certification programmes – heating mode', Spalte EPRA08EAW1 (Werte nach EN 14511). A7/W35 (6,17 kW / COP 5,1) durch deutsches Produktdatenblatt EPRA08EW1 (badosan) bestätigt; dort auch 'Max. Heizungsvorlauftemperatur 65 °C'."
+        "hinweis": "Daikin Certification Document 4D133543C, Tabelle 'Rated data for certification programmes – heating mode', Spalte EPRA08EAW1 (Werte nach EN 14511). A7/W35 (6,17 kW / COP 5,1) durch deutsches Produktdatenblatt EPRA08EW1 (badosan) bestätigt; dort auch 'Max. Heizungsvorlauftemperatur 65 °C'.; Ergänzung Spec-Table (daikin.co.uk) 2026-12-15: https://www.daikin.co.uk/en_GB/products/ETBH12E9W---EPRA08-12EW.table.html — Heizleistung Min 3,44 / Max 7,95 kW bei A7 (EN 14511, ΔT 3–8 K)"
       },
       "quality": "prüfbericht",
-      "flags": ["punkt_fehlt:A2/W50", "punkt_fehlt:A-7/W50", "modulation_unvollstaendig"],
+      "flags": ["punkt_fehlt:A2/W50", "punkt_fehlt:A-7/W50", "pth_a7_nicht_groesser_a-7"],
       "kommentar": "Task-Vorgabe nannte 'ERLA08BA6V3' — diese Typbezeichnung existiert nicht; das Monoblock-Außengerät der Altherma 3 H MT Baugröße 8 heißt EPRA08EW1 (400 V) bzw. EPRA08EAV3 (230 V). Daten für EPRA08EW1; die 230-V-Säule (EAV3) weicht leicht ab (COP A7/W35 4,92 statt 5,10). Offizielle Tabellen kennen nur W35/W45/W55 — A2/W50 und A-7/W50 nirgends abgedruckt. Nenn-Heizleistung A7/W35 (6,17 kW) liegt unter der Klassennummer 8, da die Baugröße sich am A-7-Punkt orientiert (7,49 kW)."
     },
     {
@@ -117,7 +117,7 @@
       "bezugspunkt": "A7/W35",
       "testpunkte": [
         {"bezeichnung": "A7/W35", "T_amb_C": 7.0, "T_flow_C": 35.0, "P_th_kW": 6.06, "cop": 4.65, "P_el_kW": 1.30, "P_el_abgeleitet": true, "flags": []},
-        {"bezeichnung": "A7/W55", "T_amb_C": 7.0, "T_flow_C": 55.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": null, "flags": ["punkt_fehlt:A7/W55"]},
+        {"bezeichnung": "A7/W55", "T_amb_C": 7.0, "T_flow_C": 55.0, "P_th_kW": 7.1, "cop": 2.84, "P_el_kW": 2.5, "P_el_abgeleitet": false, "flags": []},
         {"bezeichnung": "A2/W35", "T_amb_C": 2.0, "T_flow_C": 35.0, "P_th_kW": 4.60, "cop": 3.64, "P_el_kW": 1.26, "P_el_abgeleitet": true, "flags": []},
         {"bezeichnung": "A2/W50", "T_amb_C": 2.0, "T_flow_C": 50.0, "P_th_kW": null, "cop": null, "P_el_kW": null, "P_el_abgeleitet": null, "flags": ["punkt_fehlt:A2/W50"]},
         {"bezeichnung": "A-7/W35", "T_amb_C": -7.0, "T_flow_C": 35.0, "P_th_kW": 5.29, "cop": 2.73, "P_el_kW": 1.94, "P_el_abgeleitet": true, "flags": []},
@@ -134,11 +134,11 @@
         "url": "https://www.daikin.eu/content/dam/document-library/installation-manuals/heat/air-to-water-heat-pump-high-temperature/HPSU_compact_0081440944_01_0717_Installation%20Manual_English.pdf",
         "dokumenttyp": "datenblatt",
         "abrufdatum": "2026-12-14",
-        "hinweis": "ROTEX HPSU compact (V5.2) Installations- und Wartungsanleitung, Ausgabe 07/2017 (Host: daikin.eu), Kap. 10 Technical data: Nenn-/Max-Heizleistung und Nenn-COP nach EN 8900/EN 14511 für Außengerät RRLQ006CAV3 an Innengerät 308/508. Vorlauf-Betriebsbereich 15–55 °C."
+        "hinweis": "ROTEX HPSU compact (V5.2) Installations- und Wartungsanleitung, Ausgabe 07/2017 (Host: daikin.eu), Kap. 10 Technical data: Nenn-/Max-Heizleistung und Nenn-COP nach EN 8900/EN 14511 für Außengerät RRLQ006CAV3 an Innengerät 308/508. Vorlauf-Betriebsbereich 15–55 °C.; Ergänzung Planungshandbuch ROTEX HPSU/HPU 10/2016 (daikin.eu): https://www.daikin.eu/content/dam/document-library/installation-manuals/heat/HPSU_HPU_0081422349_02_1016_Planungshandbuch_German.pdf — Kap. 5.4.1: A7/W55 HC max 7,1 kW / P_el 2,5 kW (maximale Heizleistung bei maximaler Betriebsfrequenz, DIN EN 14511)"
       },
       "quality": "datenblatt",
-      "flags": ["punkt_fehlt:A7/W55", "punkt_fehlt:A2/W50", "punkt_fehlt:A-7/W50", "modulation_unvollstaendig"],
-      "kommentar": "HPSU compact 6 kW (Innengerät 308/508 + Außengerät RRLQ006CAV3, R410A) — Baureihe später als 'HPSU compact classic' geführt; Split-Komplettpaket mit Solarspeicher. Kein W55-/W50-Kennfeld abgedruckt (nur W35-Punkte A-7/A2/A7/A10), daher drei fehlende Pflichtpunkte. Älterer ROTEX-Prospekt (02/2015) nennt A7/W35 6,22 kW / COP 4,88 — verwendet wurden die neueren Handbuchwerte 6,06 kW / COP 4,65. Aktuelle Daikin-Nachfolgerbaureihe wäre HPSU compact Ultra (R32)."
+      "flags": ["punkt_fehlt:A2/W50", "punkt_fehlt:A-7/W50", "modulation_unvollstaendig"],
+      "kommentar": "HPSU compact 6 kW (Innengerät 308/508 + Außengerät RRLQ006CAV3, R410A) — Baureihe später als 'HPSU compact classic' geführt; Split-Komplettpaket mit Solarspeicher. Kein W55-/W50-Kennfeld abgedruckt (nur W35-Punkte A-7/A2/A7/A10), daher drei fehlende Pflichtpunkte. Älterer ROTEX-Prospekt (02/2015) nennt A7/W35 6,22 kW / COP 4,88 — verwendet wurden die neueren Handbuchwerte 6,06 kW / COP 4,65. Aktuelle Daikin-Nachfolgerbaureihe wäre HPSU compact Ultra (R32). Nachtrag 2026-12-15: A7/W55 nachgeliefert (HC max 7,1 kW / P_el 2,5 kW, Planungshandbuch 10/2016 Kap. 5.4.1 — einziger dokumentierter W55-Wert, Maximalleistung bei maximaler Betriebsfrequenz); Mindest-Heizleistung in keinem ROTEX/Daikin-Dokument abgedruckt."
     }
   ]
 }
