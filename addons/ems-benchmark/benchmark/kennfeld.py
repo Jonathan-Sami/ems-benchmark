@@ -94,11 +94,35 @@ def _points(model, key):
 
 def _interp(pts, vals, t_amb, t_flow):
     """Linear auf (T_amb, T_flow), ausserhalb der Punkte-Woelbung naechster Punkt.
-    Clamping an den Datenrand: extrapolieren ins Nichts verbieten."""
+    Clamping an den Datenrand: extrapolieren ins Nichts verbieten.
+
+    Ausgeartete Punktewolke: viele Datenblaetter fuehren Testpunkte nur auf EINEM
+    Vorlauf-Level (z. B. ausschliesslich W35). Dann ist die Wolke flach, und
+    LinearNDInterpolator (Qhull) wirft QhullError — ein RuntimeError, den der
+    Daemon nicht faengt; der Tag waere verloren. Ein Kennfeld mit nur einer
+    Vorlauf-Stufe ist entlang der anderen Achse schlicht 1-dimensional: das wird
+    hier explizit interpoliert (np.interp klemmt am Datenrand, wie oben).
+    """
     from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
+    pts = np.asarray(pts, float)
+    vals = np.asarray(vals, float)
     lo, hi = pts.min(axis=0), pts.max(axis=0)
     ta = np.clip(np.asarray(t_amb, float), lo[0], hi[0])
     tf = np.clip(np.asarray(t_flow, float), lo[1], hi[1])
+    flach_flow = (hi[1] - lo[1]) < 1e-9
+    flach_amb = (hi[0] - lo[0]) < 1e-9
+    if flach_flow or flach_amb:
+        achse = 0 if flach_flow else 1
+        x = pts[:, achse]
+        order = np.argsort(x)
+        xs, ys = x[order], vals[order]
+        ux = np.unique(xs)
+        # Mehrere Testpunkte auf derselben Stuetzstelle (Messstreuung) -> Mittelwert
+        uy = np.array([ys[xs == v].mean() for v in ux])
+        query = ta if achse == 0 else tf
+        if len(ux) < 2:
+            return np.full(np.shape(query), float(uy[0]))
+        return np.interp(query, ux, uy)
     out = LinearNDInterpolator(pts, vals)(ta, tf)
     bad = ~np.isfinite(out)
     if bad.any():
@@ -118,6 +142,15 @@ def cop_series(model_id, t_amb, steigung=0.5, niveau=25.0, t_flow=None):
     pts, vals = _points(m, "cop")
     if len(vals) < 3:
         raise ValueError(f"{model_id}: zu wenige belegte COP-Punkte ({len(vals)})")
+    # Lücken in der Temperatur-Serie sind kein Einzelfall (History beginnt oft
+    # erst nach Mitternacht). Ohne definierte Temperatur gibt es keinen
+    # Kennfeldpunkt: lieber Tag ohne Kennfeld-Schaerfe als erfundenes COP.
+    ta_in = np.asarray(t_amb, float)
+    if not np.all(np.isfinite(ta_in)):
+        raise ValueError(f"{model_id}: Aussentemperatur lückenhaft "
+                         f"({int(np.sum(~np.isfinite(ta_in)))} von {ta_in.size} Slots)")
+    if t_flow is not None and not np.all(np.isfinite(np.asarray(t_flow, float))):
+        raise ValueError(f"{model_id}: Vorlauf-Soll lückenhaft")
     tf = (np.asarray(t_flow, float) if t_flow is not None
           else heizkurve(t_amb, steigung, niveau))
     return np.clip(_interp(pts, vals, t_amb, tf), 1.2, 7.0)

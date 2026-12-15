@@ -433,7 +433,9 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
             print(f"{day}: Kennfeld {kf['modell']}: COP {cop.min():.2f}-"
                   f"{cop.max():.2f}, Waerme {dd.hp_heat_kwh:.1f} kWh"
                   + (", Modulationsgrenzen aktiv" if mod else ""))
-        except ValueError as e:
+        except (ValueError, RuntimeError) as e:
+            # RuntimeError faengt auch scipy/Qhull-Fehler: ein unbrauchbares
+            # Kennfeld darf nie den ganzen Tag kosten, sondern nur die Schaerfe.
             print(f"{day}: Kennfeld verworfen ({e}) — Modell laeuft ohne")
 
     t0 = time.time()
