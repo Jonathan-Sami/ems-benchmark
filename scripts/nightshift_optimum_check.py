@@ -16,6 +16,7 @@ import datetime as dtm
 import json
 import os
 import sys
+import time
 import urllib.request
 from zoneinfo import ZoneInfo
 
@@ -47,12 +48,30 @@ def _get(url):
 
 def _settings():
     """Live-Optionen: Dateien-Snapshot (Supervisor options.json, seit v0.7 gibt
-    es kein Dashboard-/api/settings mehr), sonst Dashboard-GET."""
+    es kein Dashboard-/api/settings mehr), sonst Dashboard-GET.
+
+    FALLSTRICK: der Snapshot wird nicht automatisch frisch geholt. Ein alter
+    Snapshot vergleicht ein anderes Modell gegeneinander und sieht nach
+    Solver-Abweichung aus, die keine ist (real 15.12.: Snapshot vom 02.12.
+    ohne Kennfeld -> Δoptimum -0.053 € gegen einen Live-Lauf mit Kennfeld).
+    Frisch halten:
+      ssh hassio@192.168.2.144 'sudo docker exec app_local_ems-benchmark \
+          cat /data/options.json' > results/live_options.json
+    """
     opts_file = os.environ.get("BENCH_OPTS_FILE",
                                os.path.join(ROOT, "results", "live_options.json"))
     if os.path.exists(opts_file):
+        age_h = (time.time() - os.path.getmtime(opts_file)) / 3600.0
         with open(opts_file) as f:
-            return json.load(f)
+            data = json.load(f)
+        wp = data.get("Wärmepumpe") or data.get("Waermepumpe") or {}
+        kf = wp.get("WP-Modell (Kennfeld)") or wp.get("Kennfeld-Modell (optional)") or "keins"
+        print(f"Optionen: Snapshot {opts_file} ({age_h:.0f} h alt) — WP-Kennfeld: {kf}")
+        if age_h > 48:
+            print("  WARNUNG: Snapshot aelter als 2 Tage. Vor dem Vergleich "
+                  "frisch holen (Kommentar in _settings), sonst wird ein "
+                  "veraltetes Modell verglichen.")
+        return data
     return _get(f"{DASH}/api/settings")["settings"]
 
 
@@ -64,6 +83,8 @@ def main():
     settings = _settings()
     live = {d["d"]: d for d in _get(f"{DASH}/api/days")["days"]}
     opts = daemon.run_opts(settings)
+    print(f"Klon-Modellversion: {daemon.BENCHMARK_VERSION}  "
+          f"(Live-Version pro Tag steht in bench.db der Add-on-Instanz, nicht im Dashboard)")
     print("Re-Run-Setup:", json.dumps({
         "resolution_sec": opts["resolution_sec"],
         "battery": opts["battery"],
