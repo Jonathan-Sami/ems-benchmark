@@ -86,7 +86,8 @@ check("v6 Speicher-Werte", r["battery"]["capacity_kwh"] == 9.88
       and r["battery"]["p_charge_max"] == 5.0
       and r["battery"]["p_discharge_max"] == 5.0)
 check("v6 Wirkungsgrad 95 % -> 0.95", abs(r["battery"]["eta"] - 0.95) < 1e-9)
-check("v6 WP-Grenzen", r["hp"] == {"p_min": 0.4, "p_max": 2.5})
+check("v6 WP-Grenzen (ohne Kennfeld: kennfeld=None)",
+      r["hp"] == {"p_min": 0.4, "p_max": 2.5, "kennfeld": None})
 check("v6 Wallbox ohne Sensor -> Grenzen 1.0/11.0",
       r["wallbox"] == {"p_min": 1.0, "p_max": 11.0})
 check("v6 _devices_on: WP an, Wallbox aus",
@@ -98,6 +99,46 @@ check("v6 Konstanten", r["min_coverage"] == 0.90 and r["kappa"] == 0.05)
 check("v6 devices-Marken", r["devices"] == {
     "ems_product": "Fronius", "battery_brand": "BYD", "pv_brand": "",
     "hp_brand": "Alpha Innotec", "wallbox_brand": ""})
+check("v6 devices-Marken: ohne Hersteller-Feld leer (Schema 0.15 hat es nicht mehr)",
+      daemon.run_opts({**v6, "Wärmepumpe": {"Sensor": "sensor.wp"}})["devices"]["hp_brand"] == "")
+
+# v6: Kennfeld-Konfiguration (ab v0.14.3/v0.15.0). Das WP-Menue bietet jetzt ein
+# Modell-Dropdown; damit bekommt das interne hp-Dict einen kennfeld-Block, und
+# die Marke kommt aus dem Modell statt aus einem eigenen Hersteller-Feld.
+kfwp = {**v6, "Wärmepumpe": {
+    "Sensor": "sensor.wp",
+    "WP-Modell (Kennfeld)": "Alpha Innotec Hybrox 8",
+    "Außentemperatur (Sensor)": "sensor.t_amb",
+    "Vorlauf-Soll (Sensor)": "sensor.t_flow",
+    "Heizkurve Steigung": 0.35, "Heizkurve Niveau": 28.0}}
+rk = daemon.run_opts(kfwp)
+check("v6 Kennfeld: Modell-ID aus Dropdown-Label",
+      rk["hp"]["kennfeld"]["modell"] == "alpha-innotec-hybrox-8", str(rk["hp"]["kennfeld"]))
+check("v6 Kennfeld: Heizkurve uebernommen",
+      rk["hp"]["kennfeld"]["steigung"] == 0.35 and rk["hp"]["kennfeld"]["niveau"] == 28.0)
+check("v6 Kennfeld: Heizkurve-Defaults 0.5/25.0",
+      daemon.run_opts({**v6, "Wärmepumpe": {"WP-Modell (Kennfeld)": "Alpha Innotec Hybrox 8"}})
+      ["hp"]["kennfeld"] == {"modell": "alpha-innotec-hybrox-8", "steigung": 0.5, "niveau": 25.0})
+check("v6 Kennfeld: alte Schluessel 'Kennfeld-Modell (optional)' und 'Heizkurz ...'",
+      daemon.run_opts({**v6, "Wärmepumpe": {
+          "Kennfeld-Modell (optional)": "alpha-innotec-hybrox-8",
+          "Heizkurz Steigung": 0.4, "Heizkurz Niveau": 30.0}})["hp"]["kennfeld"]
+      == {"modell": "alpha-innotec-hybrox-8", "steigung": 0.4, "niveau": 30.0})
+check("v6 Kennfeld: Marke folgt dem Modell",
+      rk["devices"]["hp_brand"] == "Alpha Innotec")
+check("v6 Kennfeld: Muell-Label -> kein Kennfeld-Block (Modell laeuft ohne)",
+      daemon.run_opts({**v6, "Wärmepumpe": {"WP-Modell (Kennfeld)": "Phantom WP 9000"}})["hp"]["kennfeld"] is None)
+check("v6 Kennfeld: Kennfeld ohne Sensor laesst Grenzen unveraendert",
+      daemon.run_opts({**v6, "Wärmepumpe": {
+          "WP-Modell (Kennfeld)": "Alpha Innotec Hybrox 8",
+          "Mindestleistung in kW": 0.4, "Höchstleistung in kW": 2.5}})["hp"]["p_min"] == 0.4)
+check("v6 Temperatur-Sensoren landen bei entities",
+      rk["entities"]["t_amb"] == "sensor.t_amb" and rk["entities"]["t_flow"] == "sensor.t_flow")
+check("v6 Temperatur-Sensoren fehlen -> leerer String (kein KeyError)",
+      daemon.run_opts(v6)["entities"]["t_amb"] == "" and daemon.run_opts(v6)["entities"]["t_flow"] == "")
+check("v6 WP-Grenzen-Defaults ohne Felder (Schema 0.15: keine Grenzen mehr)",
+      daemon.run_opts({**v6, "Wärmepumpe": {"Sensor": "sensor.wp"}})["hp"]["p_min"] == 0.5
+      and daemon.run_opts({**v6, "Wärmepumpe": {"Sensor": "sensor.wp"}})["hp"]["p_max"] == 2.0)
 
 # v6: feste Verguetung statt Direktvermarktung
 v6fix = {**v6, "Tarif": {"Einspeisung": "Einspeisevergütung",

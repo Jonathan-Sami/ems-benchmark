@@ -95,6 +95,11 @@ tests/open_day_test.py    Offener-Tag-Guard im Daemon
 tests/push_test.py        Push-Warteschlange: Opt-out, Payload, Fehlerpfad
 tests/run_opts_test.py    Config-Aufnahme: v6-Menues, Alt-Pfad, Overlay
 tests/web_test.py         Dashboard: Escaping, Fallbacks, Sensor-Check, Cache
+tests/kennfeld_test.py    Kennfeld: COP-Interpolation nach Handwerten,
+                          Waermemengen-Anker im MILP
+tests/kennfeld_data_test.py Kennfeld-DATENSATZ: alle 93 Modelle durch die
+                          Laufzeit (ausgeartete Punktewolken, Luecken,
+                          Monotonie, resolve/Modulation)
 ```
 
 ## API
