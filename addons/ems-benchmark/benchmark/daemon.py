@@ -408,11 +408,18 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
             dd.hp_heat_kwh = float(np.sum(tr["hp"] * cop)) * dt_h
             mod = kennfeld.modulation(kf["modell"])
             if mod:
-                # thermische Modulationsgrenzen / COP(t) -> elektrische Grenzen,
-                # ausschliesslich aus dem Datenblatt — Messwerte relaxen hier
-                # nichts mehr (Standby-Getrickle soll kein Optimum fuettern)
-                dd.hp_p_max_t = mod[1] / cop
+                # Untergrenze: rein Datenblatt (therm. Min / COP) — Messwerte
+                # relaxen hier NICHT, denn der Sensor misst Standby/Umwaelzpumpen
+                # (~30 W) und dieses Getrickle ist keine Modulationsstufe.
                 dd.hp_p_min_t = mod[0] / cop
+                # Obergrenze: Datenblatt-COP ist Teillast-COP (EN 14511 druckt
+                # A7 nur teillast). Bei Volllast sinkt der COP, der reale Strom-
+                # zug liegt ueber P_th_max/COP(t) (Hybrox 8: Messung 2,0-2,1 vs.
+                # Rechenwert 1,53 kW el). Die Messung enthaelt zusaetzlich
+                # Pumpen/Heizstab — alles real. Darf die Messung ueber dem
+                # Rechenwert liegen, muss das Optimum sie abbilden koennen,
+                # sonst kann sie die Realitaet nicht nachbauen (Index verzerrt).
+                dd.hp_p_max_t = np.maximum(mod[1] / cop, tr["hp"])
             print(f"{day}: Kennfeld {kf['modell']}: COP {cop.min():.2f}-"
                   f"{cop.max():.2f}, Waerme {dd.hp_heat_kwh:.1f} kWh"
                   + (", Modulationsgrenzen aktiv" if mod else ""))
