@@ -10,3 +10,4 @@ scripts_deploy.py
 results/
 
 results_rerun.log
+tools/jitter.db

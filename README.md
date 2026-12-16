@@ -100,6 +100,10 @@ tests/kennfeld_test.py    Kennfeld: COP-Interpolation nach Handwerten,
 tests/kennfeld_data_test.py Kennfeld-DATENSATZ: alle 93 Modelle durch die
                           Laufzeit (ausgeartete Punktewolken, Luecken,
                           Monotonie, resolve/Modulation)
+tests/kennfeld_bounds_test.py Kennfeld-Modulationsgrenzen im MILP: p_min*y<=p<=
+                          p_max*y, Datenblatt-Untergrenze (v0.15.1),
+                          Messwert-Obergrenze (v0.15.2), Relax-Fallback
+tests/version_label_test.py Versions-Label: kein veralteter Fallback-String
 ```
 
 ## API

@@ -35,6 +35,23 @@ def _addon_version():
             return v
     except Exception:
         pass
+    # Ausserhalb des Add-on-Containers (Tests, Nachtschicht-Re-Runs) gibt es
+    # /opt/benchmark/VERSION nicht. Ohne diesen Pfad lief jeder ausserhalb
+    # erzeugte Lauf mit einem veralteten String auf — Ergebnisse waren dann
+    # einer Modellversion zugeordnet, die es nicht mehr gibt (16.12. real:
+    # Klon 0.15.2, Label 0.13.25). config.yaml liegt direkt ueber dem Paket.
+    try:
+        cfg = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "config.yaml")
+        with open(cfg, encoding="utf-8") as f:
+            for line in f:
+                s = line.strip()
+                if s.startswith("version:"):
+                    v = s.split(":", 1)[1].strip().strip('"').strip("'")
+                    if v:
+                        return v
+    except Exception:
+        pass
     return "0.13.25"
 
 BENCHMARK_VERSION = _addon_version()
