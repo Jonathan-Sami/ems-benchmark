@@ -54,8 +54,30 @@ def tripwire(*a, **k):
 daemon.ha.fetch_units = tripwire
 daemon.ha.fetch_history = tripwire
 
-opts = daemon.run_opts(json.load(open(os.path.join(ROOT, "results",
-                                                   "live_options.json"))))
+# Der Guard feuert vor jedem Fetch — der Inhalt der Optionen ist dafuer
+# egal. Frischer Snapshot wird genutzt, wenn vorhanden (Clone), sonst ein
+# minimales Inline-Options-Set: der Test darf nicht von einer unversionierten
+# results/live_options.json abhaengen (in main existiert sie nicht).
+_MIN_OPTS = {
+    "Auflösung": "1 Minute",
+    "Zähler": {"Netz gesamt (negativ = Einspeisung)": "sensor.test_grid",
+               "Hausverbrauch": "sensor.test_home"},
+    "Wechselrichter": {"PV Leistung": "sensor.test_pv"},
+    "Speicher": {"Kapazität in kWh": 4.8, "Ladeleistung in kW": 2.2,
+                 "Entladeleistung in kW": 2.2, "Wirkungsgrad in %": 95,
+                 "Ladezustand in % (Sensor)": "sensor.test_soc"},
+    "Wärmepumpe": {"Sensor": "sensor.test_hp"},
+    "Wallbox": {"Sensor": "sensor.test_wb", "Mindestleistung in kW": 1.0,
+                "Höchstleistung in kW": 11.0},
+    "Tarif": {"Preis Bezug (Sensor)": "sensor.test_price",
+              "Feste Vergütung in €/kWh (nur bei Einspeisevergütung)": 0.124},
+}
+_snap = os.path.join(ROOT, "results", "live_options.json")
+try:
+    with open(_snap, encoding="utf-8") as f:
+        opts = daemon.run_opts(json.load(f))
+except FileNotFoundError:
+    opts = daemon.run_opts(_MIN_OPTS)
 tz = ZoneInfo("Europe/Berlin")
 now = dtm.datetime.now(tz)
 today = now.date()
