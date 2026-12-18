@@ -32,6 +32,21 @@ Ergebnis: nächtliche Bewertung des Vortags, lokales Dashboard mit Index,
 Sparpotential und Tagesdetails. Verworfene Tage zeigen den genauen Grund
 (Sensorlücken, fehlender SOC, Konfigurationsprobleme).
 
+## WP-Kennfeld: Modelle mit nur einer COP-Kurve
+
+Die meisten WP-Modelle werden mit vollständigem Kennfeld gerechnet
+(COP über Außen- **und** Vorlauftemperatur aus EN-14511-Testpunkten). Einige
+Datenblätter führen Testpunkte nur auf **einer** Vorlaufstufe — für diese
+Modelle rechnet das Add-on eine **1-d-COP-Kurve über der Außentemperatur**;
+die einzige veröffentlichte Vorlaufstufe (meist W35) gilt dann für alle
+Vorlauftemperaturen, ohne Extrapolation über die Messpunkte hinaus.
+
+Betroffen im Dropdown: **Dimplex LA 1118CP** und **Kermi x-change dynamic
+pro M**. Läuft die Heizung real wärmer als W35, überschätzt die Kurve den
+COP leicht — der Index wird dann minimal schöner, nicht wahrer. Ein
+Regressionstest (`tests/kennfeld_selectable_test.py`) stellt sicher, dass
+jedes angebotene Modell rechenbar bleibt.
+
 ## Datenschutz
 
 Ohne Opt-in verlässt nichts das Haus. Mit Opt-in pro Tag genau ein Aggregat:
