@@ -572,6 +572,33 @@ def entity_check():
     return res
 
 
+def _batt_eta_note(db_path, sheet_pct):
+    """Messzeile zur Speicher-Kalibrierung (v0.16.0, Konzept §1).
+
+    'Gemessen: 91 % (Datenblatt 95 %, n=23)' sobald die Kalibrierung gueltig
+    ist (>=5 Lade- UND >=5 Entladesegmente im 14-Tage-Fenster), sonst
+    'noch zu wenig Daten (n=X)'. Ohne jede Kalibrierung: keine Zeile.
+    """
+    try:
+        con = sqlite3.connect(db_path, timeout=5)
+        try:
+            row = con.execute(
+                "SELECT eta_rt, n_lade, n_entlade FROM batt_calib"
+                " ORDER BY datum DESC LIMIT 1").fetchone()
+        finally:
+            con.close()
+    except Exception:
+        return ""
+    if not row:
+        return ""
+    eta_rt, n_lade, n_entlade = row[0], row[1] or 0, row[2] or 0
+    n = n_lade + n_entlade
+    if eta_rt is not None and n_lade >= 5 and n_entlade >= 5:
+        return (f" · η gemessen: {round(eta_rt * 100)} % "
+                f"(Datenblatt {round(sheet_pct)} %, n={n})")
+    return f" · η noch zu wenig Daten (n={n})"
+
+
 def render(db_path, version):
     opts = userconfig.load(_DATA_DIR, _OPTIONS_FILE)
     days = _days(db_path)
@@ -599,8 +626,16 @@ def render(db_path, version):
             hhid = f.read().strip()
     except Exception:
         hhid = str(opts.get("household_id", ""))
-    sub = (f"HEMS: {hems_name} · Speicher: {batt_name} · Auflösung {res_txt}"
-           f" · Haushalt {hhid[:8] or '–'}")
+    # Datenblatt-η für die Messzeile (Schema-Wert in %, Rest tolerant)
+    try:
+        sheet_pct = float(sp.get("Wirkungsgrad in %", 95) or 95)
+    except (TypeError, ValueError):
+        sheet_pct = 95.0
+    if sheet_pct <= 1.5:
+        sheet_pct *= 100.0
+    eta_note = _batt_eta_note(db_path, sheet_pct)
+    sub = (f"HEMS: {hems_name} · Speicher: {batt_name}{eta_note}"
+           f" · Auflösung {res_txt} · Haushalt {hhid[:8] or '–'}")
     hp_on = bool(((opts.get("Wärmepumpe") or {}).get("Sensor") or "").strip())
     wb_on = bool(((opts.get("Wallbox") or {}).get("Sensor") or "").strip())
     html = (HTML

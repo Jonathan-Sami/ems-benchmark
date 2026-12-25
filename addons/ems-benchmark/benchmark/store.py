@@ -15,6 +15,12 @@ CREATE TABLE IF NOT EXISTS days (
 CREATE TABLE IF NOT EXISTS day_series (
   date TEXT PRIMARY KEY, payload TEXT, created REAL
 );
+CREATE TABLE IF NOT EXISTS batt_calib (
+  datum TEXT PRIMARY KEY,
+  eta_lade REAL, eta_entlade REAL, eta_rt REAL,
+  n_lade INTEGER, n_entlade INTEGER,
+  bands_json TEXT
+);
 """
 
 
@@ -68,6 +74,43 @@ def get_series(con, date):
     row = con.execute(
         "SELECT payload FROM day_series WHERE date=?", (date,)).fetchone()
     return json.loads(row[0]) if row else None
+
+
+def save_batt_calib(con, datum, rec):
+    """Speicher-η-Kalibrierung eines Tages (battcalib.day_record)."""
+    con.execute(
+        "INSERT OR REPLACE INTO batt_calib VALUES (?,?,?,?,?,?,?)",
+        (datum, rec.get("eta_lade"), rec.get("eta_entlade"), rec.get("eta_rt"),
+         rec.get("n_lade", 0), rec.get("n_entlade", 0),
+         json.dumps(rec.get("bands") or {})))
+    con.commit()
+
+
+def batt_calib_rows(con, since=None, until=None):
+    """Tagesdatensaetze des Kalibrierfensters (datum auf-/absteigend inclusive)."""
+    sql = "SELECT bands_json FROM batt_calib"
+    conds, args = [], []
+    if since:
+        conds.append("datum>=?")
+        args.append(since)
+    if until:
+        conds.append("datum<=?")
+        args.append(until)
+    if conds:
+        sql += " WHERE " + " AND ".join(conds)
+    return [json.loads(r[0]) for r in con.execute(sql, args).fetchall()
+            if r[0]]
+
+
+def batt_calib_latest(con):
+    """Neuester Kalibrier-Datensatz {datum, eta_rt, n_lade, n_entlade} oder None."""
+    row = con.execute(
+        "SELECT datum, eta_rt, n_lade, n_entlade FROM batt_calib"
+        " ORDER BY datum DESC LIMIT 1").fetchone()
+    if not row:
+        return None
+    return {"datum": row[0], "eta_rt": row[1],
+            "n_lade": row[2] or 0, "n_entlade": row[3] or 0}
 
 
 def day_row(con, date):

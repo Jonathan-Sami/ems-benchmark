@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from benchmark import ha, quality, store, push, userconfig, series
+from benchmark import ha, quality, store, push, userconfig, series, battcalib
 from benchmark.manufacturers import MANUFACTURERS
 from benchmark.model import BenchConfig, BatteryConfig, DeviceLimits, DayData, run_day
 from benchmark import kennfeld
@@ -378,6 +378,40 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
     finite = soc[np.isfinite(soc)]
     soc_sf = float(np.clip(finite[0] / 100.0, 0.0, 1.0))
     soc_ef = float(np.clip(finite[-1] / 100.0, 0.0, 1.0))
+    # --- Speicher-Rundenwirkungsgrad aus Messdaten (Konzept v2 §1, v0.16.0) ---
+    # Segmente aus dem heutigen Trace (Speicher-AC-Leistungsbilanz + SOC)
+    # kommen nach batt_calib. Bei >=5 Lade- UND >=5 Entladesegmenten in den
+    # letzten 14 Tagen ersetzt der gemessene Rundenwirkungsgrad den
+    # Datenblatt-Wert im MILP — konstant pro Tag, Linearitaet bleibt erhalten.
+    b = o["battery"]
+    eta_sheet = float(b.get("eta", 1.0)) or 1.0
+    eta_milp = eta_sheet
+    try:
+        segs = battcalib.find_segments(
+            batt_net, soc, dt_h, float(b["capacity_kwh"]),
+            float(b["p_charge_max"]), float(b["p_discharge_max"]))
+        store.save_batt_calib(con, day.isoformat(), battcalib.day_record(segs))
+        agg = battcalib.aggregate_rows(store.batt_calib_rows(
+            con,
+            (day - dtm.timedelta(days=battcalib.WINDOW_DAYS - 1)).isoformat(),
+            day.isoformat()))
+        if agg["valid"]:
+            eta_milp = agg["eta_rt"]
+            eta_txt = f"{eta_milp:.3f}".replace(".", ",")
+            sheet_txt = f"{eta_sheet:.2f}".replace(".", ",")
+            print(f"{day}: Wirkungsgrad: gemessen {eta_txt} "
+                  f"({agg['n_lade'] + agg['n_entlade']} Segmente) statt "
+                  f"Datenblatt {sheet_txt}")
+        elif agg["eta_rt"] is not None:
+            # Noch unter der Gültigkeitsschwelle: Zahlen in den Log, aber der
+            # Datenblatt-Wert bleibt im MILP — der Beobachtung halber.
+            pre = f"{agg['eta_rt']:.3f}".replace(".", ",")
+            print(f"{day}: Wirkungsgrad: Kalibrierung noch nicht gültig — "
+                  f"{agg['n_lade']} Lade-, {agg['n_entlade']} Entladesegmente "
+                  f"(nötig je 5), vorläufiger η_rt {pre}")
+    except Exception as e:
+        print(f"{day}: η-Kalibrierung fehlgeschlagen — Datenblatt-Wert bleibt "
+              f"({e})")
     dd = DayData(
         pv=tr["pv"], base_load=tr["base_load"],
         price_imp=tr["price_imp"], price_exp=tr["price_exp"],
@@ -386,14 +420,13 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
         wb_window=tr["window"],
         grid_import=tr["imp"], grid_export=tr["exp"], dt_h=dt_h,
         real_battery_throughput_kwh=real_thr)
-    b = o["battery"]
     on = o.get("_devices_on", {"hp": True, "wb": True})
     cfg = BenchConfig(
         battery=BatteryConfig(
             capacity_kwh=float(b["capacity_kwh"]),
             p_charge_max=float(b["p_charge_max"]),
             p_discharge_max=float(b["p_discharge_max"]),
-            eta=float(b.get("eta", 1.0)),
+            eta=eta_milp,
             soc_start_frac=soc_sf, soc_end_frac=soc_ef),
         hp=DeviceLimits(p_min=o["hp"]["p_min"] if on["hp"] else 0.0,
                         p_max=o["hp"]["p_max"] if on["hp"] else 0.0),

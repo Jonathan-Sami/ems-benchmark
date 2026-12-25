@@ -1,0 +1,229 @@
+"""Speicher-η-Kalibrierung (benchmark.battcalib) gegen bekannte Sollwerte.
+
+Synthetische Lade-/Entladesegmente mit exakt vorrechnbarem η (inkl. Rauschen),
+alle Guards aus Konzept §1, Leistungsband-Zuordnung, 14-Tage-Aggregation und
+DB-Roundtrip (store.batt_calib). Kein pytest — Skript, Exit-Code 0 = alles ok.
+
+Aufruf:  <venv-python> tests/battcalib_test.py
+"""
+import os
+import sys
+import tempfile
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "..", "addons", "ems-benchmark"))
+from benchmark import battcalib, store
+
+fails = []
+
+
+def check(name, cond, info=""):
+    status = "ok " if cond else "FAIL"
+    print(f"[{status}] {name}" + (f"  ({info})" if info else ""))
+    if not cond:
+        fails.append(name)
+
+
+DT = 1.0 / 60.0   # 1-Minuten-Slots
+CAP = 10.0        # kWh
+
+
+def day_arrays(charge=None, discharge=None, n=1440):
+    """Tages-Traces aus Segmenten bauen: charge/discharge = [(kW, min, ΔSOC_pp)].
+
+    SOC springt am SegmentENDE um ΔSOC (BMS-Stufe), waehrend des Segments
+    konstant — so misst find_segments exakt den vollen Sprung.
+    """
+    p = np.zeros(n)
+    soc = np.full(n, 50.0)
+    t = 0
+    for direction, specs in (("c", charge or []), ("d", discharge or [])):
+        for kw, minutes, d_pp in specs:
+            nsl = int(minutes)
+            if t + nsl + 1 >= n:
+                raise ValueError("Segment passt nicht in den Tag")
+            p[t:t + nsl] = kw if direction == "c" else -kw
+            soc[t + nsl:] += d_pp
+            t += nsl + 5   # Pause zwischen Segmenten
+    return p, soc
+
+
+# --- 1) Ladesegment mit bekanntem η (exakt) ---
+# 2 kW über 180 min = 6 kWh AC; ΔSOC 57 pp an 10 kWh = 5,7 kWh DC -> η=0,95
+p, soc = day_arrays(charge=[(2.0, 180, 57.0)])
+segs = battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)
+check("Ladesegment erkannt", len(segs) == 1, f"{len(segs)} Segmente")
+if segs:
+    check("η_lade = 0,95 exakt", abs(segs[0]["eta"] - 0.95) < 1e-6,
+          f"eta={segs[0]['eta']}")
+    check("Segment-Richtung laden", segs[0]["dir"] == "c")
+    check("ΔSOC = 57 pp", abs(segs[0]["delta_soc_pp"] - 57.0) < 1e-6)
+    check("E_AC = 6 kWh", abs(segs[0]["e_ac_kwh"] - 6.0) < 1e-6)
+
+# --- 2) Entladesegment mit bekanntem η (exakt) ---
+# 1,92 kW über 120 min = 3,84 kWh AC; |ΔSOC| 40 pp = 4 kWh DC -> η=0,96
+p, soc = day_arrays(discharge=[(1.92, 120, -40.0)])
+segs = battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)
+check("Entladesegment erkannt", len(segs) == 1, f"{len(segs)} Segmente")
+if segs:
+    check("η_entlade = 0,96 exakt", abs(segs[0]["eta"] - 0.96) < 1e-9,
+          f"eta={segs[0]['eta']}")
+    check("Segment-Richtung entladen", segs[0]["dir"] == "d")
+
+# --- 3) η_rt = η_lade · η_entlade über day_record ---
+p, soc = day_arrays(charge=[(2.0, 180, 57.0)], discharge=[(1.92, 120, -40.0)])
+segs = battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)
+rec = battcalib.day_record(segs)
+check("day_record: n_lade/n_entlade", rec["n_lade"] == 1 and rec["n_entlade"] == 1)
+check("day_record: eta_rt = Produkt",
+      abs(rec["eta_rt"] - 0.95 * 0.96) < 1e-6, f"eta_rt={rec['eta_rt']}")
+
+# --- 4) Rauschen auf der Leistung: η bleibt nahe am Sollwert ---
+rng = np.random.default_rng(42)
+p, soc = day_arrays(charge=[(2.0, 180, 57.0)])
+mask = p > 0
+p[mask] *= 1.0 + rng.uniform(-0.03, 0.03, int(mask.sum()))  # ±3 %
+segs = battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)
+check("Rauschen ±3 %: ein Segment", len(segs) == 1)
+if segs:
+    check("Rauschen: η weicht < 1 pp ab", abs(segs[0]["eta"] - 0.95) < 0.01,
+          f"eta={segs[0]['eta']}")
+
+# --- 5) Guards ---
+# 5a) Segment kürzer als 5 min
+p, soc = day_arrays(charge=[(2.0, 4, 57.0)])
+check("Guard: Segment < 5 min verworfen",
+      len(battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)) == 0)
+# 5b) |ΔSOC| unter 10 pp
+p, soc = day_arrays(charge=[(2.0, 180, 9.0)])
+check("Guard: ΔSOC < 10 pp verworfen",
+      len(battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)) == 0)
+# 5c) Leistung schwankt stark (Std/Mittel > 0,5)
+p, soc = day_arrays(charge=[(2.0, 180, 57.0)])
+p[0:180] = np.tile([0.4, 4.0], 90)   # Mittel 2,2 / Std 1,8 -> CV ~0,82
+check("Guard: CV > 0,5 verworfen",
+      len(battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)) == 0)
+# 5d) η > 1,02 (SOC steigt mehr als die zugeführte Energie)
+p, soc = day_arrays(charge=[(1.0, 60, 30.0)])   # 1 kWh AC, 3 kWh DC -> η=3
+check("Guard: η > 1,02 verworfen",
+      len(battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)) == 0)
+# 5e) η < 0,50 (AC-Aufwand weit über SOC-Gewinn)
+p, soc = day_arrays(charge=[(4.0, 60, 10.0)])   # 4 kWh AC, 1 kWh DC -> η=0,25
+check("Guard: η < 0,50 verworfen",
+      len(battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)) == 0)
+# 5f) Vorzeichen-Widerspruch: laden, aber SOC fällt
+p, soc = day_arrays(charge=[(2.0, 180, -57.0)])
+check("Guard: Leistung/SOC-Vorzeichen widersprüchlich",
+      len(battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)) == 0)
+# 5g) NaN bricht Segment: beide Hälften scheitern an ΔSOC-/η-Guard -> 0
+p, soc = day_arrays(charge=[(2.0, 180, 57.0)])
+p[90] = np.nan
+soc[90] = np.nan
+check("Guard: NaN bricht Segment (keine gültigen Hälften)",
+      len(battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)) == 0)
+# 5h) Stiller Tag ohne Speicherfluss
+p = np.zeros(1440)
+soc = np.full(1440, 50.0)
+check("Kein Segment ohne Speicherleistung",
+      len(battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)) == 0)
+# 5i) Kapazität 0 (nicht konfiguriert) -> nichts
+p, soc = day_arrays(charge=[(2.0, 180, 57.0)])
+check("Guard: Kapazität 0 -> keine Segmente",
+      len(battcalib.find_segments(p, soc, DT, 0.0, 2.2, 2.2)) == 0)
+
+# --- 6) Leistungsband-Zuordnung (Referenz 2,2 kW konfiguriert) ---
+# 0,5 kW·4 h = 2 kWh AC -> ΔSOC 18 pp bei η=0,9; Mittel/Max je Band
+specs_c = [(0.5, 240, 18.0), (1.0, 120, 18.0), (1.5, 80, 18.0), (2.0, 60, 18.0)]
+p, soc = day_arrays(charge=specs_c)
+segs = battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)
+bands = sorted(s["band"] for s in segs)
+check("Band-Zerlegung alle vier Bänder",
+      bands == sorted(battcalib.BANDS), str(bands))
+check("Band-Grenzwerte korrekt",
+      [s["band"] for s in segs] == ["<25 %", "25-50 %", "50-75 %", ">75 %"],
+      str([(s['p_mean'], s['band']) for s in segs]))
+# ohne konfigurierte Maximalleistung: band None, Segment zählt trotzdem
+segs0 = battcalib.find_segments(*day_arrays(charge=[(2.0, 180, 57.0)]),
+                                DT, CAP, 0.0, 0.0)
+check("Band None ohne Maximalleistung",
+      len(segs0) == 1 and segs0[0]["band"] is None)
+
+# --- 7) Aggregation über 14 Tage: Median, Gültigkeit, Bänder ---
+def fake_day(d_dir, etas):
+    rec = {"bands": {"c": {b: [] for b in battcalib.BANDS},
+                     "d": {b: [] for b in battcalib.BANDS}}}
+    for e in etas:
+        rec["bands"][d_dir][battcalib.BANDS[1]].append(e)
+    return rec
+
+# 5 Lade- + 5 Entladesegmente -> gültig
+recs = [fake_day("c", [0.90, 0.91, 0.92, 0.93, 0.94]),
+        fake_day("d", [0.95, 0.96, 0.97])]
+agg = battcalib.aggregate_rows(recs)
+check("Aggregation: 5+3 -> noch ungültig (zu wenige Entladesegmente)",
+      not agg["valid"])
+recs.append(fake_day("d", [0.98, 0.99]))
+agg = battcalib.aggregate_rows(recs)
+check("Aggregation: 5 Lade + 5 Entlade -> gültig", agg["valid"])
+check("Median η_lade = 0,92", abs(agg["eta_lade"] - 0.92) < 1e-9)
+check("Median η_entlade = 0,97", abs(agg["eta_entlade"] - 0.97) < 1e-9)
+check("η_rt = Mediane-Produkt",
+      abs(agg["eta_rt"] - 0.92 * 0.97) < 1e-6, f"eta_rt={agg['eta_rt']}")
+check("Zähler n_lade/n_entlade", agg["n_lade"] == 5 and agg["n_entlade"] == 5)
+# Median ist robust gegen einen Ausreißer
+recs.append(fake_day("c", [0.60]))
+agg2 = battcalib.aggregate_rows(recs)
+check("Median robust gegen Ausreißer 0,60",
+      abs(agg2["eta_lade"] - 0.915) < 1e-9, f"eta_lade={agg2['eta_lade']}")
+check("Band-Median mitgezählt",
+      agg2["bands"]["c"]["25-50 %"] is not None)
+check("Leere Aggregation: ungültig, keine η",
+      not battcalib.aggregate_rows([])["valid"]
+      and battcalib.aggregate_rows([])["eta_rt"] is None)
+
+# --- 8) DB-Roundtrip: batt_calib in bench.db ---
+tmp = os.path.join(tempfile.mkdtemp(), "bench.db")
+con = store.store(tmp)
+check("Tabelle batt_calib angelegt",
+      con.execute("SELECT name FROM sqlite_master WHERE name='batt_calib'"
+                  " AND type='table'").fetchone() is not None)
+p, soc = day_arrays(charge=[(2.0, 180, 57.0)], discharge=[(1.92, 120, -40.0)])
+rec = battcalib.day_record(battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2))
+store.save_batt_calib(con, "2026-12-24", rec)
+store.save_batt_calib(con, "2026-12-10", rec)   # außerhalb 14-Tage-Fenster
+rows = store.batt_calib_rows(con, "2026-12-11", "2026-12-24")
+check("batt_calib_rows: Fensterfilter", len(rows) == 1)
+latest = store.batt_calib_latest(con)
+check("batt_calib_latest: neuester Tag",
+      latest["datum"] == "2026-12-24" and latest["n_lade"] == 1
+      and abs(latest["eta_rt"] - rec["eta_rt"]) < 1e-9)
+store.save_batt_calib(con, "2026-12-24", rec)   # INSERT OR REPLACE
+check("batt_calib: REPLACE statt Duplikat",
+      con.execute("SELECT COUNT(*) FROM batt_calib").fetchone()[0] == 2)
+con.close()
+
+# --- 9) Dashboard-Messzeile (web._batt_eta_note) ---
+from benchmark import web
+tmp2 = os.path.join(tempfile.mkdtemp(), "bench.db")
+con2 = store.store(tmp2)
+check("Messzeile ohne Daten: leer", web._batt_eta_note(tmp2, 95.0) == "")
+store.save_batt_calib(con2, "2026-12-24",
+                      {"eta_rt": 0.912, "n_lade": 3, "n_entlade": 0, "bands": {}})
+check("Messzeile zu wenig Daten",
+      web._batt_eta_note(tmp2, 95.0) == " · η noch zu wenig Daten (n=3)")
+store.save_batt_calib(con2, "2026-12-24",
+                      {"eta_rt": 0.912, "n_lade": 12, "n_entlade": 11,
+                       "bands": {}})
+check("Messzeile gültig",
+      web._batt_eta_note(tmp2, 95.0)
+      == " · η gemessen: 91 % (Datenblatt 95 %, n=23)",
+      web._batt_eta_note(tmp2, 95.0))
+con2.close()
+
+print()
+if fails:
+    print(f"{len(fails)} FEHLGESCHLAGEN: {fails}")
+    sys.exit(1)
+print("battcalib_test: alle Checks bestanden")
