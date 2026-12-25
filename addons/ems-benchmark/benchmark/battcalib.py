@@ -16,7 +16,16 @@ Guards gegen Müll (hier sterben solche Kalibrierungen):
   - |dSOC| >= 10 Prozentpunkte (SOC-Auflösung ~1 % = ~48 Wh an der E3DC;
     darunter dominiert Quantisierungsrauschen)
   - Std/Mittel der Segmentleistung <= 0,5 (sonst verschmiert die Mittelung)
-  - eta nur in [0,50; 1,02] akzeptiert
+  - Ausreißer-η: nur 0,50 <= η_rt <= 1,02 akzeptiert. Auf SEGMENTEBENE gilt
+    ein weiteres Plausibilitätsband [0,30; 1,60] — Begründung: die E3DC-Messung
+    (21.-24.12.2026) zeigt, dass die SOC-Referenzkapazität des BMS (~4,35 kWh)
+    systematisch unter der konfigurierten Nennkapazität (4,8 kWh) liegt.
+    Die Einweg-η erscheinen damit um ~10 % zu hoch (Laden 1,04-1,14) bzw. zu
+    niedrig (Entladen 0,84-0,90) — das PRODUKT η_rt = η_lade·η_entlade ist
+    jedoch exakt kapazitätsinvariant (C kürzt sich raus) und bleibt korrekt
+    gemessen. Ein Segment-Guard [0,50;1,02] würde auf solchen Anlagen jeden
+    Ladevorgang verwerfen und die Kalibrierung unmöglich machen, ohne Müll
+    stärker zu filtern als Median + Band auf η_rt + die übrigen Guards.
   - Aggregation: Median ueber alle Segmente der letzten 14 Tage, getrennt nach
     Lade-/Entladerichtung und Leistungsband (<25 %, 25-50 %, 50-75 %, >75 %
     der konfigurierten Maximalleistung der jeweiligen Richtung)
@@ -33,9 +42,12 @@ BANDS = ("<25 %", "25-50 %", "50-75 %", ">75 %")
 MIN_MINUTES = 5.0        # Segmentlaenge mindestens
 MIN_DELTA_SOC_PP = 10.0  # |ΔSOC| mindestens in Prozentpunkten
 MAX_CV = 0.5             # Std/Mittel der Leistung hoechstens
-ETA_LO, ETA_HI = 0.50, 1.02
 MIN_SEGMENTS_PER_DIR = 5  # Gueltigkeit: >=5 Lade- UND >=5 Entladesegmente
 WINDOW_DAYS = 14          # Median ueber Segmente der letzten 14 Tage
+# Plausibilitaetsband je Segment (faengt groben Sensor-Muell; die eigentliche
+# η-Gueltigkeit [0,50;1,02] liegt auf dem aggregierten η_rt — siehe Docstring)
+SEG_ETA_LO, SEG_ETA_HI = 0.30, 1.60
+ETA_RT_LO, ETA_RT_HI = 0.50, 1.02
 
 
 def _band(p_mean_abs, p_ref):
@@ -57,7 +69,7 @@ def find_segments(p_batt, soc, dt_h, capacity_kwh,
                   min_minutes=MIN_MINUTES,
                   min_delta_soc_pp=MIN_DELTA_SOC_PP,
                   max_cv=MAX_CV,
-                  eta_lo=ETA_LO, eta_hi=ETA_HI):
+                  eta_lo=SEG_ETA_LO, eta_hi=SEG_ETA_HI):
     """Erkennt Lade-/Entladesegmente im Tages-Trace und berechnet je Segment η.
 
     p_batt: Speicher-AC-Leistung [kW], >0 = laden (Leistungsbilanz des Daemons)
@@ -199,13 +211,16 @@ def aggregate_rows(records, min_per_dir=MIN_SEGMENTS_PER_DIR):
     eta_entlade = round(float(median(etas["d"])), 4) if etas["d"] else None
     eta_rt = (round(eta_lade * eta_entlade, 4)
               if eta_lade is not None and eta_entlade is not None else None)
+    # Konzept-Guard auf dem kapazitätsinvarianten Endwert: η_rt nur in
+    # [0,50; 1,02] gueltig (Ausreißer-η verwerfen).
+    rt_ok = eta_rt is not None and ETA_RT_LO <= eta_rt <= ETA_RT_HI
     return {
         "eta_lade": eta_lade,
         "eta_entlade": eta_entlade,
         "eta_rt": eta_rt,
         "n_lade": n_lade,
         "n_entlade": n_entlade,
-        "valid": n_lade >= min_per_dir and n_entlade >= min_per_dir,
+        "valid": rt_ok and n_lade >= min_per_dir and n_entlade >= min_per_dir,
         "bands": {d: {b: (round(float(median(v)), 4) if v else None)
                       for b, v in band_etas[d].items()} for d in ("c", "d")},
     }

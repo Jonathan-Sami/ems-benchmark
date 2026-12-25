@@ -105,14 +105,20 @@ p, soc = day_arrays(charge=[(2.0, 180, 57.0)])
 p[0:180] = np.tile([0.4, 4.0], 90)   # Mittel 2,2 / Std 1,8 -> CV ~0,82
 check("Guard: CV > 0,5 verworfen",
       len(battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)) == 0)
-# 5d) η > 1,02 (SOC steigt mehr als die zugeführte Energie)
+# 5d) η > 1,60 (SOC steigt weit mehr als die zugeführte Energie — Sensor-Müll)
 p, soc = day_arrays(charge=[(1.0, 60, 30.0)])   # 1 kWh AC, 3 kWh DC -> η=3
-check("Guard: η > 1,02 verworfen",
+check("Guard: η > 1,60 verworfen",
       len(battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)) == 0)
-# 5e) η < 0,50 (AC-Aufwand weit über SOC-Gewinn)
+# 5e) η < 0,30 (AC-Aufwand weit über SOC-Gewinn)
 p, soc = day_arrays(charge=[(4.0, 60, 10.0)])   # 4 kWh AC, 1 kWh DC -> η=0,25
-check("Guard: η < 0,50 verworfen",
+check("Guard: η < 0,30 verworfen",
       len(battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)) == 0)
+# 5j) E3DC-Fall: scheinbares η > 1,02 (SOC-Referenz < konfigurierte Kapazität)
+#     wird auf Segmentebene akzeptiert — das Band [0,50;1,02] gilt auf η_rt.
+p, soc = day_arrays(charge=[(2.0, 180, 65.0)])  # η_schein = 1,083
+segs = battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)
+check("Segmentebene: η 1,08 akzeptiert (Kapazitäts-Offset)",
+      len(segs) == 1 and segs[0]["eta"] > 1.02, str(segs))
 # 5f) Vorzeichen-Widerspruch: laden, aber SOC fällt
 p, soc = day_arrays(charge=[(2.0, 180, -57.0)])
 check("Guard: Leistung/SOC-Vorzeichen widersprüchlich",
@@ -182,6 +188,20 @@ check("Band-Median mitgezählt",
 check("Leere Aggregation: ungültig, keine η",
       not battcalib.aggregate_rows([])["valid"]
       and battcalib.aggregate_rows([])["eta_rt"] is None)
+# η_rt-Bereichs-Guard: 5+5 Segmente, aber η_rt außerhalb [0,50;1,02] -> ungültig
+agg_hi = battcalib.aggregate_rows([fake_day("c", [1.10] * 5),
+                                   fake_day("d", [0.95] * 5)])
+check("η_rt > 1,02 -> ungültig trotz 5+5",
+      not agg_hi["valid"] and agg_hi["eta_rt"] > 1.02,
+      f"eta_rt={agg_hi['eta_rt']}")
+# Kapazitäts-Invarianz: SOC-Referenz ~9,06 kWh bei konfigurierter 10 kWh.
+# Einweg-η erscheinen falsch (1,048 / 0,861), ihr Produkt ist exakt richtig.
+# Wahrheit: η_ch = η_dis = 0,95 -> η_rt = 0,9025
+p, soc = day_arrays(charge=[(2.0, 60, 20.96)],     # 2 kWh AC, η_app 1,048
+                    discharge=[(1.9, 60, -22.07)])  # 1,9 kWh AC, η_app 0,861
+rec = battcalib.day_record(battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2))
+check("η_rt kapazitätsinvariant (trotz Kapazitätsfehler 10 statt 9,06)",
+      abs(rec["eta_rt"] - 0.9025) < 0.005, f"eta_rt={rec['eta_rt']}")
 
 # --- 8) DB-Roundtrip: batt_calib in bench.db ---
 tmp = os.path.join(tempfile.mkdtemp(), "bench.db")
@@ -219,6 +239,11 @@ store.save_batt_calib(con2, "2026-12-24",
 check("Messzeile gültig",
       web._batt_eta_note(tmp2, 95.0)
       == " · η gemessen: 91 % (Datenblatt 95 %, n=23)",
+      web._batt_eta_note(tmp2, 95.0))
+store.save_batt_calib(con2, "2026-12-24",
+                      {"eta_rt": 1.05, "n_lade": 6, "n_entlade": 6, "bands": {}})
+check("Messzeile η_rt außerhalb Band",
+      web._batt_eta_note(tmp2, 95.0) == " · η Messung unplausibel (n=12)",
       web._batt_eta_note(tmp2, 95.0))
 con2.close()
 

@@ -576,9 +576,11 @@ def _batt_eta_note(db_path, sheet_pct):
     """Messzeile zur Speicher-Kalibrierung (v0.16.0, Konzept §1).
 
     'Gemessen: 91 % (Datenblatt 95 %, n=23)' sobald die Kalibrierung gueltig
-    ist (>=5 Lade- UND >=5 Entladesegmente im 14-Tage-Fenster), sonst
-    'noch zu wenig Daten (n=X)'. Ohne jede Kalibrierung: keine Zeile.
+    ist (>=5 Lade- UND >=5 Entladesegmente im 14-Tage-Fenster, η_rt im
+    Plausibilitaetsband), sonst 'noch zu wenig Daten (n=X)'. Ohne jede
+    Kalibrierung: keine Zeile.
     """
+    from benchmark import battcalib
     try:
         con = sqlite3.connect(db_path, timeout=5)
         try:
@@ -594,6 +596,8 @@ def _batt_eta_note(db_path, sheet_pct):
     eta_rt, n_lade, n_entlade = row[0], row[1] or 0, row[2] or 0
     n = n_lade + n_entlade
     if eta_rt is not None and n_lade >= 5 and n_entlade >= 5:
+        if not (battcalib.ETA_RT_LO <= eta_rt <= battcalib.ETA_RT_HI):
+            return f" · η Messung unplausibel (n={n})"
         return (f" · η gemessen: {round(eta_rt * 100)} % "
                 f"(Datenblatt {round(sheet_pct)} %, n={n})")
     return f" · η noch zu wenig Daten (n={n})"
