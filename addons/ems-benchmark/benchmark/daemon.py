@@ -22,7 +22,8 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from benchmark import ha, quality, store, push, userconfig, series, battcalib
 from benchmark.manufacturers import MANUFACTURERS
-from benchmark.model import BenchConfig, BatteryConfig, DeviceLimits, DayData, run_day
+from benchmark.model import (BenchConfig, BatteryConfig, DeviceLimits, DayData,
+                             run_day, shapley_split)
 from benchmark import kennfeld
 
 # Die echte Add-on-Version wird beim Build aus dem Supervisor-Build-Arg
@@ -490,6 +491,12 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
             # Kennfeld darf nie den ganzen Tag kosten, sondern nur die Schaerfe.
             print(f"{day}: Kennfeld verworfen ({e}) — Modell laeuft ohne")
 
+    # Gemessene Bahnen fuer das Shapley-Festnageln (v0.17.0, Konzept §2):
+    # dieselbe Basis wie real_thr oben, NaN -> 0.
+    dd.hp_meas = np.nan_to_num(tr["hp"])
+    dd.wb_meas = np.nan_to_num(tr["wb"])
+    dd.batt_net = np.nan_to_num(batt_net)
+
     t0 = time.time()
     result = run_day(dd, cfg)
     print(f"{day}: optimum={result.optimum_cost:.2f}€ real={result.real_cost:.2f}€ "
@@ -511,6 +518,28 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
                             "reason_text": hint, "index_raw": result.quotient})
         return None
     store.save_day(con, day.isoformat(), BENCHMARK_VERSION, res_sec, result, flags)
+    # --- Shapley-Geräte-Anteile (Konzept v2 §2, v0.17.0) ---
+    # Nur für Tage, die das Gate passieren: 8 Teilmengen {WP, Speicher, Wallbox}
+    # lösen, φ_d = Kostenanteil des Geräts an der Lücke. Die harte
+    # Summen-Prüfung (Σφ = K_real − K_opt, 1e-6 €) läuft in shapley_split;
+    # bei Abweichung oder Unerfüllbarkeit bleiben die Anteile NULL.
+    t0 = time.time()
+    try:
+        sh = shapley_split(dd, cfg, result.optimum_cost_raw, result.real_cost_raw)
+        if sh["ok"]:
+            store.save_phi(con, day.isoformat(), sh["phi"])
+            g = sh["gap"]
+            parts = []
+            for key, lab in (("hp", "WP"), ("batt", "Speicher"), ("wb", "Wallbox")):
+                v = sh["phi"][key]
+                share = (100.0 * v / g) if g > 0 else 0.0
+                parts.append(f"{lab} {v:.2f}€ ({share:.0f}%)")
+            print(f"{day}: Geräte-Anteile (Summe = Sparpotential {g:.2f}€): "
+                  + " · ".join(parts) + f" — {time.time()-t0:.0f}s")
+        else:
+            print(f"{day}: Geräte-Anteile verworfen — {sh['reason']}")
+    except Exception as e:
+        print(f"{day}: Geräte-Anteile fehlgeschlagen: {e}")
     try:
         store.save_series(con, day.isoformat(),
                           series.build_series(day, res_sec, tr, dd, result, o))
@@ -537,7 +566,7 @@ def push_pending(con, hhid, o):
                   f"lokal, nichts wird übertragen")
         return
     for r in store.pending(con):
-        (date, ver, res, oc, rc, q, thr, rel, fl) = r
+        (date, ver, res, oc, rc, q, thr, rel, fl, phi_hp, phi_batt, phi_wb) = r
         dev = o["devices"]
         slim = {k: v for k, v in
                 (("ems_product", dev["ems_product"]),
@@ -550,6 +579,11 @@ def push_pending(con, hhid, o):
             "household_id": hhid, "date": date,
             "quotient": q, "devices": slim,
         }
+        # Prozent-Anteile (keine Euro!) — optional, ältere Server ignorieren sie
+        shares = push.device_shares(phi_hp, phi_batt, phi_wb,
+                                    (rc - oc) if (rc is not None and oc is not None) else None)
+        if shares:
+            payload["device_shares"] = shares
         try:
             resp = push.push_day(API_URL, payload)
             store.mark_pushed(con, [date])

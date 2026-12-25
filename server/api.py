@@ -61,6 +61,9 @@ CREATE TABLE IF NOT EXISTS daily_results (
   relaxed INTEGER,
   quality TEXT,
   devices TEXT,
+  share_hp REAL,
+  share_batt REAL,
+  share_wb REAL,
   UNIQUE(benchmark_version, household_id, date)
 );
 CREATE INDEX IF NOT EXISTS idx_prod ON daily_results(benchmark_version);
@@ -72,10 +75,19 @@ CREATE TABLE IF NOT EXISTS push_log (
 );
 """
 
+# v0.17.0: optionale Geräte-Anteile (Prozent, keine Euro) — Altdatenbanken
+# bekommen die Spalten per ALTER TABLE.
+SHARE_COLS = ("share_hp", "share_batt", "share_wb")
+
 
 def con():
     c = sqlite3.connect(DB)
     c.executescript(SCHEMA)
+    have = {r[1] for r in c.execute("PRAGMA table_info(daily_results)")}
+    for col in SHARE_COLS:
+        if col not in have:
+            c.execute(f"ALTER TABLE daily_results ADD COLUMN {col} REAL")
+    c.commit()
     return c
 
 
@@ -228,6 +240,24 @@ class Handler(BaseHTTPRequestHandler):
                 ("ems_product", "battery_brand", "pv_brand", "hp_brand",
                  "wallbox_brand") if dev.get(k)}
         slim["ems_product"] = hems
+        # Optional: Geräte-Anteile (v0.17.0) — Prozent, nie Euro. Ältere
+        # Add-ons senden das Feld nicht; wenn es da ist, wird hart geprüft.
+        shares = p.get("device_shares")
+        sh = [None, None, None]
+        if shares is not None:
+            if not isinstance(shares, dict):
+                return self._send(400, {"error": "device_shares muss ein "
+                                                 "Objekt sein"})
+            sh = []
+            for k in ("hp", "batt", "wb"):
+                v = shares.get(k)
+                if isinstance(v, bool) or not isinstance(v, (int, float)):
+                    return self._send(400, {"error": "device_shares-Werte müssen "
+                                                     "Zahlen sein"})
+                sh.append(float(v))
+            if not all(math.isfinite(v) and 0.0 <= v <= 100.0 for v in sh):
+                return self._send(400, {"error": "device_shares-Werte müssen "
+                                                 "in 0..100 liegen"})
         try:
             with con() as c:
                 # Rate-Limit: max. MAX_PUSHES_PER_DAY Pushes pro Haushalt/Tag.
@@ -246,11 +276,12 @@ class Handler(BaseHTTPRequestHandler):
                 c.execute(
                     """INSERT OR REPLACE INTO daily_results
                        (received_at, benchmark_version, household_id, date,
-                        resolution_min, quotient, devices)
-                       VALUES (?,?,?,?,?,?,?)""",
+                        resolution_min, quotient, devices,
+                        share_hp, share_batt, share_wb)
+                       VALUES (?,?,?,?,?,?,?,?,?,?)""",
                     (time.time(), p["benchmark_version"], p["household_id"],
                      p["date"], p.get("resolution_min"), p["quotient"],
-                     json.dumps(slim)))
+                     json.dumps(slim), sh[0], sh[1], sh[2]))
             return self._send(200, {"ok": True, "stored": p["date"]})
         except Exception:
             # Interne Fehlerdetails nicht nach aussen (Fingerprint/Leaks)

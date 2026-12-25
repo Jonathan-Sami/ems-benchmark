@@ -158,6 +158,12 @@ svg text{font-size:10.5px;fill:var(--mut)}
 .tip{position:fixed;z-index:9;background:var(--tip-bg);color:var(--tip-fg);font-size:12px;line-height:1.45;border-radius:9px;
 padding:7px 11px;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap;box-shadow:0 8px 24px -8px rgba(15,23,42,.5)}
 .foot{color:var(--mut);font-size:12.5px;text-align:center;margin-top:26px}
+.shbar{display:flex;height:36px;border-radius:10px;overflow:hidden;margin-top:12px;background:var(--line)}
+.shbar>div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;
+ font-size:13px;overflow:hidden;white-space:nowrap;cursor:default;transition:width .45s ease}
+.shlegend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mut)}
+.shlegend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+.shlegend b{color:var(--ink);font-weight:600}
 @media(max-width:600px){.wrap{padding:16px 14px 44px}.kpis{grid-template-columns:1fr 1fr;gap:6px}
  .dgrid{grid-template-columns:1fr 1fr;gap:6px}.dwrap{height:320px}
  header{gap:10px;margin-bottom:16px}.brand{font-size:17px}}
@@ -187,6 +193,15 @@ HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8"><link rel="
  </div>
  <div class="dwrap"><canvas id="dayc"></canvas></div>
  <div class="dgrid" id="dgrid"></div>
+</div>
+
+<div class="card">
+ <div class="controls">
+  <h3 style="margin:0">Geräte-Anteile</h3>
+  <span class="note" id="shnote"></span>
+ </div>
+ <div class="shbar" id="shbar"></div>
+ <div class="shlegend" id="shlegend"></div>
 </div>
 
 <div class="card">
@@ -347,7 +362,33 @@ async function loadDay(d){
  try{const r=await fetch('api/day-series?date='+encodeURIComponent(d));SER=await r.json()}
  catch(e){SER=null}
  if(SER&&SER.error)SER.error='Für '+d+' liegen keine Zeitreihen vor.';
+ renderShares(d);
  drawDay()}
+// ---- Geräte-Anteile (Shapley, v0.17): 100-%-Stapelbalken über der Tageslücke.
+// Euro-Werte erscheinen ausschließlich hier im lokalen Dashboard, nie im Push.
+function renderShares(dstr){
+ const bar=document.getElementById('shbar'),leg=document.getElementById('shlegend'),note=document.getElementById('shnote');
+ bar.innerHTML='';leg.innerHTML='';note.textContent='';
+ const row=DAYS.find(x=>x.d===dstr);
+ if(!row||!row.phi||row.phi.some(v=>v==null)||row.r==null||row.o==null){
+  note.textContent='Für diesen Tag liegen keine Geräte-Anteile vor.';return}
+ const gap=row.r-row.o;
+ const items=[['Wärmepumpe','#8b5cf6',row.phi[0]],['Speicher','#10b981',row.phi[1]],['Wallbox','#2f6fed',row.phi[2]]];
+ if(gap<=0.005){note.textContent='Kein Sparpotential an diesem Tag — Realität und Optimum liegen gleichauf.';return}
+ const pos=items.map(it=>Math.max(it[2],0));const s=pos[0]+pos[1]+pos[2];
+ if(s<=1e-9){note.textContent='Kein Gerät trägt messbar zur Lücke bei.';return}
+ note.innerHTML='Anteil am Sparpotential <b>'+money(gap)+'</b> · Euro nur lokal';
+ bar.innerHTML=items.map((it,i)=>{
+  if(pos[i]<=0)return '';
+  const p=100*pos[i]/s;
+  const tt=`${it[0]}: <b>${money(it[2])}</b> · ${p.toFixed(0)} %`;
+  return `<div style="width:${p.toFixed(2)}%;background:${it[1]}" data-tip="${esc(tt)}">${p>=12?p.toFixed(0)+' %':''}</div>`}).join('');
+ bar.querySelectorAll('div').forEach(el=>{
+  el.addEventListener('mousemove',e=>showTip(e,el.dataset.tip));
+  el.addEventListener('mouseleave',hideTip);
+  el.addEventListener('pointerdown',e=>showTip(e,el.dataset.tip),{passive:true})});
+ leg.innerHTML=items.map(it=>`<span><i style="background:${it[1]}"></i>${it[0]} <b>${money(it[2])}</b></span>`).join('');
+}
 let DAYIDX=null,LEGTOT=[];
 const HP_ON=__HP_ON__,WB_ON=__WB_ON__;
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -472,7 +513,8 @@ document.getElementById('dayc').addEventListener('mouseleave',clearHover);
 // Touch: Tipp outside the chart ends the hover readout immediately
 // (bei Touch feuert kein mouseleave — ohne hilite(null) bliebe die Serien-Hervorhebung stehen)
 document.addEventListener('pointerdown',e=>{
- if(!(e.target&&e.target.closest&&e.target.closest('.dwrap'))){clearHover();hilite(null)}},true);
+ if(!(e.target&&e.target.closest&&e.target.closest('.dwrap'))){clearHover();hilite(null)}
+ if(!(e.target&&e.target.closest&&e.target.closest('#shbar'))){hideTip()}},true);
 function setMode(m){DMODE=m;document.getElementById('mreal').classList.toggle('on',m==='real');
  document.getElementById('mopt').classList.toggle('on',m==='opt');drawDay()}
 document.getElementById('mreal').onclick=()=>setMode('real');
@@ -501,11 +543,20 @@ def _esc_json(obj):
 
 def _days(db_path):
     con = sqlite3.connect(db_path)
-    rows = con.execute("SELECT date,real_cost,optimum_cost,quotient,"
-                       "battery_throughput_kwh,quality_flags FROM days ORDER BY date").fetchall()
-    con.close()
+    try:
+        rows = con.execute("SELECT date,real_cost,optimum_cost,quotient,"
+                           "battery_throughput_kwh,quality_flags,"
+                           "phi_hp,phi_batt,phi_wb FROM days ORDER BY date").fetchall()
+    except sqlite3.OperationalError:
+        # Altdatenbank ohne v0.17-Spalten (Daemon miggiert beim ersten eigenen
+        # Connect): ohne Anteile weiteranzeigen statt Dashboard zu sprengen.
+        rows = [r + (None, None, None) for r in con.execute(
+            "SELECT date,real_cost,optimum_cost,quotient,"
+            "battery_throughput_kwh,quality_flags FROM days ORDER BY date").fetchall()]
+    finally:
+        con.close()
     out = []
-    for d, r, o, q, th, fl in rows:
+    for d, r, o, q, th, fl, phi_hp, phi_batt, phi_wb in rows:
         try:
             flj = json.loads(fl or "{}")
             cov = flj.get("coverage", "")
@@ -513,8 +564,11 @@ def _days(db_path):
             rtext = flj.get("reason_text", "")
         except Exception:
             cov, reason, rtext = "", "", ""
+        phi = None
+        if phi_hp is not None or phi_batt is not None or phi_wb is not None:
+            phi = [phi_hp, phi_batt, phi_wb]
         out.append({"d": d, "r": r, "o": o, "q": q, "th": th, "cov": cov,
-                    "reason": reason, "rtext": rtext})
+                    "reason": reason, "rtext": rtext, "phi": phi})
     return out
 
 
@@ -661,7 +715,7 @@ def _run_job(dates):
         try:
             p = subprocess.run(
                 [sys.executable, os.path.join(os.path.dirname(__file__), "daemon.py"), d],
-                capture_output=True, text=True, timeout=900)
+                capture_output=True, text=True, timeout=1800)
             out = (p.stdout + p.stderr).strip()
             with _LOCK:
                 _RUN_STATE["log"].append(f"[{d}] {out or ('ok' if p.returncode == 0 else 'fehler')}")

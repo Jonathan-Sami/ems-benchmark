@@ -49,6 +49,12 @@ class DayData:
     hp_heat_kwh: "float | None" = None
     hp_p_min_t: "np.ndarray | None" = None
     hp_p_max_t: "np.ndarray | None" = None
+    # gemessene Bahnen zum Festnageln einzelner Geraete (Shapley, v0.17):
+    # hp_meas/wb_meas [kW], batt_net [kW] AC-Seite (+ = laden). None =
+    # nicht verfuegbar (normale Laeufe brauchen sie nicht).
+    hp_meas: "np.ndarray | None" = None
+    wb_meas: "np.ndarray | None" = None
+    batt_net: "np.ndarray | None" = None
 
     @property
     def n(self):
@@ -92,9 +98,19 @@ class DayResult:
     solver_status: str
     relaxed: bool             # True if binary device mins had to be dropped
     optimum_plan: dict = field(default_factory=dict, repr=False)
+    # ungerundete Kosten — die Shapley-Summenpruefung (v0.17) braucht 1e-6 €
+    # Genauigkeit, das Runden auf 4 Nachkommastellen waere zu grob
+    optimum_cost_raw: float = float("nan")
+    real_cost_raw: float = float("nan")
 
 
-def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
+def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool,
+                     pin: frozenset = frozenset()):
+    """Loest das Tages-MILP. `pin` nennt Geraete ('hp','batt','wb'), die auf
+    ihrer GEMESSENEN Bahn festgenagelt sind (lb=ub=Messwert) — fuer die
+    Shapley-Teilmengen (Konzept v2 §2). Gepinnte Geraete verlieren ihre
+    Modulations-/Fenster-/Anker-Nebenbedingungen: die Messbahn gilt, was sie
+    an Energie verschiebt ist damit automatisch enthalten."""
     N = dd.n
     dt = dd.dt_h
     B = cfg.battery
@@ -141,7 +157,13 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
 
     # --- device min/max:  p_min*y <= p <= p_max*y  (binary off -> p=0)
     #   hp kann zeitabhaengige Grenzen haben (Kennfeld: thermisch/COP(t))
-    for p_name, y_name, lim in [("h", "yh", cfg.hp), ("w", "yw", cfg.wb)]:
+    #   gepinnte Geraete (Shapley) sind auf die Messbahn festgelegt — ihre
+    #   Modulationsgrenzen gelten fuer eine Messbahn nicht (sonst waere ein
+    #   Standby-Getrickle unter dem Datenblatt-Min unerfuellbar).
+    for p_name, y_name, lim, dev in [("h", "yh", cfg.hp, "hp"),
+                                     ("w", "yw", cfg.wb, "wb")]:
+        if dev in pin:
+            continue
         pmin = lim.p_min
         pmax = lim.p_max
         if p_name == "h" and isinstance(dd.hp_p_min_t, np.ndarray):
@@ -185,9 +207,13 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
         A[0, ix["h"]] = dt
         heat = dd.hp_energy_kwh
     A[1, ix["w"]] = dt
-    add(A.tocsr(),
-        np.array([heat, dd.wb_energy_kwh]),
-        np.array([heat, dd.wb_energy_kwh]))
+    e_lb = np.array([heat, dd.wb_energy_kwh])
+    e_ub = np.array([heat, dd.wb_energy_kwh])
+    if "hp" in pin:
+        e_lb[0], e_ub[0] = -np.inf, np.inf   # Messbahn enthaelt die Energie
+    if "wb" in pin:
+        e_lb[1], e_ub[1] = -np.inf, np.inf
+    add(A.tocsr(), e_lb, e_ub)
 
     # --- variable bounds
     lb = np.full(nvar, 0.0)
@@ -198,9 +224,10 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
     ub[ix["d"]] = B.p_discharge_max
     ub[ix["h"]] = dd.hp_p_max_t if dd.hp_p_max_t is not None else cfg.hp.p_max
     ub[ix["w"]] = cfg.wb.p_max
-    # wallbox only inside presence window
-    wmask = ~dd.wb_window
-    ub[np.where(wmask)[0] + ix["w"].start] = 0.0
+    # wallbox only inside presence window (entfaellt bei gepinnter Messbahn)
+    if "wb" not in pin:
+        wmask = ~dd.wb_window
+        ub[np.where(wmask)[0] + ix["w"].start] = 0.0
     if binaries:
         lb[ix["yh"]], ub[ix["yh"]] = 0.0, 1.0
         lb[ix["yw"]], ub[ix["yw"]] = 0.0, 1.0
@@ -213,12 +240,38 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
         ub[ix["yw"]] = np.inf
         ub[ix["z"]] = np.inf
     # battery bounds
-    lb[ix["E"]] = B.soc_min_frac * B.capacity_kwh
-    ub[ix["E"]] = B.soc_max_frac * B.capacity_kwh
-    # 50/50-Regel: Start UND Ende hart auf Vorgabe (auch bei start==end —
-    # sonst darf der Optimum den Tagesanfang gratis leerziehen).
-    lb[ix["E"].start] = ub[ix["E"].start] = B.soc_start_frac * B.capacity_kwh
-    lb[ix["E"].stop - 1] = ub[ix["E"].stop - 1] = B.soc_end_frac * B.capacity_kwh
+    if "batt" in pin:
+        # Speicher auf gemessener AC-Bahn (Shapley): c/d hart auf dem
+        # Bilanzwert der Messung; E ist dann nur noch eine mitlaufende
+        # Rekonstruktion, die nichts kostet — SOC-Grenzen und Tagesend-Anker
+        # entfallen, denn bei Modell-η != Mess-η waere die Messbahn sonst
+        # oft unerfuellbar, ohne dass die Kosten davon abhaengen.
+        if dd.batt_net is None:
+            raise ValueError("batt gepinnt, aber dd.batt_net fehlt")
+        b_net = np.nan_to_num(dd.batt_net)
+        c_m = np.maximum(b_net, 0.0)
+        d_m = np.maximum(-b_net, 0.0)
+        lb[ix["c"]], ub[ix["c"]] = c_m, c_m
+        lb[ix["d"]], ub[ix["d"]] = d_m, d_m
+        lb[ix["E"]], ub[ix["E"]] = -np.inf, np.inf
+    else:
+        lb[ix["E"]] = B.soc_min_frac * B.capacity_kwh
+        ub[ix["E"]] = B.soc_max_frac * B.capacity_kwh
+        # 50/50-Regel: Start UND Ende hart auf Vorgabe (auch bei start==end —
+        # sonst darf der Optimum den Tagesanfang gratis leerziehen).
+        lb[ix["E"].start] = ub[ix["E"].start] = B.soc_start_frac * B.capacity_kwh
+        lb[ix["E"].stop - 1] = ub[ix["E"].stop - 1] = B.soc_end_frac * B.capacity_kwh
+    # Shapley-Festnageln: lb=ub=Messwert (nach allen allgemeinen Grenzen)
+    if "hp" in pin:
+        if dd.hp_meas is None:
+            raise ValueError("hp gepinnt, aber dd.hp_meas fehlt")
+        h_m = np.nan_to_num(dd.hp_meas)
+        lb[ix["h"]], ub[ix["h"]] = h_m, h_m
+    if "wb" in pin:
+        if dd.wb_meas is None:
+            raise ValueError("wb gepinnt, aber dd.wb_meas fehlt")
+        w_m = np.nan_to_num(dd.wb_meas)
+        lb[ix["w"]], ub[ix["w"]] = w_m, w_m
 
     # --- objective
     cost = np.zeros(nvar)
@@ -244,13 +297,15 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool):
     return res, ix
 
 
-def run_day(dd: DayData, cfg: BenchConfig) -> DayResult:
+def run_day(dd: DayData, cfg: BenchConfig, pin=()) -> DayResult:
     """Solve one benchmark day. Retries with LP relaxation if the strict
-    min-power binaries are infeasible (e.g. tiny measured energies)."""
-    res, ix = _build_and_solve(dd, cfg, binaries=True)
+    min-power binaries are infeasible (e.g. tiny measured energies).
+    `pin` (Iterable über 'hp'/'batt'/'wb'): Geräte auf Messbahn festnageln."""
+    pin = frozenset(pin)
+    res, ix = _build_and_solve(dd, cfg, binaries=True, pin=pin)
     relaxed = False
     if not res.success:
-        res, ix = _build_and_solve(dd, cfg, binaries=False)
+        res, ix = _build_and_solve(dd, cfg, binaries=False, pin=pin)
         relaxed = True
     if not res.success:
         raise RuntimeError(f"optimum infeasible: {res.message}")
@@ -278,4 +333,70 @@ def run_day(dd: DayData, cfg: BenchConfig) -> DayResult:
             "h": np.round(x[ix["h"]], 3), "w": np.round(x[ix["w"]], 3),
             "E": np.round(x[ix["E"]], 3),
         },
+        optimum_cost_raw=optimum_cost,
+        real_cost_raw=real_cost,
     )
+
+
+# --- Shapley-Geräte-Anteile (Konzept v2 §2, v0.17.0) ------------------------
+# K(S) = Optimumskosten, wenn die Geräte der Teilmenge S auf ihrer gemessenen
+# Bahn festgenagelt sind; die übrigen bleiben frei. K(∅) = normales Optimum,
+# K({alle}) = Realität (bis auf κ-Details). φ_d = gemittelter Randbeitrag über
+# alle 6 Reihenfolgen — damit gilt Σφ_d = K({alle}) − K(∅) EXAKT
+# (Effizienz-Axiom, die Randbeiträge teleskopieren). Die Summe wird hart gegen
+# G = K_real − K_opt geprüft; weicht sie ab (inkonsistente Messbahn,
+# Unerfüllbarkeit), gibt es keine Anteile.
+SHAPLEY_DEVICES = ("hp", "batt", "wb")
+_SHAPLEY_PERMS = (
+    ("hp", "batt", "wb"), ("hp", "wb", "batt"),
+    ("batt", "hp", "wb"), ("batt", "wb", "hp"),
+    ("wb", "hp", "batt"), ("wb", "batt", "hp"),
+)
+
+
+def _solve_pinned_cost(dd: DayData, cfg: BenchConfig, pin: frozenset) -> float:
+    """K(S) mit binär→LP-Fallback wie im Normal lauf."""
+    res, _ = _build_and_solve(dd, cfg, binaries=True, pin=pin)
+    if not res.success:
+        res, _ = _build_and_solve(dd, cfg, binaries=False, pin=pin)
+    if not res.success:
+        raise RuntimeError(f"Teilmenge {sorted(pin)} nicht lösbar: {res.message}")
+    return float(res.fun)
+
+
+def shapley_split(dd: DayData, cfg: BenchConfig,
+                  k_opt: float, k_real: float) -> dict:
+    """Zerlegt die Lücke G = k_real − k_opt in Geräte-Anteile.
+
+    Benötigt dd.hp_meas, dd.wb_meas, dd.batt_net. Rückgabe:
+      ok=True  -> {"ok", "phi": {"hp","batt","wb"} in EUR, "gap"}
+      ok=False -> {"ok", "reason"}   (keine Anteile, Grund im Log)
+    """
+    if dd.hp_meas is None or dd.wb_meas is None or dd.batt_net is None:
+        return {"ok": False, "reason": "Messbahnen fehlen (hp_meas/wb_meas/batt_net)"}
+    cache = {frozenset(): float(k_opt)}
+
+    def K(subset):
+        key = frozenset(subset)
+        if key not in cache:
+            cache[key] = _solve_pinned_cost(dd, cfg, key)
+        return cache[key]
+
+    try:
+        K(frozenset(SHAPLEY_DEVICES))   # vorab: schlägt hier fehl, gar nicht erst mitteln
+        phi = {d: 0.0 for d in SHAPLEY_DEVICES}
+        for perm in _SHAPLEY_PERMS:
+            acc = []
+            for d in perm:
+                phi[d] += K(acc + [d]) - K(acc)
+                acc.append(d)
+        phi = {d: v / len(_SHAPLEY_PERMS) for d, v in phi.items()}
+    except RuntimeError as e:
+        return {"ok": False, "reason": str(e)}
+    total = sum(phi.values())
+    gap = float(k_real) - float(k_opt)
+    if abs(total - gap) >= 1e-6:
+        return {"ok": False,
+                "reason": (f"Summen-Axiom verletzt: Σφ={total:.6f} € statt "
+                           f"G={gap:.6f} € (Δ={abs(total - gap):.1e} €)")}
+    return {"ok": True, "phi": phi, "gap": gap}

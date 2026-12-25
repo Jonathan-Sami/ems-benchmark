@@ -11,7 +11,8 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "addons", "ems-benchmark"))
-from benchmark.model import run_day, DayData, BenchConfig, BatteryConfig, DeviceLimits
+from benchmark.model import (run_day, shapley_split, DayData, BenchConfig,
+                             BatteryConfig, DeviceLimits)
 from benchmark.quality import quality_check
 
 N = 24
@@ -184,6 +185,92 @@ r9b = run_day(d9b, cfg())
 check("9b Speicher-Arbitrage gegen Netz weiter erlaubt",
       r9b.optimum_cost < r9b.real_cost - 0.5,
       f"opt={r9b.optimum_cost:.2f} real={r9b.real_cost:.2f}")
+
+# --- 10) Shapley-Geräte-Anteile (v0.17.0, Konzept §2): nur WP weicht ab ---
+# κ=2 -> Optimum nutzt den Speicher nie; die reale Speicherbahn ist null und
+# die Wallbox hat 0 kWh. Also MUSS die ganze Lücke an der WP hängen:
+# real heizt 6 kWh WP-Energie in den teuren Slots 17-19 (0,50 €/kWh),
+# Optimum legt sie komplett in die sechs billigen Slots 0-5 (à 0,10 €/kWh).
+# Erwartung: K_opt = 6,60 + 0,60 = 7,20; K_real = 6,60 + 3,00 = 9,60;
+# G = 2,40; φ_hp ≈ G, φ_batt ≈ 0, φ_wb ≈ 0, Σφ = G EXAKT (< 1e-6).
+hp10 = np.zeros(N); hp10[17:20] = 2.0
+imp10 = np.full(N, 1.0) + hp10          # Bilanz: Grundlast + WP, Speicher 0
+dd10 = make_day(P, base=1.0, real_import=imp10, hp_energy=6.0, real_thr=0.0)
+dd10.hp_meas = hp10.copy()
+dd10.wb_meas = np.zeros(N)
+dd10.batt_net = np.zeros(N)
+c10 = cfg(battery=BatteryConfig(capacity_kwh=10, p_charge_max=5,
+                                p_discharge_max=5, eta=0.9), kappa=2.0)
+r10 = run_day(dd10, c10)
+check("10a Normal-Lauf: K_opt=7,20 K_real=9,60",
+      abs(r10.optimum_cost_raw - 7.20) < 1e-3 and abs(r10.real_cost_raw - 9.60) < 1e-3,
+      f"opt={r10.optimum_cost_raw:.3f} real={r10.real_cost_raw:.3f}")
+sh10 = shapley_split(dd10, c10, r10.optimum_cost_raw, r10.real_cost_raw)
+check("10b Shapley ok", sh10["ok"], sh10.get("reason", ""))
+if sh10["ok"]:
+    G10 = r10.real_cost_raw - r10.optimum_cost_raw
+    check("10c φ_hp ≈ G (nur WP weicht ab)",
+          abs(sh10["phi"]["hp"] - G10) < 0.01,
+          f"φ_hp={sh10['phi']['hp']:.4f} G={G10:.4f}")
+    check("10d φ_batt ≈ 0", abs(sh10["phi"]["batt"]) < 0.01,
+          f"{sh10['phi']['batt']:.4f}")
+    check("10e φ_wb ≈ 0", abs(sh10["phi"]["wb"]) < 0.01,
+          f"{sh10['phi']['wb']:.4f}")
+    check("10f Summen-Axiom Σφ = G exakt",
+          abs(sum(sh10["phi"].values()) - G10) < 1e-6,
+          f"Δ={abs(sum(sh10['phi'].values()) - G10):.2e}")
+else:
+    for nm in ("10c", "10d", "10e", "10f"):
+        check(nm + " (übersprungen, 10b fehlte)", False)
+
+# --- 11) Alle drei Geräte im Spiel: Summen-Axiom auf ungleichmässiger Lücke ---
+# κ=0.05, Speicher real ABSURD verschoben (laden zur teuren Zeit 17 h,
+# entladen zur billigen 0 h), WP 4 kWh zur Mittagszeit, Wallbox 4 kWh in
+# teurem Fenster 17-18 statt billigem Restfenster bei 21 h.
+P11 = np.full(N, 0.30); P11[:6] = 0.10; P11[17:20] = 0.50
+hp11 = np.zeros(N); hp11[17:19] = 2.0            # 4 kWh teuer
+bn11 = np.zeros(N); bn11[17] = 5.0; bn11[0] = -5.0   # laden teuer, entladen billig
+wb11 = np.zeros(N); wb11[17:19] = 2.0            # 4 kWh im teuren Teil des Fensters
+win11 = np.zeros(N, bool); win11[17:22] = True   # Fenster 17-21 h
+net11 = np.full(N, 1.0) + hp11 + wb11 + bn11
+dd11 = DayData(pv=np.zeros(N), base_load=np.full(N, 1.0),
+               price_imp=P11, price_exp=np.zeros(N),
+               hp_energy_kwh=float(np.sum(hp11)), wb_energy_kwh=float(np.sum(wb11)),
+               wb_window=win11,
+               grid_import=np.maximum(net11, 0.0), grid_export=np.maximum(-net11, 0.0),
+               dt_h=DT, real_battery_throughput_kwh=float(np.sum(np.abs(bn11))),
+               hp_meas=hp11, wb_meas=wb11, batt_net=bn11)
+c11 = cfg(battery=BatteryConfig(capacity_kwh=10, p_charge_max=5,
+                                p_discharge_max=5, eta=0.9), kappa=0.05)
+r11 = run_day(dd11, c11)
+sh11 = shapley_split(dd11, c11, r11.optimum_cost_raw, r11.real_cost_raw)
+check("11a Shapley ok (K_all == K_real)", sh11["ok"], sh11.get("reason", ""))
+if sh11["ok"]:
+    G11 = r11.real_cost_raw - r11.optimum_cost_raw
+    check("11b Summen-Axiom Σφ = G exakt",
+          abs(sum(sh11["phi"].values()) - G11) < 1e-6,
+          f"Σφ={sum(sh11['phi'].values()):.6f} G={G11:.6f}")
+    check("11c Speicher trägt (dumme Zyklen)", sh11["phi"]["batt"] > 0.5,
+          f"φ_batt={sh11['phi']['batt']:.3f}")
+    check("11d WP trägt", sh11["phi"]["hp"] > 0.5,
+          f"φ_hp={sh11['phi']['hp']:.3f}")
+    check("11e Wallbox trägt", sh11["phi"]["wb"] > 0.1,
+          f"φ_wb={sh11['phi']['wb']:.3f}")
+else:
+    for nm in ("11b", "11c", "11d", "11e"):
+        check(nm + " (übersprungen, 11a fehlte)", False)
+
+# --- 12) Randfälle: fehlende Messbahnen + Push-Normalisierung ---
+sh12 = shapley_split(make_day(P), cfg(), 1.0, 2.0)
+check("12a ohne Messbahnen -> ok=False", not sh12["ok"], sh12.get("reason", ""))
+from benchmark.push import device_shares
+ds = device_shares(2.0, -1.0, 1.0, 2.0)
+check("12b device_shares: negativ auf 0, Rest auf 100 % normalisiert",
+      ds is not None and abs(ds["hp"] + ds["batt"] + ds["wb"] - 100.0) < 0.15
+      and ds["batt"] == 0.0, str(ds))
+check("12c device_shares: ohne Lücke/φ -> None",
+      device_shares(1.0, 0.0, 0.0, 0.0) is None
+      and device_shares(None, 1.0, 1.0, 2.0) is None)
 
 print()
 if fails:

@@ -10,7 +10,8 @@ CREATE TABLE IF NOT EXISTS days (
   optimum_cost REAL, real_cost REAL, quotient REAL,
   battery_throughput_kwh REAL, relaxed INTEGER,
   quality_flags TEXT, pushed INTEGER DEFAULT 0,
-  created_at REAL
+  created_at REAL,
+  phi_hp REAL, phi_batt REAL, phi_wb REAL
 );
 CREATE TABLE IF NOT EXISTS day_series (
   date TEXT PRIMARY KEY, payload TEXT, created REAL
@@ -23,11 +24,19 @@ CREATE TABLE IF NOT EXISTS batt_calib (
 );
 """
 
+# Spalten, die erst mit v0.17.0 in die days-Tabelle kamen — Altdatenbanken
+# bekommen sie per ALTER TABLE (robust: bereits vorhanden = nichts tun).
+_PHI_COLS = ("phi_hp", "phi_batt", "phi_wb")
+
 
 def store(path):
     con = sqlite3.connect(path, timeout=30)
     con.executescript(SCHEMA)
     con.execute("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT)")
+    have = {r[1] for r in con.execute("PRAGMA table_info(days)")}
+    for col in _PHI_COLS:
+        if col not in have:
+            con.execute(f"ALTER TABLE days ADD COLUMN {col} REAL")
     con.commit()
     return con
 
@@ -45,11 +54,14 @@ def meta_set(con, key, value):
 
 def save_day(con, date, version, resolution_sec, result, flags):
     con.execute(
-        "INSERT OR REPLACE INTO days VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        "INSERT OR REPLACE INTO days (date, benchmark_version, resolution_min,"
+        " optimum_cost, real_cost, quotient, battery_throughput_kwh, relaxed,"
+        " quality_flags, pushed, created_at)"
+        " VALUES (?,?,?,?,?,?,?,?,?,0,?)",
         (date, version, resolution_sec,
          result.optimum_cost, result.real_cost, result.quotient,
          result.battery_throughput_kwh, int(result.relaxed),
-         json.dumps(flags), 0, time.time()))
+         json.dumps(flags), time.time()))
     con.commit()
 
 
@@ -57,9 +69,20 @@ def save_skipped(con, date, version, resolution_sec, flags):
     """Qualitätsgate verworfen: Null-Werte, pushed=1 (wird NIEMALS gemeldet),
     damit das Dashboard transparent vorwarnen kann."""
     con.execute(
-        "INSERT OR REPLACE INTO days VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        "INSERT OR REPLACE INTO days (date, benchmark_version, resolution_min,"
+        " optimum_cost, real_cost, quotient, battery_throughput_kwh, relaxed,"
+        " quality_flags, pushed, created_at)"
+        " VALUES (?,?,?,?,?,?,?,?,?,1,?)",
         (date, version, resolution_sec, None, None, None, None, 0,
-         json.dumps(flags), 1, time.time()))
+         json.dumps(flags), time.time()))
+    con.commit()
+
+
+def save_phi(con, date, phi: dict):
+    """Shapley-Geräte-Anteile (EUR) eines Tages (v0.17.0, Konzept §2)."""
+    con.execute(
+        "UPDATE days SET phi_hp=?, phi_batt=?, phi_wb=? WHERE date=?",
+        (phi.get("hp"), phi.get("batt"), phi.get("wb"), date))
     con.commit()
 
 
@@ -124,7 +147,8 @@ def day_row(con, date):
 def pending(con):
     return con.execute(
         "SELECT date, benchmark_version, resolution_min, optimum_cost, real_cost,"
-        " quotient, battery_throughput_kwh, relaxed, quality_flags"
+        " quotient, battery_throughput_kwh, relaxed, quality_flags,"
+        " phi_hp, phi_batt, phi_wb"
         " FROM days WHERE pushed=0 ORDER BY date").fetchall()
 
 

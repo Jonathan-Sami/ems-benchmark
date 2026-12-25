@@ -30,3 +30,23 @@ def build_payload(date, version, resolution_min, result, flags,
         "quotient": result.quotient,
         "devices": devices,   # manufacturer/model selections from options
     }
+
+
+def device_shares(phi_hp, phi_batt, phi_wb, gap):
+    """Prozent-Anteile für den Push (v0.17.0): nur Prozent, NIE Euro.
+
+    Negative φ (Gerät besser als das Optimum) werden auf 0 geklemmt, die
+    übrigen auf Summe 100 % normalisiert — die Website zeigt so immer eine
+    saubere 100-%-Aufteilung. None, wenn kein verwertbarer Anteil existiert.
+    """
+    if phi_hp is None or phi_batt is None or phi_wb is None:
+        return None
+    if gap is None or gap <= 0:
+        return None
+    pos = [max(v, 0.0) for v in (phi_hp, phi_batt, phi_wb)]
+    s = sum(pos)
+    if s <= 0:
+        return None
+    return {"hp": round(100.0 * pos[0] / s, 1),
+            "batt": round(100.0 * pos[1] / s, 1),
+            "wb": round(100.0 * pos[2] / s, 1)}
