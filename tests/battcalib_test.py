@@ -222,6 +222,19 @@ check("batt_calib_latest: neuester Tag",
 store.save_batt_calib(con, "2026-12-24", rec)   # INSERT OR REPLACE
 check("batt_calib: REPLACE statt Duplikat",
       con.execute("SELECT COUNT(*) FROM batt_calib").fetchone()[0] == 2)
+# Ende-zu-Ende: geschriebene Zeilen müssen aggregate_rows füttern (Form-
+# Fallstrick: bands_json vs. day_record-Form — 25.12. real auf 144 aufgefallen)
+p, soc = day_arrays(charge=[(2.0, 180, 57.0)], discharge=[(1.92, 120, -40.0)])
+for iso in ("2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"):
+    store.save_batt_calib(con, iso, battcalib.day_record(
+        battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)))
+agg_db = battcalib.aggregate_rows(
+    store.batt_calib_rows(con, "2026-12-11", "2026-12-24"))
+check("Ende-zu-Ende DB -> Aggregation gültig (5+5)",
+      agg_db["valid"] and agg_db["n_lade"] == 5 and agg_db["n_entlade"] == 5,
+      str(agg_db["n_lade"]) + "/" + str(agg_db["n_entlade"]))
+check("Ende-zu-Ende η_rt = 0,95·0,96",
+      abs(agg_db["eta_rt"] - 0.912) < 1e-6, f"eta_rt={agg_db['eta_rt']}")
 con.close()
 
 # --- 9) Dashboard-Messzeile (web._batt_eta_note) ---

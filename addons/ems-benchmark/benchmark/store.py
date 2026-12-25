@@ -98,7 +98,8 @@ def batt_calib_rows(con, since=None, until=None):
         args.append(until)
     if conds:
         sql += " WHERE " + " AND ".join(conds)
-    return [json.loads(r[0]) for r in con.execute(sql, args).fetchall()
+    # als day_record-artige Dicts, damit aggregate_rows sie direkt frisst
+    return [{"bands": json.loads(r[0])} for r in con.execute(sql, args).fetchall()
             if r[0]]
 
 
