@@ -1,0 +1,468 @@
+[
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVS 5.1",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 5.12,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solartraders.com/uploads/production/data_sheet/file/40940/data_sheet_premium_hvs_hvm_de_19-08-2025.pdf",
+      "https://docs.eab-gruppe.de/datasheets/7-Premium_HVS_210311_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.5_DE.pdf"
+    ],
+    "anmerkung": "Reine DC-HV-Batterie (Wechselrichter extern); max. Ausgangsstrom 25 A (Peak 50 A/5 s), Leistung wechselrichterabhängig; Nennspannung 204,8–512 V; Batteriewirkungsgrad ≥96 %; 10 J. Garantie; max. 3 Türme parallel"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVS 7.7",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 7.68,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solartraders.com/uploads/production/data_sheet/file/40940/data_sheet_premium_hvs_hvm_de_19-08-2025.pdf",
+      "https://docs.eab-gruppe.de/datasheets/7-Premium_HVS_210311_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.5_DE.pdf"
+    ],
+    "anmerkung": "Reine DC-HV-Batterie (Wechselrichter extern); max. Ausgangsstrom 25 A (Peak 50 A/5 s), Leistung wechselrichterabhängig; Nennspannung 204,8–512 V; Batteriewirkungsgrad ≥96 %; 10 J. Garantie; max. 3 Türme parallel"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVS 10.2",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 10.24,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solartraders.com/uploads/production/data_sheet/file/40940/data_sheet_premium_hvs_hvm_de_19-08-2025.pdf",
+      "https://docs.eab-gruppe.de/datasheets/7-Premium_HVS_210311_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.5_DE.pdf"
+    ],
+    "anmerkung": "Reine DC-HV-Batterie (Wechselrichter extern); max. Ausgangsstrom 25 A (Peak 50 A/5 s), Leistung wechselrichterabhängig; Nennspannung 204,8–512 V; Batteriewirkungsgrad ≥96 %; 10 J. Garantie; max. 3 Türme parallel"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVS 12.8",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 12.8,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solartraders.com/uploads/production/data_sheet/file/40940/data_sheet_premium_hvs_hvm_de_19-08-2025.pdf",
+      "https://docs.eab-gruppe.de/datasheets/7-Premium_HVS_210311_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.5_DE.pdf"
+    ],
+    "anmerkung": "Reine DC-HV-Batterie (Wechselrichter extern); max. Ausgangsstrom 25 A (Peak 50 A/5 s), Leistung wechselrichterabhängig; Nennspannung 204,8–512 V; Batteriewirkungsgrad ≥96 %; 10 J. Garantie; max. 3 Türme parallel"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVM 8.3",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 8.28,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solartraders.com/uploads/production/data_sheet/file/40940/data_sheet_premium_hvs_hvm_de_19-08-2025.pdf",
+      "https://docs.eab-gruppe.de/datasheets/7-Premium_HVS_210311_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.5_DE.pdf"
+    ],
+    "anmerkung": "Reine DC-HV-Batterie (Wechselrichter extern); max. Ausgangsstrom 40 A (Peak 75 A/5 s), Leistung wechselrichterabhängig; Nennspannung 153,6–409,6 V; Batteriewirkungsgrad ≥96 %; 10 J. Garantie; max. 3 Türme parallel"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVM 11.0",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 11.04,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solartraders.com/uploads/production/data_sheet/file/40940/data_sheet_premium_hvs_hvm_de_19-08-2025.pdf",
+      "https://docs.eab-gruppe.de/datasheets/7-Premium_HVS_210311_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.5_DE.pdf"
+    ],
+    "anmerkung": "Reine DC-HV-Batterie (Wechselrichter extern); max. Ausgangsstrom 40 A (Peak 75 A/5 s), Leistung wechselrichterabhängig; Nennspannung 153,6–409,6 V; Batteriewirkungsgrad ≥96 %; 10 J. Garantie; max. 3 Türme parallel"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVM 13.8",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 13.8,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solartraders.com/uploads/production/data_sheet/file/40940/data_sheet_premium_hvs_hvm_de_19-08-2025.pdf",
+      "https://docs.eab-gruppe.de/datasheets/7-Premium_HVS_210311_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.5_DE.pdf"
+    ],
+    "anmerkung": "Reine DC-HV-Batterie (Wechselrichter extern); max. Ausgangsstrom 40 A (Peak 75 A/5 s), Leistung wechselrichterabhängig; Nennspannung 153,6–409,6 V; Batteriewirkungsgrad ≥96 %; 10 J. Garantie; max. 3 Türme parallel"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVM 16.6",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 16.56,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solartraders.com/uploads/production/data_sheet/file/40940/data_sheet_premium_hvs_hvm_de_19-08-2025.pdf",
+      "https://docs.eab-gruppe.de/datasheets/7-Premium_HVS_210311_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.5_DE.pdf"
+    ],
+    "anmerkung": "Reine DC-HV-Batterie (Wechselrichter extern); max. Ausgangsstrom 40 A (Peak 75 A/5 s), Leistung wechselrichterabhängig; Nennspannung 153,6–409,6 V; Batteriewirkungsgrad ≥96 %; 10 J. Garantie; max. 3 Türme parallel"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVM 19.3",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 19.32,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solartraders.com/uploads/production/data_sheet/file/40940/data_sheet_premium_hvs_hvm_de_19-08-2025.pdf",
+      "https://docs.eab-gruppe.de/datasheets/7-Premium_HVS_210311_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.5_DE.pdf"
+    ],
+    "anmerkung": "Reine DC-HV-Batterie (Wechselrichter extern); max. Ausgangsstrom 40 A (Peak 75 A/5 s), Leistung wechselrichterabhängig; Nennspannung 153,6–409,6 V; Batteriewirkungsgrad ≥96 %; 10 J. Garantie; max. 3 Türme parallel"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVM 22.1",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 22.08,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solartraders.com/uploads/production/data_sheet/file/40940/data_sheet_premium_hvs_hvm_de_19-08-2025.pdf",
+      "https://docs.eab-gruppe.de/datasheets/7-Premium_HVS_210311_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.5_DE.pdf"
+    ],
+    "anmerkung": "Reine DC-HV-Batterie (Wechselrichter extern); max. Ausgangsstrom 40 A (Peak 75 A/5 s), Leistung wechselrichterabhängig; Nennspannung 153,6–409,6 V; Batteriewirkungsgrad ≥96 %; 10 J. Garantie; max. 3 Türme parallel"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium LVS 4.0",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 4.0,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://26092735.fs1.hubspotusercontent-eu1.net/hubfs/26092735/BYD/BYD%20LVS/byd_battery_box_premium_lvs_datenblatt.pdf",
+      "https://pdf.tritec.info/pdf/produkte/BYD_Battery-Box-Premium-LVS_D_de.pdf"
+    ],
+    "anmerkung": "Niederspannungs-System (51,2 V); max. Dauerstrom 65 A (Peak 90 A/5 s), Leistung wechselrichterabhängig; Batteriewirkungsgrad ≥95 %; 10 J. Garantie; LVS 20/24 nur als Einzelturm"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium LVS 8.0",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 8.0,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://26092735.fs1.hubspotusercontent-eu1.net/hubfs/26092735/BYD/BYD%20LVS/byd_battery_box_premium_lvs_datenblatt.pdf",
+      "https://pdf.tritec.info/pdf/produkte/BYD_Battery-Box-Premium-LVS_D_de.pdf"
+    ],
+    "anmerkung": "Niederspannungs-System (51,2 V); max. Dauerstrom 130 A (Peak 180 A/5 s), Leistung wechselrichterabhängig; Batteriewirkungsgrad ≥95 %; 10 J. Garantie; LVS 20/24 nur als Einzelturm"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium LVS 12.0",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 12.0,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://26092735.fs1.hubspotusercontent-eu1.net/hubfs/26092735/BYD/BYD%20LVS/byd_battery_box_premium_lvs_datenblatt.pdf",
+      "https://pdf.tritec.info/pdf/produkte/BYD_Battery-Box-Premium-LVS_D_de.pdf"
+    ],
+    "anmerkung": "Niederspannungs-System (51,2 V); max. Dauerstrom 195 A (Peak 270 A/5 s), Leistung wechselrichterabhängig; Batteriewirkungsgrad ≥95 %; 10 J. Garantie; LVS 20/24 nur als Einzelturm"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium LVS 16.0",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 16.0,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://26092735.fs1.hubspotusercontent-eu1.net/hubfs/26092735/BYD/BYD%20LVS/byd_battery_box_premium_lvs_datenblatt.pdf",
+      "https://pdf.tritec.info/pdf/produkte/BYD_Battery-Box-Premium-LVS_D_de.pdf"
+    ],
+    "anmerkung": "Niederspannungs-System (51,2 V); max. Dauerstrom 250 A (Peak 360 A/5 s), Leistung wechselrichterabhängig; Batteriewirkungsgrad ≥95 %; 10 J. Garantie; LVS 20/24 nur als Einzelturm"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium LVS 20.0",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 20.0,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://26092735.fs1.hubspotusercontent-eu1.net/hubfs/26092735/BYD/BYD%20LVS/byd_battery_box_premium_lvs_datenblatt.pdf",
+      "https://pdf.tritec.info/pdf/produkte/BYD_Battery-Box-Premium-LVS_D_de.pdf"
+    ],
+    "anmerkung": "Niederspannungs-System (51,2 V); max. Dauerstrom 250 A (Peak 360 A/5 s), Leistung wechselrichterabhängig; Batteriewirkungsgrad ≥95 %; 10 J. Garantie; LVS 20/24 nur als Einzelturm"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium LVS 24.0",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 24.0,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://26092735.fs1.hubspotusercontent-eu1.net/hubfs/26092735/BYD/BYD%20LVS/byd_battery_box_premium_lvs_datenblatt.pdf",
+      "https://pdf.tritec.info/pdf/produkte/BYD_Battery-Box-Premium-LVS_D_de.pdf"
+    ],
+    "anmerkung": "Niederspannungs-System (51,2 V); max. Dauerstrom 250 A (Peak 360 A/5 s), Leistung wechselrichterabhängig; Batteriewirkungsgrad ≥95 %; 10 J. Garantie; LVS 20/24 nur als Einzelturm"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box HVB 5.9",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 5.94,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.bydenergy.com/material/__CN/energy_stroage/serviceandsupport/downloadcenter/pdf/pl/hvb/datasheet/Datasheet_Battery-Box%20HVB_V1.7_DE.pdf"
+    ],
+    "anmerkung": "HV-Stack mit Blade-Zellen, Modul 2,97 kWh/51,2 V; Nennspannung 102.4 V; max. 50 A (Peak 98 A/15 s), Leistung wechselrichterabhängig; Lade-/Entladewirkungsgrad ≥95 %; 15 J. Garantie; max. 3 Türme parallel (89,07 kWh)"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box HVB 8.9",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 8.91,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.bydenergy.com/material/__CN/energy_stroage/serviceandsupport/downloadcenter/pdf/pl/hvb/datasheet/Datasheet_Battery-Box%20HVB_V1.7_DE.pdf"
+    ],
+    "anmerkung": "HV-Stack mit Blade-Zellen, Modul 2,97 kWh/51,2 V; Nennspannung 153.6 V; max. 50 A (Peak 98 A/15 s), Leistung wechselrichterabhängig; Lade-/Entladewirkungsgrad ≥95 %; 15 J. Garantie; max. 3 Türme parallel (89,07 kWh)"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box HVB 11.8",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 11.88,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.bydenergy.com/material/__CN/energy_stroage/serviceandsupport/downloadcenter/pdf/pl/hvb/datasheet/Datasheet_Battery-Box%20HVB_V1.7_DE.pdf"
+    ],
+    "anmerkung": "HV-Stack mit Blade-Zellen, Modul 2,97 kWh/51,2 V; Nennspannung 204.8 V; max. 50 A (Peak 98 A/15 s), Leistung wechselrichterabhängig; Lade-/Entladewirkungsgrad ≥95 %; 15 J. Garantie; max. 3 Türme parallel (89,07 kWh)"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box HVB 14.8",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 14.85,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.bydenergy.com/material/__CN/energy_stroage/serviceandsupport/downloadcenter/pdf/pl/hvb/datasheet/Datasheet_Battery-Box%20HVB_V1.7_DE.pdf"
+    ],
+    "anmerkung": "HV-Stack mit Blade-Zellen, Modul 2,97 kWh/51,2 V; Nennspannung 256.0 V; max. 50 A (Peak 98 A/15 s), Leistung wechselrichterabhängig; Lade-/Entladewirkungsgrad ≥95 %; 15 J. Garantie; max. 3 Türme parallel (89,07 kWh)"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box HVB 17.8",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 17.82,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.bydenergy.com/material/__CN/energy_stroage/serviceandsupport/downloadcenter/pdf/pl/hvb/datasheet/Datasheet_Battery-Box%20HVB_V1.7_DE.pdf"
+    ],
+    "anmerkung": "HV-Stack mit Blade-Zellen, Modul 2,97 kWh/51,2 V; Nennspannung 307.2 V; max. 50 A (Peak 98 A/15 s), Leistung wechselrichterabhängig; Lade-/Entladewirkungsgrad ≥95 %; 15 J. Garantie; max. 3 Türme parallel (89,07 kWh)"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box HVB 20.7",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 20.79,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.bydenergy.com/material/__CN/energy_stroage/serviceandsupport/downloadcenter/pdf/pl/hvb/datasheet/Datasheet_Battery-Box%20HVB_V1.7_DE.pdf"
+    ],
+    "anmerkung": "HV-Stack mit Blade-Zellen, Modul 2,97 kWh/51,2 V; Nennspannung 358.4 V; max. 50 A (Peak 98 A/15 s), Leistung wechselrichterabhängig; Lade-/Entladewirkungsgrad ≥95 %; 15 J. Garantie; max. 3 Türme parallel (89,07 kWh)"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box HVB 23.7",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 23.76,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.bydenergy.com/material/__CN/energy_stroage/serviceandsupport/downloadcenter/pdf/pl/hvb/datasheet/Datasheet_Battery-Box%20HVB_V1.7_DE.pdf"
+    ],
+    "anmerkung": "HV-Stack mit Blade-Zellen, Modul 2,97 kWh/51,2 V; Nennspannung 409.6 V; max. 50 A (Peak 98 A/15 s), Leistung wechselrichterabhängig; Lade-/Entladewirkungsgrad ≥95 %; 15 J. Garantie; max. 3 Türme parallel (89,07 kWh)"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box HVB 26.7",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 26.72,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.bydenergy.com/material/__CN/energy_stroage/serviceandsupport/downloadcenter/pdf/pl/hvb/datasheet/Datasheet_Battery-Box%20HVB_V1.7_DE.pdf"
+    ],
+    "anmerkung": "HV-Stack mit Blade-Zellen, Modul 2,97 kWh/51,2 V; Nennspannung 460.8 V; max. 50 A (Peak 98 A/15 s), Leistung wechselrichterabhängig; Lade-/Entladewirkungsgrad ≥95 %; 15 J. Garantie; max. 3 Türme parallel (89,07 kWh)"
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box HVB 29.6",
+    "chemie": "Lithium-Eisenphosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 29.69,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.bydenergy.com/material/__CN/energy_stroage/serviceandsupport/downloadcenter/pdf/pl/hvb/datasheet/Datasheet_Battery-Box%20HVB_V1.7_DE.pdf"
+    ],
+    "anmerkung": "HV-Stack mit Blade-Zellen, Modul 2,97 kWh/51,2 V; Nennspannung 512.0 V; max. 50 A (Peak 98 A/15 s), Leistung wechselrichterabhängig; Lade-/Entladewirkungsgrad ≥95 %; 15 J. Garantie; max. 3 Türme parallel (89,07 kWh)"
+  }
+]

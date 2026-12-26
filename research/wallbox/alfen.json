@@ -1,0 +1,38 @@
+[
+  {
+    "hersteller": "Alfen",
+    "modell": "Eve Single S-line (7,4/22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6/2.0.1 SmartCharging-Ladeprofile; Modbus TCP als EMS-Slave; DSMR/Modbus-Zähler-Anbindung für aktives Lastmanagement)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP (Client/Slave für EMS)/Modbus RTU/DSMR(P1)/OCPP 1.5/1.6/2.0.1",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://eu-assets.contentstack.com/v3/assets/blt08d332658a89f766/blt16fe7e271fc73d15/6a38de7ff026b0357c0fdf73/Eve_Single_Datasheet_DE_160626.pdf",
+      "https://eu-assets.contentstack.com/v3/assets/blt08d332658a89f766/blte95405cd757ba7bc/datenblatt_eve_single_pro-line_de"
+    ],
+    "anmerkung": "Einphasige (7,4 kW) und dreiphasige (22 kW) Produktvarianten; Mindeststrom nicht im Datenblatt beziffert (6 A nach IEC 61851, per OCPP-Ladeprofile anfahrbar); §14a-Signal-Aussetzung dokumentiert."
+  },
+  {
+    "hersteller": "Alfen",
+    "modell": "Eve Single Pro-line (7,4/22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6/2.0.1 SmartCharging-Ladeprofile; Modbus TCP als EMS-Slave; DSMR/Modbus-Zähler-Anbindung für aktives Lastmanagement)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP (Client/Slave für EMS)/Modbus RTU/DSMR(P1)/OCPP 1.5/1.6/2.0.1",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://eu-assets.contentstack.com/v3/assets/blt08d332658a89f766/blt16fe7e271fc73d15/6a38de7ff026b0357c0fdf73/Eve_Single_Datasheet_DE_160626.pdf",
+      "https://eu-assets.contentstack.com/v3/assets/blt08d332658a89f766/blte95405cd757ba7bc/datenblatt_eve_single_pro-line_de"
+    ],
+    "anmerkung": "Wie S-line mit Display, RFID und aktiver Lastmanagement-Lizenz (Load Balancing Active); Controllerplatine NG910."
+  }
+]

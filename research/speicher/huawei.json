@@ -1,0 +1,246 @@
+[
+  {
+    "hersteller": "Huawei",
+    "modell": "LUNA2000-5-S1",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 5,
+    "leistung_max_kw": 3.5,
+    "ladeleistung_max_kw": 3.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "RS485 / FE / CAN (nur Parallelbetrieb)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solar.huawei.com/dam/asset/view/a2c1390860e44a34b458a1fbdcfce68f.pdf",
+      "https://solar.huawei.com/at/products/luna2000-7-14-21-s1/specs/"
+    ],
+    "anmerkung": "HV-String-Speicher, Module LUNA2000-5-E1 (5 kWh) / -7-E1 (6,9 kWh), Leistungsmodul LUNA2000-10KW-C1; 100 % DoD; max. 4 Türme je Wechselrichter (82,8 kWh); nur mit Huawei-SUN2000/SUN5000 kompatibel"
+  },
+  {
+    "hersteller": "Huawei",
+    "modell": "LUNA2000-7-S1",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 6.9,
+    "leistung_max_kw": 3.5,
+    "ladeleistung_max_kw": 3.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "RS485 / FE / CAN (nur Parallelbetrieb)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solar.huawei.com/dam/asset/view/a2c1390860e44a34b458a1fbdcfce68f.pdf",
+      "https://solar.huawei.com/at/products/luna2000-7-14-21-s1/specs/"
+    ],
+    "anmerkung": "HV-String-Speicher, Module LUNA2000-5-E1 (5 kWh) / -7-E1 (6,9 kWh), Leistungsmodul LUNA2000-10KW-C1; 100 % DoD; max. 4 Türme je Wechselrichter (82,8 kWh); nur mit Huawei-SUN2000/SUN5000 kompatibel"
+  },
+  {
+    "hersteller": "Huawei",
+    "modell": "LUNA2000-10-S1",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 10,
+    "leistung_max_kw": 7.0,
+    "ladeleistung_max_kw": 7.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "RS485 / FE / CAN (nur Parallelbetrieb)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solar.huawei.com/dam/asset/view/a2c1390860e44a34b458a1fbdcfce68f.pdf",
+      "https://solar.huawei.com/at/products/luna2000-7-14-21-s1/specs/"
+    ],
+    "anmerkung": "HV-String-Speicher, Module LUNA2000-5-E1 (5 kWh) / -7-E1 (6,9 kWh), Leistungsmodul LUNA2000-10KW-C1; 100 % DoD; max. 4 Türme je Wechselrichter (82,8 kWh); nur mit Huawei-SUN2000/SUN5000 kompatibel"
+  },
+  {
+    "hersteller": "Huawei",
+    "modell": "LUNA2000-12-S1",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 11.9,
+    "leistung_max_kw": 7.0,
+    "ladeleistung_max_kw": 7.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "RS485 / FE / CAN (nur Parallelbetrieb)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solar.huawei.com/dam/asset/view/a2c1390860e44a34b458a1fbdcfce68f.pdf",
+      "https://solar.huawei.com/at/products/luna2000-7-14-21-s1/specs/"
+    ],
+    "anmerkung": "HV-String-Speicher, Module LUNA2000-5-E1 (5 kWh) / -7-E1 (6,9 kWh), Leistungsmodul LUNA2000-10KW-C1; 100 % DoD; max. 4 Türme je Wechselrichter (82,8 kWh); nur mit Huawei-SUN2000/SUN5000 kompatibel"
+  },
+  {
+    "hersteller": "Huawei",
+    "modell": "LUNA2000-14-S1",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 13.8,
+    "leistung_max_kw": 7.0,
+    "ladeleistung_max_kw": 7.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "RS485 / FE / CAN (nur Parallelbetrieb)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solar.huawei.com/dam/asset/view/a2c1390860e44a34b458a1fbdcfce68f.pdf",
+      "https://solar.huawei.com/at/products/luna2000-7-14-21-s1/specs/"
+    ],
+    "anmerkung": "HV-String-Speicher, Module LUNA2000-5-E1 (5 kWh) / -7-E1 (6,9 kWh), Leistungsmodul LUNA2000-10KW-C1; 100 % DoD; max. 4 Türme je Wechselrichter (82,8 kWh); nur mit Huawei-SUN2000/SUN5000 kompatibel"
+  },
+  {
+    "hersteller": "Huawei",
+    "modell": "LUNA2000-15-S1",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 15,
+    "leistung_max_kw": 10.5,
+    "ladeleistung_max_kw": 10.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "RS485 / FE / CAN (nur Parallelbetrieb)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solar.huawei.com/dam/asset/view/a2c1390860e44a34b458a1fbdcfce68f.pdf",
+      "https://solar.huawei.com/at/products/luna2000-7-14-21-s1/specs/"
+    ],
+    "anmerkung": "HV-String-Speicher, Module LUNA2000-5-E1 (5 kWh) / -7-E1 (6,9 kWh), Leistungsmodul LUNA2000-10KW-C1; 100 % DoD; max. 4 Türme je Wechselrichter (82,8 kWh); nur mit Huawei-SUN2000/SUN5000 kompatibel"
+  },
+  {
+    "hersteller": "Huawei",
+    "modell": "LUNA2000-17-S1",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 16.9,
+    "leistung_max_kw": 10.5,
+    "ladeleistung_max_kw": 10.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "RS485 / FE / CAN (nur Parallelbetrieb)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solar.huawei.com/dam/asset/view/a2c1390860e44a34b458a1fbdcfce68f.pdf",
+      "https://solar.huawei.com/at/products/luna2000-7-14-21-s1/specs/"
+    ],
+    "anmerkung": "HV-String-Speicher, Module LUNA2000-5-E1 (5 kWh) / -7-E1 (6,9 kWh), Leistungsmodul LUNA2000-10KW-C1; 100 % DoD; max. 4 Türme je Wechselrichter (82,8 kWh); nur mit Huawei-SUN2000/SUN5000 kompatibel"
+  },
+  {
+    "hersteller": "Huawei",
+    "modell": "LUNA2000-19-S1",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 18.8,
+    "leistung_max_kw": 10.5,
+    "ladeleistung_max_kw": 10.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "RS485 / FE / CAN (nur Parallelbetrieb)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solar.huawei.com/dam/asset/view/a2c1390860e44a34b458a1fbdcfce68f.pdf",
+      "https://solar.huawei.com/at/products/luna2000-7-14-21-s1/specs/"
+    ],
+    "anmerkung": "HV-String-Speicher, Module LUNA2000-5-E1 (5 kWh) / -7-E1 (6,9 kWh), Leistungsmodul LUNA2000-10KW-C1; 100 % DoD; max. 4 Türme je Wechselrichter (82,8 kWh); nur mit Huawei-SUN2000/SUN5000 kompatibel"
+  },
+  {
+    "hersteller": "Huawei",
+    "modell": "LUNA2000-21-S1",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 20.7,
+    "leistung_max_kw": 10.5,
+    "ladeleistung_max_kw": 10.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "RS485 / FE / CAN (nur Parallelbetrieb)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solar.huawei.com/dam/asset/view/a2c1390860e44a34b458a1fbdcfce68f.pdf",
+      "https://solar.huawei.com/at/products/luna2000-7-14-21-s1/specs/"
+    ],
+    "anmerkung": "HV-String-Speicher, Module LUNA2000-5-E1 (5 kWh) / -7-E1 (6,9 kWh), Leistungsmodul LUNA2000-10KW-C1; 100 % DoD; max. 4 Türme je Wechselrichter (82,8 kWh); nur mit Huawei-SUN2000/SUN5000 kompatibel"
+  },
+  {
+    "hersteller": "Huawei",
+    "modell": "LUNA2000-5-S0",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 5,
+    "leistung_max_kw": 2.5,
+    "ladeleistung_max_kw": 2.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "RS485 / CAN (nur Parallelbetrieb)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solar.huawei.com/-/media/Solar/attachment/pdf/eu/datasheet/FusionSolar_Residential_Commercial_Datasheet.pdf"
+    ],
+    "anmerkung": "Baureihe mit Modulen LUNA2000-5-E0 + Leistungsmodul LUNA2000-5KW-C0; Peak 3,5 kW (5-S0) bzw. 7 kW (10/15-S0) für 10 s; Nennspannung 450 V (1P) / 600 V (3P); wird von S1-Serie abgelöst"
+  },
+  {
+    "hersteller": "Huawei",
+    "modell": "LUNA2000-10-S0",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 10,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "RS485 / CAN (nur Parallelbetrieb)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solar.huawei.com/-/media/Solar/attachment/pdf/eu/datasheet/FusionSolar_Residential_Commercial_Datasheet.pdf"
+    ],
+    "anmerkung": "Baureihe mit Modulen LUNA2000-5-E0 + Leistungsmodul LUNA2000-5KW-C0; Peak 3,5 kW (5-S0) bzw. 7 kW (10/15-S0) für 10 s; Nennspannung 450 V (1P) / 600 V (3P); wird von S1-Serie abgelöst"
+  },
+  {
+    "hersteller": "Huawei",
+    "modell": "LUNA2000-15-S0",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 15,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "RS485 / CAN (nur Parallelbetrieb)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solar.huawei.com/-/media/Solar/attachment/pdf/eu/datasheet/FusionSolar_Residential_Commercial_Datasheet.pdf"
+    ],
+    "anmerkung": "Baureihe mit Modulen LUNA2000-5-E0 + Leistungsmodul LUNA2000-5KW-C0; Peak 3,5 kW (5-S0) bzw. 7 kW (10/15-S0) für 10 s; Nennspannung 450 V (1P) / 600 V (3P); wird von S1-Serie abgelöst"
+  },
+  {
+    "hersteller": "Huawei",
+    "modell": "LUTERRA S2 (LUTERRA-S2-XL/XM)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-25 bis +60 °C",
+    "ems_schnittstelle": "EEBUS, SG-Ready, OCPP, Modbus-TCP",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://solar.huawei.com/en/news/2026/huawei-launches-luterra-s2/",
+      "https://solar.huawei.com/de/news/2026/intersolar-2026-launch/"
+    ],
+    "anmerkung": "Nachfolger der LUNA2000-Linie (Markenumbenennung LUNA→LUTERRA); All-in-One-Turm mit integriertem Hybrid-Wechselrichter; Packs 5/7 kWh, bis 4 Packs/Turm (28 kWh), max. 336 kWh / 60 kW; 1P 3–10 kW, 3P 5–20 kW; Inverter-Max-Wirkungsgrad 99 % (kein RT-Wirkungsgrad); Europa-Präsentation Nov. 2026, Deutschland-Auslieferung ab ca. Feb. 2027, kein offizielles DE-Datenblatt"
+  }
+]

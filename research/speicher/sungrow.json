@@ -1,0 +1,261 @@
+[
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBR064",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 6.4,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (laut Datenblättern, Zusammenfassung echtsolar)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://ger.sungrowpower.com/upload/file/20240905/DE_DS_SBR064_SBR096_SBR128_SBR160_SBR192_SBR224_SBR256_Datenblatt.pdf"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 3,2 kWh/33 kg; Nennspannung 128 V; max. 30 A Dauerstrom; DC-Nennleistung im Datenblatt nicht genannt (2 Module + 1 Leermodul); max. 20 A am SH5.0-10RT; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55"
+  },
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBR096",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 9.6,
+    "leistung_max_kw": 5.76,
+    "ladeleistung_max_kw": 5.76,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (laut Datenblättern, Zusammenfassung echtsolar)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://ger.sungrowpower.com/upload/file/20240905/DE_DS_SBR064_SBR096_SBR128_SBR160_SBR192_SBR224_SBR256_Datenblatt.pdf"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 3,2 kWh/33 kg; Nennspannung 192 V; max. 30 A Dauerstrom; DC-Nennleistung = Nennspannung × 30 A; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55"
+  },
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBR128",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 12.8,
+    "leistung_max_kw": 7.68,
+    "ladeleistung_max_kw": 7.68,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (laut Datenblättern, Zusammenfassung echtsolar)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://ger.sungrowpower.com/upload/file/20240905/DE_DS_SBR064_SBR096_SBR128_SBR160_SBR192_SBR224_SBR256_Datenblatt.pdf"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 3,2 kWh/33 kg; Nennspannung 256 V; max. 30 A Dauerstrom; DC-Nennleistung = Nennspannung × 30 A; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55"
+  },
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBR160",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 16.0,
+    "leistung_max_kw": 9.6,
+    "ladeleistung_max_kw": 9.6,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (laut Datenblättern, Zusammenfassung echtsolar)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://ger.sungrowpower.com/upload/file/20240905/DE_DS_SBR064_SBR096_SBR128_SBR160_SBR192_SBR224_SBR256_Datenblatt.pdf"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 3,2 kWh/33 kg; Nennspannung 320 V; max. 30 A Dauerstrom; DC-Nennleistung = Nennspannung × 30 A; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55"
+  },
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBR192",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 19.2,
+    "leistung_max_kw": 11.52,
+    "ladeleistung_max_kw": 11.52,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (laut Datenblättern, Zusammenfassung echtsolar)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://ger.sungrowpower.com/upload/file/20240905/DE_DS_SBR064_SBR096_SBR128_SBR160_SBR192_SBR224_SBR256_Datenblatt.pdf"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 3,2 kWh/33 kg; Nennspannung 384 V; max. 30 A Dauerstrom; DC-Nennleistung = Nennspannung × 30 A; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55"
+  },
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBR224",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 22.4,
+    "leistung_max_kw": 13.44,
+    "ladeleistung_max_kw": 13.44,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (laut Datenblättern, Zusammenfassung echtsolar)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://ger.sungrowpower.com/upload/file/20240905/DE_DS_SBR064_SBR096_SBR128_SBR160_SBR192_SBR224_SBR256_Datenblatt.pdf"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 3,2 kWh/33 kg; Nennspannung 448 V; max. 30 A Dauerstrom; DC-Nennleistung = Nennspannung × 30 A; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55"
+  },
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBR256",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 25.6,
+    "leistung_max_kw": 15.36,
+    "ladeleistung_max_kw": 15.36,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (laut Datenblättern, Zusammenfassung echtsolar)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://ger.sungrowpower.com/upload/file/20240905/DE_DS_SBR064_SBR096_SBR128_SBR160_SBR192_SBR224_SBR256_Datenblatt.pdf"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 3,2 kWh/33 kg; Nennspannung 512 V; max. 30 A Dauerstrom; DC-Nennleistung = Nennspannung × 30 A; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55"
+  },
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBH100",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 10.0,
+    "leistung_max_kw": 7.04,
+    "ladeleistung_max_kw": 7.04,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (Datenblatt V3)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.irishellas.com/files/sungrow-sbh-datasheet.pdf",
+      "https://echtsolar.de/pv-hersteller/sungrow/speicher/"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 5,0 kWh/45 kg; Nennspannung 140.8 V; max. 50 A Dauerstrom; DC-Nennleistung = Nennspannung × 50 A; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55; max. 4 Türme parallel (160 kWh)"
+  },
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBH150",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 15.0,
+    "leistung_max_kw": 10.56,
+    "ladeleistung_max_kw": 10.56,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (Datenblatt V3)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.irishellas.com/files/sungrow-sbh-datasheet.pdf",
+      "https://echtsolar.de/pv-hersteller/sungrow/speicher/"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 5,0 kWh/45 kg; Nennspannung 211.2 V; max. 50 A Dauerstrom; DC-Nennleistung = Nennspannung × 50 A; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55; max. 4 Türme parallel (160 kWh)"
+  },
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBH200",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 20.0,
+    "leistung_max_kw": 14.08,
+    "ladeleistung_max_kw": 14.08,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (Datenblatt V3)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.irishellas.com/files/sungrow-sbh-datasheet.pdf",
+      "https://echtsolar.de/pv-hersteller/sungrow/speicher/"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 5,0 kWh/45 kg; Nennspannung 281.6 V; max. 50 A Dauerstrom; DC-Nennleistung = Nennspannung × 50 A; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55; max. 4 Türme parallel (160 kWh)"
+  },
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBH250",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 25.0,
+    "leistung_max_kw": 17.6,
+    "ladeleistung_max_kw": 17.6,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (Datenblatt V3)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.irishellas.com/files/sungrow-sbh-datasheet.pdf",
+      "https://echtsolar.de/pv-hersteller/sungrow/speicher/"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 5,0 kWh/45 kg; Nennspannung 352.0 V; max. 50 A Dauerstrom; DC-Nennleistung = Nennspannung × 50 A; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55; max. 4 Türme parallel (160 kWh)"
+  },
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBH300",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 30.0,
+    "leistung_max_kw": 21.12,
+    "ladeleistung_max_kw": 21.12,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (Datenblatt V3)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.irishellas.com/files/sungrow-sbh-datasheet.pdf",
+      "https://echtsolar.de/pv-hersteller/sungrow/speicher/"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 5,0 kWh/45 kg; Nennspannung 422.4 V; max. 50 A Dauerstrom; DC-Nennleistung = Nennspannung × 50 A; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55; max. 4 Türme parallel (160 kWh)"
+  },
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBH350",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 35.0,
+    "leistung_max_kw": 24.64,
+    "ladeleistung_max_kw": 24.64,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (Datenblatt V3)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.irishellas.com/files/sungrow-sbh-datasheet.pdf",
+      "https://echtsolar.de/pv-hersteller/sungrow/speicher/"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 5,0 kWh/45 kg; Nennspannung 492.8 V; max. 50 A Dauerstrom; DC-Nennleistung = Nennspannung × 50 A; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55; max. 4 Türme parallel (160 kWh)"
+  },
+  {
+    "hersteller": "Sungrow",
+    "modell": "SBH400",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 40.0,
+    "leistung_max_kw": 28.16,
+    "ladeleistung_max_kw": 28.16,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (Datenblatt V3)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.irishellas.com/files/sungrow-sbh-datasheet.pdf",
+      "https://echtsolar.de/pv-hersteller/sungrow/speicher/"
+    ],
+    "anmerkung": "HV-Stapelbatterie, Module 5,0 kWh/45 kg; Nennspannung 563.2 V; max. 50 A Dauerstrom; DC-Nennleistung = Nennspannung × 50 A; max. 100 % DoD (einstellbar); 10 J. Garantie; IP55; max. 4 Türme parallel (160 kWh)"
+  }
+]

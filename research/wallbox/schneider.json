@@ -1,0 +1,72 @@
+[
+  {
+    "hersteller": "Schneider Electric",
+    "modell": "EVlink Home Smart 7,4 kW (1P)",
+    "leistung_max_kw": 7.4,
+    "phasen": "1",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "eingeschränkt (OCPP 1.6J via Wiser: Zeitplanung, Remote Start/Stop; Anti-Tripping-Modul EVA1HPC1 regelt Strom via PLC)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J (Wiser)/WiFi/Ethernet; Anti-Tripping-Modul (PLC)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://download.se.com/files?p_Doc_Ref=998-22046450",
+      "https://www.productinfo.schneider-electric.com/wiser_home/evlink-home_smart_device-user-guide_wiser_home/English/EVlink%20Home%20Smart_Wiser%20Home_Device%20user%20guide_0000940186.xml/$/Technicaldata_WSE_EVlinkREF_0000980826"
+    ],
+    "anmerkung": "Mindeststrom nicht publiziert (6 A nach IEC 61851); RDC-DD 6 mA integriert; kein lokales EMS-Protokoll (Modbus nur für optionalen externen MID-Zähler A9MEM3155)."
+  },
+  {
+    "hersteller": "Schneider Electric",
+    "modell": "EVlink Home Smart 11 kW (3P)",
+    "leistung_max_kw": 11,
+    "phasen": "3",
+    "strom_min_a": null,
+    "strom_max_a": 16,
+    "dynamik": "eingeschränkt (OCPP 1.6J via Wiser; Anti-Tripping-Modul EVA1HPC3)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J (Wiser)/WiFi/Ethernet",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://download.se.com/files?p_Doc_Ref=998-22046450",
+      "https://www.productinfo.schneider-electric.com/wiser_home/evlink-home_smart_device-user-guide_wiser_home/English/EVlink%20Home%20Smart_Wiser%20Home_Device%20user%20guide_0000940186.xml/$/Technicaldata_WSE_EVlinkREF_0000980826"
+    ],
+    "anmerkung": "Dreiphasige Variante (16 A); gleiche Schnittstellen wie 7,4-kW-Modell."
+  },
+  {
+    "hersteller": "Schneider Electric",
+    "modell": "EVlink Smart Wallbox EVB1 (7,4/22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6; binäre Eingänge zur Leistungsbegrenzung; eingebetteter Webserver)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6/Ethernet/RS485-Modbus (Zähler)/Webserver",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://energygroup.lv/wp-content/uploads/2022/11/EVlink-Smart-Wallbox_EVB1A7PCRI.pdf"
+    ],
+    "anmerkung": "Kommerziellere Serie mit RFID und Cluster-Lastmanagement; 7,4 kW (1P) und 22 kW (3P) Varianten."
+  },
+  {
+    "hersteller": "Schneider Electric",
+    "modell": "EVlink Wallbox B1/B2 (3,7/7,4 kW)",
+    "leistung_max_kw": 7.4,
+    "phasen": "1",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "nein (keine Netzwerk-Anbindung; Leistungsbegrenzung nur über potentialfreien Kontakt)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "potenzialfreier Kontakt (energiemanagementfähig)",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.se.com/ch/de/product-range/62395-evlink-wallbox/"
+    ],
+    "anmerkung": "Basis-Wandterminal ohne Konnektivität; Ladeleistung durch externes EMS über Kontakt begrenzbare."
+  }
+]

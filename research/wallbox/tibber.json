@@ -1,0 +1,37 @@
+[
+  {
+    "hersteller": "Tibber",
+    "modell": "Tibber Pulse (P1/RJ12)",
+    "leistung_max_kw": null,
+    "phasen": null,
+    "strom_min_a": null,
+    "strom_max_a": null,
+    "dynamik": "nein (kein Aktor, nur Zähler-Fernauslesung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "keine (Datenbereitstellung an Tibber Cloud/GraphQL-API)",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://assets.ctfassets.net/zq85bj8o2ot3/3Dmbi8rWhedsbDAExWaGHZ/2d6daf6b874c171e2c8c7df1d4429cce/EN_Tibber-Pulse-P1_manual_v5.pdf"
+    ],
+    "anmerkung": "Keine Wallbox: WLAN-Zählerfernausleser (P1-/IR-Schnittstelle, DSMR 4.0/5.0) für Echtzeit-Verbrauchsdaten; liefert die Messbasis für Tibber Smart Charging, steuert aber selbst keinen Ladestrom."
+  },
+  {
+    "hersteller": "Tibber",
+    "modell": "Tibber Contact",
+    "leistung_max_kw": 7.4,
+    "phasen": "1",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (nur über Tibber Cloud-API/GraphQL, 15-min-Takt; kein lokales Protokoll dokumentiert)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Tibber Cloud-API (GraphQL)",
+    "ocpp": false,
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://developer.tibber.com/",
+      "https://tibber.com/de/powerup/wallbox-power-up"
+    ],
+    "anmerkung": "Einphasige WiFi-Wallbox (7,4 kW, 32 A); Steuerung ausschließlich über Tibber-App/Cloud, kein OCPP, keine dokumentierte lokale Schnittstelle; im deutschen Tibber-Store Stand 12/2026 nicht mehr gelistet (404). Community-Details nur Forenqualität."
+  }
+]

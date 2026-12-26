@@ -1,0 +1,700 @@
+[
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E 6.5",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 6.5,
+    "kapazitaet_nutzbar_kwh": 5.8,
+    "leistung_max_kw": 3.0,
+    "ladeleistung_max_kw": 3.0,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://kundencenter.elektrobedarf.ch/wp-content/uploads/E3DC_TDB_S10_E.pdf",
+      "https://wohnen-mit-energie.de/data/documents/MKT1150090100_Technisches-Datenblatt_S10E_2021-02-09-wme.pdf",
+      "https://technosolar.de/wp-content/uploads/2024/04/E3DC-S10-E-und-X-Datenblatt-2023-1.pdf"
+    ],
+    "anmerkung": "DC-gekoppeltes Altsystem (NCM-Ära, Datenblatt sagt nur 'Lithium-Ionen'); Batteriewandler-Dauerleistung; Systemwirkungsgrad >88 % (Datenblatt 2021) bzw. >90 % (Datenblatt 2022); Batterie-Wirkungsgrad 'bis 98 %'; 3-phasiger Ersatzstrom"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E 9.75",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 9.75,
+    "kapazitaet_nutzbar_kwh": 8.7,
+    "leistung_max_kw": 4.5,
+    "ladeleistung_max_kw": 4.5,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://kundencenter.elektrobedarf.ch/wp-content/uploads/E3DC_TDB_S10_E.pdf",
+      "https://wohnen-mit-energie.de/data/documents/MKT1150090100_Technisches-Datenblatt_S10E_2021-02-09-wme.pdf",
+      "https://technosolar.de/wp-content/uploads/2024/04/E3DC-S10-E-und-X-Datenblatt-2023-1.pdf"
+    ],
+    "anmerkung": "DC-gekoppeltes Altsystem (NCM-Ära, Datenblatt sagt nur 'Lithium-Ionen'); Batteriewandler-Dauerleistung; Systemwirkungsgrad >88 % (Datenblatt 2021) bzw. >90 % (Datenblatt 2022); Batterie-Wirkungsgrad 'bis 98 %'; 3-phasiger Ersatzstrom"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E 12",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 12,
+    "kapazitaet_nutzbar_kwh": 10.8,
+    "leistung_max_kw": 4.5,
+    "ladeleistung_max_kw": 4.5,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://kundencenter.elektrobedarf.ch/wp-content/uploads/E3DC_TDB_S10_E.pdf",
+      "https://wohnen-mit-energie.de/data/documents/MKT1150090100_Technisches-Datenblatt_S10E_2021-02-09-wme.pdf",
+      "https://technosolar.de/wp-content/uploads/2024/04/E3DC-S10-E-und-X-Datenblatt-2023-1.pdf"
+    ],
+    "anmerkung": "DC-gekoppeltes Altsystem (NCM-Ära, Datenblatt sagt nur 'Lithium-Ionen'); Batteriewandler-Dauerleistung; Systemwirkungsgrad >88 % (Datenblatt 2021) bzw. >90 % (Datenblatt 2022); Batterie-Wirkungsgrad 'bis 98 %'; 3-phasiger Ersatzstrom"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E 18",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 18,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 4.5,
+    "ladeleistung_max_kw": 4.5,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://kundencenter.elektrobedarf.ch/wp-content/uploads/E3DC_TDB_S10_E.pdf",
+      "https://wohnen-mit-energie.de/data/documents/MKT1150090100_Technisches-Datenblatt_S10E_2021-02-09-wme.pdf",
+      "https://technosolar.de/wp-content/uploads/2024/04/E3DC-S10-E-und-X-Datenblatt-2023-1.pdf"
+    ],
+    "anmerkung": "DC-gekoppeltes Altsystem (NCM-Ära, Datenblatt sagt nur 'Lithium-Ionen'); Batteriewandler-Dauerleistung; Systemwirkungsgrad >88 % (Datenblatt 2021) bzw. >90 % (Datenblatt 2022); Batterie-Wirkungsgrad 'bis 98 %'; 3-phasiger Ersatzstrom; Entladetiefe 90 % laut Datenblatt"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E COMPACT 6.5",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 6.5,
+    "kapazitaet_nutzbar_kwh": 5.8,
+    "leistung_max_kw": 3.0,
+    "ladeleistung_max_kw": 3.0,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://kundencenter.elektrobedarf.ch/wp-content/uploads/E3DC_TDB_S10_E.pdf",
+      "https://wohnen-mit-energie.de/data/documents/MKT1150090100_Technisches-Datenblatt_S10E_2021-02-09-wme.pdf",
+      "https://technosolar.de/wp-content/uploads/2024/04/E3DC-S10-E-und-X-Datenblatt-2023-1.pdf"
+    ],
+    "anmerkung": "DC-gekoppeltes Altsystem (NCM-Ära, Datenblatt sagt nur 'Lithium-Ionen'); Batteriewandler-Dauerleistung; Systemwirkungsgrad >88 % (Datenblatt 2021) bzw. >90 % (Datenblatt 2022); Batterie-Wirkungsgrad 'bis 98 %'; 3-phasiger Ersatzstrom"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E COMPACT 9.75",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 9.75,
+    "kapazitaet_nutzbar_kwh": 8.7,
+    "leistung_max_kw": 4.5,
+    "ladeleistung_max_kw": 4.5,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://kundencenter.elektrobedarf.ch/wp-content/uploads/E3DC_TDB_S10_E.pdf",
+      "https://wohnen-mit-energie.de/data/documents/MKT1150090100_Technisches-Datenblatt_S10E_2021-02-09-wme.pdf",
+      "https://technosolar.de/wp-content/uploads/2024/04/E3DC-S10-E-und-X-Datenblatt-2023-1.pdf"
+    ],
+    "anmerkung": "DC-gekoppeltes Altsystem (NCM-Ära, Datenblatt sagt nur 'Lithium-Ionen'); Batteriewandler-Dauerleistung; Systemwirkungsgrad >88 % (Datenblatt 2021) bzw. >90 % (Datenblatt 2022); Batterie-Wirkungsgrad 'bis 98 %'; 3-phasiger Ersatzstrom"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E 10 (Alt)",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 10,
+    "kapazitaet_nutzbar_kwh": 10.0,
+    "leistung_max_kw": 3.0,
+    "ladeleistung_max_kw": 3.0,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://kundencenter.elektrobedarf.ch/wp-content/uploads/E3DC_TDB_S10_E.pdf",
+      "https://wohnen-mit-energie.de/data/documents/MKT1150090100_Technisches-Datenblatt_S10E_2021-02-09-wme.pdf"
+    ],
+    "anmerkung": "Datenblatt Stand 2019; Entladetiefe 100 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E 13 (Alt)",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 13,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 3.0,
+    "ladeleistung_max_kw": 3.0,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://kundencenter.elektrobedarf.ch/wp-content/uploads/E3DC_TDB_S10_E.pdf",
+      "https://wohnen-mit-energie.de/data/documents/MKT1150090100_Technisches-Datenblatt_S10E_2021-02-09-wme.pdf"
+    ],
+    "anmerkung": "Datenblatt Stand 2019; Entladetiefe 90 % → rechnerisch ~11.7 kWh nutzbar"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E 15 (Alt)",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 15,
+    "kapazitaet_nutzbar_kwh": 15.0,
+    "leistung_max_kw": 3.0,
+    "ladeleistung_max_kw": 3.0,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://kundencenter.elektrobedarf.ch/wp-content/uploads/E3DC_TDB_S10_E.pdf",
+      "https://wohnen-mit-energie.de/data/documents/MKT1150090100_Technisches-Datenblatt_S10E_2021-02-09-wme.pdf"
+    ],
+    "anmerkung": "Datenblatt Stand 2019; Entladetiefe 100 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E 19.5 (Alt)",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 19.5,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 3.0,
+    "ladeleistung_max_kw": 3.0,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://kundencenter.elektrobedarf.ch/wp-content/uploads/E3DC_TDB_S10_E.pdf",
+      "https://wohnen-mit-energie.de/data/documents/MKT1150090100_Technisches-Datenblatt_S10E_2021-02-09-wme.pdf"
+    ],
+    "anmerkung": "Datenblatt Stand 2019; Entladetiefe 90 % → rechnerisch ~17.6 kWh nutzbar"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 X COMPACT 10",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 10,
+    "kapazitaet_nutzbar_kwh": 8.25,
+    "leistung_max_kw": 4.5,
+    "ladeleistung_max_kw": 4.5,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://technosolar.de/wp-content/uploads/2024/04/E3DC-S10-E-und-X-Datenblatt-2023-1.pdf"
+    ],
+    "anmerkung": "Baureihe 'S10 X classic' (abverkauft, Nachfolger S10 Xplus); DC-gekoppeltes Altsystem (NCM-Ära, Datenblatt sagt nur 'Lithium-Ionen'); Batteriewandler-Dauerleistung; Systemwirkungsgrad >88 % (Datenblatt 2021) bzw. >90 % (Datenblatt 2022); Batterie-Wirkungsgrad 'bis 98 %'; 3-phasiger Ersatzstrom"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 X COMPACT 14",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 14,
+    "kapazitaet_nutzbar_kwh": 11.2,
+    "leistung_max_kw": 6.0,
+    "ladeleistung_max_kw": 6.0,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://technosolar.de/wp-content/uploads/2024/04/E3DC-S10-E-und-X-Datenblatt-2023-1.pdf"
+    ],
+    "anmerkung": "Baureihe 'S10 X classic' (abverkauft, Nachfolger S10 Xplus); DC-gekoppeltes Altsystem (NCM-Ära, Datenblatt sagt nur 'Lithium-Ionen'); Batteriewandler-Dauerleistung; Systemwirkungsgrad >88 % (Datenblatt 2021) bzw. >90 % (Datenblatt 2022); Batterie-Wirkungsgrad 'bis 98 %'; 3-phasiger Ersatzstrom"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 X 18",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 18,
+    "kapazitaet_nutzbar_kwh": 17.4,
+    "leistung_max_kw": 9.0,
+    "ladeleistung_max_kw": 9.0,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://technosolar.de/wp-content/uploads/2024/04/E3DC-S10-E-und-X-Datenblatt-2023-1.pdf"
+    ],
+    "anmerkung": "Baureihe 'S10 X classic' (abverkauft, Nachfolger S10 Xplus); DC-gekoppeltes Altsystem (NCM-Ära, Datenblatt sagt nur 'Lithium-Ionen'); Batteriewandler-Dauerleistung; Systemwirkungsgrad >88 % (Datenblatt 2021) bzw. >90 % (Datenblatt 2022); Batterie-Wirkungsgrad 'bis 98 %'; 3-phasiger Ersatzstrom"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 X 21",
+    "chemie": "Lithium-Ionen",
+    "kapazitaet_nominal_kwh": 21,
+    "kapazitaet_nutzbar_kwh": 20.6,
+    "leistung_max_kw": 11.0,
+    "ladeleistung_max_kw": 11.0,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (zulässig), empfohlen +15 bis +25 °C",
+    "ems_schnittstelle": "Modbus TCP, KNX, CAN-I/O, xComfort; RS232/USB/Ethernet/CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://technosolar.de/wp-content/uploads/2024/04/E3DC-S10-E-und-X-Datenblatt-2023-1.pdf"
+    ],
+    "anmerkung": "Baureihe 'S10 X classic' (abverkauft, Nachfolger S10 Xplus); DC-gekoppeltes Altsystem (NCM-Ära, Datenblatt sagt nur 'Lithium-Ionen'); Batteriewandler-Dauerleistung; Systemwirkungsgrad >88 % (Datenblatt 2021) bzw. >90 % (Datenblatt 2022); Batterie-Wirkungsgrad 'bis 98 %'; 3-phasiger Ersatzstrom"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E PRO COMPACT 19.5",
+    "chemie": "Lithium-Ionen (Datenblatt: IEC62619; PRO-Linie LFP)",
+    "kapazitaet_nominal_kwh": 19.5,
+    "kapazitaet_nutzbar_kwh": 17.5,
+    "leistung_max_kw": 7.5,
+    "ladeleistung_max_kw": 7.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar, Datenblatt)",
+    "ems_schnittstelle": "Datenblatt nennt keine offene EMS-Schnittstelle (Herstellersystem)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2025/10/E3DC_TDB_PRO-Serie.pdf"
+    ],
+    "anmerkung": "All-in-One-Hauskraftwerk; 2 Batteriekreise; erweiterbar bis 9 Module/52,3 kWh; 10 J. Garantie auf 80 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E PRO COMPACT 24",
+    "chemie": "Lithium-Ionen (Datenblatt: IEC62619; PRO-Linie LFP)",
+    "kapazitaet_nominal_kwh": 24,
+    "kapazitaet_nutzbar_kwh": 23.4,
+    "leistung_max_kw": 9.0,
+    "ladeleistung_max_kw": 9.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar, Datenblatt)",
+    "ems_schnittstelle": "Datenblatt nennt keine offene EMS-Schnittstelle (Herstellersystem)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2025/10/E3DC_TDB_PRO-Serie.pdf"
+    ],
+    "anmerkung": "All-in-One-Hauskraftwerk; 2 Batteriekreise; erweiterbar bis 9 Module/52,3 kWh; 10 J. Garantie auf 80 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E PRO COMPACT 30",
+    "chemie": "Lithium-Ionen (Datenblatt: IEC62619; PRO-Linie LFP)",
+    "kapazitaet_nominal_kwh": 30,
+    "kapazitaet_nutzbar_kwh": 29.2,
+    "leistung_max_kw": 9.0,
+    "ladeleistung_max_kw": 9.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar, Datenblatt)",
+    "ems_schnittstelle": "Datenblatt nennt keine offene EMS-Schnittstelle (Herstellersystem)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2025/10/E3DC_TDB_PRO-Serie.pdf"
+    ],
+    "anmerkung": "All-in-One-Hauskraftwerk; 2 Batteriekreise; erweiterbar bis 9 Module/52,3 kWh; 10 J. Garantie auf 80 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E PRO COMPACT 13",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 11.7,
+    "leistung_max_kw": 6.5,
+    "ladeleistung_max_kw": 6.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar, Datenblatt)",
+    "ems_schnittstelle": "Datenblatt nennt keine offene EMS-Schnittstelle (Herstellersystem)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2026/04/E3DC_Technisches-Datenblatt_S10E-PRO-COMPACT-13.pdf"
+    ],
+    "anmerkung": "4 Module; Erweiterung nur per zweitem COMPACT-Schrank (bis 8 Module/23,4 kWh); 10 J. Garantie auf 80 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 Xplus COMPACT 11",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 11.2,
+    "leistung_max_kw": 6.0,
+    "ladeleistung_max_kw": 6.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar, Datenblatt)",
+    "ems_schnittstelle": "CAN-Gateway beiliegend (Datenblatt); offene Modbus-Schnittstelle nicht dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2026/01/E3DC_TDB_S10-Xplus-1.pdf",
+      "https://www.e3dc.com/produkte/s10-xplus/"
+    ],
+    "anmerkung": "All-in-One-Hauskraftwerk, 15-kW-SiC-Wechselrichter (AC-seitig), Batterie-Nennleistung wie angegeben; 4–8 Module à ~2,9 kWh nutzbar; 10 J. Garantie auf 80 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 Xplus 11",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 11.2,
+    "leistung_max_kw": 6.0,
+    "ladeleistung_max_kw": 6.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar, Datenblatt)",
+    "ems_schnittstelle": "CAN-Gateway beiliegend (Datenblatt); offene Modbus-Schnittstelle nicht dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2026/01/E3DC_TDB_S10-Xplus-1.pdf",
+      "https://www.e3dc.com/produkte/s10-xplus/"
+    ],
+    "anmerkung": "All-in-One-Hauskraftwerk, 15-kW-SiC-Wechselrichter (AC-seitig), Batterie-Nennleistung wie angegeben; 4–8 Module à ~2,9 kWh nutzbar; 10 J. Garantie auf 80 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 Xplus 14",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 14.3,
+    "leistung_max_kw": 7.5,
+    "ladeleistung_max_kw": 7.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar, Datenblatt)",
+    "ems_schnittstelle": "CAN-Gateway beiliegend (Datenblatt); offene Modbus-Schnittstelle nicht dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2026/01/E3DC_TDB_S10-Xplus-1.pdf",
+      "https://www.e3dc.com/produkte/s10-xplus/"
+    ],
+    "anmerkung": "All-in-One-Hauskraftwerk, 15-kW-SiC-Wechselrichter (AC-seitig), Batterie-Nennleistung wie angegeben; 4–8 Module à ~2,9 kWh nutzbar; 10 J. Garantie auf 80 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 Xplus 18",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 17.4,
+    "leistung_max_kw": 9.0,
+    "ladeleistung_max_kw": 9.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar, Datenblatt)",
+    "ems_schnittstelle": "CAN-Gateway beiliegend (Datenblatt); offene Modbus-Schnittstelle nicht dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2026/01/E3DC_TDB_S10-Xplus-1.pdf",
+      "https://www.e3dc.com/produkte/s10-xplus/"
+    ],
+    "anmerkung": "All-in-One-Hauskraftwerk, 15-kW-SiC-Wechselrichter (AC-seitig), Batterie-Nennleistung wie angegeben; 4–8 Module à ~2,9 kWh nutzbar; 10 J. Garantie auf 80 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 Xplus 21",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 20.6,
+    "leistung_max_kw": 11.0,
+    "ladeleistung_max_kw": 11.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar, Datenblatt)",
+    "ems_schnittstelle": "CAN-Gateway beiliegend (Datenblatt); offene Modbus-Schnittstelle nicht dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2026/01/E3DC_TDB_S10-Xplus-1.pdf",
+      "https://www.e3dc.com/produkte/s10-xplus/"
+    ],
+    "anmerkung": "All-in-One-Hauskraftwerk, 15-kW-SiC-Wechselrichter (AC-seitig), Batterie-Nennleistung wie angegeben; 4–8 Module à ~2,9 kWh nutzbar; 10 J. Garantie auf 80 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 Xplus 24",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 23.6,
+    "leistung_max_kw": 12.5,
+    "ladeleistung_max_kw": 12.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar, Datenblatt)",
+    "ems_schnittstelle": "CAN-Gateway beiliegend (Datenblatt); offene Modbus-Schnittstelle nicht dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2026/01/E3DC_TDB_S10-Xplus-1.pdf",
+      "https://www.e3dc.com/produkte/s10-xplus/"
+    ],
+    "anmerkung": "All-in-One-Hauskraftwerk, 15-kW-SiC-Wechselrichter (AC-seitig), Batterie-Nennleistung wie angegeben; 4–8 Module à ~2,9 kWh nutzbar; 10 J. Garantie auf 80 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 Xflex COMPACT 18",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 17.4,
+    "leistung_max_kw": 9.8,
+    "ladeleistung_max_kw": 9.8,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar)",
+    "ems_schnittstelle": "USB, Ethernet, CAN, SG-Ready (Fachhandels-Listing)",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://echtsolar.de/pv-hersteller/e3dc/speicher/",
+      "https://www.energiespeicher-online.shop/energiespeicher/hersteller/e3-dc/"
+    ],
+    "anmerkung": "Fokus hohe Lade-/Entladeleistung (bis 15 kW unabhängig von Konfiguration); Wechselrichter 15 kW AC, EU-Wirkungsgrad ≥98 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 Xflex COMPACT 24",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 23.6,
+    "leistung_max_kw": 13.0,
+    "ladeleistung_max_kw": 13.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar)",
+    "ems_schnittstelle": "USB, Ethernet, CAN, SG-Ready (Fachhandels-Listing)",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://echtsolar.de/pv-hersteller/e3dc/speicher/",
+      "https://www.energiespeicher-online.shop/energiespeicher/hersteller/e3-dc/"
+    ],
+    "anmerkung": "Fokus hohe Lade-/Entladeleistung (bis 15 kW unabhängig von Konfiguration); Wechselrichter 15 kW AC, EU-Wirkungsgrad ≥98 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 Xflex 11",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 11.2,
+    "leistung_max_kw": 12.5,
+    "ladeleistung_max_kw": 12.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar)",
+    "ems_schnittstelle": "USB, Ethernet, CAN, SG-Ready (Fachhandels-Listing)",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://echtsolar.de/pv-hersteller/e3dc/speicher/",
+      "https://www.energiespeicher-online.shop/energiespeicher/hersteller/e3-dc/"
+    ],
+    "anmerkung": "Fokus hohe Lade-/Entladeleistung (bis 15 kW unabhängig von Konfiguration); Wechselrichter 15 kW AC, EU-Wirkungsgrad ≥98 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 Xflex 14",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 14.3,
+    "leistung_max_kw": 15.0,
+    "ladeleistung_max_kw": 15.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar)",
+    "ems_schnittstelle": "USB, Ethernet, CAN, SG-Ready (Fachhandels-Listing)",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://echtsolar.de/pv-hersteller/e3dc/speicher/",
+      "https://www.energiespeicher-online.shop/energiespeicher/hersteller/e3-dc/"
+    ],
+    "anmerkung": "Fokus hohe Lade-/Entladeleistung (bis 15 kW unabhängig von Konfiguration); Wechselrichter 15 kW AC, EU-Wirkungsgrad ≥98 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 Xflex 18",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 17.4,
+    "leistung_max_kw": 15.0,
+    "ladeleistung_max_kw": 15.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar)",
+    "ems_schnittstelle": "USB, Ethernet, CAN, SG-Ready (Fachhandels-Listing)",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://echtsolar.de/pv-hersteller/e3dc/speicher/",
+      "https://www.energiespeicher-online.shop/energiespeicher/hersteller/e3-dc/"
+    ],
+    "anmerkung": "Fokus hohe Lade-/Entladeleistung (bis 15 kW unabhängig von Konfiguration); Wechselrichter 15 kW AC, EU-Wirkungsgrad ≥98 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 Xflex 21",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 20.6,
+    "leistung_max_kw": 15.0,
+    "ladeleistung_max_kw": 15.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar)",
+    "ems_schnittstelle": "USB, Ethernet, CAN, SG-Ready (Fachhandels-Listing)",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://echtsolar.de/pv-hersteller/e3dc/speicher/",
+      "https://www.energiespeicher-online.shop/energiespeicher/hersteller/e3-dc/"
+    ],
+    "anmerkung": "Fokus hohe Lade-/Entladeleistung (bis 15 kW unabhängig von Konfiguration); Wechselrichter 15 kW AC, EU-Wirkungsgrad ≥98 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 Xflex 24",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 23.6,
+    "leistung_max_kw": 15.0,
+    "ladeleistung_max_kw": 15.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +35 °C (laut echtsolar)",
+    "ems_schnittstelle": "USB, Ethernet, CAN, SG-Ready (Fachhandels-Listing)",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://echtsolar.de/pv-hersteller/e3dc/speicher/",
+      "https://www.energiespeicher-online.shop/energiespeicher/hersteller/e3-dc/"
+    ],
+    "anmerkung": "Fokus hohe Lade-/Entladeleistung (bis 15 kW unabhängig von Konfiguration); Wechselrichter 15 kW AC, EU-Wirkungsgrad ≥98 %"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "one 6",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 5.5,
+    "leistung_max_kw": 6.0,
+    "ladeleistung_max_kw": 6.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "nicht dokumentiert",
+    "ems_schnittstelle": "Modbus TCP, RSCP, EEBUS, SG-Ready (Fachhandels-Listing)",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.energiespeicher-online.shop/energiespeicher/hersteller/e3-dc/",
+      "https://echtsolar.de/pv-hersteller/e3dc/speicher/"
+    ],
+    "anmerkung": "Einstiegs-All-in-One (IP65), 12-kW-Wechselrichter, max. 15 kWh erweiterbar; 1 C-Stack-Batterie (Produktflyer)"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "one 9",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 8.7,
+    "leistung_max_kw": 9.0,
+    "ladeleistung_max_kw": 9.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "nicht dokumentiert",
+    "ems_schnittstelle": "Modbus TCP, RSCP, EEBUS, SG-Ready (Fachhandels-Listing)",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.energiespeicher-online.shop/energiespeicher/hersteller/e3-dc/",
+      "https://echtsolar.de/pv-hersteller/e3dc/speicher/"
+    ],
+    "anmerkung": "Einstiegs-All-in-One (IP65), 12-kW-Wechselrichter, max. 15 kWh erweiterbar; 1 C-Stack-Batterie (Produktflyer)"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "one 12",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 11.8,
+    "leistung_max_kw": 12.0,
+    "ladeleistung_max_kw": 12.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "nicht dokumentiert",
+    "ems_schnittstelle": "Modbus TCP, RSCP, EEBUS, SG-Ready (Fachhandels-Listing)",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.energiespeicher-online.shop/energiespeicher/hersteller/e3-dc/",
+      "https://echtsolar.de/pv-hersteller/e3dc/speicher/"
+    ],
+    "anmerkung": "Einstiegs-All-in-One (IP65), 12-kW-Wechselrichter, max. 15 kWh erweiterbar; 1 C-Stack-Batterie (Produktflyer)"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 SE 6",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 5.25,
+    "leistung_max_kw": 3.0,
+    "ladeleistung_max_kw": 3.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "nicht dokumentiert",
+    "ems_schnittstelle": "Datenblatt nennt keine offene EMS-Schnittstelle (Herstellersystem)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2026/09/E3DC_Technisches-Datenblatt_S10-SE.pdf"
+    ],
+    "anmerkung": "Einsteiger-Hauskraftwerk, 8 kW AC-Wechselrichter, 2–4 gestapelte Module, erweiterbar bis 5 Module/2 Türme"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 SE 10",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 8.25,
+    "leistung_max_kw": 4.5,
+    "ladeleistung_max_kw": 4.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "nicht dokumentiert",
+    "ems_schnittstelle": "Datenblatt nennt keine offene EMS-Schnittstelle (Herstellersystem)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2026/09/E3DC_Technisches-Datenblatt_S10-SE.pdf"
+    ],
+    "anmerkung": "Einsteiger-Hauskraftwerk, 8 kW AC-Wechselrichter, 2–4 gestapelte Module, erweiterbar bis 5 Module/2 Türme"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 SE 13",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 11.2,
+    "leistung_max_kw": 4.5,
+    "ladeleistung_max_kw": 4.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "nicht dokumentiert",
+    "ems_schnittstelle": "Datenblatt nennt keine offene EMS-Schnittstelle (Herstellersystem)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2026/09/E3DC_Technisches-Datenblatt_S10-SE.pdf"
+    ],
+    "anmerkung": "Einsteiger-Hauskraftwerk, 8 kW AC-Wechselrichter, 2–4 gestapelte Module, erweiterbar bis 5 Module/2 Türme"
+  }
+]

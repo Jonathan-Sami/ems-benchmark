@@ -1,0 +1,41 @@
+[
+  {
+    "hersteller": "KEBA",
+    "modell": "KeContact P30 c-series",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (Modbus TCP passiv/aktiv, UDP, OCPP 1.6J; Ladestrom-Vorgabe über Register 5004; Phasenumschaltung per Modbus/OCPP/REST)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP/UDP/OCPP 1.6J (REST-Kommandos für Phasenumschaltung)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.keba.com/file/downloads/e-mobility/KeContact_P30_Datenblatt_DE.pdf",
+      "https://wallboxcenter.de/wp-content/uploads/2023/08/KEBA-KeContact-P30-Modbus.pdf",
+      "https://www.swm.de/dam/doc/mobilitaet/kecontact-p30-technische-daten.pdf"
+    ],
+    "anmerkung": "Varianten 4,2/7,4/11/22 kW; Stromlimit per DIP-Switch 8–32 A; Mindestladestrom 6 A/Phase (Konfigurationshandbuch); Master/Slave bis 16 Geräte; §14a über Schaltkontakt X1."
+  },
+  {
+    "hersteller": "KEBA",
+    "modell": "KeContact P30 x-series",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (Modbus TCP passiv/aktiv, UDP, OCPP 1.6J; Ladestrom-Vorgabe über Register 5004; Phasenumschaltung per Modbus/OCPP/REST); OCPP 2.0.1 ab Software 1.19",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP (EMS-Integration Port 1502)/UDP/OCPP 1.6J/OCPP 2.0.1",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.keba.com/file/downloads/e-mobility/KeContact_P30_Datenblatt_DE.pdf",
+      "https://wallboxcenter.de/wp-content/uploads/2023/08/KEBA-KeContact-P30-Modbus.pdf",
+      "https://www.swm.de/dam/doc/mobilitaet/kecontact-p30-technische-daten.pdf",
+      "https://www.solarmarkt.ch/herstimg/95-Elektromobilitaet/Keba_Ladesysteme/MA_DE_Keba_P30_x-series_Konfigurationshandbuch_4.20.pdf"
+    ],
+    "anmerkung": "Top-Serie mit Display, WLAN, optionalem LTE; externe Zähler via Modbus TCP; aktive EMS-Anbindung (Stromvorgabe je Phase); MID-/eichrechtskonforme Zähler optional."
+  }
+]

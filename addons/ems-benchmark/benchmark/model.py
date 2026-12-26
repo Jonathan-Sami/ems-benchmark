@@ -21,6 +21,7 @@ kappa prices cycle wear so the optimum cannot cheat with endless cycling.
 """
 
 from dataclasses import dataclass, field
+import math
 import numpy as np
 from scipy.optimize import milp, LinearConstraint, Bounds
 from scipy.sparse import lil_matrix, eye as sieye, diags
@@ -63,14 +64,34 @@ class DayData:
 
 @dataclass
 class BatteryConfig:
+    """Speicher-Konfiguration. SEIT v0.21.0 korrekte Einheiten:
+
+    `eta` ist der RUNDEN-Wirkungsgrad (AC->Batterie->AC), wie Datenblatt und
+    η-Messung ihn liefern. Die einfache η je Richtung ist eta_c (Laden) bzw.
+    eta_d (Entladen); ohne Angabe gilt eta_c = eta_d = sqrt(eta), damit das
+    Modell-Runden-η exakt `eta` ergibt. Bis v0.20 wurde der Rundenwert als
+    einfache η eingesetzt — das quadratische Fehler, Korrektur in v0.21.0.
+    eta_c/eta_d dürfen Arrays der Slot-Anzahl sein (lastabhängiges η,
+    Fixpunkt-Iteration run_day_band_eta) — die Linearität bleibt, η[t] ist
+    nur ein Koeffizient der A-Matrix.
+    """
     capacity_kwh: float
     p_charge_max: float       # kW
     p_discharge_max: float    # kW
-    eta: float = 1.0          # one-way AC->battery->AC efficiency
+    eta: float = 1.0          # Runden-Wirkungsgrad (AC->Batterie->AC)
+    eta_c: object = None      # einfache η Laden [kW AC -> kW DC], float|[N]
+    eta_d: object = None      # einfache η Entladen [kW DC -> kW AC], float|[N]
     soc_start_frac: float = 0.5
     soc_end_frac: float = 0.5
     soc_min_frac: float = 0.0
     soc_max_frac: float = 1.0
+
+    def __post_init__(self):
+        base = math.sqrt(max(float(self.eta), 0.0))
+        if self.eta_c is None:
+            self.eta_c = base
+        if self.eta_d is None:
+            self.eta_d = base
 
 
 @dataclass
@@ -169,13 +190,18 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool,
         A[t, v("w", t)] = -1
     add(A.tocsr(), dd.base_load - dd.pv, dd.base_load - dd.pv)
 
-    # --- SOC dynamics: E[t+1] - E[t] - eta*c*dt + d*dt/eta = 0
+    # --- SOC dynamics: E[t+1] - E[t] - eta_c[t]*c*dt + d*dt/eta_d[t] = 0
+    # eta_c/eta_d sind Skalare oder Arrays der Laenge N (lastabhaengiges η,
+    # Fixpunkt-Iteration). Beides ist je loesung ein fester A-Matrix-Koeffizient
+    # — das MILP bleibt linear.
+    ec = np.broadcast_to(np.asarray(B.eta_c, dtype=float), N)
+    ed = np.broadcast_to(np.asarray(B.eta_d, dtype=float), N)
     A = lil_matrix((N, nvar))
     for t in range(N):
         A[t, v("E", t + 1)] = 1
         A[t, v("E", t)] = -1
-        A[t, v("c", t)] = -B.eta * dt
-        A[t, v("d", t)] = dt / B.eta
+        A[t, v("c", t)] = -ec[t] * dt
+        A[t, v("d", t)] = dt / ed[t]
     add(A.tocsr(), np.zeros(N), np.zeros(N))
 
     # --- Gebaeude-Dynamik (Vorheiz-Gegenrechnung, thermal-Modus nur):
@@ -448,6 +474,53 @@ def run_day_thermal(dd: DayData, cfg: BenchConfig, c_wh_k: float,
     if not res.success:
         raise RuntimeError(f"thermische Gegenrechnung nicht loesbar: {res.message}")
     return float(res.fun)
+
+
+def run_day_band_eta(dd: DayData, cfg: BenchConfig, eta_fn,
+                     max_iter: int = 3, tol: float = 0.005):
+    """Fixpunkt-Iteration für lastabhängiges η (v0.21.0, Band-η).
+
+    η[t] hängt von den Leistungen ab, die der Solver erst kennt — zirkulär.
+    Auflösung durch Iteration, die Linearität bleibt: MILP mit Start-η (Skalar
+    aus cfg) lösen → Lösungs-Leistungen c[t], d[t] → eta_fn(c, d) liefert je
+    Slot (eta_c[t], eta_d[t]) → A-Matrix neu → re-loesen. Abbruch wenn
+    max|Δη| < tol, spaetestens nach max_iter Loesungen.
+
+    eta_fn: Callable (c[N], d[N]) -> (eta_c[N], eta_d[N]) — rein, ohne Seiteneffekte.
+    Rueckgabe (DayResult, info): info = {iterations, history (Δη je Iteration),
+    converged, eta_c, eta_d}. cfg.battery.eta_c/eta_d endet auf dem letzten η —
+    nachgelagerte Loesungen (Shapley, Gegenrechnung) nutzen dasselbe Modell.
+    """
+    N = dd.n
+    B = cfg.battery
+    ec0 = float(np.mean(np.asarray(B.eta_c, dtype=float)))
+    ed0 = float(np.mean(np.asarray(B.eta_d, dtype=float)))
+    ec = np.full(N, ec0)
+    ed = np.full(N, ed0)
+    info = {"iterations": 0, "history": [], "converged": False,
+            "eta_c_start": ec0, "eta_d_start": ed0}
+    result = None
+    for it in range(1, max_iter + 1):
+        B.eta_c, B.eta_d = ec, ed
+        result = run_day(dd, cfg)
+        c = np.maximum(np.nan_to_num(result.optimum_plan["c"]), 0.0)
+        d = np.maximum(np.nan_to_num(result.optimum_plan["d"]), 0.0)
+        nc_new, nd_new = eta_fn(c, d)
+        nc = np.broadcast_to(np.asarray(nc_new, dtype=float), N).copy()
+        nd = np.broadcast_to(np.asarray(nd_new, dtype=float), N).copy()
+        delta = float(max(np.max(np.abs(nc - ec)), np.max(np.abs(nd - ed))))
+        info["iterations"] = it
+        info["history"].append(round(delta, 5))
+        ec, ed = nc, nd
+        if delta < tol:
+            info["converged"] = True
+            break
+    B.eta_c, B.eta_d = ec, ed
+    info["eta_c"] = ec
+    info["eta_d"] = ed
+    if result is None:   # max_iter < 1 — defensive, normaler Lauf loest mind. 1x
+        raise ValueError("run_day_band_eta: max_iter muss >= 1 sein")
+    return result, info
 
 
 # --- Shapley-Geräte-Anteile (Konzept v2 §2, v0.17.0) ------------------------

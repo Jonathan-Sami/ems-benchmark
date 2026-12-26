@@ -1,0 +1,53 @@
+[
+  {
+    "hersteller": "myWallbox (Wallbox Chargers, Legacy-Marke)",
+    "modell": "Pulsar (7,4/11/22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "eingeschränkt (nur myWallbox Cloud/App via Bluetooth; Power Sharing; kein lokales Protokoll)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "myWallbox Cloud (App/Portal)",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://support.wallbox.com/wp-content/uploads/ht_kb/2021/05/Pulsar_Datenblatt_Deutsch.pdf"
+    ],
+    "anmerkung": "Konfigurierbarer Strom ab 6 A; Konnektivität nur Bluetooth zum Smartphone; myWallbox ist die bis ~2021 verwendete Marke von Wallbox Chargers."
+  },
+  {
+    "hersteller": "myWallbox (Wallbox Chargers, Legacy-Marke)",
+    "modell": "Pulsar Plus (7,4/22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J, Partner-API/SDK)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J/Partner-API/SDK",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://support.wallbox.com/wp-content/uploads/ht_kb/2023/10/DE_20230609_DS_PulsarPro.pdf"
+    ],
+    "anmerkung": "In Deutschland 2020–2022 als 'myWallbox Pulsar Plus' vertrieben; WLAN/Bluetooth, optional 4G; DC-Fehlerstromerkennung 6 mA."
+  },
+  {
+    "hersteller": "myWallbox (Wallbox Chargers, Legacy-Marke)",
+    "modell": "Supernova (DC 75–220 kW)",
+    "leistung_max_kw": 220,
+    "phasen": "3",
+    "strom_min_a": null,
+    "strom_max_a": null,
+    "dynamik": "ja (OCPP 1.6J, OCPP 2.0.1 hardware-ready)",
+    "wirkungsgrad": 95,
+    "ems_schnittstelle": "OCPP 1.6J/Ethernet/4G",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.ablmobility.de/global/downloads/anleitungen/supernova/Supernova_DE_a.pdf"
+    ],
+    "anmerkung": "Keine AC-Wallbox, sondern DC-Schnelllader (CCS); nur wegen des publizierten Nenn-Wirkungsgrads von 95 % als Referenz aufgenommen."
+  }
+]

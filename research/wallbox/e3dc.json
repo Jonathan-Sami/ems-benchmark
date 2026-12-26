@@ -1,0 +1,54 @@
+[
+  {
+    "hersteller": "E3/DC (HagerEnergy GmbH)",
+    "modell": "Wallbox efy (22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (Modbus TCP zum E3/DC-Portal, OCPP 1.6J; solares Laden ab 1,38 kW einphasig 6 A)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP/OCPP 1.6J",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/wp-data/uploads/2026/01/E3DC_Technisches-Datenblatt_efy.pdf"
+    ],
+    "anmerkung": "Jüngste Serie (Stand 01/2026); RFID + MID-Zähler integriert; intelligente Ansteuerung primär über E3/DC-Speicher (bis 8 Wallboxen)."
+  },
+  {
+    "hersteller": "E3/DC (HagerEnergy GmbH)",
+    "modell": "Wallbox multi connect II (22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (Modbus TCP an S10; automatische 1-/3-Phasen-Umschaltung im Solarmodus ab 1.380 W)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP/OCPP 1.6J",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.e3dc.com/en/wp-content/uploads/sites/3/2022/06/E3DC_brochure_product_technology.pdf",
+      "https://www.e3dc.com/produkte/wallbox-ii/"
+    ],
+    "anmerkung": "Auf E3/DC-Hauskraftwerke optimiert; Überschuss- und prognosebasiertes Laden; externer Controller auch ohne Speicher einsetzbar."
+  },
+  {
+    "hersteller": "E3/DC (HagerEnergy GmbH)",
+    "modell": "Wallbox easy connect (22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "ja (Modbus TCP an S10)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://wohnen-mit-energie.de/data/documents/E3DC_Technisches-Datenblatt_wallbox-easy-connect_2020-02-11-wme.pdf"
+    ],
+    "anmerkung": "Einsteiger-Wallbox mit Schlüsselschalter, MID-Zähler (Hutschienenzähler), RCM 6 mA; Vernetzung von bis zu 7 Wallboxen über Modbus TCP."
+  }
+]

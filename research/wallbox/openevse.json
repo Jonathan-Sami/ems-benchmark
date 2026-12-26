@@ -1,0 +1,20 @@
+[
+  {
+    "hersteller": "OpenEVSE",
+    "modell": "OpenEVSE WiFi Advanced 48A (J1772)",
+    "leistung_max_kw": 11.5,
+    "phasen": "1",
+    "strom_min_a": 6,
+    "strom_max_a": 48,
+    "dynamik": "ja (HTTP-API/WebSocket, MQTT, OCPP 1.6J; Divert-/Eco-Modus für PV-Überschussladen; 1-A-Schritte)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API/MQTT/OCPP 1.6J (ESP32, quelloffene Firmware)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://store.openevse.com/collections/frontpage/products/advanced-station",
+      "https://openevse.stoplight.io/docs/openevse-wifi-v4/branches/master/e3153e2367cb1-open-evse-wi-fi-api"
+    ],
+    "anmerkung": "US-Version (208–264 V, NEMA-Eingang, SAE J1772); in der EU über OpenEVSE Europe mit 3-phasigen Varianten (11 kW) erhältlich; RAPI-Schnittstelle für Direktansteuerung; Wirkungsgrad nicht publiziert."
+  }
+]

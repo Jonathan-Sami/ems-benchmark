@@ -157,6 +157,8 @@ def _evaluate(p_run, soc, i0, i1, d, dt_h, capacity_kwh,
         "start": int(i0), "end": int(i1),
         "minutes": round(minutes, 1),
         "delta_soc_pp": round(d_soc_pp, 2),
+        "soc_start": round(float(soc_start), 2),
+        "soc_end": round(float(soc_end), 2),
         "e_ac_kwh": round(abs(e_ac), 4),
         "p_mean": round(p_mean_abs, 3),
         "eta": round(eta, 4),
@@ -168,8 +170,10 @@ def day_record(segments):
     """Tages-Zusammenfassung fuer die Tabelle batt_calib.
 
     eta_lade/eta_entlade = Mediane des Tages, eta_rt = Produkt (nur wenn beide
-    Richtungen vorhanden). bands = je Richtung und Band die eta-Werte aller
-    Segmente — daraus bildet aggregate_rows den 14-Tage-Median.
+    Richtungen vorhanden). bands = je Richtung und Band die Segmente — ab
+    v0.21.0 als dicts {eta, soc_start, soc_end} (vorher nackte η-Werte;
+    aggregate_rows liest beide Formen). Daraus bildet aggregate_rows die
+    Mediane ueber das Aggregationsfenster.
     """
     rec = {"eta_lade": None, "eta_entlade": None, "eta_rt": None,
            "n_lade": 0, "n_entlade": 0,
@@ -178,7 +182,9 @@ def day_record(segments):
         d = s["dir"]
         rec["n_lade" if d == "c" else "n_entlade"] += 1
         if s["band"]:
-            rec["bands"][d][s["band"]].append(s["eta"])
+            rec["bands"][d][s["band"]].append(
+                {"eta": s["eta"], "soc_start": s.get("soc_start"),
+                 "soc_end": s.get("soc_end")})
     cl = [s["eta"] for s in segments if s["dir"] == "c"]
     dl = [s["eta"] for s in segments if s["dir"] == "d"]
     if cl:
@@ -190,12 +196,20 @@ def day_record(segments):
     return rec
 
 
+def _seg_eta(v):
+    """η aus einem bands-Eintrag — altes Format (nackte Zahl) und neues
+    (dict mit eta) — abwaertskompatibel."""
+    return v["eta"] if isinstance(v, dict) else v
+
+
 def aggregate_rows(records, min_per_dir=MIN_SEGMENTS_PER_DIR):
-    """Aggregation ueber Tagesdatensaetze (letzte 14 Tage).
+    """Aggregation ueber Tagesdatensaetze (Skalar-Fenster 14 Tage, Bänder 90 Tage).
 
     records: Liste von day_record-artigen dicts (bands-Struktur aus
-    bands_json). Gibt dict mit Mediane eta_lade/eta_entlade/eta_rt, Anzahlungen
-    und Band-Medianen zurueck; valid nur bei >=5 Lade- UND >=5 Entladesegmenten.
+    bands_json; altes und neues Segment-Format, siehe _seg_eta). Gibt dict mit
+    Mediane eta_lade/eta_entlade/eta_rt, Anzahlungen, Band-Medianen (bands) und
+    Band-Zaehlungen (bands_n) zurueck; valid nur bei >=5 Lade- UND >=5
+    Entladesegmenten.
     """
     etas = {"c": [], "d": []}
     band_etas = {"c": {b: [] for b in BANDS}, "d": {b: [] for b in BANDS}}
@@ -204,6 +218,7 @@ def aggregate_rows(records, min_per_dir=MIN_SEGMENTS_PER_DIR):
         for d in ("c", "d"):
             for b in BANDS:
                 vals = (bands.get(d) or {}).get(b) or []
+                vals = [_seg_eta(v) for v in vals]
                 band_etas[d][b].extend(vals)
                 etas[d].extend(vals)
     n_lade, n_entlade = len(etas["c"]), len(etas["d"])
@@ -223,4 +238,45 @@ def aggregate_rows(records, min_per_dir=MIN_SEGMENTS_PER_DIR):
         "valid": rt_ok and n_lade >= min_per_dir and n_entlade >= min_per_dir,
         "bands": {d: {b: (round(float(median(v)), 4) if v else None)
                       for b, v in band_etas[d].items()} for d in ("c", "d")},
+        "bands_n": {d: {b: len(v) for b, v in band_etas[d].items()}
+                    for d in ("c", "d")},
     }
+
+
+# --- Band-η mit Fallback-Leiter (v0.21.0) ------------------------------------
+# Band-η ist nur so gut wie seine Datenbasis: ein Band mit 1-2 Segmenten ist
+# Rauschen. Stufen: Band-Median (ab MIN_BAND_SEGMENTS Segmenten) → Gesamtmedian
+# (nur wenn die Skalar-Aggregation gueltig ist) → Datenblatt-Wert.
+MIN_BAND_SEGMENTS = 5
+BAND_WINDOW_DAYS = 90   # Bänder brauchen mehr Daten als der Skalar-Median
+
+
+def waehle_eta(agg, direction, p_abs, p_ref, fallback_eta,
+               min_band=MIN_BAND_SEGMENTS):
+    """η für einen Slot mit Leistungsband p_abs/p_ref (Fallback-Leiter).
+
+    agg: aggregate_rows-Ergebnis (Bänder aus dem 90-Tage-Fenster, Skalar-
+    Mediane aus dem 14-Tage-Fenster — der Daemon baut die merged-Aggregation).
+    direction 'c' (laden) / 'd' (entladen); p_abs = |Leistung| [kW],
+    p_ref = konfigurierte Maximalleistung der Richtung; fallback_eta =
+    Datenblatt-Einfach-η. Rueckgabe: einfache η [—].
+    """
+    band = _band(float(p_abs), p_ref) if p_ref else None
+    if band is not None and agg:
+        n = ((agg.get("bands_n") or {}).get(direction) or {}).get(band) or 0
+        eta_b = ((agg.get("bands") or {}).get(direction) or {}).get(band)
+        if n >= min_band and eta_b is not None:
+            return float(eta_b)
+    if agg and agg.get("valid"):
+        med = agg.get("eta_lade") if direction == "c" else agg.get("eta_entlade")
+        if med is not None:
+            return float(med)
+    return float(fallback_eta)
+
+
+def eta_series(agg, direction, p_abs_arr, p_ref, fallback_eta,
+               min_band=MIN_BAND_SEGMENTS):
+    """waehle_eta vektorisiert ueber alle Slots einer Richtung."""
+    return np.array([waehle_eta(agg, direction, float(p), p_ref,
+                                fallback_eta, min_band)
+                     for p in np.asarray(p_abs_arr, dtype=float)])

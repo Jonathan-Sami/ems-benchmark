@@ -1,0 +1,56 @@
+[
+  {
+    "hersteller": "ABB",
+    "modell": "Terra AC W7 (7,4 kW)",
+    "leistung_max_kw": 7.4,
+    "phasen": "1",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J, OCPP 2.1-Upgrade möglich; dynamisches Lastmanagement via Smart Meter RS485/Modbus RTU oder Controller Modbus TCP)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J/Modbus RTU (RS485)/Modbus TCP/IP",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://library.e.abb.com/public/1bb1c5a6013b4e7dbef501b0a3e8fdd4/9AKK108468A8419_de_B_ABB%20Terra%20AC%20Wallbox_2026.pdf",
+      "https://library.e.abb.com/public/64282b2d0cc344a59893fed6a3c7b10b/DE_Terra+AC_CEPTB_Betriebsanleitung_Rev_C.pdf"
+    ],
+    "anmerkung": "Einphasige Variante (V2, 2026); AC-Ausgangsstrom 6–32 A laut Betriebsanleitung; ENERGY STAR zertifiziert (Wirkungsgrad nicht in % publiziert)."
+  },
+  {
+    "hersteller": "ABB",
+    "modell": "Terra AC W11 (11 kW)",
+    "leistung_max_kw": 11,
+    "phasen": "1 oder 3",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (OCPP 1.6J, OCPP 2.1-Upgrade möglich; dynamisches Lastmanagement via Smart Meter RS485/Modbus RTU oder Controller Modbus TCP)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J/Modbus RTU (RS485)/Modbus TCP/IP",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://library.e.abb.com/public/1bb1c5a6013b4e7dbef501b0a3e8fdd4/9AKK108468A8419_de_B_ABB%20Terra%20AC%20Wallbox_2026.pdf",
+      "https://library.e.abb.com/public/64282b2d0cc344a59893fed6a3c7b10b/DE_Terra+AC_CEPTB_Betriebsanleitung_Rev_C.pdf"
+    ],
+    "anmerkung": "Dreiphasiger Anschluss (16 A), einphasiger Betrieb möglich; AC-Ausgangsstrom 6–16 A."
+  },
+  {
+    "hersteller": "ABB",
+    "modell": "Terra AC W22 (22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J, OCPP 2.1-Upgrade möglich; dynamisches Lastmanagement via Smart Meter RS485/Modbus RTU oder Controller Modbus TCP)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J/Modbus RTU (RS485)/Modbus TCP/IP",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://library.e.abb.com/public/1bb1c5a6013b4e7dbef501b0a3e8fdd4/9AKK108468A8419_de_B_ABB%20Terra%20AC%20Wallbox_2026.pdf",
+      "https://library.e.abb.com/public/64282b2d0cc344a59893fed6a3c7b10b/DE_Terra+AC_CEPTB_Betriebsanleitung_Rev_C.pdf"
+    ],
+    "anmerkung": "AC-Ausgangsstrom 6–32 A; Modbus TCP/IP bei eichrechtskonformen (PTB-)Varianten; einphasig max 7,4 kW."
+  }
+]

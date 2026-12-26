@@ -214,6 +214,16 @@ HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8"><link rel="
 
 <div class="card">
  <div class="controls">
+  <h3 style="margin:0">Speicher-Wirkungsgrad</h3>
+  <span class="note" id="etanote"></span>
+ </div>
+ <div class="kpis" id="etaval" style="margin-top:10px"></div>
+ <div class="tscroll"><table><tr><th>Richtung</th><th>Leistungsband</th><th>n</th><th>η (Median)</th></tr>
+ <tbody id="etatab"></tbody></table></div>
+</div>
+
+<div class="card">
+ <div class="controls">
   <span class="seg">
    <button data-p="tag">Tag</button><button data-p="woche" class="on">Woche</button><button data-p="monat">Monat</button><button data-p="jahr">Jahr</button>
   </span>
@@ -397,6 +407,32 @@ function renderRC(dstr){
   +kpi(rcnum(f.r2,2),'Fit-Güte R²')
   +kpi(p==null?'–':'+'+rcnum(p,1)+' %','Vorheiz-Potential (Schätzung)');
 }
+// ---- Speicher-Wirkungsgrad (v0.21): Status + Band-Tabelle + η im MILP.
+// Band-η: Median je Leistungsband (90-Tage-Fenster, ab 5 Segmenten gültig),
+// Fallback 14-Tage-Skalar-η, dann Datenblatt. Der Daemon meldet seine η über
+// meta eta_milp_last — die Kachel zeigt, was wirklich im MILP steckt.
+const ETA=__ETA__;
+function etapct(v){return v==null?'–':(100*v).toFixed(1).replace('.',',')+' %'}
+function renderETA(){
+ const note=document.getElementById('etanote'),vals=document.getElementById('etaval'),tab=document.getElementById('etatab');
+ if(!ETA){note.textContent='Keine Kalibrierungsdaten.';return}
+ const m=ETA.milp||{};
+ note.innerHTML=ETA.status==='band'
+  ?'<b>Band-η aktiv</b> — η je Leistungsband (90-Tage-Fenster), Fixpunkt-Iteration im Solver'
+  :(ETA.status==='skalar14d'
+    ?'<b>14-Tage-Skalar-η aktiv</b> — gemessener Rundenwirkungsgrad, konstant über den Tag'
+    :'Datenblatt-Wert — noch zu wenig Messdaten für eine Kalibrierung')
+  +(m.iteration?` · Fixpunkt: ${m.iteration.iterations} Lösung(en)${m.iteration.converged?' · konvergiert':' · Abbruch nach 3'}`:'');
+ vals.innerHTML=kpi(etapct((ETA.sheet_pct||0)/100),'Datenblatt')
+  +kpi(m.eta_c!=null?etapct(m.eta_c):'–','η Laden (MILP)')
+  +kpi(m.eta_d!=null?etapct(m.eta_d):'–','η Entladen (MILP)')
+  +kpi(m.eta_rt!=null?etapct(m.eta_rt):'–','Runden-η (MILP)');
+ if(!ETA.bands){tab.innerHTML='';return}
+ const lab={c:'Laden',d:'Entladen'};
+ tab.innerHTML=['c','d'].flatMap(dr=>ETA.bands[dr].map((r,i)=>
+  `<tr><td>${i===0?lab[dr]:''}</td><td>${r.band}</td><td>${r.n}${r.n>=5?' ✓':''}</td><td>${etapct(r.eta)}</td></tr>`)).join('');
+}
+renderETA();
 // ---- Geräte-Anteile (Shapley, v0.17): 100-%-Stapelbalken über der Tageslücke.
 // Euro-Werte erscheinen ausschließlich hier im lokalen Dashboard, nie im Push.
 function renderShares(dstr){
@@ -691,6 +727,55 @@ def _batt_eta_note(db_path, sheet_pct):
     return f" · η noch zu wenig Daten (n={n})"
 
 
+def _batt_eta_tile(db_path, sheet_pct):
+    """Daten für die Kachel 'Speicher-Wirkungsgrad' (v0.21.0).
+
+    Status (welche η-Art aktiv ist), Band-Tabelle je Richtung aus dem
+    90-Tage-Fenster (Band, n, η) und was der Daemon zuletzt ins MILP gelegt
+    hat (meta eta_milp_last — der Daemon ist die Autorität, der Nachbau hier
+    wäre ein zweiter, abweichender Pfad).
+    """
+    from benchmark import battcalib
+    from benchmark import store as _store
+    out = {"status": "datenblatt", "sheet_pct": sheet_pct,
+           "milp": None, "bands": None, "scalar": None}
+    try:
+        con = sqlite3.connect(db_path, timeout=5)
+        try:
+            raw = con.execute(
+                "SELECT v FROM meta WHERE k='eta_milp_last'").fetchone()
+            if raw and raw[0]:
+                out["milp"] = json.loads(raw[0])
+            latest = con.execute("SELECT MAX(datum) FROM batt_calib").fetchone()[0]
+            if latest:
+                d90 = (dtm.date.fromisoformat(latest)
+                       - dtm.timedelta(days=battcalib.BAND_WINDOW_DAYS - 1)
+                       ).isoformat()
+                agg90 = battcalib.aggregate_rows(
+                    _store.batt_calib_rows(con, d90, latest))
+                d14 = (dtm.date.fromisoformat(latest)
+                       - dtm.timedelta(days=battcalib.WINDOW_DAYS - 1)
+                       ).isoformat()
+                agg14 = battcalib.aggregate_rows(
+                    _store.batt_calib_rows(con, d14, latest))
+                out["bands"] = {
+                    d: [{"band": b, "n": agg90["bands_n"][d][b],
+                         "eta": agg90["bands"][d][b]} for b in battcalib.BANDS]
+                    for d in ("c", "d")}
+                out["scalar"] = {k: agg14[k] for k in
+                                 ("eta_lade", "eta_entlade", "eta_rt",
+                                  "n_lade", "n_entlade", "valid")}
+                if agg14["valid"]:
+                    out["status"] = "skalar14d"
+                if out["milp"] and out["milp"].get("modus"):
+                    out["status"] = out["milp"]["modus"]
+        finally:
+            con.close()
+    except Exception:
+        pass  # alte DB ohne meta/batt_calib: Kachel zeigt nur Datenblatt
+    return out
+
+
 def _rc_state(db_path, room_set):
     """Daten für die Vorheiz-Analyse-Kachel (v0.18.0, Konzept §3).
 
@@ -765,6 +850,7 @@ def render(db_path, version):
     if sheet_pct <= 1.5:
         sheet_pct *= 100.0
     eta_note = _batt_eta_note(db_path, sheet_pct)
+    eta_tile = _batt_eta_tile(db_path, sheet_pct)
     sub = (f"HEMS: {hems_name} · Speicher: {batt_name}{eta_note}"
            f" · Auflösung {res_txt} · Haushalt {hhid[:8] or '–'}")
     hp_on = bool(((opts.get("Wärmepumpe") or {}).get("Sensor") or "").strip())
@@ -784,6 +870,7 @@ def render(db_path, version):
             .replace("__HP_ON__", "true" if hp_on else "false")
             .replace("__WB_ON__", "true" if wb_on else "false")
             .replace("__RC__", _esc_json(rc))
+            .replace("__ETA__", _esc_json(eta_tile))
             .replace("__DATA__", _esc_json(days)))
     return html.encode("utf-8")
 

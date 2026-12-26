@@ -1,0 +1,108 @@
+[
+  {
+    "hersteller": "Easee",
+    "modell": "Easee Home (Legacy)",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J über Easee Cloud-API; lokaler Last-/Phasenausgleich offline via Easee Link RF; keine lokale Modbus-Schnittstelle)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J (Cloud-API)/Easee Link RF/Bluetooth",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://download.easee.com/m/7ba9e25c77286186/original/DE_Home_Charge_IG.pdf",
+      "https://www.mobilityhouse.com/media/productattachments/files/DE_Easee_Home_Datenblatt.pdf"
+    ],
+    "anmerkung": "Volldynamische 1-/3-Phasen-Anpassung 1,4–22 kW; eSIM LTE inklusive; Nachfolger: Charge Up. Lokale Steuerung nur Bluetooth/App, kein lokales EMS-Protokoll."
+  },
+  {
+    "hersteller": "Easee",
+    "modell": "Easee Charge (Legacy)",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J über Easee Cloud-API; lokaler Last-/Phasenausgleich offline via Easee Link RF; keine lokale Modbus-Schnittstelle)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J (Cloud-API)/Easee Link RF/Bluetooth",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://download.easee.com/m/7ba9e25c77286186/original/DE_Home_Charge_IG.pdf",
+      "https://www.mobilityhouse.com/media/productattachments/files/DE_Easee_Home_Datenblatt.pdf"
+    ],
+    "anmerkung": "Wie Easee Home, Lastausgleich bis 101 Einheiten pro Stromkreis; nicht mehr in Produktion."
+  },
+  {
+    "hersteller": "Easee",
+    "modell": "Easee Charge Up",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J über Easee Cloud-API; lokaler Last-/Phasenausgleich offline via Easee Link RF; keine lokale Modbus-Schnittstelle)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J (Cloud-API)/Easee Link RF/Bluetooth/WLAN",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://download.easee.com/m/6cbc9ae591c19ad2/original/-DE-Charge-Up-Productsheet.pdf",
+      "https://easee.com/de/produkte/wallboxen/charge-up/"
+    ],
+    "anmerkung": "1-phasig 1,4–7,4 kW, 3-phasig (TN) 4,1–22 kW, IT-Netz 3-phasig max 12,7 kW; §14a nur über Equalizer + potentialfreien Kontakt, EEBUS ausdrücklich nicht unterstützt."
+  },
+  {
+    "hersteller": "Easee",
+    "modell": "Easee Charge Max",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J über Easee Cloud-API; lokaler Last-/Phasenausgleich offline via Easee Link RF; keine lokale Modbus-Schnittstelle)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J (Cloud-API)/Easee Link RF/Bluetooth/WLAN",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://support.easee.com/hc/de/articles/15915437771921-Was-sind-die-Unterschiede-zwischen-den-Easee-Ladeger%C3%A4ten"
+    ],
+    "anmerkung": "Wie Charge Up, zusätzlich MID-zertifizierter Zähler."
+  },
+  {
+    "hersteller": "Easee",
+    "modell": "Easee Charge Core",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J über Easee Cloud-API; lokaler Last-/Phasenausgleich offline via Easee Link RF; keine lokale Modbus-Schnittstelle)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J (Cloud-API)/Easee Link RF/Bluetooth/WLAN",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://easee.com/de/produkte/wallboxen/charge-core/",
+      "https://download.easee.com/m/33928574c6cf3f57/original/DE_Charge_Core_InstallerGuide.pdf"
+    ],
+    "anmerkung": "Kommerzielle Variante, bis 101 Ladegeräte pro Stromkreis, unbegrenzt pro Standort; nicht MID-konform."
+  },
+  {
+    "hersteller": "Easee",
+    "modell": "Easee Charge Pro",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J über Easee Cloud-API; lokaler Last-/Phasenausgleich offline via Easee Link RF; keine lokale Modbus-Schnittstelle)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J (Cloud-API)/Easee Link RF/Bluetooth/WLAN",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://support.easee.com/hc/de/articles/15915437771921-Was-sind-die-Unterschiede-zwischen-den-Easee-Ladeger%C3%A4ten"
+    ],
+    "anmerkung": "Kommerzielle Variante mit MID-Zähler, wie Charge Core."
+  }
+]

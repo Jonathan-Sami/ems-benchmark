@@ -1,0 +1,72 @@
+[
+  {
+    "hersteller": "Wallbox Chargers",
+    "modell": "Pulsar Max (7,4/11/22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J, Partner-API/SDK; dynamisches Lastmanagement mit externem Energiezähler; automatische Phasenumschaltung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J/Partner-API/SDK",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://support.wallbox.com/wp-content/uploads/ht_kb/2025/06/Wallbox_Datasheet_PulsarMax_Tethered_Socket_DE_b.pdf",
+      "https://www.ablmobility.de/global/downloads/datenblaetter/pulsar_max/ABLxWallbox_Datasheet_PulsarMax.pdf"
+    ],
+    "anmerkung": "Konfigurierbarer Strom 6 A bis Nennstrom; automatische Phasenumschaltung und dynamisches LM nur mit optionalem Energy Meter; Cloud-orientiert (App/Portal)."
+  },
+  {
+    "hersteller": "Wallbox Chargers",
+    "modell": "Pulsar Plus (7,4/22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J, Partner-API/SDK; Dynamic Power Sharing)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J/Partner-API/SDK",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://support.wallbox.com/wp-content/uploads/ht_kb/2023/10/DE_20230609_DS_PulsarPro.pdf",
+      "https://www.vpsolar.com/download/catalog/e-mobility/wallbox/Wallbox_brochure_home_EN.pdf"
+    ],
+    "anmerkung": "WLAN/Bluetooth, optional 4G; 22-kW-Version bei Installation auf 11 kW begrenzbare Variante; interner Zähler Klasse-A-Äquivalent (≤2 %)."
+  },
+  {
+    "hersteller": "Wallbox Chargers",
+    "modell": "Pulsar Pro (7,4/22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J, Partner-API/SDK)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J/Partner-API/SDK/4G/RFID",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://support.wallbox.com/wp-content/uploads/ht_kb/2023/10/DE_20230609_DS_PulsarPro.pdf"
+    ],
+    "anmerkung": "Pulsar-Plus-Plattform mit 4G und RFID ab Werk."
+  },
+  {
+    "hersteller": "Wallbox Chargers",
+    "modell": "Commander 2 (22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J, einstellbarer Strom ab 6 A)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J/Partner-API; Ethernet/4G",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.vpsolar.com/download/catalog/e-mobility/wallbox/Wallbox_brochure_home_EN.pdf"
+    ],
+    "anmerkung": "Wallbox mit Display, DC-Fehlerstromerkennung integriert; Ethernet und optionales 4G."
+  }
+]

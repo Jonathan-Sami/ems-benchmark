@@ -1,0 +1,57 @@
+[
+  {
+    "hersteller": "NRGkick (Dyness/Electromate)",
+    "modell": "NRGkick 32A (Gen2/Gen3)",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (lokale API JSON/Modbus TCP kostenlos; Ladestrom 0,1-A-Schritte per App; PV-geführtes Laden als Lizenz-Upgrade); OCPP optional (Lizenz)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API(JSON)/Modbus TCP/OCPP (optional)/Bluetooth/WLAN",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://nrgkick.com/shop/ladeeinheiten/32a/",
+      "https://nrgkick.com/wp-content/uploads/Datenblatt-NRGkick-16A-32A.pdf",
+      "https://nrgkick.com/wp-content/uploads/Bedienungsanleitung-DE-EN-FR-NL-TR.pdf"
+    ],
+    "anmerkung": "Mobile Wallbox (Mode 2 nach EN 62752, Mode 3 mit Typ-2-Steckeraufsatz); 1/2/3-phasig über Steckeraufsätze; §14a-konform; IP67/IP69K; OTA-Updates."
+  },
+  {
+    "hersteller": "NRGkick (Dyness/Electromate)",
+    "modell": "NRGkick 16A",
+    "leistung_max_kw": 11,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (lokale API JSON/Modbus TCP kostenlos; Ladestrom 0,1-A-Schritte per App; PV-geführtes Laden als Lizenz-Upgrade); OCPP optional (Lizenz)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API(JSON)/Modbus TCP/OCPP (optional)/Bluetooth/WLAN",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://nrgkick.com/shop/ladeeinheiten/32a/",
+      "https://nrgkick.com/wp-content/uploads/Datenblatt-NRGkick-16A-32A.pdf",
+      "https://nrgkick.com/wp-content/uploads/Bedienungsanleitung-DE-EN-FR-NL-TR.pdf"
+    ],
+    "anmerkung": "Wie 32A-Variante mit 16 A (max. 11 kW dreiphasig)."
+  },
+  {
+    "hersteller": "NRGkick (Dyness/Electromate)",
+    "modell": "NRGkick 16A light",
+    "leistung_max_kw": 11,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "eingeschränkt (App-Funktionen und lokale API nur als kostenpflichtiges Upgrade)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API(JSON)/Modbus TCP (nach Upgrade)",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://nrgkick.com/produkte/nrgkick/32a/"
+    ],
+    "anmerkung": "Basisvariante ohne App-Features ab Werk; Bluetooth nur mit Upgrade."
+  }
+]

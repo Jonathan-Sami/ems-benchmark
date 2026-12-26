@@ -1,0 +1,76 @@
+[
+  {
+    "hersteller": "TechniSat (TechniVolt)",
+    "modell": "TECHNIVOLT 1100",
+    "leistung_max_kw": 11,
+    "phasen": "1 oder 3",
+    "strom_min_a": null,
+    "strom_max_a": 16,
+    "dynamik": "ja (dynamisches Lastmanagement phasengenau; OCPP 1.5/1.6; Modbus TCP; EEBUS; SMA SEMP)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP/EEBUS/SMA SEMP/OCPP 1.5/1.6",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.technisat.de/datasheet?productId=23268&structureId=10003",
+      "https://www.technisat.de/datasheet?productId=23271&structureId=10003",
+      "https://www.technisat.de/media/e5/a2/81/1757956372/MA_DE_TECHNIVOLT_11+22_20220801_2238001000200_web_D1000017891187.pdf"
+    ],
+    "anmerkung": "Mindeststrom nicht im Datenblatt beziffert (6 A nach IEC 61851); einphasiger Anschluss konfigurierbar; ältere 'easy'-Serie von TechniSat ist in den aktuellen Unterlagen nicht mehr dokumentiert."
+  },
+  {
+    "hersteller": "TechniSat (TechniVolt)",
+    "modell": "TECHNIVOLT 1100 SMART",
+    "leistung_max_kw": 11,
+    "phasen": "1 oder 3",
+    "strom_min_a": null,
+    "strom_max_a": 16,
+    "dynamik": "ja (dynamisches Lastmanagement phasengenau; OCPP 1.5/1.6; Modbus TCP; EEBUS; SMA SEMP)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP/EEBUS/SMA SEMP/OCPP 1.5/1.6; 4G LTE",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.technisat.de/datasheet?productId=23268&structureId=10003",
+      "https://www.technisat.de/datasheet?productId=23271&structureId=10003",
+      "https://www.technisat.de/media/e5/a2/81/1757956372/MA_DE_TECHNIVOLT_11+22_20220801_2238001000200_web_D1000017891187.pdf"
+    ],
+    "anmerkung": "Wie 1100 mit MID-Zähler (DVH4013, Klasse B) und 4G-Modem."
+  },
+  {
+    "hersteller": "TechniSat (TechniVolt)",
+    "modell": "TECHNIVOLT 2200 SMART",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "ja (dynamisches Lastmanagement phasengenau; OCPP 1.5/1.6; Modbus TCP; EEBUS; SMA SEMP)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP/EEBUS/SMA SEMP/OCPP 1.5/1.6; 4G LTE",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.technisat.de/datasheet?productId=23268&structureId=10003",
+      "https://www.technisat.de/datasheet?productId=23271&structureId=10003",
+      "https://www.technisat.de/media/e5/a2/81/1757956372/MA_DE_TECHNIVOLT_11+22_20220801_2238001000200_web_D1000017891187.pdf"
+    ],
+    "anmerkung": "22 kW (auf 11 kW per Software einstellbar), MID-Zähler, RFID."
+  },
+  {
+    "hersteller": "TechniSat (TechniVolt)",
+    "modell": "TECHNIVOLT 2200 SMART PRO",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "ja (dynamisches Lastmanagement phasengenau; OCPP 1.5/1.6; Modbus TCP; EEBUS; SMA SEMP)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP/EEBUS/SMA SEMP/OCPP 1.5/1.6; 4G LTE",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.technisat.de/datasheet?productId=25077&structureId=10003"
+    ],
+    "anmerkung": "Eichrechtskonforme Variante mit Abrechnung via MID."
+  }
+]

@@ -8,6 +8,8 @@ Der Push startet zu einem zufälligen Zeitpunkt zwischen 00:30 und 04:30,
 damit bei vielen Haushalten nicht alle gleichzeitig auf dem Server stehen.
 """
 import datetime as dtm
+import json
+import math
 import os
 import random
 import re
@@ -23,7 +25,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from benchmark import ha, quality, store, push, userconfig, series, battcalib, rcfit
 from benchmark.manufacturers import MANUFACTURERS
 from benchmark.model import (BenchConfig, BatteryConfig, DeviceLimits, DayData,
-                             run_day, run_day_thermal, shapley_split)
+                             run_day, run_day_band_eta, run_day_thermal,
+                             shapley_split)
 from benchmark import kennfeld
 
 # Die echte Add-on-Version wird beim Build aus dem Supervisor-Build-Arg
@@ -344,6 +347,8 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
     # Speicher-Energiebilanz des Tages (AC-Seite) für den Gate: gemessene
     # SOC-Änderung × Kapazität; Laden kostet η-bedingt mehr von Netz/PV,
     # Entladung liefert η-reduziert. Pflichtfeld SOC macht den Term verlässlich.
+    # v0.21.0-Einheitenfix: konfiguriertes η ist der RUNDENwert; die einfache
+    # η je Richtung ist sqrt(eta_rt).
     batt_net_kwh = 0.0
     soc_tr = tr.get("soc")
     if soc_tr is not None and np.any(np.isfinite(soc_tr)):
@@ -351,8 +356,8 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
         d_soc = float(f01[-1] - f01[0])
         bb = o["battery"]
         cap = float(bb["capacity_kwh"])
-        eta = float(bb.get("eta", 1.0)) or 1.0
-        batt_net_kwh = d_soc * cap / eta if d_soc > 0 else d_soc * cap * eta
+        eta_1w = math.sqrt(float(bb.get("eta", 1.0)) or 1.0)
+        batt_net_kwh = d_soc * cap / eta_1w if d_soc > 0 else d_soc * cap * eta_1w
 
     ok, flags = quality.quality_check(tr, dt_h, min_coverage=o["min_coverage"],
                                       batt_net_kwh=batt_net_kwh)
@@ -387,9 +392,13 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
     # kommen nach batt_calib. Bei >=5 Lade- UND >=5 Entladesegmenten in den
     # letzten 14 Tagen ersetzt der gemessene Rundenwirkungsgrad den
     # Datenblatt-Wert im MILP — konstant pro Tag, Linearitaet bleibt erhalten.
+    # v0.21.0: Einheiten-Fix (eta ist Rundenwert, Modell rechnet mit eta_c/eta_d)
+    # und Band-η: Leistungsband-Aggregation ueber 90 Tage, Fixpunkt-Iteration.
     b = o["battery"]
-    eta_sheet = float(b.get("eta", 1.0)) or 1.0
-    eta_milp = eta_sheet
+    eta_sheet = float(b.get("eta", 1.0)) or 1.0     # Datenblatt-Rundenwert
+    eta_rt_milp = eta_sheet
+    eta_c_meas = eta_d_meas = None                  # gemessene Einweg-η
+    agg = agg_band = None
     try:
         segs = battcalib.find_segments(
             batt_net, soc, dt_h, float(b["capacity_kwh"]),
@@ -400,8 +409,9 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
             (day - dtm.timedelta(days=battcalib.WINDOW_DAYS - 1)).isoformat(),
             day.isoformat()))
         if agg["valid"]:
-            eta_milp = agg["eta_rt"]
-            eta_txt = f"{eta_milp:.3f}".replace(".", ",")
+            eta_rt_milp = agg["eta_rt"]
+            eta_c_meas, eta_d_meas = agg["eta_lade"], agg["eta_entlade"]
+            eta_txt = f"{eta_rt_milp:.3f}".replace(".", ",")
             sheet_txt = f"{eta_sheet:.2f}".replace(".", ",")
             print(f"{day}: Wirkungsgrad: gemessen {eta_txt} "
                   f"({agg['n_lade'] + agg['n_entlade']} Segmente) statt "
@@ -413,6 +423,23 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
             print(f"{day}: Wirkungsgrad: Kalibrierung noch nicht gültig — "
                   f"{agg['n_lade']} Lade-, {agg['n_entlade']} Entladesegmente "
                   f"(nötig je 5), vorläufiger η_rt {pre}")
+        # Band-Aggregation (v0.21.0): 90-Tage-Fenster, damit dünne Leistungs-
+        # bänder überhaupt auf >=5 Segmente kommen. Skalar-Mediane bleiben im
+        # 14-Tage-Fenster (agg oben) — die merged-Aggregation mischt beide.
+        try:
+            agg90 = battcalib.aggregate_rows(store.batt_calib_rows(
+                con,
+                (day - dtm.timedelta(
+                    days=battcalib.BAND_WINDOW_DAYS - 1)).isoformat(),
+                day.isoformat()))
+            if any(agg90["bands_n"][d][bd] >= battcalib.MIN_BAND_SEGMENTS
+                   for d in ("c", "d") for bd in battcalib.BANDS):
+                agg_band = dict(agg90)
+                agg_band.update({k: agg[k] for k in
+                                 ("eta_lade", "eta_entlade", "eta_rt",
+                                  "valid")})
+        except Exception as e:
+            print(f"{day}: Band-η-Aggregation fehlgeschlagen — Skalar-Pfad ({e})")
     except Exception as e:
         print(f"{day}: η-Kalibrierung fehlgeschlagen — Datenblatt-Wert bleibt "
               f"({e})")
@@ -430,7 +457,8 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
             capacity_kwh=float(b["capacity_kwh"]),
             p_charge_max=float(b["p_charge_max"]),
             p_discharge_max=float(b["p_discharge_max"]),
-            eta=eta_milp,
+            eta=eta_rt_milp,
+            eta_c=eta_c_meas, eta_d=eta_d_meas,
             soc_start_frac=soc_sf, soc_end_frac=soc_ef),
         hp=DeviceLimits(p_min=o["hp"]["p_min"] if on["hp"] else 0.0,
                         p_max=o["hp"]["p_max"] if on["hp"] else 0.0),
@@ -501,10 +529,49 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
     dd.batt_net = np.nan_to_num(batt_net)
 
     t0 = time.time()
-    result = run_day(dd, cfg)
+    eta_info = None
+    if agg_band is not None:
+        # Fixpunkt-Iteration (v0.21.0): η[t] je Slot aus dem Leistungsband der
+        # Vorwärts-Lösung — das MILP bleibt in jedem Durchlauf linear.
+        sheet_1w = math.sqrt(max(eta_sheet, 0.0))
+        p_c = float(b["p_charge_max"])
+        p_d = float(b["p_discharge_max"])
+
+        def eta_fn(c, d):
+            return (battcalib.eta_series(agg_band, "c", c, p_c, sheet_1w),
+                    battcalib.eta_series(agg_band, "d", d, p_d, sheet_1w))
+
+        result, eta_info = run_day_band_eta(dd, cfg, eta_fn)
+        hist = " → ".join(f"{h:.4f}".replace(".", ",")
+                          for h in eta_info["history"])
+        print(f"{day}: η-Fixpunktiteration (Band-η): {eta_info['iterations']} "
+              f"Lösung(en), max|Δη| {hist} — "
+              + ("konvergiert" if eta_info["converged"]
+                 else "nach 3 Iterationen nicht konvergiert, letzte η bleibt"))
+    else:
+        result = run_day(dd, cfg)
     print(f"{day}: optimum={result.optimum_cost:.2f}€ real={result.real_cost:.2f}€ "
           f"index={result.quotient:.3f} relaxed={result.relaxed} "
           f"({time.time()-t0:.1f}s) {flags}")
+    # Für die Dashboard-Kachel 'Speicher-Wirkungsgrad': welche η steckt jetzt
+    # im MILP (bewusst als Meta, damit das Dashboard nicht rekonstruieren muss).
+    try:
+        store.meta_set(con, "eta_milp_last", json.dumps({
+            "datum": day.isoformat(),
+            "modus": ("band" if eta_info is not None else
+                      ("skalar14d" if eta_c_meas is not None else "datenblatt")),
+            "eta_rt": round(eta_rt_milp, 4),
+            "eta_c": round(float(np.mean(np.asarray(cfg.battery.eta_c,
+                                                    dtype=float))), 4),
+            "eta_d": round(float(np.mean(np.asarray(cfg.battery.eta_d,
+                                                    dtype=float))), 4),
+            "iteration": ({k: eta_info[k] for k in
+                           ("iterations", "history", "converged")}
+                          if eta_info else None),
+            "n_lade": (agg or {}).get("n_lade", 0),
+            "n_entlade": (agg or {}).get("n_entlade", 0)}))
+    except Exception:
+        pass
     if not (result.quotient is not None and 0 < result.quotient <= 1.0):
         # Index > 100 % oder undefiniert: die reale Tagesbahn ist innerhalb der
         # Modell-Grenzen nicht darstellbar — fast immer ein Konfigurationsfehler

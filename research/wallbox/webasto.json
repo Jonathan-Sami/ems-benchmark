@@ -1,0 +1,54 @@
+[
+  {
+    "hersteller": "Webasto",
+    "modell": "Pure Next (11/22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "nein (keine Kommunikations-/EMS-Schnittstelle)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "keine (Schlüsselschalter, Ladeleistung konfigurierbar)",
+    "ocpp": false,
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.e-mobileo.de/vergleich-webasto-pure-live-next-unterschiede/"
+    ],
+    "anmerkung": "Einfache Ladestation ohne App/Konnektivität; 11- oder 22-kW-Variante; DC-Fehlerstromerkennung 6 mA integriert."
+  },
+  {
+    "hersteller": "Webasto",
+    "modell": "Next (11/22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J, Modbus TCP; dynamisches Lastmanagement stand-alone mit externem Smart Meter)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J (OCPP 2.0 ready)/Modbus TCP/potenzialfreier Kontakt (Rundsteuerempfänger)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://dealers.webasto.com/service/files_content.aspx?Files_FileId=29531"
+    ],
+    "anmerkung": "DIP-Schalter 8–32 A, danach 1-A-Schritte per App; EMS-Anbindung laut Hersteller (Kompatibilitätsliste); einphasig 3,7/7,4 kW."
+  },
+  {
+    "hersteller": "Webasto",
+    "modell": "Live (11/22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J, Modbus TCP; dynamisches Lastmanagement bis 250 Ladepunkte, phasengenau)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J/Modbus TCP/Modbus RS485 (externe Zähler); LAN/WLAN/4G",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://dealers.webasto.com/service/files_content.aspx?Files_FileId=26297",
+      "https://www.schnellladen.ch/images/uploaded/produkte/Webasto/Live/datenblatt_webasto_live.pdf"
+    ],
+    "anmerkung": "MID-Zähler, RFID, Plug & Charge (ISO 15118); integriertes 4G-Modem; Konfigurationsdoku belegt Pause bei Ladeströmen <6 A (Mindeststrom 6 A)."
+  }
+]

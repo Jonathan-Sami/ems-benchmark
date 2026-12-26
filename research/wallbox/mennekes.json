@@ -1,0 +1,38 @@
+[
+  {
+    "hersteller": "Mennekes",
+    "modell": "AMTRON Professional 22 (C2)",
+    "leistung_max_kw": 22,
+    "phasen": "3",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP Smart Charging; dynamisches Lastmanagement für bis zu 100 Ladepunkte phasengenau; EMS-Anbindung über Modbus TCP, EEBus und SEMP)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP (EMS-Server)/EEBus/SEMP/OCPP 1.5s/1.6s/1.6j",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.mennekes.de/fileadmin/products_media/medien_sge2/produktdatenblaetter/neu/de/1384202_de.pdf",
+      "https://www.mennekes.de/emobility/produkt-details/1384202/",
+      "https://www.mennekes.de/fileadmin/MEN-Deutschland/emobility/01_documents/04_installer/AN_Vernetzung__Anschluss__Lastmanagement_AMTRON_Professional_v00_2021-03.pdf"
+    ],
+    "anmerkung": "Mindeststrom nicht im Datenblatt beziffert (6 A nach IEC 61851); Modbus-Registertabelle auf Anfrage; Blackoutschutz über externen Modbus-Zähler (z. B. Siemens PAC2200); Eichrecht-Varianten verfügbar."
+  },
+  {
+    "hersteller": "Mennekes",
+    "modell": "AMTRON Professional+ 22",
+    "leistung_max_kw": 22,
+    "phasen": "3",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP Smart Charging; dynamisches Lastmanagement für bis zu 100 Ladepunkte phasengenau; EMS-Anbindung über Modbus TCP, EEBus und SEMP)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP (EMS-Server)/EEBus/SEMP/OCPP 1.5s/1.6s/1.6j (LAN oder Mobilfunk)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.mennekes.de/emobility/produkt-details/1386402/"
+    ],
+    "anmerkung": "Wie Professional 22 mit integrierter Mobilfunk-Anbindung; gleiche EMS-Schnittstellen."
+  }
+]

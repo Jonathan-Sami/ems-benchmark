@@ -1,0 +1,55 @@
+[
+  {
+    "hersteller": "Daze Technology",
+    "modell": "Dazebox Home (T/TK/S/SK)",
+    "leistung_max_kw": 22.2,
+    "phasen": "1 oder 3",
+    "strom_min_a": 6.5,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J; Modbus TCP über Ethernet/WLAN; Lastmanagement für bis zu 8 Ladegeräte; Eigenverbrauchs-/Solarmodus)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J/Modbus TCP (Ethernet oder WiFi)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://media.w-f.ch/asset_external/downloads/lieferanten/dazetechnology/datenbl%C3%A4tter/produktblatt_dazebox_home_-_november_2024_v.1.1_%28de%29_%281%29.pdf",
+      "https://media.w-f.ch/asset_external/downloads/lieferanten/dazetechnology/datenbl%C3%A4tter/produktblatt_dazebox_c_-_november_2024_v.1.1_%28de%29.pdf"
+    ],
+    "anmerkung": "Mindeststrom laut Datenblatt 6,5 A (nicht 6 A); einphasig 1,5–7,4 kW, dreiphasig 4,5–22,2 kW; Master/Slave-Lastmanagement über Modbus TCP; Produktion Italien, Berliner Startup."
+  },
+  {
+    "hersteller": "Daze Technology",
+    "modell": "Dazebox C",
+    "leistung_max_kw": 22.2,
+    "phasen": "1 oder 3",
+    "strom_min_a": 6.5,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J; Modbus TCP über Ethernet/WLAN; Lastmanagement für bis zu 8 Ladegeräte; Eigenverbrauchs-/Solarmodus)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J/Modbus TCP (WiFi)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://media.w-f.ch/asset_external/downloads/lieferanten/dazetechnology/datenbl%C3%A4tter/produktblatt_dazebox_c_-_november_2024_v.1.1_%28de%29.pdf",
+      "https://www.daze.eu/en/store/dazebox-c"
+    ],
+    "anmerkung": "Einsteigermodell, Lastmanagement nur 1 Ladepunkt mit Haushaltslasten; kein RFID."
+  },
+  {
+    "hersteller": "Daze Technology",
+    "modell": "Dazebox One",
+    "leistung_max_kw": 22.2,
+    "phasen": "1 oder 3",
+    "strom_min_a": 6.5,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6J; Modbus TCP über Ethernet/WLAN; Lastmanagement für bis zu 8 Ladegeräte; Eigenverbrauchs-/Solarmodus)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J/Modbus TCP (Ethernet oder WiFi)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.daze.eu/de-de/store/dazebox-one"
+    ],
+    "anmerkung": "Aktuelles Home-Modell (6,5–32 A, 7,4/22,2 kW), Ethernet an Bord, Lastmanagement bis 8 Ladegeräte."
+  }
+]

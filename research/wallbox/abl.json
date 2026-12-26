@@ -1,0 +1,56 @@
+[
+  {
+    "hersteller": "ABL (Bayerische Elektrozubehör GmbH & Co. KG)",
+    "modell": "eMH2 Controller (22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "3",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.6 Smart Charging; Ladestrom-Parametrierung in 1-A-Schritten per Software)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6/1.5 (LAN, optional LTE); RS485 nur Controller/Extender-Bus, kein lokales EMS-Protokoll",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.ablmobility.de/global/downloads/datenblaetter/emh2/eMH2_DE/ABL_2W2241_DE.pdf",
+      "https://www.ablmobility.de/global/downloads/anleitungen/emh2/ABL_eMH2_DE.pdf"
+    ],
+    "anmerkung": "Master einer Master/Slave-Gruppe (bis 15 Extender); 1-phasiger Betrieb per Anschluss möglich (reduziert Nennleistung); Ladestrombegrenzung auf 6 A bei Übertemperatur dokumentiert; MID-Zähler integriert."
+  },
+  {
+    "hersteller": "ABL (Bayerische Elektrozubehör GmbH & Co. KG)",
+    "modell": "eMH2 Extender (22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "3",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (via Controller, OCPP 1.6)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Kommunikation über Controller-Wallbox (RS485)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.ablmobility.de/global/downloads/datenblaetter/emh2/eMH2_DE/ABL_2W2241_DE.pdf",
+      "https://www.ablmobility.de/global/downloads/anleitungen/emh2/ABL_eMH2_DE.pdf"
+    ],
+    "anmerkung": "Slave ohne eigene Backend-Anbindung; gleiche elektrische Daten wie Controller."
+  },
+  {
+    "hersteller": "ABL (Bayerische Elektrozubehör GmbH & Co. KG)",
+    "modell": "eMH2 Stand-alone (22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "3",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "nein (keine Backend-/EMS-Anbindung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "keine",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.ablmobility.de/global/downloads/datenblaetter/emh2/eMH2_DE/ABL_2W2241_DE.pdf",
+      "https://www.ablmobility.de/global/downloads/anleitungen/emh2/ABL_eMH2_DE.pdf"
+    ],
+    "anmerkung": "Variante 2W2222 ohne Kommunikationsanbindung; RFID-Freischaltung."
+  }
+]

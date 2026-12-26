@@ -1,0 +1,182 @@
+[
+  {
+    "hersteller": "go-eCharger (go-e GmbH)",
+    "modell": "HOME+ 11 kW",
+    "leistung_max_kw": 11,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (HTTP-API lokal+Cloud, MQTT, Modbus TCP, OCPP 1.6J; Ladestrom 1-A-Schritte; 1-/3-Phasen-Umschaltung per App auch während Ladung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API/Modbus TCP/MQTT/OCPP 1.6J",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://go-e.com/fileadmin/user_upload/go-e-charger-home-datenblatt.pdf",
+      "https://go-e.com/fileadmin/user_upload/go-e-charger-homefix-datenblatt.pdf"
+    ],
+    "anmerkung": "Portable Wallbox mit CEE-Stecker; §14a-Konformität über potentialfreien Eingang; MID optional (ME-Variante)."
+  },
+  {
+    "hersteller": "go-eCharger (go-e GmbH)",
+    "modell": "HOME+ 22 kW",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (HTTP-API lokal+Cloud, MQTT, Modbus TCP, OCPP 1.6J; Ladestrom 1-A-Schritte; 1-/3-Phasen-Umschaltung per App auch während Ladung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API/Modbus TCP/MQTT/OCPP 1.6J",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://go-e.com/fileadmin/user_upload/go-e-charger-home-datenblatt.pdf",
+      "https://go-e.com/fileadmin/user_upload/go-e-charger-homefix-datenblatt.pdf"
+    ],
+    "anmerkung": "Wie HOME+ 11 kW, 32 A; einphasig max 7,4 kW."
+  },
+  {
+    "hersteller": "go-eCharger (go-e GmbH)",
+    "modell": "HOMEfix 11 kW",
+    "leistung_max_kw": 11,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (HTTP-API lokal+Cloud, MQTT, Modbus TCP, OCPP 1.6J; Ladestrom 1-A-Schritte; 1-/3-Phasen-Umschaltung per App auch während Ladung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API/Modbus TCP/MQTT/OCPP 1.6J",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://go-e.com/fileadmin/user_upload/go-e-charger-home-datenblatt.pdf",
+      "https://go-e.com/fileadmin/user_upload/go-e-charger-homefix-datenblatt.pdf"
+    ],
+    "anmerkung": "Festanschluss-Variante (2 m Anschlusskabel), gleiche Elektronik wie HOME+."
+  },
+  {
+    "hersteller": "go-eCharger (go-e GmbH)",
+    "modell": "HOMEfix 22 kW",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (HTTP-API lokal+Cloud, MQTT, Modbus TCP, OCPP 1.6J; Ladestrom 1-A-Schritte; 1-/3-Phasen-Umschaltung per App auch während Ladung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API/Modbus TCP/MQTT/OCPP 1.6J",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://go-e.com/fileadmin/user_upload/go-e-charger-home-datenblatt.pdf",
+      "https://go-e.com/fileadmin/user_upload/go-e-charger-homefix-datenblatt.pdf"
+    ],
+    "anmerkung": "Festanschluss-Variante, 32 A."
+  },
+  {
+    "hersteller": "go-eCharger (go-e GmbH)",
+    "modell": "Gemini 11 kW",
+    "leistung_max_kw": 11,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (HTTP-API lokal+Cloud, MQTT, Modbus TCP, OCPP 1.6J; Ladestrom 1-A-Schritte; 1-/3-Phasen-Umschaltung per App auch während Ladung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API/Modbus TCP/MQTT/OCPP 1.6J",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://go-e.com/fileadmin/Support/Anleitungen/Deutsch/go-e-charger-gemini-2-0-datenblatt.pdf",
+      "https://go-e.com/fileadmin/Support/Anleitungen/Englisch/go-e-gemini-datasheet.pdf"
+    ],
+    "anmerkung": "Stationäre Box (V4-Plattform) mit Typ-2-Dose; PV-Überschussladen über go-e Controller oder offene API."
+  },
+  {
+    "hersteller": "go-eCharger (go-e GmbH)",
+    "modell": "Gemini 22 kW",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (HTTP-API lokal+Cloud, MQTT, Modbus TCP, OCPP 1.6J; Ladestrom 1-A-Schritte; 1-/3-Phasen-Umschaltung per App auch während Ladung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API/Modbus TCP/MQTT/OCPP 1.6J",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://go-e.com/fileadmin/Support/Anleitungen/Deutsch/go-e-charger-gemini-2-0-datenblatt.pdf",
+      "https://go-e.com/fileadmin/Support/Anleitungen/Englisch/go-e-gemini-datasheet.pdf"
+    ],
+    "anmerkung": "Wie Gemini 11 kW mit 32 A."
+  },
+  {
+    "hersteller": "go-eCharger (go-e GmbH)",
+    "modell": "Gemini 2.0 11 kW",
+    "leistung_max_kw": 11,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (HTTP-API lokal+Cloud, MQTT, Modbus TCP, OCPP 1.6J; Ladestrom 1-A-Schritte; 1-/3-Phasen-Umschaltung per App auch während Ladung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API/Modbus TCP/MQTT/OCPP 1.6J",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://go-e.com/fileadmin/Support/Anleitungen/Deutsch/go-e-charger-gemini-2-0-datenblatt.pdf",
+      "https://go-e.com/fileadmin/Support/Anleitungen/Englisch/go-e-gemini-datasheet.pdf"
+    ],
+    "anmerkung": "V5-Plattform mit integrierter eSIM (LTE); MQTT/Modbus TCP nur bei WLAN-Nutzung möglich."
+  },
+  {
+    "hersteller": "go-eCharger (go-e GmbH)",
+    "modell": "Gemini 2.0 22 kW",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (HTTP-API lokal+Cloud, MQTT, Modbus TCP, OCPP 1.6J; Ladestrom 1-A-Schritte; 1-/3-Phasen-Umschaltung per App auch während Ladung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API/Modbus TCP/MQTT/OCPP 1.6J",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://go-e.com/fileadmin/Support/Anleitungen/Deutsch/go-e-charger-gemini-2-0-datenblatt.pdf",
+      "https://go-e.com/fileadmin/Support/Anleitungen/Englisch/go-e-gemini-datasheet.pdf"
+    ],
+    "anmerkung": "Wie Gemini 2.0 11 kW mit 32 A; IP65."
+  },
+  {
+    "hersteller": "go-eCharger (go-e GmbH)",
+    "modell": "PRO CABLE 11 kW",
+    "leistung_max_kw": 11,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (HTTP-API lokal+Cloud, MQTT, Modbus TCP, OCPP 1.6J; Ladestrom 1-A-Schritte; 1-/3-Phasen-Umschaltung per App auch während Ladung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API/Modbus TCP/MQTT/OCPP 1.6J",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://go-e.com/fileadmin/Support/Anleitungen/Deutsch/go-e-charger-pro-datenblatt.pdf",
+      "https://go-e.com/fileadmin/Support/Anleitungen/Deutsch/go-e-charger-pro-installations-und-bedienungsanleitung.pdf"
+    ],
+    "anmerkung": "Professionelle Serie mit LAN, digitalem Eingang (Rundsteuerempfänger) und MID-Zähler; ab Werk auf 11 kW begrenzt (Varianten 22 kW konfigurierbar)."
+  },
+  {
+    "hersteller": "go-eCharger (go-e GmbH)",
+    "modell": "PRO CABLE 22 kW",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (HTTP-API lokal+Cloud, MQTT, Modbus TCP, OCPP 1.6J; Ladestrom 1-A-Schritte; 1-/3-Phasen-Umschaltung per App auch während Ladung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "HTTP-API/Modbus TCP/MQTT/OCPP 1.6J",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://go-e.com/fileadmin/Support/Anleitungen/Deutsch/go-e-charger-pro-datenblatt.pdf",
+      "https://go-e.com/fileadmin/Support/Anleitungen/Deutsch/go-e-charger-pro-installations-und-bedienungsanleitung.pdf"
+    ],
+    "anmerkung": "Wie PRO CABLE 11 kW mit 32 A; MID-konformer Energiezähler Serie; V2X/ISO-15118-ready."
+  }
+]

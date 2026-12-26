@@ -1,0 +1,38 @@
+[
+  {
+    "hersteller": "Heidelberg (Heidelberger Druckmaschinen AG)",
+    "modell": "Energy Control 11 kW",
+    "leistung_max_kw": 11,
+    "phasen": "1 oder 3",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (Modbus RTU über RS485, Sollwert ab 6 A; Community: 0,1-A-Schritte via Gateway)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus RTU (RS485)",
+    "ocpp": false,
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.smartfox.at/wp-content/uploads/2022/12/Anleitung-Einbindung-Ansteuerung-Heidelberg-Energy-Control-Ladestationen.pdf",
+      "https://github.com/BorisBrock/HeidelBridge/discussions/13"
+    ],
+    "anmerkung": "Keine eingebaute 1-/3-Phasen-Umschaltung (Community: externe Schütz-Lösungen, z. B. heidelberg-1p3p); Drehschalter 2-A-Schritte; Werte <6 A bedeuten Stop; kein OCPP, keine Cloud; Master/Follower-Bus für bis zu 5 Boxen."
+  },
+  {
+    "hersteller": "Heidelberg (Heidelberger Druckmaschinen AG)",
+    "modell": "Energy Control 22 kW",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (Modbus RTU über RS485, Sollwert ab 6 A; Community: 0,1-A-Schritte via Gateway)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus RTU (RS485)",
+    "ocpp": false,
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.smartfox.at/wp-content/uploads/2022/12/Anleitung-Einbindung-Ansteuerung-Heidelberg-Energy-Control-Ladestationen.pdf",
+      "https://github.com/TheTrueRandom/evcc-heidelberg-wallbox-p1p3"
+    ],
+    "anmerkung": "Wie 11-kW-Variante mit 32 A; beliebte Budget-Box für evcc-/Überschussladen-Szenarien dank offiziellem Modbus-Registerblatt."
+  }
+]

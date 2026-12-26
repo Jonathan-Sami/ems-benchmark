@@ -260,6 +260,161 @@ check("Messzeile η_rt außerhalb Band",
       web._batt_eta_note(tmp2, 95.0))
 con2.close()
 
+# --- 10) SOC je Segment + neues bands-Format (v0.21.0) ---
+p, soc = day_arrays(charge=[(2.0, 180, 57.0)], discharge=[(1.92, 120, -40.0)])
+segs = battcalib.find_segments(p, soc, DT, CAP, 2.2, 2.2)
+sc = next(s for s in segs if s["dir"] == "c")
+sd = next(s for s in segs if s["dir"] == "d")
+check("Segment schreibt soc_start/soc_end (Laden 50→107)",
+      sc["soc_start"] == 50.0 and sc["soc_end"] == 107.0,
+      f"{sc['soc_start']}→{sc['soc_end']}")
+check("Segment schreibt soc_start/soc_end (Entladen 107→67)",
+      sd["soc_start"] == 107.0 and sd["soc_end"] == 67.0,
+      f"{sd['soc_start']}→{sd['soc_end']}")
+rec21 = battcalib.day_record(segs)
+b_entry = rec21["bands"]["c"][">75 %"][0]   # 2,0 kW / 2,2 kW = 91 % -> >75 %
+check("bands-Eintrag ist dict mit eta/soc_start/soc_end",
+      isinstance(b_entry, dict) and set(b_entry) == {"eta", "soc_start", "soc_end"},
+      str(b_entry))
+# abwärtskompatibel: altes Format (nackte η) und neues (dict) gemischt
+mixed = battcalib.aggregate_rows([
+    {"bands": {"c": {"25-50 %": [0.90, {"eta": 0.92, "soc_start": 10.0,
+                                        "soc_end": 40.0}],
+                          "50-75 %": [], "<25 %": [], ">75 %": []},
+               "d": {b: [] for b in battcalib.BANDS}}}])
+check("aggregate_rows liest altes + neues bands-Format gemischt",
+      mixed["n_lade"] == 2 and abs(mixed["bands"]["c"]["25-50 %"] - 0.91) < 1e-9,
+      str(mixed["bands"]["c"]["25-50 %"]))
+check("aggregate_rows liefert band-Zaehlungen bands_n",
+      mixed["bands_n"]["c"]["25-50 %"] == 2
+      and mixed["bands_n"]["d"][">75 %"] == 0)
+
+# --- 11) Fallback-Leiter waehle_eta (v0.21.0) ---
+# Handgebaute Aggregation: c-Band <25 % voll (n=6, η 0,80), c-Band 25-50 %
+# duenn (n=2, η 0,99), c-Band 50-75 % leer; d ohne Band-Daten.
+# Gesamtmedian 0,93/0,91 (gueltig), Datenblatt-Einfach-η 0,97.
+lad = {"valid": True, "eta_lade": 0.93, "eta_entlade": 0.91, "eta_rt": 0.846,
+       "bands": {"c": {"<25 %": 0.80, "25-50 %": 0.99,
+                       "50-75 %": None, ">75 %": None},
+                 "d": {b: None for b in battcalib.BANDS}},
+       "bands_n": {"c": {"<25 %": 6, "25-50 %": 2, "50-75 %": 0, ">75 %": 0},
+                   "d": {b: 0 for b in battcalib.BANDS}}}
+check("Leiter: Band ≥5 Segmente -> Band-Median",
+      abs(battcalib.waehle_eta(lad, "c", 0.3, 2.2, 0.97) - 0.80) < 1e-9)
+check("Leiter: Band duenn (n<5) -> Gesamtmedian",
+      abs(battcalib.waehle_eta(lad, "c", 0.8, 2.2, 0.97) - 0.93) < 1e-9)
+check("Leiter: leeres Band -> Gesamtmedian",
+      abs(battcalib.waehle_eta(lad, "c", 1.5, 2.2, 0.97) - 0.93) < 1e-9)
+check("Leiter: Richtung ohne Band-Daten -> Gesamtmedian",
+      abs(battcalib.waehle_eta(lad, "d", 1.5, 2.2, 0.97) - 0.91) < 1e-9)
+lad_inv = dict(lad, valid=False)
+check("Leiter: duennes Band + ungültige Aggregation -> Datenblatt",
+      abs(battcalib.waehle_eta(lad_inv, "c", 0.8, 2.2, 0.97) - 0.97) < 1e-9)
+check("Leiter: volles Band bleibt auch bei ungültiger Skalar-Aggregation",
+      abs(battcalib.waehle_eta(lad_inv, "c", 0.3, 2.2, 0.97) - 0.80) < 1e-9)
+check("Leiter: ohne Maximalleistung (p_ref=0) -> kein Band, Gesamtmedian",
+      abs(battcalib.waehle_eta(lad, "c", 0.3, 0.0, 0.97) - 0.93) < 1e-9)
+check("Leiter: leere Aggregation -> Datenblatt",
+      abs(battcalib.waehle_eta(battcalib.aggregate_rows([]), "c", 0.3, 2.2,
+                               0.97) - 0.97) < 1e-9)
+ser = battcalib.eta_series(lad, "c", [0.3, 0.8, 1.5, 2.0], 2.2, 0.97)
+check("eta_series vektorisiert == waehle_eta",
+      all(abs(ser[i] - battcalib.waehle_eta(lad, "c", p, 2.2, 0.97)) < 1e-12
+          for i, p in enumerate([0.3, 0.8, 1.5, 2.0])))
+
+# --- 12) Modell: sqrt-Fix + asymmetrisches η (Summen-Axiom bleibt!) ---
+from benchmark.model import (BenchConfig, BatteryConfig, DeviceLimits, DayData,
+                             run_day, run_day_band_eta, shapley_split)
+b_rt = BatteryConfig(capacity_kwh=10, p_charge_max=5, p_discharge_max=5,
+                     eta=0.81)
+check("sqrt-Fix: eta=0,81 (Rundenwert) -> eta_c = eta_d = 0,9",
+      abs(b_rt.eta_c - 0.9) < 1e-12 and abs(b_rt.eta_d - 0.9) < 1e-12)
+b_asym = BatteryConfig(capacity_kwh=10, p_charge_max=5, p_discharge_max=5,
+                       eta_c=1.05, eta_d=0.87)   # E3DC-artig: SOC-Referenz-Offset
+check("asymmetrische η bleiben unveraendert durchgereicht",
+      b_asym.eta_c == 1.05 and b_asym.eta_d == 0.87)
+
+# Shapley mit asymmetrischem η: κ=2 -> Speicher im Optimum tot, die ganze
+# Lücke haengt an der WP; das Summen-Axiom muss trotzdem EXAKT gelten.
+N24 = 24
+P12 = np.full(N24, 0.30); P12[:6] = 0.10; P12[17:20] = 0.50
+hp12 = np.zeros(N24); hp12[17:20] = 2.0
+imp12 = np.full(N24, 1.0) + hp12
+dd12 = DayData(pv=np.zeros(N24), base_load=np.full(N24, 1.0),
+               price_imp=P12, price_exp=np.zeros(N24),
+               hp_energy_kwh=6.0, wb_energy_kwh=0.0,
+               wb_window=np.zeros(N24, bool),
+               grid_import=imp12, grid_export=np.zeros(N24), dt_h=1.0,
+               real_battery_throughput_kwh=0.0,
+               hp_meas=hp12, wb_meas=np.zeros(N24), batt_net=np.zeros(N24))
+c12 = BenchConfig(battery=BatteryConfig(capacity_kwh=10, p_charge_max=5,
+                                        p_discharge_max=5,
+                                        eta_c=0.95, eta_d=0.88),
+                  hp=DeviceLimits(p_min=0.0, p_max=2.0),
+                  wb=DeviceLimits(p_min=0.0, p_max=11.0), kappa=2.0)
+r12 = run_day(dd12, c12)
+sh12 = shapley_split(dd12, c12, r12.optimum_cost_raw, r12.real_cost_raw)
+G12 = r12.real_cost_raw - r12.optimum_cost_raw
+check("Shapley asymmetrisches η: ok", sh12["ok"], sh12.get("reason", ""))
+check("Shapley asymmetrisches η: Summen-Axiom Σφ = G exakt",
+      sh12["ok"] and abs(sum(sh12["phi"].values()) - G12) < 1e-6,
+      f"Δ={abs(sum(sh12['phi'].values()) - G12):.2e}" if sh12["ok"] else "-")
+
+# --- 13) Fixpunkt-Iteration auf synthetischem η(P) = 1 − c·P ---
+# eta_fn liefert je Slot 1 − 0,02·P. Zwei Slots (billig -> teuer), eindeutige
+# Lösung: Slot 0 lädt, Slot 1 entlädt. Bei preisgleichen oder flachen Tagen
+# springt der Solver zwischen gleich guten Lösungen und die Iteration
+# oszilliert — echte Eigenschaft des Verfahrens, kein Fehler; der Daemon hält
+# das mit "max 3 + letzte η bleibt" aus und meldet es im Log.
+dd13 = DayData(pv=np.zeros(2), base_load=np.ones(2),
+               price_imp=np.array([0.10, 0.50]), price_exp=np.array([0.10, 0.50]),
+               hp_energy_kwh=0.0, wb_energy_kwh=0.0, wb_window=np.zeros(2, bool),
+               grid_import=np.ones(2), grid_export=np.zeros(2), dt_h=1.0)
+
+def cfg13(cap=10.0, eta_c=None, eta_d=None, eta=1.0):
+    return BenchConfig(battery=BatteryConfig(capacity_kwh=cap, p_charge_max=5,
+                                             p_discharge_max=5, eta=eta,
+                                             eta_c=eta_c, eta_d=eta_d),
+                       hp=DeviceLimits(p_min=0.0, p_max=2.0),
+                       wb=DeviceLimits(p_min=0.0, p_max=11.0), kappa=0.02)
+
+def eta_fn_13(c, d):
+    return (1.0 - 0.02 * c, 1.0 - 0.02 * d)
+
+# Fall A (Volllast 5 kW): Iteration 1 sieht c=d=5 -> η=0,90; die Entladung
+# wird dadurch partial (d ≈ 4,13) -> η_d steigt auf ~0,917; Iteration 3
+# ändert nur noch < 0,005 -> Fixpunkt nach genau 3 Lösungen.
+c13 = cfg13()
+r13, info13 = run_day_band_eta(dd13, c13, eta_fn_13)
+check("Iteration A: konvergiert in ≤3 Loesungen",
+      info13["converged"] and info13["iterations"] <= 3,
+      f"iter={info13['iterations']} Δ={info13['history']}")
+check("Iteration A: letztes η ist Fixpunkt (η == eta_fn(Lösung))",
+      np.max(np.abs(c13.battery.eta_c - (1.0 - 0.02 * r13.optimum_plan["c"])))
+      < 0.005
+      and np.max(np.abs(c13.battery.eta_d - (1.0 - 0.02 * r13.optimum_plan["d"])))
+      < 0.005)
+check("Iteration A: η(P) wirkt — Volllast-Slots tragen η<1",
+      float(np.min(c13.battery.eta_c)) < 0.99,
+      f"min eta_c={float(np.min(c13.battery.eta_c)):.3f}")
+# η(P) ≠ Skalar: die partialle Entladung sieht η_d=0,917 statt 0,90 —
+# anderes Ergebnis als ein stures Skalar-Modell 0,9/0,9.
+r13_scalar = run_day(dd13, cfg13(eta_c=0.9, eta_d=0.9))
+check("Iteration A: slot-weises η unterscheidet sich vom Skalar-η 0,9/0,9",
+      abs(r13.optimum_cost - r13_scalar.optimum_cost) > 1e-4,
+      f"{r13.optimum_cost} vs {r13_scalar.optimum_cost}")
+# Fall B (Teillast, Kapazität 9 kWh -> c=4,5): Ladeslot selbst partial,
+# η_c=0,91 != 0,90 — Konvergenz ebenfalls in 3.
+c13b = cfg13(cap=9.0)
+r13b, info13b = run_day_band_eta(dd13, c13b, eta_fn_13)
+r13b_scalar = run_day(dd13, cfg13(cap=9.0, eta_c=0.9, eta_d=0.9))
+check("Iteration B: konvergiert in ≤3 Loesungen",
+      info13b["converged"] and info13b["iterations"] <= 3,
+      f"iter={info13b['iterations']} Δ={info13b['history']}")
+check("Iteration B: slot-weises η unterscheidet sich vom Skalar-η(0,9)",
+      abs(r13b.optimum_cost - r13b_scalar.optimum_cost) > 1e-4,
+      f"{r13b.optimum_cost} vs {r13b_scalar.optimum_cost}")
+
 print()
 if fails:
     print(f"{len(fails)} FEHLGESCHLAGEN: {fails}")

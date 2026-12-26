@@ -56,23 +56,48 @@ P = np.full(N, 0.30); P[:6] = 0.10; P[17:20] = 0.50
 REAL_EXPECT = 6 * 0.10 + 3 * 0.50 + 15 * 0.30
 
 # --- 1) η-Arbitrage exakt vorgerechnet (2 Slots, price_exp = price_imp) ---
-# Slot0 Preis 0.10, Slot1 0.50, je 1 kW Last. Batterie 10 kWh, ±5 kW, η=0.9.
-# Optimal: c=5 (SOC 5->9.5), d=η²·5=4.05 (SOC zurück 5), Überschuss 3.05 kW Feed-in.
-# Kosten: 0.10*(1+5) − 0.50*3.05 + 0.02*(5+4.05) = 0.60 − 1.525 + 0.181 = −0.744
+# Slot0 Preis 0.10, Slot1 0.50, je 1 kW Last. Batterie 10 kWh, ±5 kW.
+# v0.21.0-Einheitenfix: `eta` ist der RUNDENwert; die einfache η je Richtung
+# heißt eta_c/eta_d. Hier explizit 0,9/0,9 (Runden-η 0,81).
+# Optimal: c=5 (SOC 5->9.5), d=0,9·0,9·5=4.05 (SOC zurück 5), Überschuss
+# 3.05 kW Feed-in. Kosten: 0.10*(1+5) − 0.50*3.05 + 0.02*(5+4.05) = −0.744
 eta = 0.9
 dd2 = DayData(pv=np.zeros(2), base_load=np.ones(2),
               price_imp=np.array([0.10, 0.50]), price_exp=np.array([0.10, 0.50]),
               hp_energy_kwh=0, wb_energy_kwh=0, wb_window=np.zeros(2, bool),
               grid_import=np.ones(2), grid_export=np.zeros(2), dt_h=1.0)
 r2 = run_day(dd2, cfg(battery=BatteryConfig(
-    capacity_kwh=10, p_charge_max=5, p_discharge_max=5, eta=eta), kappa=0.02))
+    capacity_kwh=10, p_charge_max=5, p_discharge_max=5,
+    eta_c=0.9, eta_d=0.9), kappa=0.02))
 check("1a 2-Slot-Arbitrage = exakt −0.744 EUR", abs(r2.optimum_cost - (-0.744)) < 1e-3,
       f"{r2.optimum_cost}")
 check("1b Durchsatz = 5+4.05 kWh", abs(r2.battery_throughput_kwh - 9.05) < 1e-2,
       f"{r2.battery_throughput_kwh}")
 check("1c real_cost = 0.60 EUR", abs(r2.real_cost - 0.60) < 1e-6)
 
-# --- 1B) 24-Slot-Strukturtest: Verschiebung billiger Bezug in teure Zeit ---
+# --- 1A) sqrt-Kompatibilität (v0.21.0): eta=0.81 (Rundenwert) ≡ 0.9/0.9 ---
+b1a = BatteryConfig(capacity_kwh=10, p_charge_max=5, p_discharge_max=5, eta=0.81)
+check("1Aa sqrt-Default: eta_c = eta_d = sqrt(0,81) = 0,9",
+      abs(b1a.eta_c - 0.9) < 1e-12 and abs(b1a.eta_d - 0.9) < 1e-12,
+      f"{b1a.eta_c}/{b1a.eta_d}")
+r1a = run_day(dd2, cfg(battery=BatteryConfig(
+    capacity_kwh=10, p_charge_max=5, p_discharge_max=5, eta=0.81), kappa=0.02))
+check("1Ab eta=0,81 rund == eta_c/eta_d=0,9 (gleiche Kosten)",
+      abs(r1a.optimum_cost - r2.optimum_cost) < 1e-6,
+      f"{r1a.optimum_cost} vs {r2.optimum_cost}")
+
+# --- 1B) asymmetrisches Modell: eta_c=0,95 (MESSEN laden), eta_d=0,90 ---
+# d = 0,95·0,90·5 = 4,275; Kosten: 0,60 − 0,50·3,275 + 0,02·9,275 = −0,852
+r1b = run_day(dd2, cfg(battery=BatteryConfig(
+    capacity_kwh=10, p_charge_max=5, p_discharge_max=5,
+    eta_c=0.95, eta_d=0.90), kappa=0.02))
+check("1Ba asymmetrisch η_c=0,95/η_d=0,90 = exakt −0,852 EUR",
+      abs(r1b.optimum_cost - (-0.852)) < 1e-3, f"{r1b.optimum_cost}")
+check("1bB Durchsatz asymmetrisch = 5+4,275 kWh",
+      abs(r1b.battery_throughput_kwh - 9.275) < 1e-2,
+      f"{r1b.battery_throughput_kwh}")
+
+# --- 1C) 24-Slot-Strukturtest: Verschiebung billiger Bezug in teure Zeit ---
 r = run_day(make_day(P), cfg(battery=BatteryConfig(
     capacity_kwh=10, p_charge_max=5, p_discharge_max=5, eta=eta), kappa=0.02))
 check("1d Arbitrage profitabel -> optimum < real",
