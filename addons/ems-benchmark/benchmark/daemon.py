@@ -591,11 +591,19 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
     except Exception as e:
         print(f"{day}: Zeitserien fehlgeschlagen: {e}")
     if o.get("mqtt"):
-        try:
-            from benchmark import mqtt as _mqtt
-            _mqtt.publish_all(os.path.join(DATA_DIR, "bench.db"))
-        except Exception as e:
-            print(f"{day}: MQTT fehlgeschlagen: {e}")
+        # v0.19.1: Ist die Integration Konfig-Quelle (settings.json aktiv),
+        # uebernehmen die nativen Sensoren die MQTT-Sensoren. Publizieren
+        # unterbleibt dann — die alten MQTT-Entitaeten laufen leer und sind
+        # loeschbar, statt weiter parallel zu den nativen zu laufen.
+        _, cfg_src = userconfig.load_with_settings(DATA_DIR, OPTIONS_FILE)
+        if cfg_src == userconfig.SOURCE_SETTINGS:
+            print("MQTT: deaktiviert (Integration aktiv)")
+        else:
+            try:
+                from benchmark import mqtt as _mqtt
+                _mqtt.publish_all(os.path.join(DATA_DIR, "bench.db"))
+            except Exception as e:
+                print(f"{day}: MQTT fehlgeschlagen: {e}")
     return result
 
 

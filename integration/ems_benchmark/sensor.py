@@ -3,6 +3,13 @@
 Namen und Einheiten entsprechen benchmark/mqtt.py des Add-ons, damit
 bestehende Dashboards ohne Aenderung migrieren koennen
 (sensor.ems_benchmark_index_tag, sensor.ems_benchmark_sparpotential_woche, ...).
+
+Namen-Leitung (v0.19.1): HA haengt die entity_id aus Geraetename
+("EMS Benchmark") + Uebersetzungsname ("Index Tag") zusammen — die
+Uebersetzungen in translations/*.json duerfen den Geraetenamen daher NICHT
+enthalten, sonst entsteht ein Doppel-Prefix (sensor.ems_benchmark_ems_benchmark_*).
+Die unique_id (ems_benchmark_<metric>_<period>) bleibt davon stabil; nur die
+entity_id wird abgeleitet. Guard: tests/integration_naming_test.py.
 """
 from dataclasses import dataclass
 from typing import Callable

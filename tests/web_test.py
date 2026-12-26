@@ -47,8 +47,15 @@ store.save_day(con, "2026-12-12", "0.13.25", 60, R(), {"coverage": 0.994})
 store.save_day(con, "2026-12-11", "0.13.25", 60, R(6, 7, 0.857, 2.0), {})
 store.save_skipped(con, "2026-12-10", "0.13.25", 60,
                    {"coverage": 0.0, "reason": "Tag noch nicht abgeschlossen"})
-con.execute("INSERT INTO days VALUES ('2026-12-09','v',60,1,2,3,4,0,'{kaputt',0,0)")
-con.execute("INSERT INTO days VALUES ('2026-12-08','v',60,1,2,3,4,0,NULL,0,0)")
+# Explizite Spaltenliste: seit v0.17 (phi-Spalten) hat days 14 Spalten — ohne
+# Listen waere dieser Test bei jedem Spalten-Nachzug gelaufen (war er auch).
+_DAY_COLS = ("(date, benchmark_version, resolution_min, optimum_cost, real_cost,"
+             " quotient, battery_throughput_kwh, relaxed, quality_flags,"
+             " pushed, created_at)")
+con.execute(f"INSERT INTO days {_DAY_COLS} "
+            "VALUES ('2026-12-09','v',60,1,2,3,4,0,'{kaputt',0,0)")
+con.execute(f"INSERT INTO days {_DAY_COLS} "
+            "VALUES ('2026-12-08','v',60,1,2,3,4,0,NULL,0,0)")
 con.commit()
 days = web._days(db)
 check("2a fuenf Zeilen, aufsteigend nach Datum",

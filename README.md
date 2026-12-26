@@ -82,6 +82,13 @@ Pro Kalendertag (Experiment, 10-Sekunden- bis 15-Min-Raster, konfigurierbar):
   native Sensoren statt MQTT-Zwang, Service `ems_benchmark.run` statt SSH.
   Die Konfiguration schreibt `settings.json`, das Add-on übernimmt sie als
   Overlay (Priorität: settings.json > Dashboard-Overlay > native Optionen).
+  Die 24 nativen Sensoren tragen die kanonischen Namen der alten MQTT-Sensoren
+  (`sensor.ems_benchmark_index_tag`, `_sparpotential_*`, `_real_kosten_*`,
+  `_optimum_kosten_*`, `_autarkie_*`, `_eigenverbrauch_*` × Tag/Woche/Monat/Jahr).
+  Solange `settings.json` als Konfig-Quelle aktiv ist, publiziert das Add-on
+  kein MQTT mehr (Log: „MQTT: deaktiviert (Integration aktiv)“, v0.19.1) —
+  alte MQTT-Sensoren laufen damit leer und können aus der Entitäten-Registry
+  entfernt werden; ein Doppel-Update zweier Sensor-Sätze gibt es nicht mehr.
 
 ## Was wir bewusst nicht tun
 
@@ -135,7 +142,8 @@ addons/ems-benchmark/     Home-Assistant-Add-on (Community-Client)
   benchmark/series.py     Tages-Serien fürs Dashboard (Real/Optimum-Spuren)
   benchmark/store.py      lokale SQLite + Push-Queue (offline-safe)
   benchmark/push.py       API-Client (nur Aggregat verlässt das Haus!)
-  benchmark/mqtt.py       optionale MQTT-Ergebnis-Sensoren (Stdlib-Client)
+  benchmark/mqtt.py       optionale MQTT-Ergebnis-Sensoren (Stdlib-Client);
+                          inaktiv, sobald settings.json die Konfig-Quelle ist
   benchmark/userconfig.py Config-Schichten: Optionen + Overlay + settings.json
   benchmark/daemon.py     nightly Runner (00:05 + Jitter) + Backfill via CLI
   benchmark/web.py        Add-on-Dashboard (Ingress + Port 8091)
