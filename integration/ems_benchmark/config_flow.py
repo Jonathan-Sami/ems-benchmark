@@ -1,7 +1,12 @@
 """Schritt-fuer-Schritt-Config-Flow der EMS-Benchmark-Integration.
 
-Wege: Begruessung (Add-on-URL, Aufloesung) -> Zaehler -> PV -> Speicher ->
-Waermepumpe -> Wallbox -> Tarif -> Teilen + Fertig. Jedes Sensorfeld nutzt
+Wege: Auto-Erkennung des Add-ons -> Aufloesung -> Zaehler -> PV -> Speicher ->
+Waermepumpe -> Wallbox -> Tarif -> Teilen + Fertig. Seit v1.1.0 wird die
+Basis-URL NICHT mehr abgefragt: Kandidaten (localhost, LAN-Adressen,
+Supervisor-Bruecke; Port 8091) werden per /api/version abgeklopft. Bei Erfolg
+faellt das Thema ganz weg; nur wenn kein Kandidat antwortet, erscheint ein
+ausgeklapptes Fortgeschrittenen-Feld 'Add-on-Adresse' — die Fehlermeldung
+verweist auf den Port im Netzwerk-Tab des Add-ons. Jedes Sensorfeld nutzt
 einen Entity-Selector mit device_class-Filter (power/temperature/battery),
 damit nur sinnvolle Entitaeten erscheinen. Beim Anlegen und bei jeder
 Aenderung schreibt der Flow die Bridge-Datei settings.json ins
@@ -19,9 +24,9 @@ from homeassistant.data_entry_flow import FlowResult
 from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .const import (CONF_BASE_URL, CONF_OPTIONS, DEFAULT_BASE_URL, DOMAIN,
-                    VERSION)
-from .helpers import build_options, flow_prefill, write_settings
+from .const import (ADDON_PORT, CONF_BASE_URL, CONF_OPTIONS, DEFAULT_BASE_URL,
+                    DOMAIN, VERSION)
+from .helpers import addon_candidates, build_options, flow_prefill, write_settings
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -60,14 +65,19 @@ def _opt(key, p, default=None):
     return vol.Optional(key, default=v) if v is not None else vol.Optional(key)
 
 
-def schema_intro(p):
-    return vol.Schema({
-        vol.Required(CONF_BASE_URL,
-                     default=p.get(CONF_BASE_URL) or DEFAULT_BASE_URL):
-            selector.TextSelector(),
+def schema_grundeinstellung(p, show_address: bool):
+    """Erstes Formular: nur die Aufloesung — die Add-on-Adresse ist seit
+    v1.1.0 Auto-Erkennung. Nur wenn keine Kandidatin erreichbar war, erscheint
+    sie als ausgeklapptes Fortgeschrittenen-Feld (step *_adresse)."""
+    schema = {
         vol.Required("Auflösung", default=p.get("Auflösung") or "1 Minute"):
             _sel(AUFLSUNGEN),
-    })
+    }
+    if show_address:
+        schema[vol.Optional(CONF_BASE_URL,
+                            default=p.get(CONF_BASE_URL) or DEFAULT_BASE_URL)] = \
+            selector.TextSelector()
+    return vol.Schema(schema)
 
 
 def schema_zaehler(p):
@@ -135,24 +145,71 @@ def schema_teilen(p):
 
 
 async def _probe_addon(hass, base_url: str) -> bool:
-    """Kurz gegen das Add-on-Dashboard telefonieren (Erreichbarkeits-Check)."""
-    url = base_url.rstrip("/") + "/api/days"
+    """Ist hier das EMS-Benchmark-Add-on? /api/version (seit Add-on v0.22.0)
+    identifiziert den Dienst; aeltere Add-ons kennen den Endpunkt nicht —
+    Rueckfall auf /api/days."""
+    session = async_get_clientsession(hass)
+    url = base_url.rstrip("/")
     try:
-        async with async_get_clientsession(hass).get(
-                url, timeout=aiohttp.ClientTimeout(total=10)) as resp:
+        async with session.get(url + "/api/version",
+                               timeout=aiohttp.ClientTimeout(total=5)) as resp:
+            if resp.status == 200:
+                try:
+                    data = await resp.json(content_type=None)
+                except Exception:
+                    data = {}
+                if isinstance(data, dict) and "ems" in str(data.get("name", "")).lower().replace(" ", ""):
+                    return True
+    except Exception:
+        return False
+    # 200 ohne Treffer oder 404 (Add-on < 0.22.0): /api/days als Fallback
+    try:
+        async with session.get(url + "/api/days",
+                               timeout=aiohttp.ClientTimeout(total=5)) as resp:
             return resp.status == 200
     except Exception:
         return False
 
 
+async def _lan_ips(hass) -> list:
+    """Nicht-Loopback-IPv4-Adressen des Hosts, Standard-Route zuerst."""
+    ips = []
+    try:
+        from homeassistant.components import network
+        adapters = await network.async_get_adapters(hass)
+    except Exception:
+        return ips
+    ordered = sorted(adapters, key=lambda a: not a.get("default"))
+    for adapter in ordered:
+        for v4 in adapter.get("ipv4", []) or []:
+            ip = str(v4.get("address") or "")
+            if (ip and not ip.startswith("127.") and ip != "172.30.32.1"
+                    and ip not in ips):
+                ips.append(ip)
+    return ips
+
+
+async def _autodetect(hass):
+    """Add-on-URL finden oder None (dann greift das Fortgeschrittenen-Feld)."""
+    for url in addon_candidates(await _lan_ips(hass), ADDON_PORT):
+        if await _probe_addon(hass, url):
+            _LOGGER.info("EMS-Benchmark-Add-on automatisch erkannt: %s", url)
+            return url
+    _LOGGER.warning("EMS-Benchmark-Add-on auf keinem Kandidaten gefunden "
+                    "(Port %d im Netzwerk-Tab geaendert?)", ADDON_PORT)
+    return None
+
+
 class _Schritte:
-    """Die sieben Folgeschritte — von Config- und Options-Flow identisch genutzt.
+    """Die Folgeschritte — von Config- und Options-Flow identisch genutzt.
 
     Der Flow sammelt alle Eingaben flach in self._collected; die deutschen
-    Schluessel sind bewusst identisch zu den Add-on-Optionen.
+    Schluessel sind bewusst identisch zu den (ehemaligen) Add-on-Optionen.
     """
 
     _collected: dict
+    _detected: str | None = None
+    _detect_tried: bool = False
 
     def _prefill(self) -> dict:
         return dict(self._collected)
@@ -163,6 +220,25 @@ class _Schritte:
             return await next_fn()
         return self.async_show_form(
             step_id=step_id, data_schema=schema_fn(self._prefill()))
+
+    async def _step_grundeinstellung(self, step_id, show_address, user_input,
+                                     on_accepted) -> FlowResult:
+        """Auto-Erkennung abgeschlossen — Adresse steht (oder kommt aus dem
+        Fortgeschrittenen-Feld). Fehler verweisen auf den Port im Netzwerk-Tab."""
+        errors = {}
+        if user_input is not None:
+            base = (str(user_input.get(CONF_BASE_URL) or "")).strip() or self._detected
+            if not base or not await _probe_addon(self.hass, base):
+                errors["base"] = "addon_unreachable"
+            else:
+                self._detected = base
+                self._collected.update(user_input)
+                self._collected[CONF_BASE_URL] = base
+                return await on_accepted()
+        return self.async_show_form(
+            step_id=step_id,
+            data_schema=schema_grundeinstellung(self._prefill(), show_address),
+            errors=errors or None)
 
     async def async_step_zaehler(self, user_input=None):
         return await self._step("zaehler", schema_zaehler, user_input,
@@ -196,6 +272,8 @@ class EMSBenchmarkConfigFlow(_Schritte, ConfigFlow, domain=DOMAIN):
 
     def __init__(self) -> None:
         self._collected: dict = {}
+        self._detected = None
+        self._detect_tried = False
 
     @staticmethod
     @callback
@@ -204,19 +282,24 @@ class EMSBenchmarkConfigFlow(_Schritte, ConfigFlow, domain=DOMAIN):
         return EMSBenchmarkOptionsFlow()
 
     async def async_step_user(self, user_input=None) -> FlowResult:
-        errors = {}
-        if user_input is not None:
-            base = user_input[CONF_BASE_URL].strip()
-            if not await _probe_addon(self.hass, base):
-                errors[CONF_BASE_URL] = "addon_unreachable"
-            else:
-                await self.async_set_unique_id(DOMAIN)
-                self._abort_if_unique_id_configured()
-                self._collected.update(user_input)
-                return await self.async_step_zaehler()
-        return self.async_show_form(
-            step_id="user", data_schema=schema_intro(self._prefill()),
-            errors=errors or None)
+        if not self._detect_tried:
+            self._detect_tried = True
+            self._detected = await _autodetect(self.hass)
+        if self._detected is None:
+            # Kein Kandidat erreichbar: ausgeklapptes Fortgeschrittenen-Feld.
+            return await self._step_grundeinstellung(
+                "user_adresse", True, user_input, self._after_base)
+        return await self._step_grundeinstellung(
+            "user", False, user_input, self._after_base)
+
+    async def async_step_user_adresse(self, user_input=None) -> FlowResult:
+        return await self._step_grundeinstellung(
+            "user_adresse", True, user_input, self._after_base)
+
+    async def _after_base(self) -> FlowResult:
+        await self.async_set_unique_id(DOMAIN)
+        self._abort_if_unique_id_configured()
+        return await self.async_step_zaehler()
 
     async def async_step_teilen(self, user_input=None) -> FlowResult:
         if user_input is None:
@@ -229,12 +312,16 @@ class EMSBenchmarkConfigFlow(_Schritte, ConfigFlow, domain=DOMAIN):
         _LOGGER.info("settings.json geschrieben: %s", path)
         return self.async_create_entry(
             title="EMS Benchmark",
-            data={CONF_BASE_URL: self._collected[CONF_BASE_URL],
-                  CONF_OPTIONS: options})
+            data={CONF_BASE_URL: self._detected, CONF_OPTIONS: options})
 
 
 class EMSBenchmarkOptionsFlow(_Schritte, OptionsFlow):
     """Nachbearbeiten: gleiche Schritte, vorbefüllt mit dem aktuellen Stand."""
+
+    def __init__(self) -> None:
+        self._collected: dict = {}
+        self._detected = None
+        self._detect_tried = False
 
     def _prefill(self) -> dict:
         base = flow_prefill(self.config_entry.data.get(CONF_OPTIONS) or {})
@@ -244,17 +331,25 @@ class EMSBenchmarkOptionsFlow(_Schritte, OptionsFlow):
 
     async def async_step_init(self, user_input=None) -> FlowResult:
         self._collected = {}
-        errors = {}
-        if user_input is not None:
-            base = user_input[CONF_BASE_URL].strip()
-            if not await _probe_addon(self.hass, base):
-                errors[CONF_BASE_URL] = "addon_unreachable"
+        if not self._detect_tried:
+            self._detect_tried = True
+            saved = self.config_entry.data.get(CONF_BASE_URL)
+            if saved and await _probe_addon(self.hass, saved):
+                self._detected = saved
             else:
-                self._collected.update(user_input)
-                return await self.async_step_zaehler()
-        return self.async_show_form(
-            step_id="init", data_schema=schema_intro(self._prefill()),
-            errors=errors or None)
+                self._detected = await _autodetect(self.hass)
+        if self._detected is None:
+            return await self._step_grundeinstellung(
+                "init_adresse", True, user_input, self._after_base)
+        return await self._step_grundeinstellung(
+            "init", False, user_input, self._after_base)
+
+    async def async_step_init_adresse(self, user_input=None) -> FlowResult:
+        return await self._step_grundeinstellung(
+            "init_adresse", True, user_input, self._after_base)
+
+    async def _after_base(self) -> FlowResult:
+        return await self.async_step_zaehler()
 
     async def async_step_teilen(self, user_input=None) -> FlowResult:
         if user_input is None:
@@ -269,6 +364,5 @@ class EMSBenchmarkOptionsFlow(_Schritte, OptionsFlow):
         # Entry-Optionen ersetzen. Der neue Stand gehoert in entry.data.
         self.hass.config_entries.async_update_entry(
             self.config_entry,
-            data={CONF_BASE_URL: self._collected[CONF_BASE_URL],
-                  CONF_OPTIONS: options})
+            data={CONF_BASE_URL: self._detected, CONF_OPTIONS: options})
         return self.async_create_entry(title="", data={})

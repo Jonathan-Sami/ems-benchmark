@@ -190,50 +190,47 @@ check("U1 fehlende Options-Datei -> leeres Dict (Addon laeuft trotzdem)",
       userconfig.load(d, opts_file) == {})
 
 of = write_options({"resolution_sec": 900, "devices": {"battery_brand": "E3DC"}})
-check("U2 nur Optionsdatei wird durchgereicht",
-      userconfig.load(d, of) == {"resolution_sec": 900,
-                                 "devices": {"battery_brand": "E3DC"}})
+check("U2 options.json ist seit v0.22.0 keine Quelle mehr (wird ignoriert)",
+      userconfig.load(d, of) == {})
 
 write_overlay({"resolution_sec": 300})
 cfg = userconfig.load(d, of)
-check("U3 Overlay ueberschreibt skalar (Nutzerwert gewinnt)",
+check("U3 Overlay ist die Nutzerquelle",
       cfg["resolution_sec"] == 300, str(cfg["resolution_sec"]))
-check("U4 Overlay loescht nichts aus der Basis",
-      cfg["devices"]["battery_brand"] == "E3DC", str(cfg))
+check("U4 options-Werte erscheinen nicht in der effective config",
+      "devices" not in cfg, str(cfg))
 
-write_overlay({"devices": {"hp_brand": "Alpha Innotec"}})
+userconfig.save(d, {"devices": {"hp_brand": "Alpha Innotec"}})
 cfg = userconfig.load(d, of)
-check("U5 Deep Merge: vorhandener Geraete-Block bleibt erhalte",
-      cfg["devices"]["battery_brand"] == "E3DC"
-      and cfg["devices"]["hp_brand"] == "Alpha Innotec", str(cfg["devices"]))
-check("U6 Basisdatei bleibt auf der Platte unveraendert (nur Overlay aendert)",
+check("U5 Deep Merge im Overlay: vorhandener Geraete-Block bleibt erhalte",
+      cfg["devices"]["hp_brand"] == "Alpha Innotec", str(cfg["devices"]))
+check("U6 options.json bleibt auf der Platte unveraendert (nur technisches Feld)",
       json.load(open(of))["resolution_sec"] == 900)
 
-write_options({"a": {"b": {"c": 1, "d": 2}}})
 write_overlay({"a": {"b": {"c": 9}}})
-check("U7 drei Ebenen tief: nur der Blattwert wird ersetzt",
-      userconfig.load(d, of) == {"a": {"b": {"c": 9, "d": 2}}},
+check("U7 drei Ebenen tief: Overlay wird komplett durchgereicht",
+      userconfig.load(d, of) == {"a": {"b": {"c": 9}}},
       str(userconfig.load(d, of)))
 
 write_overlay("kein json {{{")
-check("U8 kaputte Overlay-Datei wird ignoriert, Basis bleibt nutzbar",
-      userconfig.load(d, of) == {"a": {"b": {"c": 1, "d": 2}}},
+check("U8 kaputte Overlay-Datei wird ignoriert -> leeres Dict",
+      userconfig.load(d, of) == {},
       str(userconfig.load(d, of)))
 
 os.remove(os.path.join(d, userconfig.USER_FILE))
 write_options("{ kaputt")
-check("U9 kaputte Optionsdatei ohne Overlay -> leeres Dict",
+check("U9 kaputte Optionsdatei ist seit v0.22.0 egal -> leeres Dict",
       userconfig.load(d, of) == {}, repr(userconfig.load(d, of)))
 write_overlay({"x": 1})
 check("U10 Overlay gilt auch ohne gueltige Optionsdatei",
       userconfig.load(d, of) == {"x": 1}, repr(userconfig.load(d, of)))
 
-# Bekannter Stand: JSON, das gueltig aber kein Objekt ist, wird durchgereicht
-# (load prueft nicht auf dict). Pin, damit eine spaetere dict-Pruefung auffaellt.
-write_options("[1, 2]")
-check("U20 PIN: Optionsdatei mit JSON-Liste wird durchgereicht (kein dict-Guard)",
-      userconfig.load(d, of) == [1, 2], repr(userconfig.load(d, of)))
-write_options({"a": 1})
+# Gueltiges JSON, das kein Objekt ist, wird NICHT durchgereicht: load liefert
+# {} (dict-Guard, seit die Overlay-Datei die einzige Nutzerquelle ist).
+write_overlay("[1, 2]")
+check("U20 Overlay-JSON-Liste -> {} (dict-Guard)",
+      userconfig.load(d, of) == {}, repr(userconfig.load(d, of)))
+write_overlay({"a": 1})
 
 # ------------------------------------------------------- save
 

@@ -2,17 +2,17 @@
 from datetime import timedelta
 
 DOMAIN = "ems_benchmark"
-VERSION = "1.0.1"
+VERSION = "1.1.0"
 
 CONF_BASE_URL = "base_url"
 CONF_OPTIONS = "options"
 
-DEFAULT_BASE_URL = "http://localhost:8091"
-
-# Die Add-on-Dashboard-URL ist je nach Installation anders erreichbar
-# (localhost funktioniert auf HAOS gerade NICHT, obwohl der Core im
-# Host-Netz laeuft — die Add-on-Ports antworten dort nicht auf loopback).
-# Der Wert ist deshalb ein Config-Flow-Feld mit Erreichbarkeits-Check.
+# Standard-Port des Add-on-Dashboards. Seit v1.1.0 wird die Basis-URL nicht
+# mehr abgefragt: der Flow erkennt das Add-on per Auto-Erkennung
+# (config_flow._autodetect); die Adresse ist nur noch ein
+# Fortgeschrittenen-Ausnahmefeld, falls alles durchfaellt.
+ADDON_PORT = 8091
+DEFAULT_BASE_URL = f"http://localhost:{ADDON_PORT}"
 
 UPDATE_INTERVAL = timedelta(minutes=15)
 

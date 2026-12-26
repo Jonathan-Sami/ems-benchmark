@@ -167,6 +167,17 @@ padding:7px 11px;pointer-events:none;opacity:0;transition:opacity .15s;white-spa
 @media(max-width:600px){.wrap{padding:16px 14px 44px}.kpis{grid-template-columns:1fr 1fr;gap:6px}
  .dgrid{grid-template-columns:1fr 1fr;gap:6px}.dwrap{height:320px}
  header{gap:10px;margin-bottom:16px}.brand{font-size:17px}}
+.cfghead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cfgnote{color:var(--mut);font-size:13px}
+.cfgwarn{border:1px solid var(--red);color:var(--red);border-radius:12px;padding:10px 14px;
+ font-size:13.5px;font-weight:600;margin-top:4px}
+.cfggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 18px;margin-top:12px}
+.cfggrid div{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.cfggrid b{display:block;font-size:13.5px;color:var(--ink);font-weight:600;
+ text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+.cfglink{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;
+ color:var(--green);text-decoration:none;border:1px solid var(--green);border-radius:99px;padding:7px 15px}
+.cfglink:hover{background:color-mix(in srgb,var(--green) 10%,transparent)}
 """
 
 HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8"><link rel="icon" type="image/png" href="data:image/png;base64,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">
@@ -240,6 +251,7 @@ HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8"><link rel="
  <div class="tscroll"><table><tr><th>Datum</th><th>Real</th><th>Optimum</th><th>Sparpotential</th><th>Index</th><th>Speicher-kWh</th><th>Abdeckung</th></tr>
  <tbody id="tb"></tbody></table></div>
 </div>
+__KONFIG__
 </div>
 <div class="tip" id="tip"></div>
 <script src="chart.js"></script>
@@ -392,7 +404,7 @@ function renderRC(dstr){
  const note=document.getElementById('rcnote'),vals=document.getElementById('rcvals');
  vals.innerHTML='';note.textContent='';
  if(!RC||RC.status==='no_sensor'){
-  note.textContent='Kein Raumtemperatur-Sensor konfiguriert — für die Vorheiz-Analyse im Konfigurationsreiter einen Raum-Sensor (device_class: temperature) wählen.';return}
+  note.textContent='Kein Raumtemperatur-Sensor konfiguriert — für die Vorheiz-Analyse in der EMS-Benchmark-Integration einen Raum-Sensor (device_class: temperature) wählen.';return}
  const f=RC.fit;
  if(!f||!f.ok){
   let t='Daten reichen noch nicht';
@@ -601,7 +613,7 @@ fetch('api/entity-check').then(r=>r.json()).then(d=>{
  if(bad.length){const el=document.getElementById('entwarn');
   el.style.display='block';
   el.textContent='In HA nicht gefunden: '+bad.map(b=>b.label+' ('+b.entity+')').join(' · ')
-   +' — bitte Sensornamen im Konfigurationsreiter prüfen.'}}).catch(()=>{});
+   +' — bitte Sensornamen in der EMS-Benchmark-Integration prüfen.'}}).catch(()=>{});
 render();
 </script></body></html>"""
 
@@ -654,7 +666,7 @@ def entity_check():
     now = _time.time()
     if now - _ENT_CACHE["t"] < 60:
         return _ENT_CACHE["res"]
-    opts, _ = userconfig.load_with_settings(_DATA_DIR, _OPTIONS_FILE)
+    opts, _ = userconfig.load_with_settings(_DATA_DIR)
 
     def s(v):
         return str(v or "").strip()
@@ -815,8 +827,81 @@ def _rc_state(db_path, room_set):
     return out
 
 
+def _config_card(opts, cfg_src, res_txt):
+    """Reine Lese-Ansicht 'Konfiguration' (v0.22.0).
+
+    Die Konfiguration kommt aus der HA-Integration ems_benchmark (settings.json);
+    das Dashboard bearbeitet nichts mehr, es zeigt den effektiven Stand und
+    verlinkt auf die Integrations-Konfiguration. Ohne Konfiguration: klare
+    Anleitung statt stiller Leerlauf.
+    """
+    import html as _html
+
+    def s(v):
+        return _html.escape(str(v or "").strip())
+
+    zh = opts.get("Zähler") or opts.get("Zaehler") or {}
+    wr = opts.get("Wechselrichter") or {}
+    sp = opts.get("Speicher") or {}
+    wp = opts.get("Wärmepumpe") or opts.get("Waermepumpe") or {}
+    wb = opts.get("Wallbox") or {}
+    tf = opts.get("Tarif") or {}
+    configured = userconfig.is_configured(opts)
+    link = ('<a class="cfglink" target="_top" '
+            'href="/config/integrations/integration/ems_benchmark">'
+            'In der Integration bearbeiten</a>')
+    if cfg_src == userconfig.SOURCE_SETTINGS:
+        note = ('<div class="cfgnote">Die Konfiguration kommt aus der '
+                'Home-Assistant-Integration <b>EMS Benchmark</b> — hier nur lesend.</div>')
+    elif configured:
+        note = ('<div class="cfgnote">Migrierter Altbestand aus den alten '
+                'Add-on-Optionen — bitte die EMS-Benchmark-Integration '
+                'einrichten, sie ist die einzige Konfigurationsquelle.</div>')
+    else:
+        note = ('<div class="cfgwarn">Noch keine Konfiguration. Bitte die '
+                'EMS-Benchmark-Integration in Home Assistant einrichten '
+                '(Einstellungen → Geräte → „EMS Benchmark“ hinzufügen). '
+                'Bis dahin werden keine Tage bewertet.</div>')
+    body = ""
+    if configured:
+        try:
+            batt = (f"{float(sp.get('Kapazität in kWh') or 0):g} kWh · "
+                    f"Laden {float(sp.get('Ladeleistung in kW') or 0):g} kW · "
+                    f"Entladen {float(sp.get('Entladeleistung in kW') or 0):g} kW · "
+                    f"η {sp.get('Wirkungsgrad in %') or '—'} %")
+        except (TypeError, ValueError):
+            batt = "—"
+        if str(tf.get("Einspeisung") or "") == "Direktvermarktung":
+            exp = ("Direktvermarktung"
+                   + (f" (Sensor: {s(tf.get('Sensor Einspeisung (nur bei Direktvermarktung)'))})"
+                      if s(tf.get("Sensor Einspeisung (nur bei Direktvermarktung)")) else ""))
+        else:
+            fix = tf.get("Feste Vergütung in €/kWh (nur bei Einspeisevergütung)")
+            exp = "Einspeisevergütung" + (f" {fix:g} €/kWh" if isinstance(fix, (int, float)) else "")
+        share = bool(opts.get(
+            "Teile einen Index pro Tag, mach den Vergleich für alle genauer"))
+        rows = [
+            ("Auflösung", s(res_txt)),
+            ("Netz gesamt (− = Einspeisung)", s(zh.get("Netz gesamt (negativ = Einspeisung)")) or "—"),
+            ("Hausverbrauch", s(zh.get("Hausverbrauch")) or "—"),
+            ("PV-Leistung", s(wr.get("PV Leistung")) or "—"),
+            ("Ladezustand", s(sp.get("Ladezustand in % (Sensor)")) or "—"),
+            ("Speicher", _html.escape(batt)),
+            ("Wärmepumpe", s(wp.get("Sensor")) or "—"),
+            ("Wallbox", s(wb.get("Sensor")) or "—"),
+            ("Preis Bezug", s(tf.get("Preis Bezug (Sensor)")) or "—"),
+            ("Einspeisung", exp),
+            ("Daten teilen", "aktiv" if share else "aus"),
+        ]
+        body = ('<div class="cfggrid">'
+                + "".join(f"<div>{lab}<b>{val}</b></div>" for lab, val in rows)
+                + "</div>")
+    return ('<div class="card"><div class="cfghead"><h3 style="margin:0">Konfiguration</h3>'
+            + link + "</div>" + note + body + "</div>")
+
+
 def render(db_path, version):
-    opts, cfg_src = userconfig.load_with_settings(_DATA_DIR, _OPTIONS_FILE)
+    opts, cfg_src = userconfig.load_with_settings(_DATA_DIR)
     days = _days(db_path)
     # v0.7-Menüformat bevorzugen, flache Altbestände weiterhin verstehen
     hems = opts.get("HEMS") or {}
@@ -858,14 +943,19 @@ def render(db_path, version):
     room_set = bool(((opts.get("Wärmepumpe") or {})
                      .get("Raumtemperatur (Sensor)") or "").strip())
     rc = _rc_state(db_path, room_set)
+    if cfg_src == userconfig.SOURCE_SETTINGS:
+        cfg_chip = "Konfiguration: Integration"
+    elif userconfig.is_configured(opts):
+        cfg_chip = "Konfiguration: migriert"
+    else:
+        cfg_chip = "NICHT KONFIGURIERT"
     html = (HTML
             .replace("__CSS__", CSS)
             .replace("__LOGO__", LOGO)
             .replace("__SITE__", SITE_URL)
             .replace("__VER__", version)
-            .replace("__CFG__", "Konfiguration: Integration"
-                     if cfg_src == userconfig.SOURCE_SETTINGS
-                     else "Konfiguration: Add-on-Reiter")
+            .replace("__CFG__", cfg_chip)
+            .replace("__KONFIG__", _config_card(opts, cfg_src, res_txt))
             .replace("__SUB__", sub)
             .replace("__HP_ON__", "true" if hp_on else "false")
             .replace("__WB_ON__", "true" if wb_on else "false")
@@ -913,6 +1003,11 @@ def start_server(port, db_path, version, tz):
                 fp = os.path.join(os.path.dirname(__file__), "chart.umd.min.js")
                 with open(fp, "rb") as f:
                     return self._send(200, f.read(), "application/javascript")
+            if p == "/api/version":
+                # Identifikation fuer die Auto-Erkennung der HA-Integration
+                # (v0.22.0): nur ein echtes EMS-Benchmark-Add-on antwortet so.
+                return self._send(200, {"name": "EMS-Benchmark",
+                                        "version": version, "config_schema": 1})
             if p == "/api/day-series":
                 q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
                 d = (q.get("date") or [""])[0]

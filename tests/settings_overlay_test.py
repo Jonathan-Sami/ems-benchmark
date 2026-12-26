@@ -1,23 +1,26 @@
-"""Tests fuer die Konfigurations-Bridge Integration <-> Add-on (v0.19.0).
+"""Tests fuer die Konfigurations-Bridge Integration <-> Add-on (v0.22.0).
 
 Zwei Haelfen, ein Vertrag:
-  A) Add-on-Seite: userconfig.load_with_settings — Overlay-Prioritaet
-     settings.json > user_config.json > options.json, Quellen-String,
-     tolerante Schema-Faelle.
-  B) Integrations-Seite: helpers.build_options / flow_prefill — deutsche
-     Schluessel identisch zum Supervisor-Schema in addons/ems-benchmark/
-     config.yaml; Roundtrip build_options(flow_prefill(o)) == o; WP-Modell-
-     Liste der Integration == Dropdown des Add-ons; 24 Entitaetennamen.
+  A) Add-on-Seite: userconfig.load_with_settings — seit v0.22.0 ist die
+     HA-Integration die EINE Konfigurationsquelle:
+     settings.json > user_config.json (nur Migrier-Altbestand) > nichts;
+     options.json traegt keine Nutzer-Konfiguration mehr. Quellen-String,
+     tolerante Schema-Faelle, is_configured-Gate.
+  B) Integrations-Seite: helpers.build_options / flow_prefill — Roundtrip
+     build_options(flow_prefill(o)) == o; Kontrakt: jedes Schluesselfeld,
+     das der Options-Flow zeigt, laesst build_options durch (sonst
+     verschwindet eine Nutzer-Eingabe stillschweigend aus settings.json);
+     WP-Modelle loesen im Add-on auf; 24 Entitaetennamen.
 
 Der Test braucht kein Netzwerk. scipy wird nur ueber den daemon-Import
 benoetigt (venv-Python verwenden).
 
 Aufruf:  <venv-python> tests/settings_overlay_test.py   (Exit-Code 0 = alles ok)
 """
+import ast
 import importlib.util
 import json
 import os
-import re
 import sys
 import tempfile
 
@@ -55,45 +58,87 @@ def ok(cond, msg):
 # ---------------------------------------------------------------- A) Overlay
 def test_overlay():
     with tempfile.TemporaryDirectory() as tmp:
-        opts_file = os.path.join(tmp, "options.json")
-        with open(opts_file, "w") as f:
+        with open(os.path.join(tmp, "options.json"), "w") as f:
             json.dump({"Auflösung": "5 Minuten",
                        "Speicher": {"Wirkungsgrad in %": 90,
                                     "Kapazität in kWh": 10.0}}, f)
+        # Vollstaendige, konfiguriert wirkende Migrier-Altbestand-Config
         with open(os.path.join(tmp, "user_config.json"), "w") as f:
             json.dump({"Auflösung": "1 Minute",
-                       "Speicher": {"Wirkungsgrad in %": 92}}, f)
+                       "Zähler": {"Netz gesamt (negativ = Einspeisung)": "sensor.netz"},
+                       "Wechselrichter": {"PV Leistung": "sensor.pv"},
+                       "Speicher": {"Wirkungsgrad in %": 92,
+                                    "Ladeleistung in kW": 5.0,
+                                    "Ladezustand in % (Sensor)": "sensor.soc"}}, f)
         settings = os.path.join(tmp, "settings.json")
 
-        # ohne settings.json: user_config gewinnt, Quelle = Add-on-Reiter
-        o, src = userconfig.load_with_settings(tmp, opts_file, [settings])
-        ok(o["Auflösung"] == "1 Minute", "user_config ueber options.json")
+        # ohne settings.json: user_config (Migrier-Altbestand) ist die Quelle
+        o, src = userconfig.load_with_settings(tmp, settings_paths=[settings])
+        ok(o["Auflösung"] == "1 Minute", "user_config ist Nutzerquelle")
         ok(o["Speicher"]["Wirkungsgrad in %"] == 92, "user_config tief gemerged")
-        ok(src == userconfig.SOURCE_ADDON, "Quelle ohne settings.json = Add-on-Reiter")
+        ok("Kapazität in kWh" not in o["Speicher"],
+           "options.json-Werte erscheinen nicht mehr (v0.22.0)")
+        ok(src == userconfig.SOURCE_ADDON, "Quelle ohne settings.json = migriert")
+        ok(userconfig.is_configured(o), "migrierter Altbestand gilt als konfiguriert")
 
         # mit settings.json: hoechste Prioritaet, Quelle = Integration
         with open(settings, "w") as f:
             json.dump({"schema_version": 1,
                        "options": {"Auflösung": "10 Sekunden (rechenintensiv)",
                                    "Speicher": {"Wirkungsgrad in %": 95}}}, f)
-        o, src = userconfig.load_with_settings(tmp, opts_file, [settings])
+        o, src = userconfig.load_with_settings(tmp, settings_paths=[settings])
         ok(o["Auflösung"] == "10 Sekunden (rechenintensiv)",
            "settings.json ueber user_config.json")
         ok(o["Speicher"]["Wirkungsgrad in %"] == 95, "settings.json tief gemerged")
-        ok(o["Speicher"]["Kapazität in kWh"] == 10.0, "Merge erhaelt options-Werte")
+        ok(o["Speicher"]["Ladeleistung in kW"] == 5.0, "Merge erhaelt Migrier-Werte")
         ok(src == userconfig.SOURCE_SETTINGS, "Quelle mit settings.json = Integration")
 
         # flaches Alt-Schema ohne options-Block
         with open(settings, "w") as f:
             json.dump({"schema_version": 1, "Tarif": {"Einspeisung": "Direktvermarktung"}}, f)
-        o, src = userconfig.load_with_settings(tmp, opts_file, [settings])
+        o, src = userconfig.load_with_settings(tmp, settings_paths=[settings])
         ok(o["Tarif"]["Einspeisung"] == "Direktvermarktung", "flaches Fallback-Schema")
 
-        # kaputte Datei: Graceful-Fallback auf options-Ebene
+        # kaputte Datei: Graceful-Fallback auf user_config-Ebene
         with open(settings, "w") as f:
             f.write("{kein json")
-        o, src = userconfig.load_with_settings(tmp, opts_file, [settings])
-        ok(src == userconfig.SOURCE_ADDON, "kaputte settings.json -> Add-on-Reiter")
+        o, src = userconfig.load_with_settings(tmp, settings_paths=[settings])
+        ok(src == userconfig.SOURCE_ADDON, "kaputte settings.json -> Migrier-Ebene")
+
+        # leer: kein stiller Betrieb, das Gate erkennt es
+        for fn in ("settings.json", "user_config.json"):
+            if os.path.exists(os.path.join(tmp, fn)):
+                os.remove(os.path.join(tmp, fn))
+        o, src = userconfig.load_with_settings(tmp, settings_paths=[settings])
+        ok(o == {}, "leeres /data -> leere Config")
+        ok(not userconfig.is_configured(o), "leere Config -> nicht konfiguriert")
+
+
+def test_migrate():
+    with tempfile.TemporaryDirectory() as tmp:
+        opts_file = os.path.join(tmp, "options.json")
+        with open(opts_file, "w") as f:
+            json.dump({"Auflösung": "1 Minute", "Port": 8091,
+                       "Speicher": {"Kapazität in kWh": 9.9},
+                       "Leeres Feld": ""}, f)
+        keys = userconfig.migrate_from_options(tmp, opts_file)
+        ok(keys == sorted(["Auflösung", "Speicher.Kapazität in kWh"]),
+           f"migriert nur Nutzerwerte, ohne 'Port' und ohne Leeres Feld: {keys}")
+        with open(os.path.join(tmp, "user_config.json")) as f:
+            uc = json.load(f)
+        ok(uc == {"Auflösung": "1 Minute", "Speicher": {"Kapazität in kWh": 9.9}},
+           "user_config.json == Nutzerwerte, 'Port' bleibt technisches Feld")
+        ok(userconfig.migrate_from_options(tmp, opts_file) is None,
+           "zweiter Start migriert nichts mehr (idempotent, keine Luecke)")
+        # settings.json deckt die Werte ab -> keine Luecke, keine Migration
+        sfile = os.path.join(tmp, "settings.json")
+        with open(sfile, "w") as f:
+            json.dump({"schema_version": 1,
+                       "options": {"Auflösung": "5 Minuten",
+                                   "Speicher": {"Kapazität in kWh": 1.0}}}, f)
+        os.remove(os.path.join(tmp, "user_config.json"))
+        ok(userconfig.migrate_from_options(tmp, opts_file, [sfile]) is None,
+           "settings.json vorhanden -> Migration unterbleibt (Integration gewinnt)")
 
 
 # ------------------------------------------------------- B) Bridge-Helfer
@@ -155,32 +200,52 @@ def test_helpers():
         ok(not helpers.remove_settings(tmp), "remove_settings ohne Datei -> False")
 
 
-def test_schema_deckung():
-    """Die deutschen Schluessel der Integration müssen im Add-on-Schema existieren."""
-    cfg = open(os.path.join(ROOT, "addons", "ems-benchmark", "config.yaml"),
-               encoding="utf-8").read()
-    opts = helpers.build_options(FLOW_EINGABE)
-    missing = []
+def _flow_schema_keys():
+    """Alle deutschen Schluesselfelder, die der Config-/Options-Flow zeigt —
+    per AST, damit der Test ohne Home-Assistant-Import auskommt."""
+    src = open(os.path.join(ROOT, "integration", "ems_benchmark",
+                            "config_flow.py"), encoding="utf-8").read()
+    keys = set()
+    for node in ast.walk(ast.parse(src)):
+        if not isinstance(node, ast.Call) or not node.args:
+            continue
+        f = node.func
+        lit = isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str)
+        if lit and isinstance(f, ast.Attribute) and f.attr in ("Required", "Optional"):
+            keys.add(node.args[0].value)
+        elif lit and isinstance(f, ast.Name) and f.id in ("_req", "_opt"):
+            keys.add(node.args[0].value)
+    return keys
 
-    def check(block, keys):
-        for k in keys:
-            if k and f'"{k}"' not in cfg and f"{k}:" not in cfg and f"{k} " not in cfg:
-                missing.append(f"{block}.{k}")
 
-    check("Zähler", list(opts["Zähler"]))
-    check("Speicher", list(opts["Speicher"]))
-    check("Wärmepumpe", list(opts["Wärmepumpe"]))
-    check("Wallbox", list(opts["Wallbox"]))
-    check("Tarif", list(opts["Tarif"]))
-    check("Top", ["Auflösung", "MQTT Sensoren", helpers.SHARE_KEY])
-    ok(not missing, f"alle Schluessel im Add-on-Schema (fehlen: {missing})")
+def test_options_flow_deckung():
+    """Kontrakt (v0.22.0): jedes Schluesselfeld des Flows muss in
+    build_options wieder auftauchen (verschachtelt, teils umbenannt) —
+    sonst verschwindet eine Nutzer-Eingabe stillschweigend aus settings.json."""
+    shown = _flow_schema_keys()
+    shown.discard("base_url")  # technisches Feld, keine Nutzer-Konfiguration
+    fixture_luecke = shown - set(FLOW_EINGABE)
+    ok(not fixture_luecke,
+       f"FLOW_EINGABE deckt alle Flow-Felder ab (Fehlend: {fixture_luecke})")
+    flat = set()
 
-    # Kennfeld-Liste der Integration == Dropdown des Add-ons
-    m = re.search(r"WP-Modell \(Kennfeld\): list\((.*?)\)\n", cfg, re.S)
-    labels = [x.strip() for x in m.group(1).split("|")]
+    def walk(o):
+        for k, v in o.items():
+            flat.add(k)
+            if isinstance(v, dict):
+                walk(v)
+
+    walk(helpers.build_options(FLOW_EINGABE))
+    renames = {"Sensor (Wärmepumpe)", "Sensor (Wallbox)"}  # -> Block.Sensor
+    missing = {k for k in shown if k not in flat and k not in renames}
+    ok(not missing, f"Flow-Felder alle in build_options ({len(shown)} Felder, fehlen: {missing})")
+
+    # Kennfeld-Liste der Integration loest im Add-on auf
     modelle = json.load(open(os.path.join(ROOT, "integration", "ems_benchmark",
                                           "wp_modelle.json"), encoding="utf-8"))
-    ok(labels == modelle, f"wp_modelle.json == config.yaml-Dropdown ({len(labels)} Modelle)")
+    from benchmark import kennfeld
+    ok(all(kennfeld.resolve_model(m) is not None for m in modelle),
+       f"alle {len(modelle)} wp_modelle loesen im Add-on auf")
 
     # 24 Entitaetennamen in strings/translations
     strings = json.load(open(os.path.join(ROOT, "integration", "ems_benchmark",
@@ -193,6 +258,14 @@ def test_schema_deckung():
         t = json.load(open(os.path.join(ROOT, "integration", "ems_benchmark",
                                         "translations", f"{lang}.json"), encoding="utf-8"))
         ok(set(t["entity"]["sensor"]) == erwartet, f"translations/{lang}.json vollstaendig")
+    # Flow-Texte: Auto-Erkennung + Fortgeschrittenen-Feld in beiden Sprachen
+    for lang in ("en", "de"):
+        t = json.load(open(os.path.join(ROOT, "integration", "ems_benchmark",
+                                        "translations", f"{lang}.json"), encoding="utf-8"))
+        cfg = t["config"]["step"]
+        ok("user_adresse" in cfg and "init_adresse" in cfg
+           and "addon_unreachable" in t["config"].get("error", {}),
+           f"translations/{lang}.json: Ausnahmefeld + Fehlertext vorhanden")
 
 
 def test_run_opts_annahme():
@@ -213,8 +286,9 @@ def test_run_opts_annahme():
 
 if __name__ == "__main__":
     test_overlay()
+    test_migrate()
     test_helpers()
-    test_schema_deckung()
+    test_options_flow_deckung()
     test_run_opts_annahme()
     print(f"\n{len(FAILS)} Fehler")
     sys.exit(1 if FAILS else 0)

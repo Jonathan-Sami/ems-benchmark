@@ -4,15 +4,29 @@
       "user": {
         "title": "EMS Benchmark einrichten",
         "data": {
-          "base_url": "Add-on-URL (Dashboard)",
           "Auflösung": "Auflösung"
+        }
+      },
+      "user_adresse": {
+        "title": "EMS Benchmark einrichten",
+        "description": "Das EMS-Benchmark-Add-on wurde auf Port 8091 nicht gefunden. Läuft das Add-on? Falls der Port im **Netzwerk-Tab** des Add-ons geändert wurde, hier die vollständige Adresse eintragen, zum Beispiel `http://192.168.2.144:8092`.",
+        "data": {
+          "Auflösung": "Auflösung",
+          "base_url": "Add-on-Adresse (Fortgeschrittene)"
         }
       },
       "init": {
         "title": "EMS Benchmark konfigurieren",
         "data": {
-          "base_url": "Add-on-URL (Dashboard)",
           "Auflösung": "Auflösung"
+        }
+      },
+      "init_adresse": {
+        "title": "EMS Benchmark konfigurieren",
+        "description": "Das EMS-Benchmark-Add-on war unter der gespeicherten Adresse und auf Port 8091 nicht erreichbar. Läuft das Add-on? Falls der Port im **Netzwerk-Tab** des Add-ons geändert wurde, hier die vollständige Adresse eintragen.",
+        "data": {
+          "Auflösung": "Auflösung",
+          "base_url": "Add-on-Adresse (Fortgeschrittene)"
         }
       },
       "zaehler": {
@@ -38,7 +52,7 @@
       }
     },
     "error": {
-      "addon_unreachable": "Das EMS-Benchmark-Add-on ist unter dieser URL nicht erreichbar. Port und Adresse des Dashboards prüfen (Standard: 8091)."
+      "addon_unreachable": "Das EMS-Benchmark-Add-on ist unter dieser Adresse nicht erreichbar. Läuft das Add-on, und wurde der Port im Netzwerk-Tab geändert? Standard-Port: 8091."
     },
     "abort": {
       "already_configured": "EMS Benchmark ist bereits eingerichtet."

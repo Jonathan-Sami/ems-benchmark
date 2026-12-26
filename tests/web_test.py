@@ -76,10 +76,11 @@ def render_with(opts, hhid_file=None):
     if hhid_file:
         with open(os.path.join(d, "household_id"), "w") as f:
             f.write(hhid_file)
-    optfile = os.path.join(d, "options.json")
-    with open(optfile, "w") as f:
+    # v0.22.0: options.json ist keine Nutzerquelle mehr — die Tests schreiben
+    # ihre Werte als user_config.json (die Migrier-/Overlay-Ebene des Add-ons).
+    with open(os.path.join(d, "user_config.json"), "w") as f:
         json.dump(opts, f)
-    web._DATA_DIR, web._OPTIONS_FILE = d, optfile
+    web._DATA_DIR, web._OPTIONS_FILE = d, os.path.join(d, "options.json")
     return web.render(db, "0.13.25-test").decode()
 
 
@@ -93,7 +94,8 @@ check("3c Haushalts-ID auf 8 Zeichen gekuerzt",
 check("3d Version sichtbar", "v0.13.25-test" in h)
 check("3e keine Platzhalter uebrig",
       all(ph not in h for ph in ("__CSS__", "__LOGO__", "__SITE__", "__VER__",
-                                 "__SUB__", "__HP_ON__", "__WB_ON__", "__DATA__")))
+                                 "__SUB__", "__HP_ON__", "__WB_ON__", "__DATA__",
+                                 "__KONFIG__", "__CFG__")))
 check("3f Tage-Daten als JSON eingebettet", "2026-12-12" in h)
 
 h = render_with({"Geräte": {"ems_product": "Solaredge Home Hub",
@@ -144,7 +146,7 @@ def ent_with(opts, states=None, boom=False):
 
     web._ha.fetch_states = fake_fetch
     d = tempfile.mkdtemp()
-    with open(os.path.join(d, "options.json"), "w") as f:
+    with open(os.path.join(d, "user_config.json"), "w") as f:
         json.dump(opts, f)
     web._DATA_DIR, web._OPTIONS_FILE = d, os.path.join(d, "options.json")
     web._ENT_CACHE["t"] = 0.0

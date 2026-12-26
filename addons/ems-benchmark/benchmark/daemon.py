@@ -68,6 +68,27 @@ OPTIONS_FILE = os.environ.get("BENCH_OPTIONS", "/data/options.json")
 API_URL = os.environ.get("BENCH_API_URL", "https://www.ems-benchmark.de")
 HA_URL = os.environ.get("BENCH_HA_URL", "http://supervisor/core/api")
 DASHBOARD_PORT = int(os.environ.get("BENCH_PORT", "8091"))
+
+# Klare Anleitung statt stillem Leerlauf mit leeren Sensoren (v0.22.0):
+# ohne Konfiguration aus der Integration werden keine Tage bewertet.
+CONFIG_NOTICE = (
+    "KEINE KONFIGURATION — der EMS-Benchmark braucht Sensoren, Speicher und "
+    "Tarif aus der Home-Assistant-Integration 'EMS Benchmark'. Bitte in HA "
+    "einrichten: Einstellungen -> Ger\u00e4te -> 'EMS Benchmark' hinzuf\u00fcgen "
+    "(der Assistent fragt alles ab). Bis dahin werden keine Tage bewertet.")
+
+
+def dashboard_port():
+    """Port fuer das Dashboard: Env BENCH_PORT (Tests) > options.json 'Port'
+    (einziges Feld, das seit v0.22.0 aus options.json gelesen wird) > 8091."""
+    try:
+        with open(OPTIONS_FILE) as f:
+            p = int(json.load(f).get("Port") or 0)
+        if 1 <= p <= 65535:
+            return p
+    except Exception:
+        pass
+    return DASHBOARD_PORT
 KAPPA_EUR_PER_KWH = 0.05      # Speicher-Verschleiß-Aufschlag
 MIN_COVERAGE = 0.90           # unter 90 % Messabdeckung: Tag verwerfen, nicht pushen
 PUSH_WINDOW = (0, 30, 4, 30)  # zufaelliges Push-Fenster 00:30–04:30
@@ -109,9 +130,9 @@ def norm_hems(name: str) -> str:
 
 
 def load_options():
-    # Supervisor-Optionen + Nutzer-Overlay (Dashboard-Einstellungen, /data)
-    # + Integrations-Overlay settings.json (seit v0.19.0, hoechste Prioritaet)
-    opts, _ = userconfig.load_with_settings(DATA_DIR, OPTIONS_FILE)
+    # Seit v0.22.0: settings.json (Integration) ueberlagert user_config.json
+    # (migrierter Altbestand). options.json ist keine Nutzerquelle mehr.
+    opts, _ = userconfig.load_with_settings(DATA_DIR)
     return opts
 
 
@@ -666,7 +687,7 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
         # uebernehmen die nativen Sensoren die MQTT-Sensoren. Publizieren
         # unterbleibt dann — die alten MQTT-Entitaeten laufen leer und sind
         # loeschbar, statt weiter parallel zu den nativen zu laufen.
-        _, cfg_src = userconfig.load_with_settings(DATA_DIR, OPTIONS_FILE)
+        _, cfg_src = userconfig.load_with_settings(DATA_DIR)
         if cfg_src == userconfig.SOURCE_SETTINGS:
             print("MQTT: deaktiviert (Integration aktiv)")
         else:
@@ -717,16 +738,39 @@ def push_pending(con, hhid, o):
             break
 
 
+def _sleep_until_next_night(tz):
+    """Bis ~00:05 morgens (plus Jitter, damit Rechner nicht synchron rechnen).
+    Der fruehe Zeitpunkt ist moeglich, weil die History-Abdeckung des Vortags
+    um 00:05 bereits abgeschlossen ist; sollte der Tag trotzdem verworfen
+    werden, greift die Nachpruefung vor dem naechsten Push."""
+    now = dtm.datetime.now(tz)
+    nxt = (now + dtm.timedelta(days=1)).replace(
+        hour=0, minute=5, second=0, microsecond=0) + dtm.timedelta(
+        seconds=random.uniform(0, 240))
+    time.sleep(max((nxt - now).total_seconds(), 60))
+
+
 def main():
-    o = run_opts(load_options())
     tz = local_tz()
     os.makedirs(DATA_DIR, exist_ok=True)
-    _, cfg_src = userconfig.load_with_settings(DATA_DIR, OPTIONS_FILE)
+    # Einmalige Migration vor allem anderen: alte Installationen hatten ihre
+    # Werte in options.json, das das Add-on seit v0.22.0 nicht mehr auswertet.
+    mig = userconfig.migrate_from_options(DATA_DIR, OPTIONS_FILE)
+    if mig:
+        print(f"Migration: {len(mig)} Wert(e) aus options.json nach "
+              f"user_config.json überführt — Konfigurationsquelle ist die "
+              f"Integration: " + ", ".join(mig))
+    raw = load_options()
+    _, cfg_src = userconfig.load_with_settings(DATA_DIR)
     print(f"Konfiguration: {cfg_src}")
+    configured = userconfig.is_configured(raw)
+    if not configured:
+        print(CONFIG_NOTICE)
     con = store.store(os.path.join(DATA_DIR, "bench.db"))
     hhid = get_or_create_household_id()
 
-    if len(sys.argv) > 1 and sys.argv[1] == "backfill5":
+    backfill_mode = len(sys.argv) > 1 and sys.argv[1] == "backfill5"
+    if backfill_mode:
         # Erststart-Backfill: die letzten 5 Tage (außer Gestern — der läuft
         # ohnehin im Hauptdurchlauf), Tage ohne Daten bleiben ohne Eintrag.
         days = [dtm.datetime.now(tz).date() - dtm.timedelta(days=i)
@@ -739,14 +783,22 @@ def main():
         days = [dtm.date.today() - dtm.timedelta(days=1)]
         loop = True
 
+    if not loop and not configured:
+        # backfill5 bekommt rc!=0, damit der Erststart-Marker NICHT gesetzt
+        # wird — nach dem Einrichten der Integration läuft er beim nächsten
+        # Start regulär nach.
+        sys.exit(1 if backfill_mode else 0)
+
     if loop:
         from benchmark import web
-        web.start_server(DASHBOARD_PORT,
+        web.start_server(dashboard_port(),
                          os.path.join(DATA_DIR, "bench.db"),
                          BENCHMARK_VERSION, tz)
         # Erststart-Backfill genau einmal: Marker liegt in bench.db auf /data
-        # und überlebt Updates — nach einem Add-on-Update läuft nichts erneut.
-        if store.meta_get(con, "backfill5") is None:
+        # und überlebt Updates — nach einem Update läuft nichts erneut.
+        backfill_pending = store.meta_get(con, "backfill5") is None
+
+        def _spawn_backfill():
             def _first_backfill():
                 try:
                     p = subprocess.run(
@@ -764,12 +816,26 @@ def main():
                 except Exception as e:
                     print(f"Erststart-Backfill: {e}")
             threading.Thread(target=_first_backfill, daemon=True).start()
+    else:
+        backfill_pending = False
+
+        def _spawn_backfill():
+            pass
 
     while True:
         # Im Dauerbetrieb den Vortag JEDEN Durchlauf neu bestimmen —
         # sonst wird nach dem Aufwachen ewig der Starttag wiederholt.
         if loop:
             days = [dtm.datetime.now(tz).date() - dtm.timedelta(days=1)]
+            # Konfiguration kann jederzeit entstehen (Integration eingerichtet,
+            # ohne dass der Container neu startet) — jede Nacht neu prüfen.
+            if not userconfig.is_configured(load_options()):
+                print(CONFIG_NOTICE)
+                _sleep_until_next_night(tz)
+                continue
+            if backfill_pending:
+                backfill_pending = False
+                _spawn_backfill()
         for day in days:
             try:
                 # Backfill füllt nur Lücken: ein Tag mit vorhandenem Ergebnis
@@ -819,15 +885,7 @@ def main():
             time.sleep(wait)
         push_pending(con, hhid, run_opts(load_options()))
 
-        # bis ~00:05 morgens (plus Jitter, damit Rechner nicht synchron rechnen).
-        # Der fruehe Zeitpunkt ist moeglich, weil die History-Abdeckung des
-        # Vortags um 00:05 bereits abgeschlossen ist; sollte der Tag trotzdem
-        # verworfen werden, greift die Nachpruefung vor dem naechsten Push.
-        now = dtm.datetime.now(tz)
-        nxt = (now + dtm.timedelta(days=1)).replace(
-            hour=0, minute=5, second=0, microsecond=0) + dtm.timedelta(
-            seconds=random.uniform(0, 240))
-        time.sleep(max((nxt - now).total_seconds(), 60))
+        _sleep_until_next_night(tz)
 
 
 if __name__ == "__main__":

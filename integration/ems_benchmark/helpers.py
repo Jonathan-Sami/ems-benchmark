@@ -142,6 +142,18 @@ def flow_prefill(options: dict) -> dict:
     return out
 
 
+def addon_candidates(lan_ips=(), port: int = 8091) -> list:
+    """Probenkandidaten fuer die Auto-Erkennung, in dieser Reihenfolge:
+    localhost (Docker-Core: Add-on im Container-Netz), LAN-Adressen (HAOS:
+    der Core laeuft im Host-Netz, aber die Add-on-Ports antworten dort
+    gerade NICHT auf loopback), zuletzt die Supervisor-Bruecke 172.30.32.1.
+    """
+    urls = [f"http://localhost:{port}"]
+    urls += [f"http://{ip}:{port}" for ip in lan_ips]
+    urls.append(f"http://172.30.32.1:{port}")
+    return urls
+
+
 def settings_payload(options: dict, generated_by: str = "custom_components.ems_benchmark") -> dict:
     """Versionierter Datei-Inhalt fuer settings.json."""
     import datetime as dtm
