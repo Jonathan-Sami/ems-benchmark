@@ -33,7 +33,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.environ.get("BENCH_API_DB", os.path.join(HERE, "results.db"))
 SITE = os.path.join(HERE, "index.html")
 # Unterpfade -> Reiter (Single-Page: alle liefern index.html, JS waehlt den Tab)
-TAB_PATHS = {"/benchmark": "bench", "/methodik": "meth", "/mitmachen": "mit",
+TAB_PATHS = {"/benchmark": "bench", "/methodik": "meth", "/setup": "setup",
+             "/mitmachen": "mit",
              "/datenschutz": "dsg", "/impressum": "imp"}
 PORT = int(os.environ.get("PORT", "8090"))
 MAX_PUSHES_PER_DAY = 5
@@ -141,6 +142,25 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"ok": True, "ts": time.time()})
         if os.path.exists(DEMO_FILE) and (path == "/demo" or path.startswith("/demo/")):
             return self._proxy_demo()
+        if path.startswith("/assets/"):
+            # Statische Website-Assets (Setup-Screenshots, Bilder).
+            # Nur Dateien direkt unter HERE/assets/... — keine Pfadflucht.
+            rel = os.path.normpath(path[len("/assets/"):])
+            fp = os.path.join(HERE, "assets", rel)
+            if rel.startswith("..") or os.path.isabs(rel) or not os.path.isfile(fp):
+                return self._send(404, {"error": "not found"})
+            ext = os.path.splitext(fp)[1].lower()
+            ctype = {".png": "image/png", ".svg": "image/svg+xml",
+                     ".jpg": "image/jpeg", ".webp": "image/webp",
+                     ".js": "application/javascript", ".css": "text/css"}.get(ext, "application/octet-stream")
+            with open(fp, "rb") as f:
+                data = f.read()
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Cache-Control", "public, max-age=86400")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            return self.wfile.write(data)
         if path == "/og.png":
             try:
                 with open(os.path.join(HERE, "og.png"), "rb") as f:

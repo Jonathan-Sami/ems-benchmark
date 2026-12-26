@@ -50,10 +50,26 @@ Pro Kalendertag (Experiment, 10-Sekunden- bis 15-Min-Raster, konfigurierbar):
   Kennfelder nach EN 14511), wird COP(t) aus Kennfeld, Vorlauf-Soll und
   Außentemperatur **vor** dem Lösen vorgerechnet — Anker auf der gemessenen
   Wärmemenge, Modulationsgrenzen zeitabhängig. Das MILP bleibt linear.
-- **Speicher-η aus Messung (v0.16):** Coulomb-Bilanz über jede zusammenhängende
+- **Speicher-η aus Messung (v0.16, vertieft in v0.21):** Coulomb-Bilanz über jede zusammenhängende
   Lade-/Entladesektion (Guards: ≥10 pp SOC-Sprung, Std/Mittel ≤ 0,5,
   Plausibilitätsband); ab je 5 Segmenten ersetzt der 14-Tage-Median das
-  Datenblatt-η im Optimum.
+  Datenblatt-η im Optimum. Das η ist kein einzelner Wert, sondern ein **Band η(P)**: getrennt
+  nach Lade-/Entladerichtung und vier Leistungsbandern (<25 %, 25–50 %, 50–75 %, >75 % der
+  Maximalleistung) — der Solver bekommt stundengenau das passende η. Weil die Planung vom η
+  abhängt und das η an der Planung gemessen wird, löst der Benchmark in einer **Fixpunkt-Iteration**
+  (`run_day_band_eta`): rechnen, η nachmessen, neu rechnen, bis die Bahn stationär ist — die
+  Linearität des MILP bleibt erhalten. Ist nur der Rundenwirkungsgrad bekannt, steckt je
+  Durchgang **√η_rt** an (Einfach-η-Korrektur): aus η_rt = 0,944 wird 0,972 pro Richtung; das
+  macht Lade-η > 1 physikalisch unmöglich, statt es nur zu klemmen (Fritzlar: Ladeband-Median
+  fiel von 1,056 auf 0,968).
+- **Kapazität gemessen statt angenommen (v0.24, `capcalib`):** Speicher degradieren, die
+  Nennkapazität ist eine Zahl aus der Vergangenheit. Zwei Schätzer: (a) Voll-Ladesegmente
+  (SOC-Ende ≥ 97 %, BMS beglaubigt die 100 %) liefern C direkt aus Energie pro Prozentpunkt;
+  (b) die Joint-Schätzung über alle Segmente nutzt a·b = C²·η_d/η_c, also **C = √(a·b)** —
+  exakt bei η_c = η_d, sonst nur um √(η_d/η_c) < 2,5 % verfehlt. Guards: Plausibilität
+  [0,3; 1,2]× des Ankers (konfigurierte Kapazität bzw. letzter gültiger Messwert), Gültigkeit
+  ab 5 Voll-Lade- oder 10 Joint-Segmenten. Eine gültige Messkapazität ersetzt die konfigurierte
+  im MILP; die Integration zeigt zusätzlich `degradation_ggu_nennwert`.
 - **Geräte-Anteile (v0.17):** Die Lücke zwischen Realität und Optimum wird über
   8 Teil-Optima (Shapley) auf Wärmepumpe, Speicher und Wallbox verteilt —
   Σφ = Lücke exakt. Euro-Werte bleiben lokal, die Community sieht nur
@@ -126,6 +142,50 @@ Im Flow gilt: gewähltes Modell → Datenblattwerte werden gesetzt und im
 Prüfschritt mit Quelle angezeigt („Aus Datenblatt übernommen: 8,7 kWh /
 4,5 kW / η 0,98 — Quelle: …“); explizite Nutzerzahl schlägt Kennfeld,
 Kennfeld schlägt Default.
+
+**Datenblatt vs. Messung — warum das Quellenprinzip sein muss.** Die
+Recherche (`research/community-eta.json`, alle Werte Qualitätsklasse B)
+zeigt, wie weit Herstellerangabe und Messung auseinanderliegen können:
+
+| Speicher | Datenblatt | Gemessen | Quelle |
+|---|---|---|---|
+| LG RESU10H | 95 % | **87,9 % (DC)** | TÜV-Prüfung |
+| SAX Power | ~95 % | **~95,2 %** | HTW-Labor 2024/25 |
+| RCT Power | ~95 % | **~95,5 %** | HTW-Labor 2024/25 |
+| Fronius + BYD | ~95 % | **~94,7 %** | HTW-Labor 2024/25 |
+| KOSTAL | ~95 % | **~95,1 %** | HTW-Labor 2024/25 |
+| VARTA pulse neo | ~95 % | **~86 %** | HTW-Labor 2024/25 |
+| AC-Steckdossenspeicher (Reihe) | bis 95 % | **77–85,5 %** | techtest, November-Reihe |
+| E3DC S10 E (Fritzlar) | 95 % | **93,7 %** Segment-Messung · **94 %** E3DC-Jahresbilanz | eigene Messung |
+
+Die eigene Segment-Messung liegt damit fast auf Höhe der E3DC-Jahresbilanz —
+und beide unter dem Datenblatt. Wer mit 95 % rechnet, optimiert gegen einen
+Speicher, den es so nie gab.
+
+## Integration einrichten (Config-Flow Schritt für Schritt)
+
+Der Benchmark läuft als HA-Add-on; die Konfiguration passiert vollständig im
+Integrations-Assistenten (`Einstellungen → Geräte & Dienste → Integration
+hinzufügen → EMS-Benchmark`), ohne YAML. Acht Schritte:
+
+1. **Grundlagen** — Auflösung (Default 1 Minute).
+2. **Zähler** — Netz- und Hausverbrauch-Sensor; optional getrennte Bezugs-/
+   Einspeisezähler.
+3. **Photovoltaik** — PV-Leistungssensor.
+4. **Speicher** — Modell-Dropdown (196 Speicher, v0.25) oder „Eigene Angabe“;
+   bei Modellwahl zeigt ein Prüfschritt die übernommenen Werte samt Quelle,
+   Nutzerkorrekturen gewinnen. Dazu Kapazität, Lade-/Entladeleistung, η und
+   der Pflicht-Sensor Ladezustand.
+5. **Wärmepumpe** — Leistungssensor, Außen- und Vorlauf-Soll-Temperatur,
+   WP-Modell (93 Kennfelder).
+6. **Wallbox** — Sensor, Binärsensor „Auto verbunden“, Mindest-/Höchstleistung,
+   Modell-Dropdown (60 Wallboxen) mit Prüfschritt.
+7. **Tarif** — Bezugspreis-Sensor (Tibber/aWATTar/EPEX …), Einspeiseart,
+   Festvergütung.
+8. **Teilen** — opt-in Tages-Index für das Community-Leaderboard, MQTT-Option.
+
+Der Options-Flow (Zahnrad → Konfigurieren) prefillt alles Gespeicherte, auch
+die Modell-Vorauswahl; Änderungen wirken ab dem nächsten Benchmark-Tag.
 
 ## Was wir bewusst nicht tun
 
