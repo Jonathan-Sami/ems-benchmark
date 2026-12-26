@@ -1,0 +1,165 @@
+[
+  {
+    "hersteller": "SolaX",
+    "modell": "T-BAT H 3.0 V2 (Triple Power 3.0, X-ESS G4)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 3.1,
+    "kapazitaet_nutzbar_kwh": 2.8,
+    "leistung_max_kw": 3.1,
+    "ladeleistung_max_kw": 3.1,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung/Entladung -30~+50 °C",
+    "ems_schnittstelle": "RS485 / CAN2.0 (zum WR), CAN2.0 (BMS-Batterie)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solaxpower.com/uploads/file/x-ess-g4-datasheet-en.pdf",
+      "https://at.solaxpower.com/uploads/file/t-bat-sys-hv-3.0-datasheet-de.pdf"
+    ],
+    "anmerkung": "HV-Modulsystem 102.4 V/30 Ah je Modul, stapelbar 1-4; Nennleistung 2.5 kW, Max. 3.1 kW; Batterie-Zykluswirkungsgrad 95% laut Datenblatt; >6000 Zyklen @90% DOD, 10 Jahre Garantie"
+  },
+  {
+    "hersteller": "SolaX",
+    "modell": "T-BAT H 6.0 V2",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 6.1,
+    "kapazitaet_nutzbar_kwh": 5.5,
+    "leistung_max_kw": 6.1,
+    "ladeleistung_max_kw": 6.1,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung/Entladung -30~+50 °C",
+    "ems_schnittstelle": "RS485 / CAN2.0",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solaxpower.com/uploads/file/x-ess-g4-datasheet-en.pdf"
+    ],
+    "anmerkung": "2 HV-Module (204.8 V), Nennleistung 5.1 kW, Max. 6.1 kW, max. 30 A"
+  },
+  {
+    "hersteller": "SolaX",
+    "modell": "T-BAT H 12.0 V2",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 12.3,
+    "kapazitaet_nutzbar_kwh": 11.0,
+    "leistung_max_kw": 12.3,
+    "ladeleistung_max_kw": 12.3,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung/Entladung -30~+50 °C",
+    "ems_schnittstelle": "RS485 / CAN2.0",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solaxpower.com/uploads/file/x-ess-g4-datasheet-en.pdf"
+    ],
+    "anmerkung": "4 HV-Module (409.6 V), Nennleistung 10.2 kW, Max. 12.3 kW, max. 30 A"
+  },
+  {
+    "hersteller": "SolaX",
+    "modell": "T-BAT-SYS-HV-S2.5 / T-BAT HS5.0 (2× TP-HS25)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 4.6,
+    "leistung_max_kw": 5.12,
+    "ladeleistung_max_kw": 5.12,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+53 °C (-30 mit Heizung), Entladung -20~+53 °C (-30 mit Heizung)",
+    "ems_schnittstelle": "CAN2.0 / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://de.solaxpower.com/uploads/file/solax-t-bat-sys-hv-s2.5-datenblatt-de.pdf",
+      "https://www.solaxpower.com/uploads/file/solax-t-bat-sys-hv-s2.5-datasheet-en.pdf"
+    ],
+    "anmerkung": "HV-Stapel 102.4 V (2 Module à 2.5 kWh), Standardleistung 3.1 kW, Max. 5.12 kW (max. 50 A); >6000 Zyklen; IP65"
+  },
+  {
+    "hersteller": "SolaX",
+    "modell": "T-BAT-SYS-HV-S2.5 / T-BAT HS10.0 (4× TP-HS25)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.24,
+    "kapazitaet_nutzbar_kwh": 9.2,
+    "leistung_max_kw": 10.24,
+    "ladeleistung_max_kw": 10.24,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+53 °C (-30 mit Heizung), Entladung -20~+53 °C",
+    "ems_schnittstelle": "CAN2.0 / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://de.solaxpower.com/uploads/file/solax-t-bat-sys-hv-s2.5-datenblatt-de.pdf"
+    ],
+    "anmerkung": "HV-Stapel 204.8 V, Standardleistung 6.1 kW, Max. 10.24 kW (max. 50 A)"
+  },
+  {
+    "hersteller": "SolaX",
+    "modell": "HS51 / T-HS10.2 (2× TB-HS51)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.2,
+    "kapazitaet_nutzbar_kwh": 9.1,
+    "leistung_max_kw": 7.2,
+    "ladeleistung_max_kw": 7.2,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung -30~+53 °C (mit Heizung) / 0~+53 ohne; Entladung -30~+53 / -20~+53",
+    "ems_schnittstelle": "CAN2.0 / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solaxpower.com/uploads/file/solax-hs51-datasheet-en.pdf",
+      "https://www.solaxpower.com/uploads/file/tsys-hs51-user-manual-en.pdf"
+    ],
+    "anmerkung": "HV-System 102.4 V, 100 Ah; Nennleistung 6.1 kW, Max. 7.2 kW (60/70 A); Batterie-Roundtrip-Effizienz 95% (0.2C, 25°C) laut User Manual; >6000 Zyklen @90% DOD; IP66"
+  },
+  {
+    "hersteller": "SolaX",
+    "modell": "HS51 / T-HS20.4 (4× TB-HS51)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 20.4,
+    "kapazitaet_nutzbar_kwh": 18.3,
+    "leistung_max_kw": 14.3,
+    "ladeleistung_max_kw": 14.3,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung -30~+53 °C (mit Heizung) / 0~+53 ohne; Entladung -30~+53 / -20~+53",
+    "ems_schnittstelle": "CAN2.0 / RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solaxpower.com/uploads/file/solax-hs51-datasheet-en.pdf"
+    ],
+    "anmerkung": "HV 204.8 V, Nennleistung 12.3 kW, Max. 14.3 kW"
+  },
+  {
+    "hersteller": "SolaX",
+    "modell": "LD5 (Niedervolt)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.1,
+    "kapazitaet_nutzbar_kwh": 4.8,
+    "leistung_max_kw": 6.9,
+    "ladeleistung_max_kw": 5.1,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+55 °C, Entladung -20~+55 °C",
+    "ems_schnittstelle": "CAN (LD5-S: Kommunikation laut Datenblatt-Tabellenkopf)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solaxpower.com/uploads/file/solax-ld5-datasheet-en.pdf"
+    ],
+    "anmerkung": "LV-Batterie 51.2 V, 95% DOD; Nenn-Lade-/Entladeleistung 2.5/2.5 kW, Max. 5.1/6.9 kW, Spitze 10.2 kW/10s; max. 16 parallel; >6000 Zyklen @95% DOD"
+  },
+  {
+    "hersteller": "SolaX",
+    "modell": "BAT 5 / BAT 6 (Legacy-LV-Batterien)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "datenqualitaet": "C",
+    "quellen": [],
+    "anmerkung": "Legacy-Modelle (LV-Batterien der X1-Hybrid G3/G4-Ära); kein offizielles Datenblatt in der Recherche auffindbar (Suchbudget erreicht) — Werte bewusst null, nicht erfunden"
+  }
+]

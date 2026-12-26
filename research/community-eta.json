@@ -1,0 +1,137 @@
+[
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 1600 AC+",
+    "eta_rt_gemessen": 0.855,
+    "methode": "Inhaber-Messbericht: AC-seitige Energiebilanz über Volllade-/vollentladezyklus bei 800 W Leistung (Steckdosen-Speicher, AC-gekoppelt)",
+    "quelle": "https://techtest.org/ac-batteriespeicher-effizienz-8-modelle-im-round-trip-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Bester Wert im 8-Geräte-Test (Nov 2026); Verlust 145 Wh/kWh; Teillast (nachts 50–300 W) effizienzmindernd, nicht separat ausgewiesen"
+  },
+  {
+    "hersteller": "Marstek",
+    "modell": "Venus E Gen 3.0",
+    "eta_rt_gemessen": 0.848,
+    "methode": "AC-seitige Energiebilanz Volllade-/vollentladezyklus bei 800 W (techtest-Messreihe)",
+    "quelle": "https://techtest.org/ac-batteriespeicher-effizienz-8-modelle-im-round-trip-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Verlust 152 Wh/kWh"
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 2400 AC+",
+    "eta_rt_gemessen": 0.845,
+    "methode": "AC-seitige Energiebilanz Volllade-/vollentladezyklus bei 800 W (techtest-Messreihe)",
+    "quelle": "https://techtest.org/ac-batteriespeicher-effizienz-8-modelle-im-round-trip-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Verlust 155 Wh/kWh"
+  },
+  {
+    "hersteller": "Solakon",
+    "modell": "ONE",
+    "eta_rt_gemessen": 0.81,
+    "methode": "AC-seitige Energiebilanz Volllade-/vollentladezyklus bei 800 W (techtest-Messreihe)",
+    "quelle": "https://techtest.org/ac-batteriespeicher-effizienz-8-modelle-im-round-trip-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Verlust 190 Wh/kWh"
+  },
+  {
+    "hersteller": "Jackery",
+    "modell": "SolarVault 3 Pro Max AC",
+    "eta_rt_gemessen": 0.801,
+    "methode": "AC-seitige Energiebilanz Volllade-/vollentladezyklus bei 800 W (techtest-Messreihe)",
+    "quelle": "https://techtest.org/ac-batteriespeicher-effizienz-8-modelle-im-round-trip-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Verlust 199 Wh/kWh"
+  },
+  {
+    "hersteller": "GoodWe",
+    "modell": "ESA Athena S3 (AC-Steckdose)",
+    "eta_rt_gemessen": 0.799,
+    "methode": "AC-seitige Energiebilanz Volllade-/vollentladezyklus bei 800 W (techtest-Messreihe)",
+    "quelle": "https://techtest.org/ac-batteriespeicher-effizienz-8-modelle-im-round-trip-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Verlust 201 Wh/kWh; nicht zu verwechseln mit der DC-gekoppelten GoodWe-ESA-Hybridserie (andere Topologie, HTW-SPI 94,9 %)"
+  },
+  {
+    "hersteller": "Maxxicharge",
+    "modell": "M-5.0 V2+",
+    "eta_rt_gemessen": 0.781,
+    "methode": "AC-seitige Energiebilanz Volllade-/vollentladezyklus bei 800 W (techtest-Messreihe)",
+    "quelle": "https://techtest.org/ac-batteriespeicher-effizienz-8-modelle-im-round-trip-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Verlust 219 Wh/kWh"
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "S2000",
+    "eta_rt_gemessen": 0.773,
+    "methode": "AC-seitige Energiebilanz Volllade-/vollentladezyklus bei 800 W (techtest-Messreihe)",
+    "quelle": "https://techtest.org/ac-batteriespeicher-effizienz-8-modelle-im-round-trip-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Schlusslicht der Messreihe; Verlust 227 Wh/kWh"
+  },
+  {
+    "hersteller": "SAX Power",
+    "modell": "Home Plus 7.7 (Multi-Level)",
+    "eta_rt_gemessen": 0.952,
+    "methode": "Labormessung KIT ETI nach Effizienzleitfaden; eta_rt = Produkt der gemittelten gemessenen Umwandlungswirkungsgrade AC-Ladung (97,4 %) × AC-Entladung (97,7 %) laut HTW-Inspektion 2026",
+    "quelle": "https://www.pv-magazine.de/unternehmensmeldungen/heimspeicher-sax-power-home-plus-mit-multi-level-technologie-stellt-neuen-rekord-beim-umwandlungswirkungsgrad-auf/",
+    "datenqualitaet": "B",
+    "anmerkung": "Ältere KIT-Messung (pv-magazine 09/2024): Ladung 96,1 %, Entladung 98,1 %, Spitze 98,6 % — bester AC-gekoppelter Wert der HTW-Inspektion 2024; Stand-by nur 3,3–4 W; HTW-SPI 5 kW 2026: 93,2 % (Klassensieg); nutzbare Kapazität im Labor 8 % über Datenblatt"
+  },
+  {
+    "hersteller": "RCT Power",
+    "modell": "Power Storage DC 10.0 + Power Battery 11.5",
+    "eta_rt_gemessen": 0.955,
+    "methode": "Labormessung (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2025); eta_rt = Produkt Nennlast-AC2BAT (~97,7 %) × BAT2AC (~97,8 %), Kurvenwerte bei ~10 kW",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-Stromspeicher-Inspektion-2025.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "HTW-SPI 10 kW: 96,4 % (Testsieger 2024 und 2025); Teillastwirkungsgrad bei 200 W: 92 % (Spitzenwert, pv-magazine 01/2024); Zellenverluste in Umwandlungswirkungsgrad nur anteilig enthalten — reiner Batteriewirkungsgrad liegt darunter"
+  },
+  {
+    "hersteller": "Fronius",
+    "modell": "Symo GEN24 10.0 Plus + BYD Battery-Box Premium HVS 10.2",
+    "eta_rt_gemessen": 0.947,
+    "methode": "Labormessung (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2025); eta_rt = Produkt Nennlast-AC2BAT (~96,9 %) × BAT2AC (~97,7 %)",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-Stromspeicher-Inspektion-2025.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "HTW-SPI 10 kW: 95,4 % (Klasse A); PV2BAT ~99,0 % (bester DC-Ladewert 2025)"
+  },
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE G3 M 10 + BYD Battery-Box Premium HVS 12.8",
+    "eta_rt_gemessen": 0.951,
+    "methode": "HTW Stromspeicher-Inspektion 2025, SPI (10 kW) als gemessene Gesamtsystemeffizienz; BAT2AC-Nennlast separat gemessen ~97,8 %",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-Stromspeicher-Inspektion-2025.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 95,1 % (Klasse A). Hinweis: SPI ist formal kein Wirkungsgrad, sondern verlustbasierter Effizienzindex inkl. Stand-by/Regelung — hier als beste verfügbare Messkennzahl eingetragen"
+  },
+  {
+    "hersteller": "VARTA",
+    "modell": "pulse neo 6",
+    "eta_rt_gemessen": 0.86,
+    "methode": "Labormessung (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2025); eta_rt = Produkt AC2BAT (~92,8 %) × BAT2AC (~92,7 %)",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-Stromspeicher-Inspektion-2025.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "AC-gekoppelt mit Batteriewechselrichter → zwei zusätzliche Wandlungsstufen; Batteriewirkungsgrad selbst war 2024 Bestwert (97,8 %, pv-magazine); Stand-by nur 2 W; SPI 5 kW: 91,5 %"
+  },
+  {
+    "hersteller": "LG Energy Solution",
+    "modell": "RESU10 H",
+    "eta_rt_gemessen": 0.879,
+    "methode": "TÜV Rheinland: Batteriewirkungsgrad (DC-seitig, inkl. integriertem DC/DC-Wandler), zitiert in HTW Stromspeicher-Inspektion 2024",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-Stromspeicher-Inspektion-2024.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "Kein AC/AC-Wert: DC-Batteriewirkungsgrad; zeigt aber, dass Datenblatt-'Roundtrip'-Angaben (~95 %) die Wandlerverluste der HV-Speicher nicht vollständig abbilden"
+  },
+  {
+    "hersteller": "diverse (Kontextwert HTW)",
+    "modell": "Faustregel AC-gekoppelte Li-Heimspeicher",
+    "eta_rt_gemessen": 0.825,
+    "methode": "Systemnutzungsgrad über Jahresbilanz am Netzanschlusspunkt (inkl. Stand-by/Winterhaltung), Interview Johannes Weniger, pv magazine",
+    "quelle": "https://www.pv-magazine.com/2022-07-16/the-weekend-read-energy-storage-efficiency-and-prices-determine-economics/",
+    "datenqualitaet": "B",
+    "anmerkung": "Faustregel 'gute AC-gekoppelte Systeme: 80–85 %, schwache: 65–70 %' — Einordnung für die techtest-Werte (77–86 %); erklärt Differenz zu Nennlast-Laborwerten (>94 %)"
+  }
+]

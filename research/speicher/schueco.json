@@ -1,0 +1,59 @@
+[
+  {
+    "hersteller": "Schüco",
+    "modell": "Energiemanager SPE 4000 LT 50",
+    "chemie": "Lithium-Ionen (Zellen von Saft)",
+    "kapazitaet_nominal_kwh": 4.0,
+    "kapazitaet_nutzbar_kwh": 2.4,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +40 °C",
+    "ems_schnittstelle": "integrierter Energiemanager mit Online-Portal; keine offene Dritt-EMS-Schnittstelle dokumentiert",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.solaranlagen-portal.com/photovoltaik/stromspeicher/schueco-energiemanager",
+      "https://www.stromtankstellen.eu/schueco-spe-4000-8000.html",
+      "https://www.electronicspecifier.com/products/renewables/saft-smart-battery-storage-schcos-intelligent-solar-energy-management-solution/"
+    ],
+    "anmerkung": "DC-gekoppeltes Komplettsystem (2 DC-Eingänge, max. 5,5 kWp PV, 1-phasige Einspeisung, notstromfähig); Entladetiefe herstellerseitig auf 60 % begrenzt (6000 Zyklen bei 60 % DoD/20 °C, kalendarische Lebensdauer 20 J.); Systemwirkungsgrad laut Sekundärquelle 'k.A.' → null; Datenqualität B, da Zahlen aus Fachportalen statt Primärdatenblatt"
+  },
+  {
+    "hersteller": "Schüco",
+    "modell": "Energiemanager SPE 8000 LT 50",
+    "chemie": "Lithium-Ionen (Zellen von Saft)",
+    "kapazitaet_nominal_kwh": 8.0,
+    "kapazitaet_nutzbar_kwh": 4.8,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +40 °C",
+    "ems_schnittstelle": "integrierter Energiemanager mit Online-Portal",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.solaranlagen-portal.com/photovoltaik/stromspeicher/schueco-energiemanager",
+      "https://www.stromtankstellen.eu/schueco-spe-4000-8000.html"
+    ],
+    "anmerkung": "Wie SPE 4000, doppelte Kapazität (nutzbar 4,8 kWh bei 60 % DoD); 48 V DC Systemspannung; Entladeleistung 5 kW einphasig; Markteinführung 2013"
+  },
+  {
+    "hersteller": "Schüco",
+    "modell": "HSP-Serie (HSP 3.0/5.0/7.0/10.0 bzw. HSP x.0 PV)",
+    "chemie": "Lithium-Ionen (vermutet; kein Datenblatt auffindbar)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.solaranlagen-portal.com/photovoltaik/stromspeicher/schueco-energiemanager"
+    ],
+    "anmerkung": "Für die im Auftrag genannte HSP-Heimspeicher-Serie war nach 4 Suchläufen kein öffentliches technisches Datenblatt mit belastbaren Zahlen auffindbar (Schüco hat das Speicher- und Wechselrichter-Geschäft laut solaranlagen-portal-Stand 2024 komplett aufgegeben; Dokumente aus dem Docu Center entfernt). Alle Werte null statt geschätzt. Bestandsgeräte HSP 5.0/7.0/10.0 (ca. 5/7/10 kWh Klasse, verkauft ~2014–2018 mit Hybrid-WR) — Daten nur über Installateur/Unterlagen des Verbauers"
+  }
+]

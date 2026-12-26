@@ -1,0 +1,96 @@
+[
+  {
+    "hersteller": "Fronius",
+    "modell": "Reserva 6.3",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, Pouch-Zellen)",
+    "kapazitaet_nominal_kwh": 6.68,
+    "kapazitaet_nutzbar_kwh": 6.31,
+    "leistung_max_kw": 6.55,
+    "ladeleistung_max_kw": 6.55,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C (Leistung/Kapazität bei Kälte eingeschränkt)",
+    "ems_schnittstelle": "RS485 zum Fronius-Wechselrichter; WR-seitig Modbus TCP (SunSpec), Fronius Solar API (JSON/REST), Solar.web",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.fronius.com/de/~/downloads/Solar%20Energy/Datasheets/SE_DB_Fronius_Reserva_DE_web.pdf",
+      "https://www.fronius.com/en/~/downloads/Solar%20Energy/Operating%20Instructions/42,0426,0564,DE.pdf"
+    ],
+    "anmerkung": "Eigene HV-Batterie von Fronius (2 Module à 3,15 kWh nutzbar, 204,8 V); Batteriewirkungsgrad 95 % bei 0,2 C/25 °C (DC); Bedienungsanleitung nennt 5,94 kW Dauer- (Spitze 8,45 kW/5 s), Datenblatt max. 6,55 kW je nach WR; max. 32 A (auch parallel); IP65; 6000 Zyklen auf 60 % SOH; 10 J. Garantie. Hinweis: Kürzel 'CV-ARu' aus Rechercheauftrag keinem Fronius-Produkt zuordenbar (Suche ergab nur Fremdtreffer) — vermutlich Tippfehler; abgedeckt: Reserva + GEN24/BYD-Kombis"
+  },
+  {
+    "hersteller": "Fronius",
+    "modell": "Reserva 12.6",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, Pouch-Zellen)",
+    "kapazitaet_nominal_kwh": 13.37,
+    "kapazitaet_nutzbar_kwh": 12.63,
+    "leistung_max_kw": 13.1,
+    "ladeleistung_max_kw": 13.1,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "RS485 zum Wechselrichter; WR-seitig Modbus TCP (SunSpec), Fronius Solar API (JSON/REST), Solar.web",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.fronius.com/de/~/downloads/Solar%20Energy/Datasheets/SE_DB_Fronius_Reserva_DE_web.pdf"
+    ],
+    "anmerkung": "4 Module, Nennspannung 409,6 V; max. Lade-/Entladeleistung 13,1 kW (32 A, temperatur-/SOC-abhängig, WR-limitiert); nominale Energie 4×3,34=13,37 kWh abgeleitet aus Modulserie (6.3: 6,68 / 9.5: 10,03 kWh nominal laut BA); Batteriewirkungsgrad 95 % (0,2 C, 25 °C); bis 4 Türme parallel (max. 63,2 kWh)"
+  },
+  {
+    "hersteller": "Fronius",
+    "modell": "Symo GEN24 Plus 10.0 + BYD Battery-Box Premium HVM 16.6",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 16.6,
+    "kapazitaet_nutzbar_kwh": 16.56,
+    "leistung_max_kw": 6.8,
+    "ladeleistung_max_kw": 6.8,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Wechselrichter -25 bis +60 °C; BYD HVM -10 bis +50 °C",
+    "ems_schnittstelle": "WR: Modbus TCP (SunSpec), Fronius Solar API (JSON/REST), Solar.web, 2×RS485, 2×Ethernet, WLAN; BYD: CAN/RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.fronius.com/de-de/~/downloads/Solar%20Energy/Datasheets/SE_DS_Fronius_Symo_GEN24_GEN24Plus_3_to_10_kW_DE.pdf",
+      "https://www.solar-basar.de/images/Datenblaetter/Fronius%20GEN24%20BYD.pdf",
+      "https://bydbatterybox.com/uploads/downloads/BBOX_HVM_Datasheet_DE_V1.0_240703_L-668f6ccc352d4.pdf"
+    ],
+    "anmerkung": "DC-gekoppelter Hybrid-WR (Batterie-DC-Eingang 160–700 V, max. 22 A); max. Lade-/Entladeleistung Kombi Symo GEN24 10.0 Plus + HVM 16.6: 6,8 kW (Lösungsblatt); BYD-HVM-Zellwirkungsgrad ≥96 % (0,2 C); WR max. 98,2 % / europ. 97,9 %; System-RT-Wirkungsgrad (AC/AC) vom Hersteller nicht ausgewiesen → null; nutzbare BYD-Kapazität 16,56 kWh (100 % DoD, 0,2 C, 25 °C); Notstrom via PV Point (3 kW) + Full Backup"
+  },
+  {
+    "hersteller": "Fronius",
+    "modell": "Symo GEN24 Plus 6.0 + BYD Battery-Box Premium HVS 10.2",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.2,
+    "kapazitaet_nutzbar_kwh": 10.2,
+    "leistung_max_kw": 6.3,
+    "ladeleistung_max_kw": 6.3,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Wechselrichter -25 bis +60 °C; BYD HVS -10 bis +50 °C",
+    "ems_schnittstelle": "WR: Modbus TCP (SunSpec), Fronius Solar API (JSON/REST), Solar.web; BYD: CAN/RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solar-basar.de/images/Datenblaetter/Fronius%20GEN24%20BYD.pdf",
+      "https://www.fronius.com/de-de/~/downloads/Solar%20Energy/Datasheets/SE_DS_Fronius_Symo_GEN24_GEN24Plus_3_to_10_kW_DE.pdf"
+    ],
+    "anmerkung": "Max. Lade-/Entladeleistung Kombi Symo GEN24 6.0 Plus + HVS 10.2: 6,3 kW; HVS 10.2 = 4 Module à 2,56 kWh (102,4 V/25 Ah), Nennspannung 409 V; GEN24 Plus benötigt Aktivierungscode für Batterieport (bei 'SC plus' ab Werk aktiv); System-RT nicht datasheet-ausgewiesen"
+  },
+  {
+    "hersteller": "Fronius",
+    "modell": "Symo GEN24 SC 10.0 Plus + BYD Battery-Box HVM+ 11.0",
+    "chemie": "Lithium-Eisen-Phosphat (LFP)",
+    "kapazitaet_nominal_kwh": 11.04,
+    "kapazitaet_nutzbar_kwh": 11.04,
+    "leistung_max_kw": 4.5,
+    "ladeleistung_max_kw": 4.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Wechselrichter -25 bis +60 °C; BYD HVM+ -10 bis +50 °C",
+    "ems_schnittstelle": "WR: WLAN, 2×Ethernet, 2×RS485, Modbus TCP/Solar API; BYD: RJ45 (COM)",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://shop.krannich-solar.com/de-de/B-Box-HVM-11.0-Symo-GEN24-SC-10.0-Plus/0163991"
+    ],
+    "anmerkung": "HVM+-Serie (2,76-kWh-Module, 51,2 V/41,4 Ah): 4–8 Module, bis 3 Einheiten parallel (max. ~33 kWh); Händlersystemdaten (Krannich): max. Lade-/Entladeleistung 4,5 kW, WR europ. Wirkungsgrad 98,1 % / max. 98,3 % (SC-Generation mit erhöhten DC-Strömen); SOC-Balancing-Optimizer; Datenqualität B da Händler- statt Hersteller-Datenblatt"
+  }
+]

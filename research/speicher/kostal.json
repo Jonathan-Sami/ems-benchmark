@@ -1,0 +1,112 @@
+[
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE plus 7.0 + BYD Battery-Box HV H 10.2",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.2,
+    "kapazitaet_nutzbar_kwh": 9.73,
+    "leistung_max_kw": 5.32,
+    "ladeleistung_max_kw": 5.32,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Wechselrichter -20 bis +60 °C; Batterie (BYD HV) -10 bis +50 °C (Laden 0 bis +50 °C)",
+    "ems_schnittstelle": "Modbus TCP (Ethernet), RS485/Modbus RTU, Solar Portal / Kostal API; Batteriekommunikation CAN/RS485 herstellerintern",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/DB/DB_PLENTICORE-plus_Fact-sheet_SPI_BYD_de.pdf",
+      "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/DB/PLENTICORE-G2/DB_PLENTICORE-plus_Tec-sheet-with-all-batteries_de.pdf"
+    ],
+    "anmerkung": "Kostal baut keine eigenen Zellen – Speicher = Hybrid-Wechselrichter PLENTICORE plus (DC3-Batterieeingang, Aktivierungscode kostenpflichtig) + Fremdbatterie. Effizienzwerte nach Effizienzleitfaden (Faktensheet SPI): PV2BAT 95,5 %, BAT2AC 95,1 %, PV2AC 95,8 %, Leerlauf 9,18 W (gemessen bei 470 V); AC2BAT-Pfad im Datenblatt nicht ausgewiesen, daher eta_rt null. PIKO-Serie ist ein reiner Netz-Wechselrichter ohne Speicheranbindung (nur PLENTICORE = Speicher). Max. Leistungsentnahme mit PLENTICORE plus 7.0: 5,32 kW; Batterie-Bemessungsleistung PBAT,r 6,2 kW; nutzbare Kapazität bei 95 % DoD, 0,2 C, 25 °C"
+  },
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE plus 10 + BYD Battery-Box HV H 11.5",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 11.5,
+    "kapazitaet_nutzbar_kwh": 10.94,
+    "leistung_max_kw": 6.0,
+    "ladeleistung_max_kw": 6.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Wechselrichter -20 bis +60 °C; Batterie (BYD HV) -10 bis +50 °C (Laden 0 bis +50 °C)",
+    "ems_schnittstelle": "Modbus TCP (Ethernet), RS485/Modbus RTU, Solar Portal / Kostal API",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/DB/DB_PLENTICORE-plus_Fact-sheet_SPI_BYD_de.pdf"
+    ],
+    "anmerkung": "9 Module à 1,28 kWh (51,2 V/25 Ah), Nennspannung 460 V; Effizienzleitfaden: PV2BAT 95,5 %, BAT2AC 95,1 %; max. Leistungsentnahme 6,0 kW am PLENTICORE plus 10; Batterieeingang max. 13/13 A"
+  },
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE plus G2 + BYD Battery-Box Premium HVM 16.6",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 16.6,
+    "kapazitaet_nutzbar_kwh": 15.7,
+    "leistung_max_kw": 4.6,
+    "ladeleistung_max_kw": 4.6,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Wechselrichter -20 bis +60 °C; Batterie (BYD HVM) -10 bis +50 °C (Laden 0 bis +50 °C)",
+    "ems_schnittstelle": "Modbus TCP (Ethernet), RS485/Modbus RTU, Solar Portal / Kostal API",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/DB/PLENTICORE-G2/DB_PLENTICORE-plus_Tec-sheet-with-all-batteries_de.pdf"
+    ],
+    "anmerkung": "6 Module à 2,76 kWh (51,2 V/53 Ah); max. Leistungsentnahme mit PLENTICORE plus 7.0/8.5/10 G2: 4,6 kW (Batteriesystem 50/50 A, WR-Eingang auf 15/15 A begrenzt); nutzbare Kapazität 95 % DoD 15,7 kWh; Wechselrichter max. Wirkungsgrad 97,2 %, europäisch 96,5 %"
+  },
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE plus G2 + KOSTAL HELIVOR HV 9.6",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 9.6,
+    "kapazitaet_nutzbar_kwh": 9.1,
+    "leistung_max_kw": 4.8,
+    "ladeleistung_max_kw": 4.8,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Wechselrichter -20 bis +60 °C; Batterie (HELIVOR HV) -10 bis +50 °C",
+    "ems_schnittstelle": "Modbus TCP (Ethernet), RS485/Modbus RTU, Solar Portal / Kostal API",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/DB/PLENTICORE-G2/DB_PLENTICORE-plus_Tec-sheet-with-all-batteries_de.pdf"
+    ],
+    "anmerkung": "Kostals eigene Batterie-Marke (ab 2024): 3 Module à 3,2 kWh LFP (64 V/50 Ah), Nennspannung 192 V; nutzbare Kapazität 9,1 kWh bei 95 % DoD bzw. 9,6 kWh bei 100 % DoD; max. Leistungsentnahme mit PLENTICORE plus 5.5 G2: 4,8 kW; max. Lade-/Entladestrom Batteriesystem 50/50 A"
+  },
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE plus G2 + KOSTAL HELIVOR HV 25.6",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 25.6,
+    "kapazitaet_nutzbar_kwh": 24.3,
+    "leistung_max_kw": 7.5,
+    "ladeleistung_max_kw": 7.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Wechselrichter -20 bis +60 °C; Batterie (HELIVOR HV) -10 bis +50 °C",
+    "ems_schnittstelle": "Modbus TCP (Ethernet), RS485/Modbus RTU, Solar Portal / Kostal API",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/DB/PLENTICORE-G2/DB_PLENTICORE-plus_Tec-sheet-with-all-batteries_de.pdf"
+    ],
+    "anmerkung": "8 Module à 3,2 kWh, Nennspannung 512 V; nutzbare Kapazität 24,3 kWh (95 % DoD) / 25,6 kWh (100 % DoD); max. Leistungsentnahme mit PLENTICORE plus 8.5/10 G2: 7,5 kW"
+  },
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE G3 M (8,5 kW) + HELIVOR-Batteriesystem",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 16.6,
+    "leistung_max_kw": 8.5,
+    "ladeleistung_max_kw": 12.75,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Wechselrichter -20 bis +60 °C",
+    "ems_schnittstelle": "Modbus TCP/RTU, CAN, RS485, Ethernet, WLAN; Solar Portal / Kostal API",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/DB/PLENTICORE-G3/DB_PLENTICORE-G3_with-battery_de.pdf",
+      "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/DB/PLENTICORE-G3/DB_PLENTICORE-G3_de.pdf"
+    ],
+    "anmerkung": "Generation 3 (ab 2024): Basisleistung S/M/L = 4,0/8,5/15 kW, optional erweiterbar auf 7,0/12,5/20 kW; max. Batterieleistung DC-Eingang 12,75 kW (M), Lade-/Entladestrom 30/30 A; Batteriesystem max. 50/50 A; Datenblatt listet nutzbare Kapazität 90 % DoD von 8,3 bis 41,4 kWh (Modulzuwachs à ~4,14 kWh); WR-Wirkungsgrad max. 98,14 % / europäisch 97,49 % (M); RT-Wirkungsgrad des Gesamtsystems im Datenblatt nicht ausgewiesen"
+  }
+]

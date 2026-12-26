@@ -1,0 +1,94 @@
+[
+  {
+    "hersteller": "LG Energy Solution",
+    "modell": "RESU 10H Prime",
+    "chemie": "Lithium-Ionen (NMC)",
+    "kapazitaet_nominal_kwh": 10.0,
+    "kapazitaet_nutzbar_kwh": 9.6,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": 0.9,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden -10 bis +50 °C, Entladen -20 bis +50 °C (empfohlen +15 bis +30 °C)",
+    "ems_schnittstelle": "CAN & RS485 zu Hybrid-Wechselrichtern (SMA, SolarEdge, Sungrow, GoodWe, Solis u. a.); keine eigene offene EMS-API",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.lgessbattery.com/ImageServlet?imageType=PRODUCT&imgPath=20220701170928515%5B20220701170928515%5D.pdf",
+      "https://www.lgessbattery.com/de/home-battery/product-info.lg"
+    ],
+    "anmerkung": "HV-Batterie (Laden 420–450 V, Entladen 350–410 V); nutzbare Energie 9,6 kWh bei 100 % DoD (inkl. min. SoE: 9,12 kWh); max. 14,3 A@350 V = 5 kW, Spitze 7 kW/10 s (nur Entladen); 'Effizienz auf Hin- und Rückweg >90 %' (RT-Angabe Datenblatt; DC/DC-Wandler einseitig 97,5 %); Speicherstromverbrauch <10 W; 2 Einheiten parallel = 19,2 kWh/10 kW; IP55, Innen-/Außenmontage; Garantie 10 J. auf 80 %; abverkauft (LG hat EU-Heimspeicherprogramm beendet)"
+  },
+  {
+    "hersteller": "LG Energy Solution",
+    "modell": "RESU 16H Prime",
+    "chemie": "Lithium-Ionen (NMC)",
+    "kapazitaet_nominal_kwh": 16.0,
+    "kapazitaet_nutzbar_kwh": 16.0,
+    "leistung_max_kw": 7.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": 0.9,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden -10 bis +50 °C, Entladen -20 bis +50 °C",
+    "ems_schnittstelle": "CAN & RS485; Kompatibilität SMA/SolarEdge/Sungrow/GoodWe/Solis",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solartraders.com/uploads/production/data_sheet/file/37994/data_sheet_resu_prime_de_17-02-2025.pdf?locale=en",
+      "https://8979728.fs1.hubspotusercontent-na1.net/hubfs/8979728/Italy%20-%20Media%20assets/LG%20Battery%20-%20webinar__EU_V05.pdf"
+    ],
+    "anmerkung": "Nutzbar 16 kWh bei 100 % DoD (inkl. min. SoE 15,2 kWh); Leistung Nenn/Spitze 7/11 kW (DE-Datenblatt; US-Spec-Blatt nennt 5 kW Dauer/20 A@350 V — abweichende Versionen im Markt); max. 2 parallel = 32 kWh; RT '>90 %' wie 10H Prime; Gewicht 159 kg"
+  },
+  {
+    "hersteller": "LG Energy Solution",
+    "modell": "RESU 10H (Gen2 HV)",
+    "chemie": "Lithium-Ionen (NMC)",
+    "kapazitaet_nominal_kwh": 9.8,
+    "kapazitaet_nutzbar_kwh": 9.3,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C (Laden), -20 bis +50 °C (Entladen)",
+    "ems_schnittstelle": "CAN/RS485 zum Wechselrichter",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.solaranlagen-portal.com/photovoltaik/stromspeicher/lg-energy-solutions-resu"
+    ],
+    "anmerkung": "Gen2-HV-Serie (7H: 7,0/6,6 kWh, 3,5 kW; 10H: 9,8/9,3 kWh, 5,0 kW, Spitze 7 kW/10 s); Systemwirkungsgrad Gen2 >95 % (Angabe Sekundärquelle, daher Datenqualität B); Entladetiefe ~95 %; Garantie 10 J./mind. 2300 Zyklen; abverkauft"
+  },
+  {
+    "hersteller": "LG Energy Solution",
+    "modell": "RESU 6.5 (Gen2 LV)",
+    "chemie": "Lithium-Ionen (NMC)",
+    "kapazitaet_nominal_kwh": 6.5,
+    "kapazitaet_nutzbar_kwh": 5.9,
+    "leistung_max_kw": 4.2,
+    "ladeleistung_max_kw": 4.2,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "RS485 zum Wechselrichter (Niedervolt-Serie)",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.solaranlagen-portal.com/photovoltaik/stromspeicher/lg-energy-solutions-resu"
+    ],
+    "anmerkung": "Niedervolt-Serie: RESU 3.3 (3,3/2,9 kWh, 3,0 kW), RESU 6.5 (6,5/5,9 kWh, 4,2 kW), RESU 10 (9,8/8,8 kWh, 5,0 kW); Spitze 3,3/4,6/7,0 kW für 3 s; Systemwirkungsgrad >95 % (Sekundärquelle); 2er-Kombinationen möglich; abverkauft"
+  },
+  {
+    "hersteller": "LG Energy Solution",
+    "modell": "RESU 6.4EX (Gen1)",
+    "chemie": "Lithium-Ionen (NMC)",
+    "kapazitaet_nominal_kwh": 6.4,
+    "kapazitaet_nutzbar_kwh": 5.8,
+    "leistung_max_kw": 2.0,
+    "ladeleistung_max_kw": 2.0,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "0 bis +40 °C (typische Gen1-Angabe, ohne Gewähr)",
+    "ems_schnittstelle": "RS485",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.solaranlagen-portal.com/photovoltaik/stromspeicher/lg-energy-solutions-resu"
+    ],
+    "anmerkung": "Gen1 (2015–2016): 6,4 kWh nominal, Entladetiefe ca. 90 % (→ ~5,8 kWh nutzbar, herstellerseitig oft 5,5 kWh geführt), max. 2 kW; Systemwirkungsgrad ca. 95 % (Sekundärquelle); Expansion Pack 3,2 kWh; Datenqualität C wegen reiner Sekundärquelle ohne Primärdatenblatt"
+  }
+]

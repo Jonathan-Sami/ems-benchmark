@@ -1,0 +1,78 @@
+[
+  {
+    "hersteller": "Victron / Pylontech",
+    "modell": "MultiPlus-II 48/8000/110-100 + Pylontech US3000C (4 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 14.2,
+    "kapazitaet_nutzbar_kwh": 13.48,
+    "leistung_max_kw": 6.4,
+    "ladeleistung_max_kw": 5.7,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Batterie: Laden 0 bis +55 °C, Entladen -10 bis +55 °C; MultiPlus-II -20 bis +65 °C",
+    "ems_schnittstelle": "Cerbo GX/GX-Geräte: Modbus TCP, VRM-Portal, lokale REST/JSON-API + MQTT; Pylontech-BMS via CAN (DVCC); MultiPlus VE.Bus; sehr offene EMS-Schnittstellenlandschaft",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.offgridtec.com/media/product_attachements/Pylontech_US3000_Datasheet_neu.pdf",
+      "https://www.victronenergy.com/upload/documents/MultiPlus-II_3k_5k_8k_10k_15k_Australia/157822-MultiPlus-II_230V_Australia-pdf-en.pdf",
+      "https://www.victronenergy.com/live/battery_compatibility:pylontech_phantom?do=export_pdf"
+    ],
+    "anmerkung": "Baukasten-Lösung (kein festes Produkt): US3000C-Modul 3,55 kWh nominal / 3,37 kWh nutzbar (95 % DoD), 48 V, Dauerstrom 37 A (~1,8 kW/Modul), max. 74-89 A@60 s; MultiPlus-II 48/8000: 6400 W Dauer (25 °C), Spitze 15 kW, Ladestrom 110 A (~5,7 kW), Max-Wirkungsgrad 95 %, Leerlauf 29 W (AES 19 W); System-RT-Wirkungsgrad (AC/AC) nirgends datasheet-seitig kombiniert ausgewiesen → null; Inverter-Wirkungsgrad 95 % + Batterie >90 % deuten auf ~88-90 % RT. US-Serie nur bis 16 Module/String"
+  },
+  {
+    "hersteller": "Victron / Pylontech",
+    "modell": "MultiPlus-II 48/8000/110-100 + Pylontech US5000 (4 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 19.2,
+    "kapazitaet_nutzbar_kwh": 18.24,
+    "leistung_max_kw": 6.4,
+    "ladeleistung_max_kw": 5.7,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Batterie: Laden 0 bis +55 °C, Entladen -10 bis +55 °C; MultiPlus-II -20 bis +65 °C",
+    "ems_schnittstelle": "Cerbo GX: Modbus TCP, VRM, REST/JSON, MQTT; Pylontech CAN-BMS (DVCC)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://samonolithportalprodcdn.blob.core.windows.net/assets/general_product_documents/00dd90f90b8d32061b8ee376ef1cdfaa94050a9a_US_Series_20240926105858A040.pdf",
+      "https://www.victronenergy.com/upload/documents/MultiPlus-II_3k_5k_8k_10k_15k_Australia/157822-MultiPlus-II_230V_Australia-pdf-en.pdf"
+    ],
+    "anmerkung": "US5000-Modul: 4,8 kWh nominal / 4,56 kWh nutzbar (95 % DoD), 48 V/100 Ah, Dauerstrom 100 A (~4,8 kW/Modul), max. 101-120 A@15 min; >8000 Zyklen, Design-Life 15+ Jahre, IP20; Ladeleistung durch MultiPlus-II-Ladegerät (110 A) begrenzt; RT-Wirkungsgrad System nicht datasheet-ausgewiesen"
+  },
+  {
+    "hersteller": "Victron",
+    "modell": "Lithium NG 51,2/100 (Eigene Batterie-Serie)",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 5.12,
+    "ladeleistung_max_kw": 5.12,
+    "eta_rt_datenblatt": 0.92,
+    "eta_gemessen": null,
+    "temp_bereich": "Entladen -20 bis +50 °C, Laden +5 bis +50 °C",
+    "ems_schnittstelle": "Lynx Smart BMS NG (M8-Schnellkommunikation) → GX/VRM, VictronConnect Bluetooth; Modbus TCP über GX",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.victronenergy.com/upload/documents/Datasheet-Lithium-NG-batteries-12%2C8V-25%2C6V-51%2C2V-EN-.pdf",
+      "https://www.victronenergy.com/media/pg/Lithium_NG_battery_51,2_V/en/technical-data.html"
+    ],
+    "anmerkung": "Einzelmodul 51,2 V/100 Ah = 5,12 kWh, max. 1C (100 A) dauerhaft / 2C 10 s; RT-Wirkungsgrad Batterie 92 % (≤1C, ohne WR); bis 25 Module/Bank = 128 kWh (12 V/24 V-Versionen bis 384 kWh); 2500 Zyklen bei 80 % DoD; IP65; BMS separat (Lynx Smart BMS NG); nutzbare Kapazität wird vom Hersteller nicht separat ausgewiesen → null"
+  },
+  {
+    "hersteller": "Victron",
+    "modell": "LiNX Home Energy System (US-Produkt)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, vermutet — kein öffentliches Datenblatt gefunden)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Victron GX/VRM-Ökosystem (Modbus TCP, Cloud-API)",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.victronenergy.com/blog/2024/06/14/intersolar-europe-june-19th-21st"
+    ],
+    "anmerkung": "LiNX = von Victron für den US-Markt aufgebautes vorkonfektioniertes Heimspeicher-System (US-gefertigt, Vertriebspartner u. a. Horizon Power); 4 Suchanfragen ergaben kein öffentliches technisches Datenblatt mit belastbaren Zahlen — alle Werte null, um Erfinden zu vermeiden. Victron-Produktnamen 'Lynx' (Stromschienen/BMS) ist etwas anderes als 'LiNX' (Speichersystem). Basis-Komponenten: MultiPlus-II 48/8000 + LFP-Bank"
+  }
+]

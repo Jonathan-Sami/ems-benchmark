@@ -1,0 +1,134 @@
+[
+  {
+    "hersteller": "GoodWe",
+    "modell": "Lynx D G2 GW5.1-BAT-D-G20",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 5.0,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung -18~+55 °C, Entladung -20~+55 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_Lynx-D-G2_Datasheet-EN.pdf",
+      "https://de.goodwe.com/Ftp/Downloads/Datasheet/DE/GW_ESA-5-30kW_Datasheet_EMEA-DE.pdf"
+    ],
+    "anmerkung": "Hochvolt-Batteriemodul (System 350-550V einphasig / 700-950V dreiphasig); Spitzenleistung 7.5 kW @10s; Zyklen >=8000; bis 12 parallel; nutzbare Energie bei 100% DOD, 0.2P, 25°C BOL; kein Wirkungsgrad im Datenblatt angegeben"
+  },
+  {
+    "hersteller": "GoodWe",
+    "modell": "Lynx D G2 GW8.3-BAT-D-G20",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 8.32,
+    "kapazitaet_nutzbar_kwh": 8.0,
+    "leistung_max_kw": 8.0,
+    "ladeleistung_max_kw": 8.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung -18~+55 °C, Entladung -20~+55 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_Lynx-D-G2_Datasheet-EN.pdf",
+      "https://de.goodwe.com/Ftp/Downloads/Datasheet/DE/GW_ESA-5-30kW_Datasheet_EMEA-DE.pdf"
+    ],
+    "anmerkung": "Hochvolt-Batteriemodul; Spitzenleistung 12 kW @10s; Zyklen >=8000; Variante G21 mit Ladebereich +2~+55°C (ohne Heizung)"
+  },
+  {
+    "hersteller": "GoodWe",
+    "modell": "Lynx D G2 GW6.0-BAT-D-G20",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 6.0,
+    "kapazitaet_nutzbar_kwh": 5.8,
+    "leistung_max_kw": 3.0,
+    "ladeleistung_max_kw": 3.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung -20~+55 °C, Entladung -20~+55 °C",
+    "ems_schnittstelle": "CAN & RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_Lynx-D-G2_Datasheet-EN.pdf",
+      "https://shop.krannich-solar.com/en-cz/product-downloads/1763603/GW8-3-BAT-D-G20/Datasheet-EN.pdf"
+    ],
+    "anmerkung": "Hochvolt-Batteriemodul; Spitzenleistung 4.5 kW @10s; Zyklen >=10000; nutzbare Energie 97% laut AU-Datenblatt (5.9 kWh), EMEA-Datenblatt nennt 5.8 kWh"
+  },
+  {
+    "hersteller": "GoodWe",
+    "modell": "Lynx D G2 GW9.0-BAT-D-G20",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 9.0,
+    "kapazitaet_nutzbar_kwh": 8.7,
+    "leistung_max_kw": 4.5,
+    "ladeleistung_max_kw": 4.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung -20~+55 °C, Entladung -20~+55 °C",
+    "ems_schnittstelle": "CAN & RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_Lynx-D-G2_Datasheet-EN.pdf",
+      "https://en.goodwe.com/Ftp/EN/Downloads/ZUO/GW_LXD-G2-69_Datasheet-AU-C.pdf"
+    ],
+    "anmerkung": "Hochvolt-Batteriemodul; Spitzenleistung 6.75 kW @10s; Zyklen >=10000"
+  },
+  {
+    "hersteller": "GoodWe",
+    "modell": "Lynx D LXD5.0-10 (Vorgänger G1)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 5.0,
+    "leistung_max_kw": 3.0,
+    "ladeleistung_max_kw": 3.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+53 °C, Entladung -20~+53 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_Lynx-D_Datasheet-EN.pdf"
+    ],
+    "anmerkung": "HV-Batterie 5 kWh nutzbar (100% DOD, 0.2C), Nennleistung 3 kW, Spitze 5 kW/10s; Nennspannung Ladung 435V / Entladung 380V; Datenblatt nennt keine Nennenergie separat"
+  },
+  {
+    "hersteller": "GoodWe",
+    "modell": "Lynx Home U LX U5.4-L (LV, Nachfolger der LES/BWS-Generation)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.4,
+    "kapazitaet_nutzbar_kwh": 4.8,
+    "leistung_max_kw": 2.88,
+    "ladeleistung_max_kw": 2.88,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_Lynx%20Home%20U%20Series%20%28LV%29_Datasheet-EN.pdf",
+      "https://de.goodwe.com/Ftp/Downloads/User%20Manual/GW_Lynx%20Home%20U%20Series%20(LV)_User%20Manual-DE.pdf"
+    ],
+    "anmerkung": "Niedervolt-Batterie 51.2V/105Ah (16S1P), 90% DOD; max. 50A (neuere Version LX U5.4-20: 105Ah, 50A, nutzbare Energie 5.4 kWh); stapelbar bis 6 Module (32.4 kWh nominal); Kompatibilität zu ES/EM/SBP (den LV-Invertern der LES/BWS-Ära)"
+  },
+  {
+    "hersteller": "GoodWe",
+    "modell": "ESA Serie All-in-One (GW5K-ETA-G20, Leistungsteil)",
+    "chemie": "LFP (LiFePO4, externe Batteriemodule Lynx D G2)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 5.5,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Wechselrichter -35~+60 °C (Derating ab +40); Batterie siehe Modul",
+    "ems_schnittstelle": "RS485 Modbus-RTU/TCP, WLAN/LAN/Bluetooth; BMS via CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://en.goodwe.com/Ftp/Downloads/Datasheet/EMEA/GW_ESA-3-10kW_Datasheet_EMEA-EN.pdf",
+      "https://de.goodwe.com/Ftp/Downloads/Datasheet/DE/GW_ESA-5-30kW_Datasheet_EMEA-DE.pdf"
+    ],
+    "anmerkung": "ESA ist ein All-in-One-System (Wechselrichter + Lynx-D-G2-Module); Batterie-Nennspannung 750V (HV), Spannungsbereich 700-950V; Max. Lade-/Entladeleistung des Leistungsteils 5.0/5.5 kW (GW5K-ETA-G20); Kapazität ergibt sich aus Modulanzahl (5-108 kWh)"
+  }
+]

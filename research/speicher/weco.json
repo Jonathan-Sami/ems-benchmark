@@ -1,0 +1,110 @@
+[
+  {
+    "hersteller": "WeCo",
+    "modell": "5K0 Smart (All-in-One, einphasig 3-6 kW, 1 Batteriemodul)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 5.12,
+    "leistung_max_kw": 2.5,
+    "ladeleistung_max_kw": 2.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "BMS-Betrieb -20~+50 °C (Systembetrieb -5~+45 °C, Leistungsreduktion ab 40 °C)",
+    "ems_schnittstelle": "WECO CAN, WLAN/Bluetooth (App 'WECO NOOR')",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://wecobatteries.com/wp-content/uploads/weco-docs/4276/b1c6db67132535b529a0375cbc21b8d5.pdf",
+      "https://wecobatteries.com/wp-content/uploads/weco-docs/4087/696e76175713d.pdf"
+    ],
+    "anmerkung": "HV-Modul 450 Vdc (Bereich 420-450 V), DoD bis 100% → nutzbare = Nennenergie; je Modul max. 2.5 kW (5K0) laut Datasheet-Fußnote; bis 4 Module pro WR, bis 12 Module gesamt; >6000 Zyklen, 10 Jahre Garantie (pv-Magazin); IP66"
+  },
+  {
+    "hersteller": "WeCo",
+    "modell": "5K0 Smart System, 4 Module (20.48 kWh)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 20.48,
+    "kapazitaet_nutzbar_kwh": 20.48,
+    "leistung_max_kw": 6.0,
+    "ladeleistung_max_kw": 6.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20~+50 °C (BMS), System -5~+45 °C",
+    "ems_schnittstelle": "WECO CAN, WLAN/Bluetooth",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://wecobatteries.com/wp-content/uploads/weco-docs/4087/696e76175713d.pdf",
+      "https://www.puntoenergiashop.it/de/weco-mit-weco-batterien/einphasiges-speichersystem-weco-6-kw-wechselrichter-2048-kwh-speicher-all-in-one-5k0-smart.html"
+    ],
+    "anmerkung": "Einphasiges All-in-One 6 kW mit 4×5K0-Modulen; nutzbare Energie 10/15/20 kWh je nach Modulanzahl (Manual); Leistung durch WR bzw. Modulanzahl (4×2.5 kW) begrenzt"
+  },
+  {
+    "hersteller": "WeCo",
+    "modell": "TRI-SMART 10K (dreiphasig All-in-One, 8-15 kW)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 20.48,
+    "kapazitaet_nutzbar_kwh": 20.48,
+    "leistung_max_kw": 10.0,
+    "ladeleistung_max_kw": 10.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "System -5~+45 °C, BMS -20~+50 °C (Derating ab 40 °C)",
+    "ems_schnittstelle": "WECO CAN, App/Portal",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://wecobatteries.com/wp-content/uploads/weco-docs/4276/b1c6db67132535b529a0375cbc21b8d5.pdf"
+    ],
+    "anmerkung": "TRI-SMART 8/10/12/15 kW; Batteriemodule 5K0 (5.12 kWh) oder 8K0 (8.0 kWh), 100/314 Ah; Booster-Nennspannung 450 V (400-450 Vdc); max. 4 Module pro WR, 4 WR parallel; EU-Wirkungsgrad 97%, max. 98% (WR); Beispielkonfiguration 4×5.12=20.48 kWh"
+  },
+  {
+    "hersteller": "WeCo",
+    "modell": "5K0 LT (Niedervolt)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "CAN, WLAN/Bluetooth-Dongle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://wecobatteries.com/product/5k0-lt/"
+    ],
+    "anmerkung": "LV-Version 5.12 kWh, skalierbar bis 537.6 kWh Multi-Cluster; Detail-Elektrikdaten (Strom/Leistung) auf Produktseite nicht ausgewiesen — bewusst null"
+  },
+  {
+    "hersteller": "WeCo",
+    "modell": "4K5 Ultra (Dual-Spannung 51.2 V / 450 V)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.1,
+    "kapazitaet_nutzbar_kwh": 5.1,
+    "leistung_max_kw": 3.6,
+    "ladeleistung_max_kw": 3.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "10~45 °C (idealerweise 15~25 °C)",
+    "ems_schnittstelle": "2× CAN 2.0, RS232",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://shop-eu.lynus.io/WebRoot/epagesDE/Shops/lynus/6566/FBF2/241B/E1EF/9C9E/0A0C/0596/C4B7/AIOS__WeCo_Slim.pdf"
+    ],
+    "anmerkung": "Wandmontiertes Slim-Modul 729×105×544 mm, 49 kg, IP54; Nennspannung 450 V (Bereich 400-500 V), 100 Ah; Ladung 5.6 A@450V (2520 W) normal / max. 8 A (3600 W), Entladung max. 8 A@450V (3600 W); Parallel bis 6 Module; Daten aus Lynus-Vertriebsblatt mit WeCo-Daten"
+  },
+  {
+    "hersteller": "WeCo",
+    "modell": "Phase 2 / Phase 3 (im Auftrag genannte Serien)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "datenqualitaet": "C",
+    "quellen": [],
+    "anmerkung": "Serienbezeichnungen 'Phase 2'/'Phase 3' tauchen in den offiziellen WeCo-Dokumenten (wecobatteries.com, WeCo Srl Italien) nicht auf; aktuelle dokumentierte Linien heißen 5K0/5K2/5K3/16K0/SMART/TRI-SMART — Zuordnung nicht verifizierbar, Werte bewusst null"
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "hersteller": "VARTA",
+    "modell": "element 12/S4",
+    "chemie": "Lithium-Ionen NMC (Lithium-Nickel-Mangan-Cobalt)",
+    "kapazitaet_nominal_kwh": 13.0,
+    "kapazitaet_nutzbar_kwh": 11.7,
+    "leistung_max_kw": 3.7,
+    "ladeleistung_max_kw": 4.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +30 °C",
+    "ems_schnittstelle": "EMS VS-Pro 2; XML, Modbus TCP; SunSpec (PV-Sensor/Datenlogger); VARTA Storage App, Webportal + lokaler Webserver",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.varta-ag.com/fileadmin/varta/consumer/downloads/energy-storage/varta-element/Datasheet_VARTA_element_dach_de_4.pdf"
+    ],
+    "anmerkung": "AC-gekoppeltes Komplettsystem (Batteriewechselrichter integriert, 3-phasig 400 V); nutzbare Kapazität 11,7 kWh (90 % DoD; Modulmessung 0,2 C, 25 °C); max. AC Lade-/Entladeleistung 4,0/3,7 kW; Hersteller-Effizienzangabe nur als 'System Performance Index 85,7 %' (Referenzhaus 5010 kWh/a, 5 kWp, Effizienzleitfaden 2.0) — kein klassischer RT-Wirkungsgrad → null; IP22 (DACH-Datenblatt) bzw. IP32 (EN-Datenblatt); Garantie 10 J./4000 Zyklen auf 80 %; Kaskadierung bis 5 Speicher. Hinweis Auftrag: 'Elementa' existiert nicht — gemeint ist die Linie 'VARTA element'"
+  },
+  {
+    "hersteller": "VARTA",
+    "modell": "element 6/S4",
+    "chemie": "Lithium-Ionen NMC",
+    "kapazitaet_nominal_kwh": 6.5,
+    "kapazitaet_nutzbar_kwh": 5.9,
+    "leistung_max_kw": 1.8,
+    "ladeleistung_max_kw": 2.2,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +30 °C",
+    "ems_schnittstelle": "EMS VS-Pro 2; XML, Modbus TCP; VARTA Storage App / Webserver",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.varta-ag.com/fileadmin/varta/consumer/downloads/energy-storage/varta-element/Datasheet_VARTA_element_dach_de_4.pdf",
+      "https://www.varta-ag.com/fileadmin/varta_storage/downloads/products/energy/varta-element/OM_850809-12_Betriebsanleitung_element_D-A-CH_mA.pdf"
+    ],
+    "anmerkung": "Kleinste Ausbaustufe (1 Modul à 6,5 kWh nominal / 5,9 kWh nutzbar); per Nachrüstsatz auf 9 oder 12 kWh erweiterbar; asymmetrische Lade-/Entladeleistung 2,2/1,8 kW; Eigenverbrauch ca. 42 dBA Lüfter; Aufstellort nur Innenraum"
+  },
+  {
+    "hersteller": "VARTA",
+    "modell": "one XL",
+    "chemie": "Lithium-Eisen-Phosphat (LFP)",
+    "kapazitaet_nominal_kwh": 13.8,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 4.0,
+    "ladeleistung_max_kw": 4.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Innenbereich (Herstelangaben ohne expliziten Bereich im Datenblatt-Auszug)",
+    "ems_schnittstelle": "VARTA Storage App / Webportal; Ethernet",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://schmidt-energiesysteme.de/index.php/varta-storage-produkte/"
+    ],
+    "anmerkung": "Modular erweiterbar von 3,7 bis 13,8 kWh (461-Wh-Schritte), AC-gekoppelt mit integriertem Batteriewechselrichter, notstromfähig (4,0 kW Notstrom); max. Lade-/Entladeleistung 4,0 kW (modulanzahlabhängig); Datenqualität B: Händlersystem-Daten statt Primärdatenblatt; nutzbare Kapazität nicht separat ausgewiesen → null. (VARTA one L: 2,8–6,9 kWh, 2,4/2,0 kW)"
+  },
+  {
+    "hersteller": "VARTA",
+    "modell": "VARTA.wall BM1 20 (4 Module)",
+    "chemie": "Lithium-Ionen NCA (Rundzelle 21700)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 20.0,
+    "leistung_max_kw": 10.5,
+    "ladeleistung_max_kw": 8.9,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb +2 bis +42 °C; Aufstellort -10 bis +50 °C (empfohlen +12 bis +42 °C)",
+    "ems_schnittstelle": "RS485, CAN, Ethernet, WiFi; Kompatibilität mit Kostal PLENTICORE (BI G2/plus G2/G3) und SMA Sunny Tripower Smart Energy",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.varta-ag.com/fileadmin/varta/consumer/downloads/energy-storage/varta.wall/EN/Datenblatt_wall_DACH_EN_BM1.pdf",
+      "https://manuals.sma.de/STPSE-Batteries-TI-de.pdf"
+    ],
+    "anmerkung": "DC-HV-Speicher der neuen Generation (Made in Germany), ultra-flach 100 mm Tiefe; Nennspannung 403,2 V, max. Lade-/Entladestrom 22/26 A; nominale Lade-/Entladeleistung 8,9/10,5 kW (im Optimalbereich +22 bis +33 °C); mit SMA STP10.0-3SE: max. Ladeleistung 7,4–10 kW / Entladung 8,7–10,6 kW; IP55; 10 J. Garantie; keine RT-Wirkungsgrad-Angabe; nom. Kapazität nicht ausgewiesen (nur 'nutzbar') → null. Hinweis Auftrag: 'InstaVolt' ist kein Varta-Produkt (UK-Ladenetzmarke); vermutlich 'Varta Instabox' (älterer HV-Speicher, abverkauft) gemeint — nicht mehr lieferbar"
+  }
+]

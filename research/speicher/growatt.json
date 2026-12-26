@@ -1,0 +1,146 @@
+[
+  {
+    "hersteller": "Growatt",
+    "modell": "ARK 5.1H (HV, 2× ARK 2.5H-A1)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 4.6,
+    "leistung_max_kw": 2.56,
+    "ladeleistung_max_kw": 2.56,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Entladung -10~+50 °C, Ladung 0~+50 °C (A1-Datenblatt teils -10~45 °C)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.pvo-int.com/wp-content/uploads/2022/03/Datasheet-Growatt-ARK-HV-5.1H-25.6H-Battery-System-EU.pdf",
+      "https://de.growatt.com/upload/file/ARK_HV_Batteriesystem_Datenblatt_DE_202504.pdf"
+    ],
+    "anmerkung": "HV-System 102.4 V, Standard-Lade-/Entladestrom 25 A (0.5C), max. 50 A (1C); DoD 90% → nutzbare Kapazität abgeleitet aus 90%-Angabe (A1-Datenblatt nennt nutzbare Kapazität erst ab ARK 7.6H); Leistung 'abhängig von max. Batterieladeleistung des Wechselrichters'"
+  },
+  {
+    "hersteller": "Growatt",
+    "modell": "ARK 10.2H (HV, 4× ARK 2.5H-A1)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.24,
+    "kapazitaet_nutzbar_kwh": 9.21,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Entladung -10~+50 °C, Ladung 0~+50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://de.growatt.com/upload/file/ARK_HV_Batteriesystem_Datenblatt_DE_202504.pdf"
+    ],
+    "anmerkung": "HV 204.8 V; Max. Ausgangsleistung 5 kW (DE-Datenblatt 202504); Lade-/Entladestrom 25 A/0.5C; DoD 90%"
+  },
+  {
+    "hersteller": "Growatt",
+    "modell": "ARK 20.4H (HV, 8× ARK 2.5H-A1)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 20.48,
+    "kapazitaet_nutzbar_kwh": 18.43,
+    "leistung_max_kw": 10.0,
+    "ladeleistung_max_kw": 10.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Entladung -10~+50 °C, Ladung 0~+50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://de.growatt.com/upload/file/ARK_HV_Batteriesystem_Datenblatt_DE_202504.pdf"
+    ],
+    "anmerkung": "HV 409.6 V; Max. Ausgangsleistung 10 kW; DoD 90%; 10 Jahre Garantie"
+  },
+  {
+    "hersteller": "Growatt",
+    "modell": "ARK 5.1H-A2 (HV, 2× ARK 2.5H-A2)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 4.6,
+    "leistung_max_kw": 4.92,
+    "ladeleistung_max_kw": 4.92,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-10~+50 °C (Ladung bei -10 °C möglich, laut A2-Datenblatt)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solsol.eu/file/view/2078/ark_2.pdf"
+    ],
+    "anmerkung": "A2-Generation: Nennstrom 25 A, Max. 48 A; Max. Lade-/Entladeleistung 4.92 kW (5.1H-A2) bis 24.58 kW (25.6H-A2); DoD 90%; >6000 Zyklen"
+  },
+  {
+    "hersteller": "Growatt",
+    "modell": "ARK 10.2H-A2 (HV, 4× ARK 2.5H-A2)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.24,
+    "kapazitaet_nutzbar_kwh": 9.21,
+    "leistung_max_kw": 9.83,
+    "ladeleistung_max_kw": 9.83,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-10~+50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://solsol.eu/file/view/2078/ark_2.pdf"
+    ],
+    "anmerkung": "Nennleistung 5.12 kW, Max. 9.83 kW @48 A; DoD 90%"
+  },
+  {
+    "hersteller": "Growatt",
+    "modell": "ARK 10.2L (LV, 4× ARK 2.5L-A1)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.24,
+    "kapazitaet_nutzbar_kwh": 9.21,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Entladung -10~+50 °C, Ladung 0~+50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://growatt.tech/wp-content/uploads/shared-files/ARK-LV-Battery-System-Datasheet-1.pdf",
+      "https://au.growatt.com/upload/file/20220829/22e5c9d6637e02e86f097fa0c1fc94dd.pdf"
+    ],
+    "anmerkung": "Niedervolt 51.2 V (Bereich 47.2-56.8 V); Leistung 1.25 kW (2.5L) bis 5 kW (ab 10.2L, max. 100 A); DoD 90%; IP65"
+  },
+  {
+    "hersteller": "Growatt",
+    "modell": "ARK 5.1L (LV, 2× ARK 2.5L-A1)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 4.6,
+    "leistung_max_kw": 2.5,
+    "ladeleistung_max_kw": 2.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Entladung -10~+50 °C, Ladung 0~+50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://growatt.tech/wp-content/uploads/shared-files/ARK-LV-Battery-System-Datasheet-1.pdf"
+    ],
+    "anmerkung": "LV 51.2 V, max. 50 A; nutzbare Kapazität 4.6 kWh laut LV-Datenblatt"
+  },
+  {
+    "hersteller": "Growatt",
+    "modell": "AGEF-MV",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "datenqualitaet": "C",
+    "quellen": [],
+    "anmerkung": "Bezeichnung 'AGEF-MV' konnte keinem dokumentierten Growatt-Speicher zugeordnet werden (Suchbudget erreicht); Growatts aktuelle Speicherlinien heißen ARK (HV/LV), AXE, APX und NEXA — Werte bewusst null"
+  }
+]

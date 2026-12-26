@@ -1,0 +1,151 @@
+[
+  {
+    "hersteller": "Pylontech",
+    "modell": "US2000 (LV)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 2.4,
+    "kapazitaet_nutzbar_kwh": 2.28,
+    "leistung_max_kw": 2.4,
+    "ladeleistung_max_kw": 2.4,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C",
+    "ems_schnittstelle": "RS485, CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://digital.redbacktech.com/support-document/public/Pylontech%20US2000%20US3000%20US5000%20Specifications%20%282023%29.pdf",
+      "https://batterydepot.com.mx/wp-content/uploads/2021/09/Pylontech-US2000-US3000.pdf"
+    ],
+    "anmerkung": "48 V; Ladestrom empfohlen 25 A / max. 25-50 A, Peak 90-200 A @15s; nutzbare Kapazität 2.28 kWh (95% DoD, neuere Spezifikation), Altdatenblatt nennt 2.2 kWh @90% DoD; >8000 Zyklen (neuere Spez.), 16 Module je Strang"
+  },
+  {
+    "hersteller": "Pylontech",
+    "modell": "US3000 (LV)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 3.55,
+    "kapazitaet_nutzbar_kwh": 3.37,
+    "leistung_max_kw": 3.55,
+    "ladeleistung_max_kw": 3.55,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C",
+    "ems_schnittstelle": "RS485, CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://digital.redbacktech.com/support-document/public/Pylontech%20US2000%20US3000%20US5000%20Specifications%20%282023%29.pdf",
+      "https://batterydepot.com.mx/wp-content/uploads/2021/09/Pylontech-US2000-US3000.pdf"
+    ],
+    "anmerkung": "48 V, 74 Ah; empfohlen 37 A / max. 74 A, Peak 90-200 A @15s → ~3.55 kW Dauer, ~4.3-4.8 kW Spitze; nutzbare Kapazität 3.37 kWh (95% DoD); >8000 Zyklen"
+  },
+  {
+    "hersteller": "Pylontech",
+    "modell": "US2000C (LV, Nachfolger US2000)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 2.4,
+    "kapazitaet_nutzbar_kwh": 2.28,
+    "leistung_max_kw": 4.3,
+    "ladeleistung_max_kw": 4.3,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C",
+    "ems_schnittstelle": "RS485, CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.aceflex.de/wp-content/uploads/2023/08/PylonTech-US2000C-Datenblatt.pdf",
+      "https://samonolithportalprodcdn.blob.core.windows.net/assets/general_product_documents/00dd90f90b8d32061b8ee376ef1cdfaa94050a9a_US_Series_20240926105858A040.pdf"
+    ],
+    "anmerkung": "48 V/50 Ah; max. Lade-/Entladestrom 50 A, Peak 90 A/15s; DE-Datenblatt bewirbt 'Peak-Lade-/Entladeleistung bis 4.3 kW pro Modul'; 95% DoD; max. 16 Module/Strang, 6 Stränge parallel"
+  },
+  {
+    "hersteller": "Pylontech",
+    "modell": "US3000C (LV)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 3.55,
+    "kapazitaet_nutzbar_kwh": 3.37,
+    "leistung_max_kw": 4.3,
+    "ladeleistung_max_kw": 4.3,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C",
+    "ems_schnittstelle": "RS485, CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.aceflex.de/wp-content/uploads/2023/08/PylonTech-US2000C-Datenblatt.pdf"
+    ],
+    "anmerkung": "48 V/74 Ah; empfohlen 37 A, max. 74 A, Peak 90 A/15s; Peak-Leistung bis 4.3 kW pro Modul (DE-Datenblatt); >6000 Zyklen @25°C"
+  },
+  {
+    "hersteller": "Pylontech",
+    "modell": "US5000 (LV)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 4.8,
+    "kapazitaet_nutzbar_kwh": 4.56,
+    "leistung_max_kw": 4.8,
+    "ladeleistung_max_kw": 4.8,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C",
+    "ems_schnittstelle": "RS485, CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://digital.redbacktech.com/support-document/public/Pylontech%20US2000%20US3000%20US5000%20Specifications%20%282023%29.pdf"
+    ],
+    "anmerkung": "48 V; empfohlen 80 A / max. 100 A (Derating außerhalb 10-40°C), Peak bis 200 A @15s; 95% DoD"
+  },
+  {
+    "hersteller": "Pylontech",
+    "modell": "Force H2 (HV, 3× FH9637M = 10.65 kWh)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.65,
+    "kapazitaet_nutzbar_kwh": 10.12,
+    "leistung_max_kw": 3.55,
+    "ladeleistung_max_kw": 3.55,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+55 °C, Entladung -10~+50 °C (Betriebshandbuch: 0~50 °C)",
+    "ems_schnittstelle": "Modbus RTU / CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://plytix-files.com/api/v1.1/file/public_files/pim/assets/a0/a3/55/66/6655a3a08760800001e22681/texts/d4/1f/01/68/68011fd4a38bb29ccab1c0c0/Datasheet%20-%20Pylontech%20-%20Force-H2.pdf",
+      "https://cdn-reichelt.de/documents/datenblatt/D400/PYLON_FORCE_X2_ANL-DE.pdf"
+    ],
+    "anmerkung": "HV-Stack 288 V (3 Module à 96 V/37 Ah/3.55 kWh); Ladestrom normal 18.5 A (~3.55 kW), max. 40-42 A @15s; Wirkungsgrad 96% (Force-H2-V2 Handbuch); DoD 95%; >8000 Zyklen; max. 6 Strings parallel"
+  },
+  {
+    "hersteller": "Pylontech",
+    "modell": "Force H3 (HV, 4× FH10050 = 20.48 kWh)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 20.48,
+    "kapazitaet_nutzbar_kwh": 19.48,
+    "leistung_max_kw": 5.12,
+    "ladeleistung_max_kw": 5.12,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -10~+55 °C (Ladung -10~+55, bei <10/>40 °C Leistungsbegrenzung)",
+    "ems_schnittstelle": "Modbus RTU / CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.elektron.ch/files/uploads/20_Smart-Building/Solarl%C3%B6sungen/Datenbl%C3%A4tter/Pylontech/Force%20H3/Pylontech%20Force%20H3%20Datasheet-en(EU)-18.08.2026.pdf",
+      "https://www.pylontech.au/profile/upload_au/2025-10-14/Datasheet%20V.02_20251014183118A302.pdf"
+    ],
+    "anmerkung": "HV-Stack 409.6 V (4 Module à 102.4 V/50 Ah/5.12 kWh); Lade-/Entladestrom Nennwert 50 A (~5.12 kW), max. 55 A @15min; Effizienz 96% @0.5C (AU-Datenblatt); DoD EU-Datenblatt 95% (AU-Datenblatt nennt 100%); >8000 Zyklen; max. 6 Strings"
+  },
+  {
+    "hersteller": "Pylontech",
+    "modell": "Force H3 (HV, 7× FH10050 = 35.84 kWh)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 35.84,
+    "kapazitaet_nutzbar_kwh": 34.01,
+    "leistung_max_kw": 5.12,
+    "ladeleistung_max_kw": 5.12,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -10~+55 °C",
+    "ems_schnittstelle": "Modbus RTU / CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.elektron.ch/files/uploads/20_Smart-Building/Solarl%C3%B6sungen/Datenbl%C3%A4tter/Pylontech/Force%20H3/Pylontech%20Force%20H3%20Datasheet-en(EU)-18.08.2026.pdf"
+    ],
+    "anmerkung": "Größter Single-String H3: 716.8 V; Strom bleibt stringbegrenzt 50 A nominal (Leistung steigt nicht mit Modulzahl)"
+  }
+]

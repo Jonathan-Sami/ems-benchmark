@@ -1,0 +1,40 @@
+[
+  {
+    "hersteller": "FOX ESS",
+    "modell": "EP5 (HV-Speicher, 1 Einheit)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.18,
+    "kapazitaet_nutzbar_kwh": 4.66,
+    "leistung_max_kw": 5.18,
+    "ladeleistung_max_kw": 5.18,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+55 °C, Entladung -10~+55 °C (mit Warm-up-Funktion optional -25~+55 °C)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.fox-ess.com/Public/Uploads/uploadfile/files/20260812/ENEP5DatasheetV1.620260710.pdf",
+      "https://www.fox-ess.com/Public/Uploads/uploadfile/files/Download/EN-EP5-11-Manual-V1.0.5.pdf",
+      "https://www.fox-ess.com/Public/Uploads/uploadfile/files/Download/EN-EP5-Datasheet-AU-V1.1-20250915.pdf"
+    ],
+    "anmerkung": "Hochvolt 192 V (Bereich 174-219 V), 27 Ah; Max. Lade-/Entladestrom 27 A (~5.18 kW), empfohlen 13.5 A; Spitze Entladung 65 A/60s, Ladung 32.4 A/5s; Roundtrip ≥95% (@25°C, 0.3C) laut Datenblatt; DOD EU-Version 90% (→ nutzbare Energie 4.66 kWh abgeleitet), AU-Version nennt 100% DOD/5.18 kWh nutzbar; ≥4000 Zyklen @90% DOD"
+  },
+  {
+    "hersteller": "FOX ESS",
+    "modell": "EP5 System, 4 Einheiten parallel (EP5-HV-Ausbau)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 20.8,
+    "kapazitaet_nutzbar_kwh": 18.65,
+    "leistung_max_kw": 20.8,
+    "ladeleistung_max_kw": 20.8,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+55 °C, Entladung -10~+55 °C (mit Warm-up -25~+55 °C)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.fox-ess.com/Public/Uploads/uploadfile/files/20260812/ENEP5DatasheetV1.620260710.pdf"
+    ],
+    "anmerkung": "Max. 4 EP5 parallel = 20.8 kWh laut Datenblatt ('scalable to 20.8kWh'); Leistung durch Maximalstrom je Einheit begrenzt, Gesamtwert rechnerisch (4×27 A × 192 V), Wechselrichter-Limit (H1/H3: max. 26.5 A) kann niedriger liegen"
+  }
+]

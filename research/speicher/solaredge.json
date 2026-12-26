@@ -1,0 +1,76 @@
+[
+  {
+    "hersteller": "SolarEdge",
+    "modell": "Home Battery 48V (W) BAT-05K48 (Einzelmodul)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 4.85,
+    "leistung_max_kw": 4.1,
+    "ladeleistung_max_kw": 2.825,
+    "eta_rt_datenblatt": 0.954,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C (Derating: Entladen >40 °C intern, Laden <15 °C)",
+    "ems_schnittstelle": "CAN-Bus zum SolarEdge-Home-Hub-Wechselrichter, RS485 zwischen Modulen; WR-seitig SolarEdge Modbus TCP (Monitoring) + Monitoring-Portal-API; kein offenes Batterie-Modbus für Dritt-EMS",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://knowledge-center.solaredge.com/sites/kc/files/se-home-battery-48V(W)-datasheet-eng-eu.pdf",
+      "https://knowledge-center.solaredge.com/sites/kc/files/se-home-battery-three-phase-datasheet-aus.pdf"
+    ],
+    "anmerkung": "DC-gekoppeltes Modul für SolarEdge Home Hub Drehstrom-WR; Continuous Output Power Laden/Entladen Einzelmodul 2825/4096 W, multi-modul 5000/5000 W; 'Peak Roundtrip Efficiency >95,4 %' (SolarEdge misst PV→Batterie→Netz, BOL); nutzbare Energie bei 100 % DoD angegeben; bis 4 Module/WR (EU) = max. 19,4 kWh; 10 J. Garantie; IP55"
+  },
+  {
+    "hersteller": "SolarEdge",
+    "modell": "Home Battery 48V (W) — 4 Module (19,4 kWh System)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP)",
+    "kapazitaet_nominal_kwh": 20.48,
+    "kapazitaet_nutzbar_kwh": 19.4,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": 0.954,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN zum Home-Hub-Wechselrichter; WR: Modbus TCP / SolarEdge Monitoring API",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://knowledge-center.solaredge.com/sites/kc/files/se-home-battery-48V(W)-datasheet-eng-eu.pdf"
+    ],
+    "anmerkung": "Größte EU-Ausbauvariante (4×4,85 kWh nutzbar); Gesamtsystem-RT inkl. Wechselrichter niedriger als Modul-RT (>95,4 % Peak nur Batterie-/DC-Pfad, BOL)"
+  },
+  {
+    "hersteller": "SolarEdge",
+    "modell": "Home Battery 10 / Energy Bank (BAT-10K1P)",
+    "chemie": "Lithium-Ionen (NZME/NMC, Hochvolt)",
+    "kapazitaet_nominal_kwh": 10.0,
+    "kapazitaet_nutzbar_kwh": 9.7,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": 0.945,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C (Betrieb); Lagerung -30 bis +60 °C",
+    "ems_schnittstelle": "Drahtlos (Home Network/Energy Net) + RS485 zum SolarEdge-Hub-WR; WR-seitig Modbus TCP; kein offenes Dritt-EMS-Protokoll",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://knowledge-center.solaredge.com/sites/kc/files/se-solaredge-home-battery-datasheet-nam.pdf",
+      "https://knowledge-center.solaredge.com/sites/kc/files/se-energy-bank-battery-datasheet-nam.pdf"
+    ],
+    "anmerkung": "HV-Batterie (350–450 Vdc), nutzbare Energie 9,7 kWh bei 100 % DoD; Peak Roundtrip Efficiency 94,5 % (Angabe NAM-Datenblatt); Dauerleistung 5 kW, Spitze 7,5 kW/10 s; bis 3 Batterien/WR (max. 29,1 kWh); RS485-Statt-Funkbetrieb kann nutzbare Energie auf 9,5 kWh senken; DNV-Testbericht maß BAT-RTE 95,3–96,0 % (Einzellinie, BOL); Chemie: Vorgänger Energy Bank nutzte NMC-Zellen (LG/AESC), Home Battery-Serie je nach Version LFP — Datenblatt nennt Chemie nicht explizit"
+  },
+  {
+    "hersteller": "SolarEdge",
+    "modell": "Home Battery Gen1 5 kWh (BAT-05K48, EU-Vorversion)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, prismatische Zellen, 16S)",
+    "kapazitaet_nominal_kwh": 5.0,
+    "kapazitaet_nutzbar_kwh": 4.6,
+    "leistung_max_kw": 4.0,
+    "ladeleistung_max_kw": 2.8,
+    "eta_rt_datenblatt": 0.945,
+    "eta_gemessen": 0.954,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "RS485/Drahtlos zum SolarEdge-WR; WR: Modbus TCP",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://knowledge-center.solaredge.com/sites/kc/files/se_dnv_bankability_report.pdf"
+    ],
+    "anmerkung": "Von DNV reviewed: nutzbare Energie 4,6 kWh (100 % DoD), Laden 2,8 kW / Entladen 4 kW kontinuierlich; Peak-RTE-Spezifikation ≥94,5 %, DNV-testbericht: beobachtete AC-RTE >94,4 % bzw. BAT-RTE 95,29–96,0 % je Zellhersteller (eta_gemessen=95,4 % Mittelwert-Bereich, DNV-Test, BOL); Stacking bis 23 kWh pro WR"
+  }
+]

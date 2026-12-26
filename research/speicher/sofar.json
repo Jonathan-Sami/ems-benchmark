@@ -1,0 +1,128 @@
+[
+  {
+    "hersteller": "SOFAR",
+    "modell": "BTS E5-DS5 (HV-Stapel, 1× BTS 5K Modul)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 2.5,
+    "ladeleistung_max_kw": 2.4,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sofarsolar.com/upload/file/20240909/1725865164760042743.pdf",
+      "https://www.sofarsolar.com/upload/file/20240430/1714447830912037131.pdf"
+    ],
+    "anmerkung": "HV-Batterie 400 Vd.c. (Bereich 350-435 V), 100 Ah; Max. Ladestrom 6 A (~2.4 kW), Max. Entladestrom 7.5 A; nutzbare Energie nicht separat angegeben (DOD am WR auf 80-90% konfigurierbar); Gesamtsystem inkl. BTS 5K-BDU"
+  },
+  {
+    "hersteller": "SOFAR",
+    "modell": "BTS E10-DS5 (2× BTS 5K)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.24,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 4.8,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sofarsolar.com/upload/file/20240909/1725865164760042743.pdf"
+    ],
+    "anmerkung": "400 Vd.c., 200 Ah; Max. Ladestrom 12 A, Entladestrom 15 A; Nennleistung 5 kW"
+  },
+  {
+    "hersteller": "SOFAR",
+    "modell": "BTS E20-DS5 (4× BTS 5K)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 20.48,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 10.0,
+    "ladeleistung_max_kw": 9.6,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sofarsolar.com/upload/file/20240909/1725865164760042743.pdf"
+    ],
+    "anmerkung": "400 Vd.c., 400 Ah; Max. Ladestrom 24 A, Entladestrom 30 A; Nennleistung 10 kW; BDU max. 30 A"
+  },
+  {
+    "hersteller": "SOFAR",
+    "modell": "GTX5000S (LV)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 4.608,
+    "leistung_max_kw": 2.56,
+    "ladeleistung_max_kw": 2.56,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+55 °C, Entladung -20~+60 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sofarsolar.com/ajax/download26761.html"
+    ],
+    "anmerkung": "Niedervolt-Batterie 51.2 V (Bereich 44.8-57.6 V), 50 A nom./max.; bis 4 parallel; nutzbare Energie 4608 Wh (90% DOD)"
+  },
+  {
+    "hersteller": "SOFAR",
+    "modell": "HYD 5KTL-3PH (Hybrid-Wechselrichter, Batterieseite)",
+    "chemie": "Li-Ion & Blei-Säure (extern)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": 0.976,
+    "eta_gemessen": null,
+    "temp_bereich": "WR -30~+60 °C",
+    "ems_schnittstelle": "CAN/RS485 (BMS), Modbus",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf",
+      "https://downloads.sofarsolar.eu/wp-content/uploads/sofar/Manuals/DE/HYD%205-20KTL-3PH_User%20Manual_mit%20SH-20-stelligem%20SN_2025-07-31%20(verf%C3%BCgbar%20ab%202024)_V13.2_de-DE.pdf"
+    ],
+    "anmerkung": "Batteriespannungsbereich 180-800 V (HV), 1 Batterieeingang, max. 25 A; 'Max. Wirkungsgrad Aufladung/Entladung' 97.6% = Batterie-AC-Maximalwirkungsgrad (Lade+Entlade-Pfad über WR, kein reiner Batterie-Roundtrip)"
+  },
+  {
+    "hersteller": "SOFAR",
+    "modell": "HYD 5000-EP (einphasig, LV-Batterieseite)",
+    "chemie": "Li-Ion & Blei-Säure (extern)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "WR-Bereich siehe Datenblatt; Batterie 42-58 V",
+    "ems_schnittstelle": "CAN/RS485 (BMS)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://downloads.sofarsolar.eu/wp-content/uploads/sofar/Datasheets/EN/HYD%203000-6000-EP_Datasheet_2023-09-19_V5.1_en-EU.pdf"
+    ],
+    "anmerkung": "Niedervolt-Hybrid-WR 48 V, max. Lade-/Entladeleistung 5 kW / 100 A (5000-EP); DOD Lithium 0-90% einstellbar"
+  },
+  {
+    "hersteller": "SOFAR",
+    "modell": "EMH-Serie (Hybrid-Wechselrichter)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "datenqualitaet": "C",
+    "quellen": [],
+    "anmerkung": "Kein belastbares Datenblatt in der Recherche gefunden (Suchbudget erreicht); EMH ist eine neuere Hybrid-WR-Serie von SOFAR, Batteriedaten konnten nicht verifiziert werden — bewusst null"
+  }
+]

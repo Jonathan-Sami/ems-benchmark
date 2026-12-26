@@ -1,0 +1,75 @@
+[
+  {
+    "hersteller": "FENECON",
+    "modell": "Home 10 (FINV-10-2-DAH) + 8 Module",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 22.9,
+    "kapazitaet_nutzbar_kwh": 22.4,
+    "leistung_max_kw": 10.0,
+    "ladeleistung_max_kw": 10.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Aufstellort -20 bis +50 °C; Batterie-Arbeitstemperatur -20 bis +55 °C (optimal +15 bis +30 °C, sonst Leistungsreduktion)",
+    "ems_schnittstelle": "FEMS (OpenEMS-basiert) mit FEMS Cloud/Local; Modbus TCP, REST-API; Wallbox/WP-Integration; sehr EMS-freundlich",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://docs.fenecon.de/pdfs/home-avu/2026/de/MAR1135_FENECON_Produktblatt_H6-10-15_Web.pdf"
+    ],
+    "anmerkung": "Aktuelle HOME-Generation (Nachfolger der HOME2.0-Serie); Modul 2,87 kWh nominal / 2,8 kWh nutzbar (44,8 V/62,4 Ah), Türme à 3–14 Module, bis 4 Türme (max. 156,8 kWh nutzbar); Nennleistung 10-kW-WR mit 8 Modulen: 10 kW DC; WR-Wirkungsgrad max. 98,2 % / europ. 97,5 % — reiner Wechselrichterwert, kein System-RT-Wirkungsgrad publiziert → null; Kapazität DC-seitig bei 25 °C/0,2 C; Kapazitätsgarantie 12 J./6000 Zyklen; notstromfähig inkl. Schwarzstart. Hinweis Auftrag: 'STORCH' ist kein FENECON-Produkt (Suche ohne Treffer) — abgedeckt: HOME-Generationen"
+  },
+  {
+    "hersteller": "FENECON",
+    "modell": "Home 6 (FINV-6-2-DAH) + 3 Module",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 8.6,
+    "kapazitaet_nutzbar_kwh": 8.4,
+    "leistung_max_kw": 4.0,
+    "ladeleistung_max_kw": 4.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +50 °C (optimal +15 bis +30 °C)",
+    "ems_schnittstelle": "FEMS (OpenEMS-basiert), Modbus TCP, REST-API",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://docs.fenecon.de/pdfs/home-avu/2026/de/MAR1135_FENECON_Produktblatt_H6-10-15_Web.pdf"
+    ],
+    "anmerkung": "Kleinste Ausbaustufe: 3 Module, Nennleistung mit 6-kW-WR und 3 Modulen auf 4,0 kW begrenzt (modulanzahlabhängig); Konvektionskühlung <30 dB; max. PV 9 kWp"
+  },
+  {
+    "hersteller": "FENECON",
+    "modell": "Home 20 (FHI-20-DAH) + 9 Module",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 25.8,
+    "kapazitaet_nutzbar_kwh": 25.2,
+    "leistung_max_kw": 20.0,
+    "ladeleistung_max_kw": 20.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +50 °C (optimal +15 bis +30 °C)",
+    "ems_schnittstelle": "FEMS (OpenEMS-basiert), Modbus TCP, REST-API",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://docs.fenecon.de/pdfs/home-avu/2026/de/MAR072_FENECON_Produktblatt_H20-30_Web.pdf"
+    ],
+    "anmerkung": "Große Baureihe Home 20|30: 5–15 Module/Turm, bis 4 Türme = max. 168 kWh nutzbar; Home 20: max. Be-/Entladeleistung 20 kW, PV 30 kWp; WR max. 98,0 % / europ. 97,5 %; Notstrom 20 kVA, Schwarzstart; §14a-EnWG-dimmbar; Home 30: 29,9 kW / 45 kWp"
+  },
+  {
+    "hersteller": "FENECON",
+    "modell": "Home 10 alt (FHI-10-DAH, Serie bis 2024) + 4 Module",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 9.3,
+    "kapazitaet_nutzbar_kwh": 8.8,
+    "leistung_max_kw": 10.0,
+    "ladeleistung_max_kw": 10.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Outdoorfähig (IP55), -20 bis +50 °C",
+    "ems_schnittstelle": "FEMS (OpenEMS-basiert), Modbus TCP",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://docs.fenecon.de/pdfs/home-avu/2024/de/2024-01_FENECON_Home-10_Produktblatt_DE_Web-1.pdf",
+      "https://solar.htw-berlin.de/wp-content/uploads/HTW-PPT-Stromspeicher-Inspektion-2025.pdf"
+    ],
+    "anmerkung": "Vorgängergeneration (die im Auftrag genannte 'HOME2.0'-Ära): Modul 2,33 kWh nominal / 2,2 kWh nutzbar, Systeme 8,8–66 kWh, PV max. 15 kWp, WR max. 98,2 % / europ. 97,5 %; exakt diese 8,8-kWh-Konfiguration wurde von der HTW-Stromspeicher-Inspektion 2025 im Labor (Karlsruhe, Juni 2024) als System D vermessen (EMS-Vergleichstest) — siehe community-eta.json"
+  }
+]
