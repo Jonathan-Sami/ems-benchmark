@@ -317,6 +317,17 @@ check("Leiter: ohne Maximalleistung (p_ref=0) -> kein Band, Gesamtmedian",
 check("Leiter: leere Aggregation -> Datenblatt",
       abs(battcalib.waehle_eta(battcalib.aggregate_rows([]), "c", 0.3, 2.2,
                                0.97) - 0.97) < 1e-9)
+# Klemmung nach oben: gemessenes η>1 (SOC-Skalenproblem, real auf 144 im
+# Ladeband beobachtet) wäre im MILP Gratis-Energie — nie >1 durchlassen.
+lad_hi = dict(lad)
+lad_hi["bands"] = {"c": {">75 %": 1.06, "25-50 %": 0.99, "<25 %": 0.80},
+                   "d": {}}
+lad_hi["bands_n"] = {"c": {">75 %": 7, "25-50 %": 2, "<25 %": 6}, "d": {}}
+check("Klemmung: Band-Median >1 -> η=1,0 (keine Gratis-Energie im MILP)",
+      battcalib.waehle_eta(lad_hi, "c", 2.0, 2.2, 0.97) == 1.0)
+lad_hi_scalar = dict(lad_hi, eta_lade=1.06)
+check("Klemmung: Gesamtmedian >1 -> η=1,0",
+      battcalib.waehle_eta(lad_hi_scalar, "c", 0.8, 2.2, 0.97) == 1.0)
 ser = battcalib.eta_series(lad, "c", [0.3, 0.8, 1.5, 2.0], 2.2, 0.97)
 check("eta_series vektorisiert == waehle_eta",
       all(abs(ser[i] - battcalib.waehle_eta(lad, "c", p, 2.2, 0.97)) < 1e-12

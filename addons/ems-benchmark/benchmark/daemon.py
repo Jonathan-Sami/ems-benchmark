@@ -410,7 +410,11 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
             day.isoformat()))
         if agg["valid"]:
             eta_rt_milp = agg["eta_rt"]
-            eta_c_meas, eta_d_meas = agg["eta_lade"], agg["eta_entlade"]
+            # Nach oben auf 1,0 klemmen: ein gemessenes Einweg-η>1 (real auf 144
+            # im Ladeband beobachtet) wäre im MILP Gratis-Energie; der
+            # Rundenwert-Guard (eta_rt<=1,02) allein lässt 1,06·0,89 durch.
+            eta_c_meas = min(float(agg["eta_lade"]), 1.0)
+            eta_d_meas = min(float(agg["eta_entlade"]), 1.0)
             eta_txt = f"{eta_rt_milp:.3f}".replace(".", ",")
             sheet_txt = f"{eta_sheet:.2f}".replace(".", ",")
             print(f"{day}: Wirkungsgrad: gemessen {eta_txt} "

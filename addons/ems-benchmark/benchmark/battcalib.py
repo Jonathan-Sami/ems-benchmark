@@ -259,18 +259,21 @@ def waehle_eta(agg, direction, p_abs, p_ref, fallback_eta,
     Mediane aus dem 14-Tage-Fenster — der Daemon baut die merged-Aggregation).
     direction 'c' (laden) / 'd' (entladen); p_abs = |Leistung| [kW],
     p_ref = konfigurierte Maximalleistung der Richtung; fallback_eta =
-    Datenblatt-Einfach-η. Rueckgabe: einfache η [—].
+    Datenblatt-Einfach-η. Rueckgabe: einfache η [—], nach oben auf 1,0
+    begrenzt: ein gemessenes η>1 (SOC-Skalen-/Sensorproblem, real auf 144
+    beobachtet) wäre im MILP Gratis-Energie — der Solver lädt damit verlustfrei
+    und schüttet die Arbitrage auf. Die Rohwerte bleiben in batt_calib erhalten.
     """
     band = _band(float(p_abs), p_ref) if p_ref else None
     if band is not None and agg:
         n = ((agg.get("bands_n") or {}).get(direction) or {}).get(band) or 0
         eta_b = ((agg.get("bands") or {}).get(direction) or {}).get(band)
         if n >= min_band and eta_b is not None:
-            return float(eta_b)
+            return min(float(eta_b), 1.0)
     if agg and agg.get("valid"):
         med = agg.get("eta_lade") if direction == "c" else agg.get("eta_entlade")
         if med is not None:
-            return float(med)
+            return min(float(med), 1.0)
     return float(fallback_eta)
 
 
