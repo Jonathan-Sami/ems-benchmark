@@ -1,0 +1,135 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EMS Benchmark einrichten",
+        "data": {
+          "base_url": "Add-on-URL (Dashboard)",
+          "Auflösung": "Auflösung"
+        }
+      },
+      "init": {
+        "title": "EMS Benchmark konfigurieren",
+        "data": {
+          "base_url": "Add-on-URL (Dashboard)",
+          "Auflösung": "Auflösung"
+        }
+      },
+      "zaehler": {
+        "title": "Zähler"
+      },
+      "pv": {
+        "title": "Photovoltaik"
+      },
+      "speicher": {
+        "title": "Speicher"
+      },
+      "waermepumpe": {
+        "title": "Wärmepumpe"
+      },
+      "wallbox": {
+        "title": "Wallbox"
+      },
+      "tarif": {
+        "title": "Tarif"
+      },
+      "teilen": {
+        "title": "Datenteilung"
+      }
+    },
+    "error": {
+      "addon_unreachable": "Das EMS-Benchmark-Add-on ist unter dieser URL nicht erreichbar. Port und Adresse des Dashboards prüfen (Standard: 8091)."
+    },
+    "abort": {
+      "already_configured": "EMS Benchmark ist bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "real_kosten_tag": {
+        "name": "Real Kosten Tag"
+      },
+      "real_kosten_woche": {
+        "name": "Real Kosten Woche"
+      },
+      "real_kosten_monat": {
+        "name": "Real Kosten Monat"
+      },
+      "real_kosten_jahr": {
+        "name": "Real Kosten Jahr"
+      },
+      "opt_kosten_tag": {
+        "name": "Optimum Kosten Tag"
+      },
+      "opt_kosten_woche": {
+        "name": "Optimum Kosten Woche"
+      },
+      "opt_kosten_monat": {
+        "name": "Optimum Kosten Monat"
+      },
+      "opt_kosten_jahr": {
+        "name": "Optimum Kosten Jahr"
+      },
+      "sparpotential_tag": {
+        "name": "Sparpotential Tag"
+      },
+      "sparpotential_woche": {
+        "name": "Sparpotential Woche"
+      },
+      "sparpotential_monat": {
+        "name": "Sparpotential Monat"
+      },
+      "sparpotential_jahr": {
+        "name": "Sparpotential Jahr"
+      },
+      "index_tag": {
+        "name": "Index Tag"
+      },
+      "index_woche": {
+        "name": "Index Woche"
+      },
+      "index_monat": {
+        "name": "Index Monat"
+      },
+      "index_jahr": {
+        "name": "Index Jahr"
+      },
+      "autarkie_tag": {
+        "name": "Autarkie Tag"
+      },
+      "autarkie_woche": {
+        "name": "Autarkie Woche"
+      },
+      "autarkie_monat": {
+        "name": "Autarkie Monat"
+      },
+      "autarkie_jahr": {
+        "name": "Autarkie Jahr"
+      },
+      "eigenverbrauch_tag": {
+        "name": "Eigenverbrauch Tag"
+      },
+      "eigenverbrauch_woche": {
+        "name": "Eigenverbrauch Woche"
+      },
+      "eigenverbrauch_monat": {
+        "name": "Eigenverbrauch Monat"
+      },
+      "eigenverbrauch_jahr": {
+        "name": "Eigenverbrauch Jahr"
+      }
+    }
+  },
+  "services": {
+    "run": {
+      "name": "Bewertung starten",
+      "description": "Startet einen Bewertungslauf im EMS-Benchmark-Add-on.",
+      "fields": {
+        "ziel": {
+          "name": "Ziel",
+          "description": "yesterday = gestern, backfill7 = letzte 7 Tage."
+        }
+      }
+    }
+  }
+}

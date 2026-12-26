@@ -107,7 +107,9 @@ def norm_hems(name: str) -> str:
 
 def load_options():
     # Supervisor-Optionen + Nutzer-Overlay (Dashboard-Einstellungen, /data)
-    return userconfig.load(DATA_DIR, OPTIONS_FILE)
+    # + Integrations-Overlay settings.json (seit v0.19.0, hoechste Prioritaet)
+    opts, _ = userconfig.load_with_settings(DATA_DIR, OPTIONS_FILE)
+    return opts
 
 
 def _run_opts_v6(raw: dict) -> dict:
@@ -640,6 +642,8 @@ def main():
     o = run_opts(load_options())
     tz = local_tz()
     os.makedirs(DATA_DIR, exist_ok=True)
+    _, cfg_src = userconfig.load_with_settings(DATA_DIR, OPTIONS_FILE)
+    print(f"Konfiguration: {cfg_src}")
     con = store.store(os.path.join(DATA_DIR, "bench.db"))
     hhid = get_or_create_household_id()
 

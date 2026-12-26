@@ -1,0 +1,17 @@
+run:
+  name: Bewertung starten
+  description: >
+    Startet im EMS-Benchmark-Add-on einen Bewertungslauf. yesterday bewertet
+    den gestrigen Tag, backfill7 holt die letzten 7 Tage nach (berechnet nur
+    Lücken, bereits bewertete Tage bleiben unangetastet).
+  fields:
+    ziel:
+      name: Ziel
+      description: Was bewertet werden soll.
+      required: true
+      selector:
+        select:
+          mode: dropdown
+          options:
+            - yesterday
+            - backfill7

@@ -173,7 +173,7 @@ HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8"><link rel="
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EMS-Benchmark</title><script>(function(){var s=null;try{s=localStorage.getItem('emsbench-theme')}catch(e){}var q=new URLSearchParams(location.search),d=null;if(s==='dark'||s==='light')d=s==='dark';else if(q.get('dark')!==null)d=q.get('dark')==='1';else if(q.get('theme'))d=/dark/i.test(q.get('theme'));if(d===true)document.documentElement.classList.add('dark');else if(d===false)document.documentElement.classList.add('light');})();</script><style>__CSS__</style></head><body><div class="wrap">
 <header>
- <div class="brand">__LOGO__EMS-Benchmark<span class="verchip">v__VER__</span></div>
+ <div class="brand">__LOGO__EMS-Benchmark<span class="verchip">v__VER__</span><span class="verchip">__CFG__</span></div>
  <span class="headbtns">
  <a class="sitebtn" href="__SITE__" target="_blank" rel="noopener">Alle Benchmarks sehen
   <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5H5.06l6.97 6.97a.75.75 0 1 1-1.06 1.06L4 4.56v2.19a.75.75 0 0 1-1.5 0v-4.5a.75.75 0 0 1 .75-.75Z"/><path d="M2 12.25A.75.75 0 0 1 2.75 11.5h10.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Z"/></svg></a>
@@ -618,7 +618,7 @@ def entity_check():
     now = _time.time()
     if now - _ENT_CACHE["t"] < 60:
         return _ENT_CACHE["res"]
-    opts = userconfig.load(_DATA_DIR, _OPTIONS_FILE)
+    opts, _ = userconfig.load_with_settings(_DATA_DIR, _OPTIONS_FILE)
 
     def s(v):
         return str(v or "").strip()
@@ -731,7 +731,7 @@ def _rc_state(db_path, room_set):
 
 
 def render(db_path, version):
-    opts = userconfig.load(_DATA_DIR, _OPTIONS_FILE)
+    opts, cfg_src = userconfig.load_with_settings(_DATA_DIR, _OPTIONS_FILE)
     days = _days(db_path)
     # v0.7-Menüformat bevorzugen, flache Altbestände weiterhin verstehen
     hems = opts.get("HEMS") or {}
@@ -777,6 +777,9 @@ def render(db_path, version):
             .replace("__LOGO__", LOGO)
             .replace("__SITE__", SITE_URL)
             .replace("__VER__", version)
+            .replace("__CFG__", "Konfiguration: Integration"
+                     if cfg_src == userconfig.SOURCE_SETTINGS
+                     else "Konfiguration: Add-on-Reiter")
             .replace("__SUB__", sub)
             .replace("__HP_ON__", "true" if hp_on else "false")
             .replace("__WB_ON__", "true" if wb_on else "false")
@@ -841,6 +844,18 @@ def start_server(port, db_path, version, tz):
                                             "log": _RUN_STATE["log"][-10:]})
             if p == "/api/days":
                 return self._send(200, {"days": _days(db_path)})
+            if p == "/api/summary":
+                # Aggregierte Kennzahlen je Periode (tag/woche/monat/jahr) —
+                # Datenquelle der nativen Sensoren der HA-Integration (v0.19.0).
+                from benchmark import mqtt as _mqtt
+                con = sqlite3.connect(db_path, timeout=5)
+                try:
+                    data = _mqtt.period_sums(con)
+                finally:
+                    con.close()
+                if not data:
+                    return self._send(404, {"error": "noch keine bewerteten Tage"})
+                return self._send(200, data)
             if p == "/api/entity-check":
                 return self._send(200, {"items": entity_check()})
             if p == "/run":

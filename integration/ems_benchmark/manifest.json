@@ -1,0 +1,12 @@
+{
+  "domain": "ems_benchmark",
+  "name": "EMS Benchmark",
+  "codeowners": ["@Jonathan-Sami"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/Jonathan-Sami/ems-benchmark",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "version": "1.0.0"
+}
