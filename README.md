@@ -13,16 +13,26 @@ heraus.
 
 ## Schnellstart
 
-1. Add-on-Repository über obigen Button zu Home Assistant hinzufügen
-   (Alternativ: *Einstellungen → Apps → Add-Ons → Repositories → `https://github.com/Jonathan-Sami/ems-benchmark`*)
-2. **EMS-Benchmark** Add-on installieren und starten
-3. Im Add-on-Dashboard Sensoren zuordnen (Netz, PV, Haus, WP, Wallbox, Batterie, **Ladezustand**, Preis),
-   Batterie- und Geräte-Grenzen eintragen
-4. Fertig — nachts wird automatisch der Vortag bewertet, das Dashboard zeigt Index,
-   Sparpotential und Verwürfe mit Begründung
+1. **Integration installieren:** Ordner `integration/ems_benchmark/` nach
+   `config/custom_components/ems_benchmark/` kopieren und Home Assistant neu starten
+   (HACS-Installation folgt)
+2. **Add-on-Repo hinzufügen** über obigen Button (Alternativ: *Einstellungen → Apps →
+   Add-Ons → Repositories → `https://github.com/Jonathan-Sami/ems-benchmark`*),
+   dann das **EMS-Benchmark**-Add-on installieren und starten
+3. **Config-Flow durchgehen** (Einstellungen → Geräte → Integration hinzufügen →
+   EMS-Benchmark): Sensoren zuordnen (Netz, PV, Haus, Wärmepumpe, Wallbox,
+   **Ladezustand**, Preis), Speicher- und Geräte-Grenzen, WP-Modell,
+   Sharing-Entscheidung — die Konfiguration landet als `settings.json` und wird
+   vom Add-on übernommen
+4. **Bis morgen früh warten:** nachts (00:05 + Jitter) rechnet das Add-on den
+   Vortag — Datenqualitäts-Gate, Optimum, Index, Geräte-Anteile
+5. **Dashboard öffnen** (Ingress oder Port 8091): Index, Sparpotential,
+   Tagesverlauf, Geräte-Anteile; die 24 nativen Sensoren der Integration zeigen
+   die Kennzahlen zusätzlich in Home Assistant
 
 Voraussetzung: dynamische oder feste Einspeise-/Bezugspreise im Preis-Sensor,
-Leistungssensoren mit Historie. Kein Quellcode-Zugang zum EMS nötig.
+Leistungssensoren mit Historie, Ladezustands-Sensor des Speichers (Pflicht —
+Tage ohne ihn werden nicht gewertet). Kein Quellcode-Zugang zum EMS nötig.
 
 ## Methodik (kurz)
 
@@ -36,6 +46,18 @@ Pro Kalendertag (Experiment, 10-Sekunden- bis 15-Min-Raster, konfigurierbar):
 - **Realer Ladezustand:** Das Optimum startet und endet auf dem per Sensor
   gemessenen SOC des Speichers (SOC-Sensor ist Pflicht) — jeder Tag ist ein
   in sich geschlossenes, faires Experiment ohne Annahmen.
+- **WP-Kennfeld (v0.14/0.15):** Ist das Wärmepumpen-Modell hinterlegt (93
+  Kennfelder nach EN 14511), wird COP(t) aus Kennfeld, Vorlauf-Soll und
+  Außentemperatur **vor** dem Lösen vorgerechnet — Anker auf der gemessenen
+  Wärmemenge, Modulationsgrenzen zeitabhängig. Das MILP bleibt linear.
+- **Speicher-η aus Messung (v0.16):** Coulomb-Bilanz über jede zusammenhängende
+  Lade-/Entladesektion (Guards: ≥10 pp SOC-Sprung, Std/Mittel ≤ 0,5,
+  Plausibilitätsband); ab je 5 Segmenten ersetzt der 14-Tage-Median das
+  Datenblatt-η im Optimum.
+- **Geräte-Anteile (v0.17):** Die Lücke zwischen Realität und Optimum wird über
+  8 Teil-Optima (Shapley) auf Wärmepumpe, Speicher und Wallbox verteilt —
+  Σφ = Lücke exakt. Euro-Werte bleiben lokal, die Community sieht nur
+  Prozentanteile.
 - **Verschleiß κ:** Durchfluss-Kosten (Default 0,05 €/kWh) verhindern, dass
   der Optimierungsalgorithmus mit sinnlosem Zyklieren die Latte unrealistisch
   hochlegt. Optimum und reale Steuerung zahlen κ auf den jeweiligen eigenen
@@ -56,44 +78,78 @@ Pro Kalendertag (Experiment, 10-Sekunden- bis 15-Min-Raster, konfigurierbar):
   Bei R² > 0,7 und ≥ 24 Heizstunden zeigt das Dashboard C, G, R² und ein
   simuliertes Vorheiz-Potential als **Schätzung**. Der Index bleibt davon
   unberührt — Trägheit ist bewusst nicht im Optimum (siehe docs/konzept-v2.md §3).
+- **HA-Integration (v1.0):** Config-Flow (8 Schritte) statt Form-Qualerei,
+  native Sensoren statt MQTT-Zwang, Service `ems_benchmark.run` statt SSH.
+  Die Konfiguration schreibt `settings.json`, das Add-on übernimmt sie als
+  Overlay (Priorität: settings.json > Dashboard-Overlay > native Optionen).
+
+## Was wir bewusst nicht tun
+
+- **Keine Haus-Simulation im Index.** Das Optimum plant ohne thermische
+  Trägheit des Gebäudes. Eine falsch konfigurierte Trägheit würde
+  Vorheiz-Manöver erlauben, die die Realität nie fahren konnte — der Index wäre
+  dann aufgeblasen statt gemessen. So irrt er in die verteidigbare Richtung
+  (eher zu klein als zu groß). Die optionale RC-Vorheiz-Analyse (v0.18) bleibt
+  eine Dashboard-Schätzung und kommt nie in den Index.
+- **Keine Euro-Veröffentlichung.** Das Leaderboard zeigt Index und
+  Prozentanteile. Kosten, Preise, Zeitreihen und die Euro-Zerlegung der
+  Geräte-Anteile verlassen den Home Assistant nie.
+- **Keine Herstellerempfehlung, kein Firmware-Blick.** Blackbox by design:
+  Die Geräte-Anteile sagen, *wo* Potential liegt, nicht *wer* schuld ist.
+  Alle Produkte messen gegen dasselbe Optimum, der Code ist MIT-lizenziert
+  und vollständig nachrechenbar.
 
 ## Architektur
 
 ```
-┌────────────────── Home Assistant (bei dir) ──────────────────┐
-│  Add-on: HA-History → Datenqualitäts-Gate → MILP-Optimum    │
-│          → lokales Dashboard (Index, Sparpotential, Tage)   │
-│          → optional MQTT (Ergebnisse auf deinem Broker)     │
-└──────────────────────────┬───────────────────────────────────┘
+┌────────────────────── Home Assistant (bei dir) ──────────────────────┐
+│                                                                      │
+│  Integration ems_benchmark               Add-on ems-benchmark        │
+│  · Config-Flow, 8 Schritte ─settings.json─▶ Overlay-Konfiguration   │
+│  · Service ems_benchmark.run ──Auslöser──▶  MILP-Optimum (HiGHS)    │
+│  · 24 native Sensoren        ◀/api/summary─  Tagesergebnisse         │
+│                                            · Dashboard · MQTT · Gate │
+└──────────────────────────┬───────────────────────────────────────────┘
                            │  nur Aggregat: Datum + Index + Hersteller
-                           ▼  (HTTPS, opt-in, Haushalts-Hash)
+                           ▼  + Geräte-Anteile in % (HTTPS, opt-in, Hash)
               Community-API (server/api.py, stdlib + SQLite)
                            │
                            ▼
               Leaderboard & Methodik: www.ems-benchmark.de
 ```
 
+Das Add-on bleibt der Rechenkern (braucht scipy/numpy); die Integration ist
+Konfiguration und Anzeige. Beide laufen auf jedem HAOS.
+
 ## Komponenten
 
 ```
 addons/ems-benchmark/     Home-Assistant-Add-on (Community-Client)
   config.yaml             Options/Schema: Entitäten, Batterie, Geräte-Grenzen
-  benchmark/model.py      Optimum-MILP + reale Kosten + Index (Kern)
+  benchmark/model.py      Optimum-MILP + reale Kosten + Index + Shapley (Kern)
   benchmark/ha.py         HA-History-Rest + zeitgewichtete Resampling
   benchmark/quality.py    Tages-Datenqualitäts-Gate (Abdeckung, Residual)
+  benchmark/kennfeld.py   WP-Kennfelder (93 Modelle, EN 14511): COP(t), Grenzen
+  benchmark/battcalib.py  Speicher-η-Kalibrierung aus Messdaten (Konzept §1)
+  benchmark/rcfit.py      RC-Vorheiz-Analyse: C/G-Fit aus Messdaten (nur Info)
+  benchmark/series.py     Tages-Serien fürs Dashboard (Real/Optimum-Spuren)
   benchmark/store.py      lokale SQLite + Push-Queue (offline-safe)
   benchmark/push.py       API-Client (nur Aggregat verlässt das Haus!)
-  benchmark/daemon.py     nightly Runner (00:40) + Backfill via CLI
-  benchmark/rcfit.py      RC-Vorheiz-Analyse: C/G-Fit aus Messdaten (nur Info)
+  benchmark/mqtt.py       optionale MQTT-Ergebnis-Sensoren (Stdlib-Client)
+  benchmark/userconfig.py Config-Schichten: Optionen + Overlay + settings.json
+  benchmark/daemon.py     nightly Runner (00:05 + Jitter) + Backfill via CLI
   benchmark/web.py        Add-on-Dashboard (Ingress + Port 8091)
+integration/ems_benchmark/ HA-Integration: Config-/Options-Flow, 24 native
+                          Sensoren (Coordinator 15 min), Service run
 server/api.py             Community-API + Leaderboard-Backend (stdlib)
 server/index.html         Community-Website (www.ems-benchmark.de)
 server/manufacturers.json gelistete HEMS/Produkte für das Leaderboard
 scripts/gen_manufacturers.py Herstellerliste pflegen (Quelle: HEMS-Finder)
+docs/konzept-v2.md        Verbindliches Grundsatzdokument (η, Shapley, Trägheit)
 tests/synthetic_test.py   End-to-End-Verifikation mit bekanntem Tag
 tests/model_test.py       Rechenpfade des MILP (η/κ-Arbitrage, SOC-Fenster, Gates)
-tests/ha_data_test.py     Resampling und Trace-Aufbau aus der HA-Historie
 tests/mqtt_broker_test.py Broker-Ermittlung (Supervisor-Unix-Socket)
+tests/ha_data_test.py     Resampling und Trace-Aufbau aus der HA-Historie
 tests/series_test.py      Dashboard-Serien: Speicher-Rekonstruktion, SOC,
                           Downsampling, Autarkie/Eigenverbrauch
 tests/store_test.py       Persistenz: SQLite-Tage/Warteschlange + Nutzer-Overlay
@@ -110,16 +166,25 @@ tests/kennfeld_data_test.py Kennfeld-DATENSATZ: alle 93 Modelle durch die
 tests/kennfeld_bounds_test.py Kennfeld-Modulationsgrenzen im MILP: p_min*y<=p<=
                           p_max*y, Datenblatt-Untergrenze (v0.15.1),
                           Messwert-Obergrenze (v0.15.2), Relax-Fallback
+tests/kennfeld_selectable_test.py Jedes Dropdown-Modell loesbar: flache
+                          Punktewolken (1-d-Fallback), kein Tag darf verloren gehen
 tests/version_label_test.py Versions-Label: kein veralteter Fallback-String
 tests/rcfit_test.py       RC-Vorheiz-Analyse: Fit bekannter C/G auf <10 %,
                           R²-/Heizstunden-Gates, thermische Gegenrechnung
+tests/battcalib_test.py   η-Kalibrierung: Segment-Erkennung, Guards, Median,
+                          End-to-End bis aggregate_rows
+tests/pv_hp_shift_test.py Nachlauf-Realfall 16.12.: Optimum verschiebt WP-Waerme
+                          aus der Nacht in die PV-Stunden (synthetischer Tag)
+tests/settings_overlay_test.py settings.json-Bridge der Integration (32 Checks)
 ```
 
 ## API
 
 - `POST /api/v1/daily` — ein Tagesergebnis pro Haushalt (Upsert auf
   version+household+date). Pflichtfelder: benchmark_version, household_id,
-  date, quotient, devices.ems_product. Index > 1 wird abgelehnt.
+  date, quotient, devices.ems_product. Optional: device_shares
+  {hp, batt, wb} als Prozentanteile (0–100, nur Prozent — Euro wird abgelehnt).
+  Index > 1 wird abgelehnt.
 - `GET  /api/v1/leaderboard` — aggregierter Index je HEMS-Produkt
 - `GET  /api/v1/stats` — Mittelwerte pro Produkt/Version (Tage, Haushalte)
 - `GET  /api/v1/healthz`
@@ -142,6 +207,13 @@ python -m venv .venv && .venv/bin/pip install numpy scipy
 .venv/bin/python tests/push_test.py         # Push-Warteschlange
 .venv/bin/python tests/run_opts_test.py     # Config-Aufnahme run_opts
 .venv/bin/python tests/web_test.py          # Dashboard web.py
+.venv/bin/python tests/kennfeld_test.py     # Kennfeld COP-Interpolation
+.venv/bin/python tests/kennfeld_data_test.py   # Kennfeld-Datensatz
+.venv/bin/python tests/kennfeld_bounds_test.py # Kennfeld-Grenzen im MILP
+.venv/bin/python tests/rcfit_test.py        # RC-Vorheiz-Analyse
+.venv/bin/python tests/battcalib_test.py    # Speicher-η-Kalibrierung
+.venv/bin/python tests/pv_hp_shift_test.py  # WP-Verschiebung in PV-Stunden
+.venv/bin/python tests/settings_overlay_test.py # Integrations-Bridge
 ```
 
 Der Server ist bewusst Python-stdlib + SQLite (kein Framework, kein venv),
@@ -150,10 +222,11 @@ deployt als systemd-Dienst hinter Caddy.
 ## Datenschutz
 
 Das Add-on ist Blackbox-Benchmark, kein Fernwartungswerkzeug. Geteilt wird pro gewertetem Tag genau ein
-Aggregat: zufälliger Haushalts-Hash (nicht umkehrbar, lokal erzeugt), Datum, Index (0–1) und die
-Herstellerangaben von HEMS, Wechselrichter, Speicher, Wallbox und Wärmepumpe. **Kosten, Preise,
+Aggregat: zufälliger Haushalts-Hash (nicht umkehrbar, lokal erzeugt), Datum, Index (0–1), die
+Prozentanteile der Geräte an der Tageslücke (niemals Euro-Beträge) und die Herstellerangaben von HEMS,
+Wechselrichter, Speicher, Wallbox und Wärmepumpe. **Kosten, Preise,
 Leistungs-/Zeitreihen und Sensorwerte verlassen den Home Assistant nie** — die komplette Auswertung bleibt
-lokal. Teilnahme ist opt-in („Daten teilen“ in der Konfiguration) und jederzeit widerrufbar; Löschung aller
+lokal. Teilnahme ist opt-in (Sharing-Schalter, Default AUS) und jederzeit widerrufbar; Löschung aller
 Daten eines Haushalts formlos per E-Mail mit dem im Dashboard sichtbaren Haushalts-Identifier.
 Ausführlich: Datenschutzerklärung auf der Website (Tab „Datenschutz“).
 

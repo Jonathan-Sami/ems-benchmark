@@ -284,6 +284,9 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
   .duo-diff b{font-size:24px;color:#b45309}
   .duo-diff span{font-size:14px;color:#68707c}
   @media(max-width:640px){.duo{grid-template-columns:1fr}.duo-eq{justify-content:center;transform:rotate(90deg)}}
+  .shbar2{display:flex;height:48px;border-radius:12px;overflow:hidden;margin:20px 0 10px;border:1px solid var(--border,#e2e8f0)}
+  .shbar2 .seg{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap;min-width:0}
+  .shbar2 .seg.zero{background:#eef1f6;color:#68707c}
   </style>
   <h1>Methodik</h1>
   <p class="lead">Stell dir vor, dein Haus hätte an jedem Tag einen <b>Zwilling</b>: exakt dieselbe Anlage,
@@ -293,7 +296,7 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
   <div class="steps">
     <div class="step"><div class="sicon">📏</div><b>1 · Messen</b><p>PV, Netzanschlusspunkt, Hausverbrauch, Wärmepumpe, Wallbox, Speicher und Strompreise — minutengenau, 24&nbsp;Stunden lang.</p></div>
     <div class="step"><div class="sicon">🧮</div><b>2 · Optimum berechnen</b><p>Ein Mathematik-Solver plant den Tag neu: exakt deine Technik, exakt deine Leistungsgrenzen, reale Preise — aber im Rückblick, den Tagesverlauf perfekt kennend.</p></div>
-    <div class="step"><div class="sicon">🎯</div><b>3 · Index bilden</b><p>Index&nbsp;=&nbsp;Optimum&nbsp;÷&nbsp;real. 100&nbsp;% heißt: kein Cent war verschenkbar. Alles darunter ist gemessenes Sparpotenzial.</p></div>
+    <div class="step"><div class="sicon">🎯</div><b>3 · Index bilden</b><p>Index&nbsp;=&nbsp;Optimum&nbsp;÷&nbsp;real. 100&nbsp;% heißt: kein Cent war verschenkbar. Alles darunter ist gemessenes Sparpotential.</p></div>
   </div>
 
   <h2>Ein Tag, zwei Pläne</h2>
@@ -362,14 +365,29 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
   <h2>Welche Physik das Optimum einhalten muss</h2>
   <div class="steps four">
     <div class="step"><div class="sicon">⚖️</div><b>Energiebilanz</b><p>Jede Minute: Erzeugung + Entladung = Verbrauch + Ladung + Einspeisung. Nichts entsteht, nichts verschwindet.</p></div>
-    <div class="step"><div class="sicon">🔋</div><b>Speicher: gemessenes Fenster</b><p>Das Optimum startet und endet auf exakt dem Ladezustand, den dein Speicher real hatte — beide Seiten spielen mit derselben Energie. Ohne SOC-Sensor gilt halb&nbsp;voll als Anker.</p></div>
-    <div class="step"><div class="sicon">♨️</div><b>Wärmepumpe</b><p>Genau die real gemessene Wärmemenge — aber frei im Tag verschiebbar, in Blöcken zwischen Mindest- und Maximalleistung.</p></div>
+    <div class="step"><div class="sicon">🔋</div><b>Speicher: gemessenes Fenster</b><p>Das Optimum startet und endet auf exakt dem Ladezustand, den dein Speicher real hatte — beide Seiten spielen mit derselben Energie. Deshalb ist der Ladezustand-Sensor Pflicht: ohne ihn wird der Tag nicht gewertet.</p></div>
+    <div class="step"><div class="sicon">♨️</div><b>Wärmepumpe</b><p>Genau die real gemessene Wärmemenge — aber frei im Tag verschiebbar, in Blöcken zwischen Mindest- und Maximalleistung. Ist das WP-Modell hinterlegt, folgen COP und Leistungsgrenzen stundengenau dem Kennfeld.</p></div>
     <div class="step"><div class="sicon">🚗</div><b>Wallbox</b><p>Genau die real geflossene Ladeenergie — nur in dem Fenster, in dem das Auto wirklich verbunden war.</p></div>
   </div>
   <p><b>Warum das eine Garantie ist:</b> Jede reale Fahrweise erfüllt genau diese Bedingungen — also
   kann kein System der Welt günstiger sein als das Optimum. <i>K</i>*&nbsp;≤&nbsp;<i>K</i><sub>real</sub>,
   in jedem Haushalt, an jedem Tag. Deshalb kann der Index auch nicht durch „schlaue" Anlagenparameter
   geschönt werden.</p>
+
+  <h2>Der Speicher: gemessen statt Datenblatt</h2>
+  <p>Jede Speicherladung verliert Energie auf dem Weg durch Wechselrichter und Zellen, und der
+  Datenblatt-Wirkungsgrad ist dafür höchstens eine gerundete Werksangabe. Dabei lässt sich dieser
+  Wert an einem echten Haus direkt ablesen — die Formel ist eine einzige Frage: <b>Was von dem,
+  was wir in den Speicher hineingeladen haben, kommt beim Entladen wieder raus?</b> Das Add-on
+  misst das im ganz normalen Alltag: AC-Leistung des Speichers und Ladezustand reichen als
+  Bilanz über jeden einzelnen Lade- und Entladevorgang, und weil auf derselben Seite gemessen
+  wird, an der auch der Solver rechnet, ist der Wechselrichter-Verlust automatisch mit drin.</p>
+  <p>Damit so eine Messung keinen Müll produziert, zählt nur Sauberes: gewertet werden nur
+  zusammenhängende Segmente mit deutlichem Sprung des Ladezustands (mindestens 10 Prozentpunkte)
+  und möglichst konstanter Leistung, und erst wenn über zwei Wochen genug Segmente zusammengekommen
+  sind, ersetzt deren Median den Datenblatt-Wert im Optimum. Das Dashboard zeigt beide Werte
+  nebeneinander — gemessen, Datenblatt, Anzahl der Segmente — und die Kalibrierung läuft dabei
+  einfach immer weiter mit.</p>
 
   <h2>Fair für jede Anlage</h2>
   <div class="graphic" id="g4">
@@ -397,6 +415,45 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
     </svg>
   </div>
   <div class="glabel">Große und kleine Anlage bekommen ein Optimum, das mit ihren eigenen Möglichkeiten wächst — gemessen wird nur, wie gut jedes Haus seine eigenen ausgeschöpft hat.</div>
+
+  <h2>Woran hats gelegen</h2>
+  <p>Der Index sagt, <i>wie viel</i> verschenkt wurde. Damit klar wird, <i>wo</i>, wird jeder
+  Tag acht weitere Male gerechnet: Wärmepumpe, Speicher und Wallbox werden dabei abwechselnd
+  auf ihre real gemessene Kurve <b>festgenagelt</b>, der Rest darf frei planen. Aus allen
+  Kombinationen entsteht für jedes Gerät ein fairer Anteil — die Frage in Worten: <i>was hätte
+  der Tag gekostet, wenn ausgerechnet dieses Gerät allein optimal gefahren wäre statt real?</i>,
+  gemittelt über alle Reihenfolgen, in denen man die Geräte nacheinander aus der Fessel entlässt.
+  Die Anteile addieren sich dabei exakt zur Lücke — es gibt keinen Rest „sonstiges", den jeder
+  anders auslegen könnte.</p>
+  <div class="shbar2">
+    <div class="seg" style="width:52.8%;background:#8b5cf6">Wärmepumpe&nbsp;53&nbsp;%</div>
+    <div class="seg" style="width:47.2%;background:#10b981">Speicher&nbsp;47&nbsp;%</div>
+  </div>
+  <div class="glabel">Ein echter Weihnachtstag aus einem teilnehmenden Haushalt: Die Lücke war
+  klein — und fast halbe-halbe. 53&nbsp;% trägt die Wärmepumpe, 47&nbsp;% der Speicher; die
+  Wallbox hatte an diesem Tag keinen Anteil (0&nbsp;%). Wie groß die Lücke in Euro war und was
+  jedes Gerät dazu beitrug, sieht nur das lokale Dashboard dieses Haushalts.</div>
+  <p class="note">Die Zerlegung zeigt, <b>wo</b> Potential liegt — nicht, wer schuld ist. Ob
+  die Wärmepumpe ihr Potential selbst verschenkt oder ein Fremd-EMS sie daneben steuert, ist
+  dem Benchmark egal: gemessen wird herstellerneutral, ohne jeden Einblick in eine Firmware.</p>
+
+  <h2>Warum wir das Haus nicht simulieren</h2>
+  <p>Ein Haus ist kein Durchlauferhitzer: Wärme, die es am kalten Nachmittag aufnimmt, hält es
+  teils noch am Abend warm. Man könnte das Optimum diese Trägheit ausnutzen lassen — dann müsste
+  es vorher wissen, wie träge <i>dein</i> Haus ist. Und genau da liegt die Falle: Welche Räume,
+  welche Türen, wie viel Abwärme von Menschen und Geräten? Jede falsch eingestellte Trägheit
+  ließe das Optimum Vorheiz-Manöver planen, die die Realität nie hätte fahren können — der Index
+  wäre dann aufgeblasen statt gemessen.</p>
+  <p>Also tun wir es nicht. Das Optimum plant ohne Haus-Trägheit — und kann damit auch kein
+  Vorheizen verlangen, das real nie möglich war. Beide Seiten spielen unter derselben Annahme,
+  und die Richtung eines möglichen Fehlers ist bekannt: <b>der Index eher zu klein als zu
+  groß.</b> Ein Benchmark, der zu wenig verspricht, ist mehr wert als einer, der zu viel
+  verspricht.</p>
+  <p>Wer es trotzdem genau wissen will, bekommt die Analyse separat: Optional misst das Add-on
+  aus Raumtemperatur, Außentemperatur und Wärmepumpstrom, wie schnell das eigene Haus auskühlt —
+  in Worten: <i>Wärme hinein minus Wärme verloren nach draußen bestimmt, wie schnell die
+  Raumtemperatur steigt oder fällt</i> — und zeigt bei guter Datenlage eine Vorheiz-Schätzung
+  im Dashboard. Sie bleibt, was sie ist: eine Schätzung. In den Index kommt sie nie.</p>
 
   <h2>Rechenweg eines Mess­tages</h2>
   <div class="graphic" id="g2">
@@ -448,13 +505,13 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
     <div class="math cons">
       <span><i>pv<sub>t</sub></i> + <i>g<sub>t</sub></i> + <i>d<sub>t</sub></i> = <i>L<sub>t</sub></i> + <i>e<sub>t</sub></i> + <i>c<sub>t</sub></i> + <i>w<sub>t</sub></i> + <i>h<sub>t</sub></i></span><span class="cmt">Energiebilanz je Slot</span>
       <span><i>E<sub>t+1</sub></i> = <i>E<sub>t</sub></i> + <i>η</i>·<i>c<sub>t</sub></i>·Δt − <i>d<sub>t</sub></i>·Δt/<i>η</i></span><span class="cmt">Speicherdynamik mit Wirkungsgrad η</span>
-      <span><i>E<sub>0</sub></i> = <i>E</i><sub>Start</sub>,&ensp;<i>E<sub>T</sub></i> = <i>E</i><sub>Ende</sub>,&ensp;<i>E</i><sub>min</sub> ≤ <i>E<sub>t</sub></i> ≤ <i>E</i><sub>max</sub></span><span class="cmt">Anker auf gemessenem SOC (ohne Sensor: 50&nbsp;%)</span>
-      <span>Σ&thinsp;<i>h<sub>t</sub></i>·Δt = <i>W</i><sub>WP</sub>,&ensp;<i>h<sub>t</sub></i> ∈ {0} ∪ [<i>p̲</i><sub>WP</sub>, <i>p̄</i><sub>WP</sub>]</span><span class="cmt">WP: gemessene Wärmemenge, frei verschiebbar, reale Mindestleistung</span>
+      <span><i>E<sub>0</sub></i> = <i>E</i><sub>Start</sub>,&ensp;<i>E<sub>T</sub></i> = <i>E</i><sub>Ende</sub>,&ensp;<i>E</i><sub>min</sub> ≤ <i>E<sub>t</sub></i> ≤ <i>E</i><sub>max</sub></span><span class="cmt">Anker auf gemessenem SOC (Pflicht-Sensor; fehlt er, wird der Tag nicht gewertet)</span>
+      <span>Σ&thinsp;<i>h<sub>t</sub></i>·<i>COP</i>(<i>t</i>)·Δt = <i>W</i><sub>WP</sub>,&ensp;<i>h<sub>t</sub></i> ∈ {0} ∪ [<i>p̲</i><sub>WP</sub>(<i>t</i>), <i>p̄</i><sub>WP</sub>(<i>t</i>)]</span><span class="cmt">WP: gemessene Wärmemenge, frei verschiebbar; COP und Leistungsgrenzen je Stunde aus dem Kennfeld (ohne Kennfeld: COP konstant)</span>
       <span>Σ&thinsp;<i>w<sub>t</sub></i>·Δt = <i>W</i><sub>WB</sub>,&ensp;<i>w<sub>t</sub></i> ∈ {0} ∪ [1;&nbsp;11]&thinsp;kW</span><span class="cmt">Wallbox: Energie erhalten, nur im gemessenen Anwesenheitsfenster</span>
       <span>0 ≤ <i>g<sub>t</sub></i>, <i>e<sub>t</sub></i>, <i>c<sub>t</sub></i>, <i>d<sub>t</sub></i> ≤ <i>p̄</i><sub>Batt</sub></span><span class="cmt">Leistungsgrenzen</span>
     </div>
     <div class="symlegend">
-      <span><b>t, T</b>Slot-Fortlauf (5&nbsp;min) bzw. Anzahl Slots je Tag (288)</span>
+      <span><b>t, T</b>Slot-Fortlauf (1&nbsp;min) bzw. Anzahl Slots je Tag (1.440)</span>
       <span><b>pv<sub>t</sub></b>verfügbare PV-Leistung im Slot (kW)</span>
       <span><b>g<sub>t</sub></b>Netzbezug (kW)</span>
       <span><b>e<sub>t</sub></b>Netzeinspeisung (kW)</span>
@@ -470,7 +527,8 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
       <span><b>Δt</b>Slotlänge (h)</span>
       <span><b>W<sub>WP</sub></b>gemessene Wärmemenge des Tages (kWh)</span>
       <span><b>W<sub>WB</sub></b>gemessene Ladeenergie der Wallbox (kWh)</span>
-      <span><b>p̲<sub>WP</sub>, p̄<sub>WP</sub></b>Mindest- und Maximalleistung der Wärmepumpe (kW)</span>
+      <span><b>p̲<sub>WP</sub>, p̄<sub>WP</sub></b>Mindest- und Maximalleistung der Wärmepumpe (kW; mit Kennfeld zeitabhängig)</span>
+      <span><b>COP(t)</b>Verhältnis Wärme zu Strom je Stunde (aus dem Kennfeld, sonst konstant)</span>
       <span><b>p̄<sub>Batt</sub></b>maximale Speicherleistung (kW)</span>
       <span><b>λ<sub>t</sub></b>Arbeitspreis Netzbezug (ct/kWh)</span>
       <span><b>μ<sub>t</sub></b>Einspeisevergütung (ct/kWh)</span>
@@ -485,7 +543,7 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
   feste Wärmemenge, kein Wärmespeicher im Gebäude. Die Realität weicht ab (COP hängt von der
   Außentemperatur ab, Akku-Wirkungsgrade von Ladestand und Leistung). Der Gap von 10⁻⁴ gilt für das
   Modell, nicht für die Realität. Der Index misst deshalb, wie gut ein EMS seinen Handlungsrahmen
-  unter gleichen Annahmen ausnutzt — er ist eine Obergrenze für das Sparpotenzial, kein Versprechen.</p>
+  unter gleichen Annahmen ausnutzt — er ist eine Obergrenze für das Sparpotential, kein Versprechen.</p>
 
   <h2>Warum „global" hier ein Versprechen ist</h2>
   <p>Genau diese Nicht-Konvexität ist der Grund, warum schrittweise optimierende Verfahren (rollende
@@ -538,13 +596,17 @@ summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 0}
   <p>Jonathan Sami, Am Siechenrasen 23, 34560 Fritzlar, ems-benchmark@gmx.de, 015679 843492.</p>
 
   <h3>2. Was das Add-on an den Benchmark-Server sendet</h3>
-  <p>Teilnahme ist freiwillig und erfolgt nur nach ausdrücklicher Aktivierung („Daten teilen“) in der
-  Add-on-Konfiguration. Pro gewertetem Tag wird genau ein Datensatz übertragen:</p>
+  <p>Teilnahme ist freiwillig und erfolgt nur nach ausdrücklicher Aktivierung des Sharing-Schalters
+  („Teile einen Index pro Tag, mach den Vergleich für alle genauer“ — in der nativen Add-on-Konfiguration
+  bzw. auf der letzten Seite des Einrichtungsflows der Integration). Pro gewertetem Tag wird genau ein
+  Datensatz übertragen:</p>
   <ul>
     <li>einen beim ersten Start zufällig erzeugten Haushalts-Identifier (Hash, nicht aus personenbezogenen
     Daten abgeleitet und nicht umkehrbar),</li>
     <li>das Datum des gewerteten Tages,</li>
     <li>den Index (eine Zahl zwischen 0 und 1, Verhältnis erzielte Kosten zu optimalem Kostenminimum),</li>
+    <li>die Prozentanteile der Geräte (Wärmepumpe, Speicher, Wallbox) an der Tageslücke, falls eine
+    Zerlegung vorliegt — ausschließlich Prozentwerte, niemals Euro- oder Kostenbeträge,</li>
     <li>die Herstellerangaben von HEMS, Wechselrichter, Speicher, Wallbox und Wärmepumpe,</li>
     <li>die Benchmark-Version.</li>
   </ul>
