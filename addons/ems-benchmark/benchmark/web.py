@@ -206,6 +206,14 @@ HTML = """<!doctype html><html lang="de"><head><meta charset="utf-8"><link rel="
 
 <div class="card">
  <div class="controls">
+  <h3 style="margin:0">Vorheiz-Analyse</h3>
+  <span class="note" id="rcnote"></span>
+ </div>
+ <div class="kpis" id="rcvals" style="margin-top:10px"></div>
+</div>
+
+<div class="card">
+ <div class="controls">
   <span class="seg">
    <button data-p="tag">Tag</button><button data-p="woche" class="on">Woche</button><button data-p="monat">Monat</button><button data-p="jahr">Jahr</button>
   </span>
@@ -363,7 +371,32 @@ async function loadDay(d){
  catch(e){SER=null}
  if(SER&&SER.error)SER.error='Für '+d+' liegen keine Zeitreihen vor.';
  renderShares(d);
+ renderRC(d);
  drawDay()}
+// ---- Vorheiz-Analyse (RC-Fit v0.18, Konzept §3): rein informativ, nicht im Index.
+// C, G, R² kommen aus der Aggregation über das 14-Tage-Fenster; das Potential ist
+// die simulierte Gegenrechnung (MILP mit thermischem Puffer) des gewählten Tages.
+const RC=__RC__;
+function rcnum(v,d){return v==null?'–':v.toFixed(d).replace('.',',')}
+function renderRC(dstr){
+ const note=document.getElementById('rcnote'),vals=document.getElementById('rcvals');
+ vals.innerHTML='';note.textContent='';
+ if(!RC||RC.status==='no_sensor'){
+  note.textContent='Kein Raumtemperatur-Sensor konfiguriert — für die Vorheiz-Analyse im Konfigurationsreiter einen Raum-Sensor (device_class: temperature) wählen.';return}
+ const f=RC.fit;
+ if(!f||!f.ok){
+  let t='Daten reichen noch nicht';
+  if(f&&f.r2!=null)t+=` (R²=${rcnum(f.r2,2)} · Heizstunden ${Math.round(f.heat_hours||0)}/24)`;
+  else if(f&&f.reason)t+=' — '+f.reason;
+  note.textContent=t+' — der Index bleibt davon unberührt.';return}
+ const p=RC.potential[dstr];
+ note.innerHTML='RC-Fit aus Messdaten (14-Tage-Fenster) · alles eine <b>Schätzung</b>, nicht im Index'
+  +(p==null?' · für diesen Tag keine Gegenrechnung möglich':'');
+ vals.innerHTML=kpi(rcnum(f.c_wh_k,0)+' Wh/K','Thermische Kapazität C')
+  +kpi(rcnum(f.g_w_k,0)+' W/K','Wärmeverlust G')
+  +kpi(rcnum(f.r2,2),'Fit-Güte R²')
+  +kpi(p==null?'–':'+'+rcnum(p,1)+' %','Vorheiz-Potential (Schätzung)');
+}
 // ---- Geräte-Anteile (Shapley, v0.17): 100-%-Stapelbalken über der Tageslücke.
 // Euro-Werte erscheinen ausschließlich hier im lokalen Dashboard, nie im Push.
 function renderShares(dstr){
@@ -606,6 +639,7 @@ def entity_check():
         ("Hausverbrauch", s(zh.get("Hausverbrauch") or h.get("Hausverbrauch"))),
         ("Ladezustand", s(sp.get("Ladezustand in % (Sensor)"))),
         ("Wärmepumpe", s(wp.get("Sensor"))),
+        ("Raumtemperatur", s(wp.get("Raumtemperatur (Sensor)"))),
         ("Wallbox", s(wb.get("Sensor"))),
         ("Wallbox verbunden", s(wb.get("Auto anwesend (Binärsensor)"))),
         ("Preis Bezug", s(tf.get("Preis Bezug (Sensor)"))),
@@ -657,6 +691,45 @@ def _batt_eta_note(db_path, sheet_pct):
     return f" · η noch zu wenig Daten (n={n})"
 
 
+def _rc_state(db_path, room_set):
+    """Daten für die Vorheiz-Analyse-Kachel (v0.18.0, Konzept §3).
+
+    status 'no_sensor'  — kein Raumtemperatur-Sensor konfiguriert (Kais Fall:
+                          dort gibt es physisch keinen Raum-Sensor; nötig wäre
+                          einer mit device_class temperature).
+    status 'insufficient' — Sensor da, aber Gate (R² > 0,7, ≥24 Heizstunden)
+                          noch nicht erfüllt; fit.reason nennt den Grund.
+    status 'fit'        — Gate bestanden, Kachel zeigt C, G, R² + Potential.
+    """
+    from benchmark import store as _store
+    from benchmark import rcfit as _rcfit
+    out = {"status": "no_sensor" if not room_set else "insufficient",
+           "fit": None, "potential": {}}
+    if not room_set:
+        return out
+    try:
+        con = sqlite3.connect(db_path, timeout=5)
+        try:
+            latest = con.execute("SELECT MAX(datum) FROM rc_fit").fetchone()[0]
+            if latest:
+                d0 = (dtm.date.fromisoformat(latest)
+                      - dtm.timedelta(days=_rcfit.WINDOW_DAYS - 1)).isoformat()
+                fit = _rcfit.fit_from_rows(_store.rc_fit_rows(con, d0, latest))
+                out["fit"] = {k: fit[k] for k in ("ok", "reason", "c_wh_k",
+                                                  "g_w_k", "r2", "heat_hours",
+                                                  "n_blocks")}
+                out["potential"] = {d: p for d, p in
+                                    _store.rc_potential_all(con).items()
+                                    if p is not None}
+                if fit["ok"]:
+                    out["status"] = "fit"
+        finally:
+            con.close()
+    except Exception:
+        pass  # alte DB ohne rc_fit-Tabelle: bleibt 'insufficient'
+    return out
+
+
 def render(db_path, version):
     opts = userconfig.load(_DATA_DIR, _OPTIONS_FILE)
     days = _days(db_path)
@@ -696,6 +769,9 @@ def render(db_path, version):
            f" · Auflösung {res_txt} · Haushalt {hhid[:8] or '–'}")
     hp_on = bool(((opts.get("Wärmepumpe") or {}).get("Sensor") or "").strip())
     wb_on = bool(((opts.get("Wallbox") or {}).get("Sensor") or "").strip())
+    room_set = bool(((opts.get("Wärmepumpe") or {})
+                     .get("Raumtemperatur (Sensor)") or "").strip())
+    rc = _rc_state(db_path, room_set)
     html = (HTML
             .replace("__CSS__", CSS)
             .replace("__LOGO__", LOGO)
@@ -704,6 +780,7 @@ def render(db_path, version):
             .replace("__SUB__", sub)
             .replace("__HP_ON__", "true" if hp_on else "false")
             .replace("__WB_ON__", "true" if wb_on else "false")
+            .replace("__RC__", _esc_json(rc))
             .replace("__DATA__", _esc_json(days)))
     return html.encode("utf-8")
 

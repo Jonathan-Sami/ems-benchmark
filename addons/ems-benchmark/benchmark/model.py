@@ -80,6 +80,23 @@ class DeviceLimits:
 
 
 @dataclass
+class ThermalConfig:
+    """RC-Puffer der Vorheiz-Gegenrechnung (v0.18, rein informativ).
+
+    Ersetzt im MILP den starren Waermemengen-Anker durch Gebaeude-Dynamik:
+    C·dT = h·COP·dt − G·(T−T_out)·dt, T in einem Komfortband um die
+    gemessene Bahn, Tagesmittel der Raumtemperatur fix (±MEAN_TOL_K).
+    Sparpotential kommt damit nur noch aus ZEITVERSCHIEBUNG der Waerme-
+    produktion (Vorheizen), nicht aus veraenderter Komforttemperatur.
+    """
+    c_wh_k: float             # Kapazitaet [Wh/K]
+    g_w_k: float              # Verlustleistung [W/K]
+    t_in: np.ndarray          # gemessene Raumtemperatur [°C], Laenge N
+    t_out: np.ndarray         # Aussentemperatur [°C], Laenge N
+    tol_k: float = 1.0        # Komfortband +/- um die Messbahn [K]
+
+
+@dataclass
 class BenchConfig:
     battery: BatteryConfig
     hp: DeviceLimits
@@ -105,12 +122,15 @@ class DayResult:
 
 
 def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool,
-                     pin: frozenset = frozenset()):
+                     pin: frozenset = frozenset(), thermal=None):
     """Loest das Tages-MILP. `pin` nennt Geraete ('hp','batt','wb'), die auf
     ihrer GEMESSENEN Bahn festgenagelt sind (lb=ub=Messwert) — fuer die
     Shapley-Teilmengen (Konzept v2 §2). Gepinnte Geraete verlieren ihre
     Modulations-/Fenster-/Anker-Nebenbedingungen: die Messbahn gilt, was sie
-    an Energie verschiebt ist damit automatisch enthalten."""
+    an Energie verschiebt ist damit automatisch enthalten.
+    `thermal` (ThermalConfig oder None): Vorheiz-Gegenrechnung (v0.18) —
+    ersetzt den Waermemengen-Anker durch Gebaeude-Dynamik. None laesst den
+    Hauptpfad unveraendert (harte Anforderung: Index bleibt identisch)."""
     N = dd.n
     dt = dd.dt_h
     B = cfg.battery
@@ -119,9 +139,12 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool,
     # variable blocks
     ix = {}
     off = 0
-    for name, size in [("g", N), ("e", N), ("c", N), ("d", N),
-                       ("h", N), ("w", N), ("yh", N), ("yw", N), ("z", N),
-                       ("E", N + 1)]:
+    blocks = [("g", N), ("e", N), ("c", N), ("d", N),
+              ("h", N), ("w", N), ("yh", N), ("yw", N), ("z", N),
+              ("E", N + 1)]
+    if thermal is not None:
+        blocks.append(("T", N + 1))   # Raumtemperatur-Schienen (Gegenrechnung)
+    for name, size in blocks:
         ix[name] = slice(off, off + size)
         off += size
     nvar = off
@@ -154,6 +177,33 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool,
         A[t, v("c", t)] = -B.eta * dt
         A[t, v("d", t)] = dt / B.eta
     add(A.tocsr(), np.zeros(N), np.zeros(N))
+
+    # --- Gebaeude-Dynamik (Vorheiz-Gegenrechnung, thermal-Modus nur):
+    #     C_kwh·(T[t+1]−T[t]) = h·COP·dt − G_kw·(T[t]−T_out[t])·dt
+    #     Alles linear in (T, h); COP kommt vorgerechnet aus dem Kennfeld.
+    if thermal is not None:
+        from benchmark.rcfit import MEAN_TOL_K
+        if dd.hp_cop is None:
+            raise ValueError("thermischer Puffer ohne COP(t) — Kennfeld fehlt")
+        c_kwh = thermal.c_wh_k / 1000.0     # Wh/K -> kWh/K (MILP-Einheiten)
+        g_kw = thermal.g_w_k / 1000.0       # W/K  -> kW/K
+        ti = np.asarray(thermal.t_in, float)
+        to = np.asarray(thermal.t_out, float)
+        A = lil_matrix((N, nvar))
+        rhs = np.zeros(N)
+        for t in range(N):
+            A[t, v("T", t + 1)] = c_kwh
+            A[t, v("T", t)] = -c_kwh + g_kw * dt
+            A[t, v("h", t)] = -dd.hp_cop[t] * dt
+            rhs[t] = g_kw * to[t] * dt
+        add(A.tocsr(), rhs, rhs)
+        # Komfort: Tagesmittel der Raumtemperatur fix (±0,05 K) — die Gegen-
+        # rechnung darf nur verschieben, nicht kaelter/waermer heizen.
+        A = lil_matrix((1, nvar))
+        A[0, ix["T"].start:ix["T"].start + N] = 1.0
+        mean_rhs = float(np.sum(ti[:N]))
+        tol = MEAN_TOL_K * N
+        add(A.tocsr(), [mean_rhs - tol], [mean_rhs + tol])
 
     # --- device min/max:  p_min*y <= p <= p_max*y  (binary off -> p=0)
     #   hp kann zeitabhaengige Grenzen haben (Kennfeld: thermisch/COP(t))
@@ -199,21 +249,28 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool,
     # Kennfeld-Modus: fester Anker ist die WAERMEMENGE sum(h*cop*dt), nicht die
     # elektrische Energie — so sieht das Optimum, dass Waerme in COP-starken
     # Stunden weniger Strom kostet. Beides bleibt linear in h.
-    A = lil_matrix((2, nvar))
-    if dd.hp_cop is not None:
-        A[0, ix["h"]] = dd.hp_cop * dt
-        heat = dd.hp_heat_kwh
+    # thermal-Modus (Vorheiz-Gegenrechnung): der Waerme-Anker entfaellt komplett,
+    # die Gebaeude-Dynamik + Komfortband + Mittelwert-Constraint uebernehmen ihn.
+    if thermal is not None:
+        A = lil_matrix((1, nvar))
+        A[0, ix["w"]] = dt
+        add(A.tocsr(), [dd.wb_energy_kwh], [dd.wb_energy_kwh])
     else:
-        A[0, ix["h"]] = dt
-        heat = dd.hp_energy_kwh
-    A[1, ix["w"]] = dt
-    e_lb = np.array([heat, dd.wb_energy_kwh])
-    e_ub = np.array([heat, dd.wb_energy_kwh])
-    if "hp" in pin:
-        e_lb[0], e_ub[0] = -np.inf, np.inf   # Messbahn enthaelt die Energie
-    if "wb" in pin:
-        e_lb[1], e_ub[1] = -np.inf, np.inf
-    add(A.tocsr(), e_lb, e_ub)
+        A = lil_matrix((2, nvar))
+        if dd.hp_cop is not None:
+            A[0, ix["h"]] = dd.hp_cop * dt
+            heat = dd.hp_heat_kwh
+        else:
+            A[0, ix["h"]] = dt
+            heat = dd.hp_energy_kwh
+        A[1, ix["w"]] = dt
+        e_lb = np.array([heat, dd.wb_energy_kwh])
+        e_ub = np.array([heat, dd.wb_energy_kwh])
+        if "hp" in pin:
+            e_lb[0], e_ub[0] = -np.inf, np.inf   # Messbahn enthaelt die Energie
+        if "wb" in pin:
+            e_lb[1], e_ub[1] = -np.inf, np.inf
+        add(A.tocsr(), e_lb, e_ub)
 
     # --- variable bounds
     lb = np.full(nvar, 0.0)
@@ -261,6 +318,27 @@ def _build_and_solve(dd: DayData, cfg: BenchConfig, binaries: bool,
         # sonst darf der Optimum den Tagesanfang gratis leerziehen).
         lb[ix["E"].start] = ub[ix["E"].start] = B.soc_start_frac * B.capacity_kwh
         lb[ix["E"].stop - 1] = ub[ix["E"].stop - 1] = B.soc_end_frac * B.capacity_kwh
+    # --- thermal bounds (Vorheiz-Gegenrechnung): Komfortband um die Messbahn,
+    #     Tagesendpunkte hart auf gemessener Raumtemperatur (Analogon zur
+    #     SOC-Regel). Obergrenze fuer h zusaetzlich aufgeweitet auf das, was
+    #     die gemessene Bahn bei den gefitteten Werten verlangt — Fit-Rest
+    #     darf den Gegenrechnungstag nicht unerfuellbar machen.
+    if thermal is not None:
+        ti = np.asarray(thermal.t_in, float)
+        to = np.asarray(thermal.t_out, float)
+        c_kwh = thermal.c_wh_k / 1000.0
+        g_kw = thermal.g_w_k / 1000.0
+        if dd.hp_cop is None:
+            raise ValueError("thermischer Puffer ohne COP(t) — Kennfeld fehlt")
+        lb[ix["T"]] = -np.inf
+        ub[ix["T"]] = np.inf
+        lb[ix["T"].start + 1: ix["T"].stop - 1] = ti[1:N] - thermal.tol_k
+        ub[ix["T"].start + 1: ix["T"].stop - 1] = ti[1:N] + thermal.tol_k
+        lb[ix["T"].start] = ub[ix["T"].start] = ti[0]
+        lb[ix["T"].stop - 1] = ub[ix["T"].stop - 1] = ti[N - 1]
+        h_req = (c_kwh * np.diff(ti, append=ti[-1])
+                 + g_kw * (ti - to) * dt) / (dd.hp_cop * dt)
+        ub[ix["h"]] = np.maximum(ub[ix["h"]], 1.25 * h_req + 0.05)
     # Shapley-Festnageln: lb=ub=Messwert (nach allen allgemeinen Grenzen)
     if "hp" in pin:
         if dd.hp_meas is None:
@@ -336,6 +414,40 @@ def run_day(dd: DayData, cfg: BenchConfig, pin=()) -> DayResult:
         optimum_cost_raw=optimum_cost,
         real_cost_raw=real_cost,
     )
+
+
+def run_day_thermal(dd: DayData, cfg: BenchConfig, c_wh_k: float,
+                    g_w_k: float, t_in, t_out, tol_k: float = 1.0) -> float:
+    """Optimum-Kosten mit thermischem Puffer (Vorheiz-Gegenrechnung v0.18).
+
+    Gleiches Modell wie run_day, aber der Waermemengen-Anker ist durch die
+    Gebaeude-Dynamik (C, G) mit Komfortband ±tol_k um die gemessene Bahn und
+    festem Tagesmittel der Raumtemperatur ersetzt. Benoetigt dd.hp_cop
+    (Kennfeld). Rueckgabe: Roh-Kosten des Optimums [EUR]. binary→LP-Fallback
+    wie im Normal lauf, danach einmal Bandverdopplung; bleibt die
+    Gegenrechnung unerfuellbar, RuntimeError (Aufrufer: Kachel ohne
+    Gegenrechnung, Tag im Index bleibt davon unberuehrt).
+    """
+    if dd.hp_cop is None:
+        raise ValueError("thermischer Puffer benoetigt COP(t) — Kennfeld fehlt")
+    ti = np.asarray(t_in, float)
+    to = np.asarray(t_out, float)
+    if ti.size != dd.n or to.size != dd.n:
+        raise ValueError("Temperatur-Traces passen nicht zum Slot-Raster")
+    if not (np.all(np.isfinite(ti)) and np.all(np.isfinite(to))):
+        raise ValueError("Temperatur-Traces lueckenhaft")
+    th = ThermalConfig(c_wh_k=float(c_wh_k), g_w_k=float(g_w_k),
+                       t_in=ti, t_out=to, tol_k=float(tol_k))
+    res, _ = _build_and_solve(dd, cfg, binaries=True, thermal=th)
+    if not res.success:
+        res, _ = _build_and_solve(dd, cfg, binaries=False, thermal=th)
+    if not res.success and th.tol_k < 4.0:
+        th = ThermalConfig(c_wh_k=th.c_wh_k, g_w_k=th.g_w_k, t_in=ti,
+                           t_out=to, tol_k=2.0 * th.tol_k)
+        res, _ = _build_and_solve(dd, cfg, binaries=False, thermal=th)
+    if not res.success:
+        raise RuntimeError(f"thermische Gegenrechnung nicht loesbar: {res.message}")
+    return float(res.fun)
 
 
 # --- Shapley-Geräte-Anteile (Konzept v2 §2, v0.17.0) ------------------------

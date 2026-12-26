@@ -182,6 +182,17 @@ def build_day_traces(hist, entities, bin_start, n_slots, dt_h, units=None):
             idx = np.arange(len(t_flow))
             t_flow[bad] = np.interp(idx[bad], idx[~bad], t_flow[~bad])
 
+    # Raumtemperatur für die RC-Vorheiz-Analyse (v0.18, optional). Lücken wie
+    # bei t_amb über die Zeitachse interpolieren; große Lücken bleiben NaN und
+    # blockieren in rcfit nur die betroffenen Blöcke.
+    t_room = None
+    if "t_room" in entities and entities["t_room"]:
+        t_room = rs("t_room")
+        bad = ~np.isfinite(t_room)
+        if bad.any() and (~bad).sum() >= 2:
+            idx = np.arange(len(t_room))
+            t_room[bad] = np.interp(idx[bad], idx[~bad], t_room[~bad])
+
     if "wb_connected" in entities and entities["wb_connected"]:
         conn = rs("wb_connected")
         window = conn > 0.5
@@ -195,5 +206,6 @@ def build_day_traces(hist, entities, bin_start, n_slots, dt_h, units=None):
         "price_imp": np.nan_to_num(price_imp), "price_exp": np.nan_to_num(price_exp),
         "hp": hp0, "wb": wb0, "imp": imp, "exp": exp,
         "soc": soc, "window": window, "t_amb": t_amb, "t_flow": t_flow,
+        "t_room": t_room,
         "nan_mask": nan_mask,
     }

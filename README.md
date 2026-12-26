@@ -50,6 +50,12 @@ Pro Kalendertag (Experiment, 10-Sekunden- bis 15-Min-Raster, konfigurierbar):
   Konfigurationshinweis angezeigt — er erreicht das Leaderboard nie.
 - **Blackbox:** Es werden nur Leistungssensoren gebraucht (PV, Netz, Haus,
   WP, Wallbox, Batterie, SOC, Preis) — kein EMS-Quellcode.
+- **Vorheiz-Analyse (v0.18, rein informativ):** Ein RC-Modell
+  `C·dT/dt = Q_th − G·(T_in−T_out)` wird aus 14 Tagen Messdaten fitted
+  (Raumtemperatur-Sensor nötig; Q_th aus WP-Strom × COP des Kennfelds).
+  Bei R² > 0,7 und ≥ 24 Heizstunden zeigt das Dashboard C, G, R² und ein
+  simuliertes Vorheiz-Potential als **Schätzung**. Der Index bleibt davon
+  unberührt — Trägheit ist bewusst nicht im Optimum (siehe docs/konzept-v2.md §3).
 
 ## Architektur
 
@@ -78,6 +84,7 @@ addons/ems-benchmark/     Home-Assistant-Add-on (Community-Client)
   benchmark/store.py      lokale SQLite + Push-Queue (offline-safe)
   benchmark/push.py       API-Client (nur Aggregat verlässt das Haus!)
   benchmark/daemon.py     nightly Runner (00:40) + Backfill via CLI
+  benchmark/rcfit.py      RC-Vorheiz-Analyse: C/G-Fit aus Messdaten (nur Info)
   benchmark/web.py        Add-on-Dashboard (Ingress + Port 8091)
 server/api.py             Community-API + Leaderboard-Backend (stdlib)
 server/index.html         Community-Website (www.ems-benchmark.de)
@@ -104,6 +111,8 @@ tests/kennfeld_bounds_test.py Kennfeld-Modulationsgrenzen im MILP: p_min*y<=p<=
                           p_max*y, Datenblatt-Untergrenze (v0.15.1),
                           Messwert-Obergrenze (v0.15.2), Relax-Fallback
 tests/version_label_test.py Versions-Label: kein veralteter Fallback-String
+tests/rcfit_test.py       RC-Vorheiz-Analyse: Fit bekannter C/G auf <10 %,
+                          R²-/Heizstunden-Gates, thermische Gegenrechnung
 ```
 
 ## API

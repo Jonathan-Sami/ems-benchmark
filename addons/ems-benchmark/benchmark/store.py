@@ -22,6 +22,15 @@ CREATE TABLE IF NOT EXISTS batt_calib (
   n_lade INTEGER, n_entlade INTEGER,
   bands_json TEXT
 );
+CREATE TABLE IF NOT EXISTS rc_fit (
+  datum TEXT PRIMARY KEY,
+  heat_hours REAL, n_blocks INTEGER, m_json TEXT
+);
+CREATE TABLE IF NOT EXISTS rc_potential (
+  datum TEXT PRIMARY KEY,
+  c_wh_k REAL, g_w_k REAL, r2 REAL,
+  k_buffer REAL, k_real REAL, potential_pct REAL
+);
 """
 
 # Spalten, die erst mit v0.17.0 in die days-Tabelle kamen — Altdatenbanken
@@ -135,6 +144,49 @@ def batt_calib_latest(con):
         return None
     return {"datum": row[0], "eta_rt": row[1],
             "n_lade": row[2] or 0, "n_entlade": row[3] or 0}
+
+
+# --- RC-Vorheiz-Analyse (v0.18.0, Konzept §3) -------------------------------
+
+def save_rc_fit(con, datum, rec):
+    """Tages-Momente der RC-Regression (rcfit.day_moments)."""
+    con.execute(
+        "INSERT OR REPLACE INTO rc_fit VALUES (?,?,?,?)",
+        (datum, rec.get("heat_hours", 0.0), int(rec.get("n_blocks", 0)),
+         json.dumps(rec.get("m") or {})))
+    con.commit()
+
+
+def rc_fit_rows(con, since=None, until=None):
+    """Tages-Momente des Fensters als rcfit-fit_from_rows-kompatible Dicts."""
+    sql = "SELECT m_json, heat_hours, n_blocks FROM rc_fit"
+    conds, args = [], []
+    if since:
+        conds.append("datum>=?")
+        args.append(since)
+    if until:
+        conds.append("datum<=?")
+        args.append(until)
+    if conds:
+        sql += " WHERE " + " AND ".join(conds)
+    return [{"m": json.loads(r[0]), "heat_hours": r[1] or 0.0,
+             "n_blocks": r[2] or 0}
+            for r in con.execute(sql, args).fetchall() if r[0]]
+
+
+def save_rc_potential(con, datum, rec):
+    """Ergebnis der Vorheiz-Gegenrechnung eines Tages (nur bei passendem Gate)."""
+    con.execute(
+        "INSERT OR REPLACE INTO rc_potential VALUES (?,?,?,?,?,?,?)",
+        (datum, rec.get("c_wh_k"), rec.get("g_w_k"), rec.get("r2"),
+         rec.get("k_buffer"), rec.get("k_real"), rec.get("potential_pct")))
+    con.commit()
+
+
+def rc_potential_all(con):
+    """{datum: potential_pct} aller Tage mit Gegenrechnung."""
+    return {r[0]: r[1] for r in con.execute(
+        "SELECT datum, potential_pct FROM rc_potential").fetchall()}
 
 
 def day_row(con, date):

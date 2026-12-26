@@ -20,10 +20,10 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from benchmark import ha, quality, store, push, userconfig, series, battcalib
+from benchmark import ha, quality, store, push, userconfig, series, battcalib, rcfit
 from benchmark.manufacturers import MANUFACTURERS
 from benchmark.model import (BenchConfig, BatteryConfig, DeviceLimits, DayData,
-                             run_day, shapley_split)
+                             run_day, run_day_thermal, shapley_split)
 from benchmark import kennfeld
 
 # Die echte Add-on-Version wird beim Build aus dem Supervisor-Build-Arg
@@ -163,6 +163,7 @@ def _run_opts_v6(raw: dict) -> dict:
                           if modus == "Direktvermarktung" else ""),
             "t_amb": s(wp.get("Außentemperatur (Sensor)")),
             "t_flow": s(wp.get("Vorlauf-Soll (Sensor)")),
+            "t_room": s(wp.get("Raumtemperatur (Sensor)")),
         },
         "battery": {
             "capacity_kwh": float(sp.get("Kapazität in kWh", 0) or 0),
@@ -540,6 +541,48 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
             print(f"{day}: Geräte-Anteile verworfen — {sh['reason']}")
     except Exception as e:
         print(f"{day}: Geräte-Anteile fehlgeschlagen: {e}")
+    # --- RC-Vorheiz-Analyse (Konzept v2 §3, v0.18.0) — rein informativ ---
+    # Index und Optimum oben bleiben davon unberührt. Nur wenn ein
+    # Raumtemperatur-Sensor konfiguriert ist: Tages-Momente ablegen, C und G
+    # über das 14-Tage-Fenster fitten; passiert das Gate (R² > 0,7 und
+    # ≥ 24 Heizstunden), simuliert run_day_thermal das Vorheizen mit dem
+    # gemessenen thermischen Puffer. Alles in try/except — die Analyse darf
+    # weder Tag noch Lauf kosten.
+    if o["entities"].get("t_room"):
+        try:
+            rec = rcfit.day_moments(tr["hp"], dd.hp_cop, tr.get("t_room"),
+                                    tr.get("t_amb"), dt_h)
+            if rec:
+                store.save_rc_fit(con, day.isoformat(), rec)
+            win_start = (day - dtm.timedelta(
+                days=rcfit.WINDOW_DAYS - 1)).isoformat()
+            agg = rcfit.fit_from_rows(store.rc_fit_rows(
+                con, win_start, day.isoformat()))
+            if agg["ok"]:
+                print(f"{day}: Vorheiz-Analyse: C={agg['c_wh_k']:.0f} Wh/K · "
+                      f"G={agg['g_w_k']:.0f} W/K · R²={agg['r2']:.3f} · "
+                      f"{agg['heat_hours']:.0f} Heizstunden")
+                try:
+                    k_buf = run_day_thermal(dd, cfg, agg["c_wh_k"],
+                                            agg["g_w_k"],
+                                            tr["t_room"], tr["t_amb"])
+                    k_real = result.real_cost_raw
+                    pot = (100.0 * (k_real - k_buf) / k_real
+                           if k_real > 0.005 else None)
+                    store.save_rc_potential(con, day.isoformat(), {
+                        "c_wh_k": agg["c_wh_k"], "g_w_k": agg["g_w_k"],
+                        "r2": agg["r2"], "k_buffer": k_buf, "k_real": k_real,
+                        "potential_pct": pot})
+                    if pot is not None:
+                        print(f"{day}: Vorheiz-Potential (Schätzung): "
+                              f"{pot:.1f} % der Tageskosten "
+                              f"(Puffer-Optimum {k_buf:.2f} €)")
+                except (RuntimeError, ValueError) as e:
+                    print(f"{day}: Vorheiz-Gegenrechnung nicht möglich: {e}")
+            else:
+                print(f"{day}: Vorheiz-Analyse: {agg['reason']}")
+        except Exception as e:
+            print(f"{day}: Vorheiz-Analyse fehlgeschlagen: {e}")
     try:
         store.save_series(con, day.isoformat(),
                           series.build_series(day, res_sec, tr, dd, result, o))
