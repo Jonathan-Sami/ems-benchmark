@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
-"""Erzeugt strings.json und translations/{en,de}.json der Integration.
+"""Aktualisiert den entity-Abschnitt von strings.json und translations/{en,de}.json.
 
-Die 24 Entitaetennamen leiten sich aus METRICS x PERIODS in const.py ab —
-identisch zu den MQTT-Namen des Add-ons. Nach Aenderung dort neu laufen lassen.
+Einzigquelle der Entitaetennamen ist const.py: METRICS x PERIODS (die 24
+kanonischen MQTT-Namen) plus EXTRAS/EXTRA_BINARY (v0.23.0). Nach Aenderung
+dort neu laufen lassen.
+
+MERGE-Verhalten (seit v0.23.0): nur der Schluessel strings["entity"] wird
+ersetzt — config/services-Abschnitte bleiben erhalten, weil die Flow-Texte
+(user_adresse, Beschreibungen) pflegter sind als dieser Generator und bei
+einem Voll-Neuschreiben verloren gingen. Fehlt strings.json, entsteht ein
+Minimalgeruest (nur entity) — Flow-Texte dann manuell ergaenzen.
 """
+import ast
 import json
 import os
 import re
@@ -19,66 +27,38 @@ metrics = re.findall(r'\("(\w+)", "([^"]+)"', _m.group(1))
 periods = re.findall(r'\("(\w+)", "([^"]+)"\)', _p.group(1))
 assert len(metrics) == 6 and len(periods) == 4, (metrics, periods)
 
-STEP_TITLES = {
-    "user": "EMS Benchmark einrichten",
-    "init": "EMS Benchmark konfigurieren",
-    "zaehler": "Zähler",
-    "pv": "Photovoltaik",
-    "speicher": "Speicher",
-    "waermepumpe": "Wärmepumpe",
-    "wallbox": "Wallbox",
-    "tarif": "Tarif",
-    "teilen": "Datenteilung",
-}
 
-strings = {
-    "config": {
-        "step": {
-            s: {"title": t} for s, t in STEP_TITLES.items()
-        },
-        "error": {
-            "addon_unreachable":
-                "Das EMS-Benchmark-Add-on ist unter dieser URL nicht erreichbar. "
-                "Port und Adresse des Dashboards prüfen (Standard: 8091).",
-        },
-        "abort": {
-            "already_configured": "EMS Benchmark ist bereits eingerichtet.",
-        },
+def _const_list(name):
+    node = re.search(rf"^{name} = (\[.*?^\])", src, re.S | re.M)
+    assert node, f"{name} in const.py nicht gefunden"
+    return ast.literal_eval(node.group(1))
+
+
+extras = _const_list("EXTRAS")
+extras_binary = _const_list("EXTRA_BINARY")
+
+entity = {
+    "sensor": {
+        **{f"{m}_{p}": {"name": f"{mlabel} {plabel}"}
+           for m, mlabel in metrics for p, plabel in periods},
+        **{key: {"name": label} for key, label, *_rest in extras},
     },
-    "entity": {
-        "sensor": {
-            f"{m}_{p}": {"name": f"{mlabel} {plabel}"}
-            for m, mlabel in metrics
-            for p, plabel in periods
-        }
-    },
-    "services": {
-        "run": {
-            "name": "Bewertung starten",
-            "description": "Startet einen Bewertungslauf im EMS-Benchmark-Add-on.",
-            "fields": {
-                "ziel": {"name": "Ziel",
-                         "description": "yesterday = gestern, backfill7 = letzte 7 Tage."},
-            },
-        }
+    "binary_sensor": {
+        key: {"name": label} for key, label, _path in extras_binary
     },
 }
-
-# base_url braucht ein lesbares Label (der Key ist englisch)
-for step in ("user", "init"):
-    strings["config"]["step"][step]["data"] = {
-        "base_url": "Add-on-URL (Dashboard)",
-        "Auflösung": "Auflösung",
-    }
 
 os.makedirs(os.path.join(INT, "translations"), exist_ok=True)
-with open(os.path.join(INT, "strings.json"), "w", encoding="utf-8") as f:
-    json.dump(strings, f, ensure_ascii=False, indent=2)
-    f.write("\n")
-for lang in ("en", "de"):
-    with open(os.path.join(INT, "translations", f"{lang}.json"), "w",
-              encoding="utf-8") as f:
-        json.dump(strings, f, ensure_ascii=False, indent=2)
+paths = [os.path.join(INT, "strings.json")] + [
+    os.path.join(INT, "translations", f"{lang}.json") for lang in ("en", "de")]
+for path in paths:
+    data = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    data["entity"] = entity
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
-print(f"{len(strings['entity']['sensor'])} Entitaetennamen, "
-      f"{len(STEP_TITLES)} Schritt-Titel geschrieben")
+print(f"{len(entity['sensor'])} Sensor-Namen + "
+      f"{len(entity['binary_sensor'])} Binary-Namen gemerged")

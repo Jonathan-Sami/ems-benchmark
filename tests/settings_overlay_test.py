@@ -10,7 +10,7 @@ Zwei Haelfen, ein Vertrag:
      build_options(flow_prefill(o)) == o; Kontrakt: jedes Schluesselfeld,
      das der Options-Flow zeigt, laesst build_options durch (sonst
      verschwindet eine Nutzer-Eingabe stillschweigend aus settings.json);
-     WP-Modelle loesen im Add-on auf; 24 Entitaetennamen.
+     WP-Modelle loesen im Add-on auf; Entitaetennamen (24 Basis + Extras).
 
 Der Test braucht kein Netzwerk. scipy wird nur ueber den daemon-Import
 benoetigt (venv-Python verwenden).
@@ -247,17 +247,22 @@ def test_options_flow_deckung():
     ok(all(kennfeld.resolve_model(m) is not None for m in modelle),
        f"alle {len(modelle)} wp_modelle loesen im Add-on auf")
 
-    # 24 Entitaetennamen in strings/translations
+    # Entitaetennamen in strings/translations: 24 Basis + Extras (v0.23.0)
     strings = json.load(open(os.path.join(ROOT, "integration", "ems_benchmark",
                                           "strings.json"), encoding="utf-8"))
     names = strings["entity"]["sensor"]
-    erwartet = {f"{m}_{p}" for m, *_ in const.METRICS for p, _ in const.PERIODS}
-    ok(set(names) == erwartet and len(names) == 24,
-       f"24 Entitaetennamen in strings.json ({len(names)})")
+    erwartet = ({f"{m}_{p}" for m, *_ in const.METRICS for p, _ in const.PERIODS}
+                | {key for key, *_r in const.EXTRAS})
+    n_soll = 24 + len(const.EXTRAS)
+    ok(set(names) == erwartet and len(names) == n_soll,
+       f"{n_soll} Entitaetennamen in strings.json ({len(names)})")
     for lang in ("en", "de"):
         t = json.load(open(os.path.join(ROOT, "integration", "ems_benchmark",
                                         "translations", f"{lang}.json"), encoding="utf-8"))
         ok(set(t["entity"]["sensor"]) == erwartet, f"translations/{lang}.json vollstaendig")
+        ok(set(t["entity"].get("binary_sensor", {}))
+           == {key for key, _l, _p in const.EXTRA_BINARY},
+           f"translations/{lang}.json: Binary-Namen vollständig")
     # Flow-Texte: Auto-Erkennung + Fortgeschrittenen-Feld in beiden Sprachen
     for lang in ("en", "de"):
         t = json.load(open(os.path.join(ROOT, "integration", "ems_benchmark",

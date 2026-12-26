@@ -183,6 +183,75 @@ check("4h leere Optionen -> leere Liste, kein Fetch-Fehler", res == [])
 
 web._ha.fetch_states = _orig_fetch
 
+# --- 5) _summary_extras: Sektionen phi/eta/rc/meta (v0.23.0) ---
+import datetime as _dtm
+from benchmark import battcalib as _bc
+
+store.save_phi(con, "2026-12-12", {"hp": 0.1277, "batt": 0.1445, "wb": 0.0006})
+store.save_phi(con, "2026-12-11", {"hp": 0.1, "batt": 0.2, "wb": -0.05})
+_seg = lambda e: {"eta": e, "soc_start": 20, "soc_end": 80}
+store.save_batt_calib(con, "2026-12-12", {
+    "eta_lade": 0.96, "eta_entlade": 0.97, "eta_rt": 0.9312,
+    "n_lade": 5, "n_entlade": 5,
+    "bands": {"c": {b: [_seg(0.96)] * 5 for b in _bc.BANDS},
+              "d": {b: [_seg(0.97)] * 5 for b in _bc.BANDS}}})
+
+
+def extras_with(opts, database=None):
+    d = tempfile.mkdtemp()
+    with open(os.path.join(d, "user_config.json"), "w") as f:
+        json.dump(opts, f)
+    web._DATA_DIR, web._OPTIONS_FILE = d, os.path.join(d, "options.json")
+    return web._summary_extras(database or db, "0.23.0-test", _dtm.timezone.utc)
+
+
+x = extras_with({"Zähler": {"Netz gesamt (negativ = Einspeisung)": "sensor.netz"},
+                 "Wechselrichter": {"PV Leistung": "sensor.pv"},
+                 "Speicher": {"Wirkungsgrad in %": 95,
+                              "Ladezustand in % (Sensor)": "sensor.soc"}})
+pt = x["phi"]["tag"]
+check("5a phi Tag: Lücke = real − opt", abs(pt["luecke_eur"] - 1.0) < 1e-9)
+check("5b phi Tag: Prozent über positive φ normalisiert",
+      abs(pt["hp_pct"] - 46.8) < 0.15 and abs(pt["batt_pct"] - 53.0) < 0.15
+      and abs(pt["wb_pct"] - 0.2) < 0.05, str(pt))
+pm = x["phi"]["monat"]
+check("5c phi Monat: negative φ -> 0 %", pm["wb_pct"] == 0.0, str(pm))
+check("5d phi Monat: Lücke = Summe über den Monat",
+      abs(pm["luecke_eur"] - 4.0) < 1e-9)
+check("5e phi Monat: Euro-Werte mitgeführt",
+      abs(pm["hp_eur"] - 0.2277) < 1e-9)
+et = x["eta"]
+check("5f η: 14d-Skalar gültig -> kalibriert + Prozentwerte",
+      et["kalibriert"] is True and et["eta_rt_pct"] == 93.1
+      and et["eta_lade_pct"] == 96.0 and et["eta_entlade_pct"] == 97.0, str(et))
+check("5g η: Datenblatt + Segmente + Band-Tabelle",
+      et["datenblatt_pct"] == 95.0 and et["n_segmente"] == 40
+      and all(r["eta"] == 0.96 and r["n"] == 5 for r in et["bands"]["c"]))
+check("5h η: Status skalar14d (keine milp-Meta)", et["status"] == "skalar14d")
+rc = x["rc"]
+check("5i RC: ohne Raum-Sensor status no_sensor",
+      rc["status"] == "no_sensor" and rc["potential_pct"] is None)
+mt = x["meta"]
+check("5j Meta: Abdeckung des letzten gewerteten Tages",
+      mt["abdeckung_pct"] == 99.4 and mt["abdeckung_tag"] == "2026-12-12")
+check("5k Meta: Tage gesamt zählt nur gewertete Tage", mt["tage_gesamt"] == 4)
+check("5l Meta: Version und letzter Lauf (tz-aware ISO)",
+      mt["version"] == "0.23.0-test" and mt["letzter_lauf"].endswith("+00:00"))
+check("5m Meta: Konfig-Quelle migriert bei vollständigen Sensoren",
+      mt["konfig_quelle"] == "migriert", str(mt))
+x2 = extras_with({})
+check("5n Meta: ohne Konfiguration Quelle 'keine'",
+      x2["meta"]["konfig_quelle"] == "keine")
+empty_db = os.path.join(tempfile.mkdtemp(), "leer.db")
+c2 = store.store(empty_db)
+c2.close()
+x3 = extras_with({}, database=empty_db)
+check("5o leere DB: phi None, η ohne Kalibrierung, RC ohne Sensor",
+      x3["phi"]["tag"] is None and x3["eta"]["kalibriert"] is None
+      and x3["eta"]["status"] == "datenblatt"
+      and x3["rc"]["status"] == "no_sensor"
+      and x3["meta"]["letzter_lauf"] is None)
+
 print()
 if fails:
     print(f"WEB-TESTS FEHLGESCHLAGEN: {len(fails)} — {fails}")

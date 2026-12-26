@@ -827,6 +827,128 @@ def _rc_state(db_path, room_set):
     return out
 
 
+def _phi_block(real, opt, phis):
+    """Shapley-Anteile eines Zeitraums als Prozent-Satz (v0.23.0).
+
+    Dieselbe Regel wie die Dashboard-Karte 'Geräte-Anteile' und der Push:
+    negative φ zählen als 0, der Rest wird auf 100 % normalisiert.
+    phis = [hp, batt, wb] in EUR (None erlaubt, z. B. alte Tage ohne φ).
+    """
+    if real is None or opt is None:
+        return None
+    pos = [max(v, 0.0) if v is not None else None for v in phis]
+    s = sum(p for p in pos if p is not None)
+    out = {"luecke_eur": round(real - opt, 4)}
+    for key, eur, p in zip(("hp", "batt", "wb"), phis, pos):
+        out[key + "_eur"] = round(eur, 4) if eur is not None else None
+        out[key + "_pct"] = (round(100.0 * p / s, 1)
+                             if p is not None and s > 1e-9 else None)
+    return out
+
+
+def _summary_extras(db_path, version, tz):
+    """Zusätzliche Sektionen für /api/summary (v0.23.0).
+
+    Die native HA-Integration baut ihre Sensoren direkt darauf — jedes
+    Dashboard-Ergebnis muss hier maschinenlesbar stehen. Die Werte stammen
+    aus denselben Funktionen wie die Dashboard-Kacheln (η, RC), es gibt
+    bewusst keinen zweiten Rechenpfad.
+    """
+    opts, cfg_src = userconfig.load_with_settings(_DATA_DIR)
+    out = {}
+
+    # --- Shapley-Geräte-Anteile (Karte 'Geräte-Anteile', Tag + Monat) ------
+    con = sqlite3.connect(db_path, timeout=5)
+    try:
+        row = con.execute(
+            "SELECT real_cost, optimum_cost, phi_hp, phi_batt, phi_wb FROM days"
+            " WHERE quotient IS NOT NULL AND (phi_hp IS NOT NULL"
+            "   OR phi_batt IS NOT NULL OR phi_wb IS NOT NULL)"
+            " ORDER BY date DESC LIMIT 1").fetchone()
+        tag = _phi_block(row[0], row[1], [row[2], row[3], row[4]]) if row else None
+        anchor = con.execute(
+            "SELECT MAX(date) FROM days WHERE quotient IS NOT NULL").fetchone()
+        monat = None
+        if anchor and anchor[0]:
+            lo = dtm.date.fromisoformat(anchor[0]).replace(day=1).isoformat()
+            s = con.execute(
+                "SELECT SUM(real_cost), SUM(optimum_cost), SUM(phi_hp),"
+                " SUM(phi_batt), SUM(phi_wb) FROM days"
+                " WHERE date BETWEEN ? AND ? AND quotient IS NOT NULL",
+                (lo, anchor[0])).fetchone()
+            monat = _phi_block(s[0], s[1], [s[2], s[3], s[4]])
+        out["phi"] = {"tag": tag, "monat": monat}
+
+        # --- η-Zustand (Kachel 'Speicher-Wirkungsgrad') --------------------
+        sp = opts.get("Speicher") or {}
+        try:
+            sheet_pct = float(sp.get("Wirkungsgrad in %", 95) or 95)
+        except (TypeError, ValueError):
+            sheet_pct = 95.0
+        if sheet_pct <= 1.5:
+            sheet_pct *= 100.0
+        eta = _batt_eta_tile(db_path, sheet_pct)
+        sc = eta.get("scalar") or {}
+        pct = lambda v: round(100.0 * float(v), 1) if v is not None else None
+        out["eta"] = {
+            "status": eta.get("status"),
+            "kalibriert": bool(sc["valid"]) if sc else None,
+            "datenblatt_pct": sheet_pct,
+            "eta_rt": sc.get("eta_rt"), "eta_lade": sc.get("eta_lade"),
+            "eta_entlade": sc.get("eta_entlade"),
+            "eta_rt_pct": pct(sc.get("eta_rt")),
+            "eta_lade_pct": pct(sc.get("eta_lade")),
+            "eta_entlade_pct": pct(sc.get("eta_entlade")),
+            "n_lade": sc.get("n_lade", 0), "n_entlade": sc.get("n_entlade", 0),
+            "n_segmente": (sc.get("n_lade") or 0) + (sc.get("n_entlade") or 0),
+            "milp": eta.get("milp"), "bands": eta.get("bands"),
+        }
+
+        # --- RC-Vorheiz-Analyse (Kachel 'Vorheiz-Analyse') -----------------
+        room_set = bool(((opts.get("Wärmepumpe") or {})
+                         .get("Raumtemperatur (Sensor)") or "").strip())
+        rc = _rc_state(db_path, room_set)
+        fit = rc.get("fit") or {}
+        pot = rc.get("potential") or {}
+        out["rc"] = {
+            "status": rc.get("status"),
+            "reason": fit.get("reason") or "",
+            "c_wh_k": fit.get("c_wh_k"), "g_w_k": fit.get("g_w_k"),
+            "r2": fit.get("r2"), "heat_hours": fit.get("heat_hours"),
+            "n_blocks": fit.get("n_blocks"),
+            "potential_pct": (round(sum(pot.values()) / len(pot), 2)
+                              if pot else None),
+            "potential_tage": len(pot),
+            "potential_detail": pot,
+        }
+
+        # --- Qualitäts- und Betriebs-Meta ----------------------------------
+        last = con.execute(
+            "SELECT date, created_at, quality_flags FROM days"
+            " WHERE quotient IS NOT NULL ORDER BY date DESC LIMIT 1").fetchone()
+        cov = None
+        if last:
+            try:
+                cov = round(100.0 * float(json.loads(last[2] or "{}")["coverage"]), 1)
+            except Exception:
+                pass
+        out["meta"] = {
+            "abdeckung_pct": cov,
+            "abdeckung_tag": last[0] if last else None,
+            "tage_gesamt": con.execute(
+                "SELECT COUNT(*) FROM days WHERE quotient IS NOT NULL").fetchone()[0],
+            "konfig_quelle": ("integration" if cfg_src == userconfig.SOURCE_SETTINGS
+                              else "migriert" if userconfig.is_configured(opts)
+                              else "keine"),
+            "version": version,
+            "letzter_lauf": (dtm.datetime.fromtimestamp(last[1], tz).isoformat()
+                             if last and last[1] else None),
+        }
+    finally:
+        con.close()
+    return out
+
+
 def _config_card(opts, cfg_src, res_txt):
     """Reine Lese-Ansicht 'Konfiguration' (v0.22.0).
 
@@ -1027,8 +1149,9 @@ def start_server(port, db_path, version, tz):
             if p == "/api/days":
                 return self._send(200, {"days": _days(db_path)})
             if p == "/api/summary":
-                # Aggregierte Kennzahlen je Periode (tag/woche/monat/jahr) —
-                # Datenquelle der nativen Sensoren der HA-Integration (v0.19.0).
+                # Aggregierte Kennzahlen je Periode (tag/woche/monat/jahr) plus
+                # die Sektionen phi/eta/rc/meta (v0.23.0) — Datenquelle der
+                # nativen Sensoren der HA-Integration.
                 from benchmark import mqtt as _mqtt
                 con = sqlite3.connect(db_path, timeout=5)
                 try:
@@ -1037,6 +1160,10 @@ def start_server(port, db_path, version, tz):
                     con.close()
                 if not data:
                     return self._send(404, {"error": "noch keine bewerteten Tage"})
+                try:
+                    data.update(_summary_extras(db_path, version, tz))
+                except Exception:
+                    pass  # alte DB: Kern-Sektionen bleiben verfügbar
                 return self._send(200, data)
             if p == "/api/entity-check":
                 return self._send(200, {"items": entity_check()})

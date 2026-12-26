@@ -1,7 +1,7 @@
 """EMS Benchmark: Konfiguration + native Sensoren, der Solver bleibt im Add-on.
 
 Die Integration pollt alle 15 Minuten die Kennzahlen des Add-on-Dashboards
-(/api/summary) und stellt sie als 24 native Sensoren bereit. Der Service
+(/api/summary) und stellt sie als native Sensoren bereit (24 Kennzahlen plus Extras seit v0.23.0). Der Service
 ems_benchmark.run proxyt die Bewertungslauf-Endpunkte des Add-ons und
 loescht damit den SSH-Notweg.
 """
@@ -10,7 +10,6 @@ import logging
 
 import aiohttp
 import voluptuous as vol
-from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -21,7 +20,7 @@ from .helpers import remove_settings
 
 _LOGGER = logging.getLogger(__name__)
 
-PLATFORMS = ["sensor"]
+PLATFORMS = ["sensor", "binary_sensor"]
 
 SERVICE_RUN_SCHEMA = vol.Schema({
     vol.Required("ziel"): vol.In(["yesterday", "backfill7"]),
@@ -38,14 +37,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: EMSBConfigEntry) -> bool
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: EMSBConfigEntry) -> bool:
-    removing = entry.state is ConfigEntryState.REMOVING
-    ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
-    if ok and removing:
-        # Entry wird endgueltig entfernt: Bridge-Datei mitnehmen, sonst wuerde
-        # das Add-on weiter von einer verwaisten settings.json ueberlagert.
-        if remove_settings(hass.config.path()):
-            _LOGGER.info("settings.json entfernt (Eintrag geloescht)")
-    return ok
+    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: EMSBConfigEntry) -> None:
+    # Entry wurde endgueltig entfernt (HA ruft diesen Haken nach dem Unload
+    # auf — ConfigEntryState.REMOVING existiert in 2026.12 nicht und darf in
+    # async_unload_entry nicht angefasst werden, sonst failed_unload):
+    # Bridge-Datei mitnehmen, sonst wuerde das Add-on weiter von einer
+    # verwaisten settings.json ueberlagert.
+    if remove_settings(hass.config.path()):
+        _LOGGER.info("settings.json entfernt (Eintrag geloescht)")
 
 
 def _register_run_service(hass: HomeAssistant) -> None:

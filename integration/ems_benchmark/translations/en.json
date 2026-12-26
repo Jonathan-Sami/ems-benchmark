@@ -131,6 +131,80 @@
       },
       "eigenverbrauch_jahr": {
         "name": "Eigenverbrauch Jahr"
+      },
+      "shapley_warmepumpe_tag": {
+        "name": "Shapley Wärmepumpe Tag"
+      },
+      "shapley_speicher_tag": {
+        "name": "Shapley Speicher Tag"
+      },
+      "shapley_wallbox_tag": {
+        "name": "Shapley Wallbox Tag"
+      },
+      "shapley_warmepumpe_monat": {
+        "name": "Shapley Wärmepumpe Monat"
+      },
+      "shapley_speicher_monat": {
+        "name": "Shapley Speicher Monat"
+      },
+      "shapley_wallbox_monat": {
+        "name": "Shapley Wallbox Monat"
+      },
+      "shapley_luecke_tag": {
+        "name": "Shapley Lücke Tag"
+      },
+      "shapley_luecke_monat": {
+        "name": "Shapley Lücke Monat"
+      },
+      "wirkungsgrad_gemessen": {
+        "name": "Wirkungsgrad gemessen"
+      },
+      "wirkungsgrad_laden": {
+        "name": "Wirkungsgrad Laden"
+      },
+      "wirkungsgrad_entladen": {
+        "name": "Wirkungsgrad Entladen"
+      },
+      "wirkungsgrad_datenblatt": {
+        "name": "Wirkungsgrad Datenblatt"
+      },
+      "wirkungsgrad_segmente": {
+        "name": "Wirkungsgrad Segmente"
+      },
+      "rc_warmekapazitaet": {
+        "name": "RC Wärmekapazität"
+      },
+      "rc_warmeverlust": {
+        "name": "RC Wärmeverlust"
+      },
+      "rc_guete": {
+        "name": "RC Güte"
+      },
+      "rc_status": {
+        "name": "RC Status"
+      },
+      "vorheiz_potential": {
+        "name": "Vorheiz-Potential"
+      },
+      "qualitaetsabdeckung": {
+        "name": "Qualitätsabdeckung"
+      },
+      "tage_gesamt": {
+        "name": "Tage gesamt"
+      },
+      "konfigurationsquelle": {
+        "name": "Konfigurationsquelle"
+      },
+      "addon_version": {
+        "name": "Add-on Version"
+      },
+      "letzter_lauf": {
+        "name": "Letzter Lauf"
+      }
+    },
+    "binary_sensor": {
+      "kalibriert": {
+        "name": "Speicher kalibriert"
       }
     }
   },
