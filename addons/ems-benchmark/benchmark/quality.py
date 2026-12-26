@@ -44,4 +44,28 @@ def quality_check(traces: dict, dt_h: float,
           and flags["import_kwh"] >= min_import_kwh
           and flags["hp_kwh"] + flags["wb_kwh"] >= 0  # sanity
           and np.any(traces["price_imp"] != 0))
+
+    # Eingefrorene Serie: wenn die Datenzufuhr stirbt (MQTT-Broker weg), hält
+    # HA den letzten Wert unbegrenzt — Coverage bleibt 1.0, die Bilanz
+    # schließt sogar (konstanter Import = konstanter Verbrauch). Nur die
+    # Streuung entlarvt es. Real beobachtet 17.–25.12.2026 in Ägypten:
+    # ems-sim-MQTT tot, acht identische Tage mit Import 34,44 kWh.
+    # Ab 240 Slots geprüft — kleine Test-Traces bleiben unberührt.
+    if n >= 240:
+        stds = []
+        for key in ("imp", "base_load", "hp", "wb", "pv"):
+            x = traces.get(key)
+            if x is None:
+                continue
+            v = np.asarray(x)[valid]
+            if v.size and np.all(np.isfinite(v)):
+                stds.append(float(np.std(v)))
+        if stds and max(stds) < 1e-3:  # kW — reale Messreihen streuen weit mehr
+            flags["frozen"] = True
+            flags["reason"] = "frozen"
+            flags["reason_text"] = ("Alle Leistungs-Sensoren waren über den ganzen "
+                                    "Tag konstant — Datenzufuhr eingefroren "
+                                    "(z. B. MQTT-Ausfall der Datenquelle). "
+                                    "Der Tag wird nicht bewertet.")
+            ok = False
     return ok, flags

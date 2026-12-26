@@ -186,6 +186,27 @@ check("8f Preise null -> nicht ok", not ok)
 ok, f = quality_check(traces(imp=0.01, base=0.01), DT)
 check("8g Import < 0.5 kWh -> nicht ok", not ok, f"import={f['import_kwh']}")
 
+# --- 8h) Eingefrorene Serie (MQTT-Zufuhr tot, HA hält letzten Wert; Ägypten 12/2026) ---
+NF = 1440
+DT1 = 1 / 60
+def ftraces(imp=1.435, base=1.435, hp=0.0):
+    return {"imp": np.full(NF, imp), "exp": np.zeros(NF), "pv": np.zeros(NF),
+            "base_load": np.full(NF, base), "hp": np.full(NF, hp),
+            "wb": np.zeros(NF), "price_imp": np.full(NF, 0.3),
+            "nan_mask": np.zeros(NF, bool)}
+ok, f = quality_check(ftraces(), DT1)
+check("8h eingefrorener Tag -> abgelehnt mit reason=frozen",
+      (not ok) and f.get("reason") == "frozen", str(f))
+noise = np.random.default_rng(7).normal(0, 0.05, NF)
+t = ftraces(); jit = 1.435 + noise
+t["imp"] = jit; t["base_load"] = jit   # Bilanz bleibt exakt, nur Streuung da
+ok, f = quality_check(t, DT1)
+check("8i same day mit Streuung -> ok", ok, str(f))
+t2 = ftraces(); t2["hp"] = np.where(np.arange(NF) % 3 < 1, 1.2, 0.0)
+t2["imp"] = t2["base_load"] + t2["hp"]  # WP schaltet -> imp/hp streuen
+ok, f = quality_check(t2, DT1)
+check("8j schaltende WP (nur hp streut) -> ok", ok, str(f))
+
 # --- 9) Zaehlpunkt-Richtung: kein Waschen bei price_exp > price_imp ---
 # Kein PV, keine Last, Speicher 0 kW: physikalisch ist nichts moeglich,
 # also muss der Optimum auf 0 EUR kommen. Ohne Complementarity kauft das

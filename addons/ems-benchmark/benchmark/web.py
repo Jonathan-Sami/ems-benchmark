@@ -295,7 +295,7 @@ function render(){
  const sk=w.filter(d=>d.q==null&&d.o==null);
  let rl='';
  if(w.length){rl=`${w[0].d} bis ${w[w.length-1].d} · ${qd.length} gewertete Tage`;
-  if(sk.length){const cfg=sk.filter(d=>d.reason==='config').length,cov=sk.length-cfg;const parts=[];if(cov)parts.push(cov+'× Sensorabdeckung unter 90 %');if(cfg)parts.push(cfg+'× Konfigurationsproblem (Index > 100 %)');rl+=` · <span class="bad">⚠ ${sk.length} Tag(e) verworfen: ${parts.join(' · ')}, nicht gewertet und nicht übertragen</span>`;}
+  if(sk.length){const cfg=sk.filter(d=>d.reason==='config').length,fr=sk.filter(d=>d.reason==='frozen').length,cov=sk.length-cfg-fr;const parts=[];if(cov)parts.push(cov+'× Sensorabdeckung unter 90 %');if(cfg)parts.push(cfg+'× Konfigurationsproblem (Index > 100 %)');if(fr)parts.push(fr+'× eingefrorene Datenzufuhr');rl+=` · <span class="bad">⚠ ${sk.length} Tag(e) verworfen: ${parts.join(' · ')}, nicht gewertet und nicht übertragen</span>`;}
   if(period==='woche')rl=`KW ${kwnum(anchorEl.value)} · `+rl;
   else if(period==='monat')rl=anchorEl.value.slice(0,7)+' · '+rl;
   else if(period==='jahr')rl=anchorEl.value.slice(0,4)+' · '+rl;}
