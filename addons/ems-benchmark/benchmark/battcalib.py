@@ -17,15 +17,22 @@ Guards gegen Müll (hier sterben solche Kalibrierungen):
     darunter dominiert Quantisierungsrauschen)
   - Std/Mittel der Segmentleistung <= 0,5 (sonst verschmiert die Mittelung)
   - Ausreißer-η: nur 0,50 <= η_rt <= 1,02 akzeptiert. Auf SEGMENTEBENE gilt
-    ein weiteres Plausibilitätsband [0,30; 1,60] — Begründung: die E3DC-Messung
-    (21.-24.12.2026) zeigt, dass die SOC-Referenzkapazität des BMS (~4,35 kWh)
-    systematisch unter der konfigurierten Nennkapazität (4,8 kWh) liegt.
-    Die Einweg-η erscheinen damit um ~10 % zu hoch (Laden 1,04-1,14) bzw. zu
-    niedrig (Entladen 0,84-0,90) — das PRODUKT η_rt = η_lade·η_entlade ist
-    jedoch exakt kapazitätsinvariant (C kürzt sich raus) und bleibt korrekt
-    gemessen. Ein Segment-Guard [0,50;1,02] würde auf solchen Anlagen jeden
-    Ladevorgang verwerfen und die Kalibrierung unmöglich machen, ohne Müll
-    stärker zu filtern als Median + Band auf η_rt + die übrigen Guards.
+    ein weiteres Plausibilitätsband [0,30; 1,60] — Begründung: die
+    SOC-Referenzkapazität des BMS kann unter der Nennkapazität liegen. Real
+    auf 144 gemessen (26.12.2026, über die E3DC-eigenen Zähler
+    battery_charge/discharge_energy gegen ΔSOC): 4,34 kWh pro 100 SOC-Punkte
+    (Laden 4,45, Entladen 4,19) statt 4,8 kWh Datenblatt — das BMS referenziert
+    den SOC auf die angelernte Ist-Kapazität. Mit falscher Kapazität
+    erscheinen die Einweg-η um den Faktor zu hoch (Laden) bzw. zu niedrig
+    (Entladen); das PRODUKT η_rt = η_lade·η_entlade ist jedoch exakt
+    kapazitätsinvariant (C kürzt sich raus) und bleibt korrekt gemessen.
+    Anlage 144 seit 26.12.2026 auf 4,4 kWh konfiguriert (Symmetrie-Anker:
+    Kapazität, die η_lade ≈ η_entlade ≈ sqrt(η_rt=0,944) ergibt, liefert 4,42);
+    Ladeband-Median fiel damit von 1,056 auf 0,968 — die η≤1-Klemmung greift
+    nicht mehr. Ein Segment-Guard [0,50;1,02] würde auf Anlagen mit
+    Kapazitätsabweichung jeden Ladevorgang verwerfen und die Kalibrierung
+    unmöglich machen, ohne Müll stärker zu filtern als Median + Band auf η_rt
+    + die übrigen Guards.
   - Aggregation: Median ueber alle Segmente der letzten 14 Tage, getrennt nach
     Lade-/Entladerichtung und Leistungsband (<25 %, 25-50 %, 50-75 %, >75 %
     der konfigurierten Maximalleistung der jeweiligen Richtung)
