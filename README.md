@@ -90,6 +90,43 @@ Pro Kalendertag (Experiment, 10-Sekunden- bis 15-Min-Raster, konfigurierbar):
   alte MQTT-Sensoren laufen damit leer und können aus der Entitäten-Registry
   entfernt werden; ein Doppel-Update zweier Sensor-Sätze gibt es nicht mehr.
 
+## Datenbanken: WP-Kennfelder, Speicher, Wallboxen — Quellen und Qualitätsklassen
+
+Drei kuratierte Produktdatenbanken stecken die Randbedingungen des Benchmarks
+ab. Alle entstehen reproduzierbar aus Skripten unter `scripts/`, nie von Hand
+an den JSON-Dateien; die Rohrecherche liegt unter `research/` (Quellen je
+Eintrag, Quellenpflicht).
+
+- **WP-Kennfelder** (`benchmark/data/wp_kennfelder.json`, gepflegt mit
+  `scripts/wp_kennfeld_check.py` / `wp_kennfeld_merge.py`): 93 Modelle, COP
+  nach EN 14511 aus Hersteller-Datenblättern. Grundlage für COP(t) und
+  Modulationsgrenzen.
+- **Speicher** (`benchmark/data/speicher_kennfelder.json`, Generator
+  `scripts/gen_kennfelder_db.py`): ~196 Modelle (E3DC, BYD, Sungrow, Huawei,
+  Tesla, LG, Fronius, …) mit Kapazität, Lade-/Entladeleistung, η_rt und
+  EMS-Schnittstelle. η-Spalte `eta_gemessen` kommt nur aus B/C-Quellen
+  (Community-/Messwerte, z. B. HTW-Messreihen) und trägt immer ihre Quelle —
+  keine erfundenen Wirkungsgrade. Die DB speist u. a. die
+  Nennwert-Referenz der Kapazitäts-Messung (capcalib, v0.24).
+- **Wallboxen** (`benchmark/data/wallbox_kennfelder.json`, gleicher
+  Generator): ~60 Modelle mit max. Leistung, Mindeststrom, Phasen und
+  Dynamik-Fähigkeit (OCPP/PWM). Nicht-dynamische Wallboxen bekommen einen
+  Hinweis auf die Benchmark-Grenze (Optimum setzt 1-min-Taktung voraus).
+
+**Qualitätsklassen:** A = offizielles Datenblatt, B = Fachhandel/Datenbank
+mit dokumentierten Werten, C = Community/Forum. Auto-Übernahme im
+Konfigurations-Flow (v0.25) erfolgt nur bei A/B ohne Ausreißer-Markierung;
+C-Einträge stehen als Hinweis bereit. Ausreißer (2σ + MAD gegen den
+Hersteller-Median, mit IQR-Guard für modulare Familien) werden markiert,
+nie gelöscht — `warnung` entzieht die Auto-Übernahme bis zur Gegenprüfung.
+Duplikate (gleiche Hersteller/Modell-Normform) verschmelzen zur besseren
+Klasse.
+
+Im Flow gilt: gewähltes Modell → Datenblattwerte werden gesetzt und im
+Prüfschritt mit Quelle angezeigt („Aus Datenblatt übernommen: 8,7 kWh /
+4,5 kW / η 0,98 — Quelle: …“); explizite Nutzerzahl schlägt Kennfeld,
+Kennfeld schlägt Default.
+
 ## Was wir bewusst nicht tun
 
 - **Keine Haus-Simulation im Index.** Das Optimum plant ohne thermische
@@ -176,6 +213,10 @@ tests/kennfeld_bounds_test.py Kennfeld-Modulationsgrenzen im MILP: p_min*y<=p<=
                           Messwert-Obergrenze (v0.15.2), Relax-Fallback
 tests/kennfeld_selectable_test.py Jedes Dropdown-Modell loesbar: flache
                           Punktewolken (1-d-Fallback), kein Tag darf verloren gehen
+tests/kennfelder_db_test.py Speicher-/Wallbox-Kennfelder (v0.25): Schema und
+                          Quellenpflicht aller Eintraege, keine erfundenen η,
+                          Dropdown-Teilmenge, Daemon-Prioritaet Zahl>Kennfeld>
+                          Default, 2σ-Mechanismus synthetisch
 tests/version_label_test.py Versions-Label: kein veralteter Fallback-String
 tests/rcfit_test.py       RC-Vorheiz-Analyse: Fit bekannter C/G auf <10 %,
                           R²-/Heizstunden-Gates, thermische Gegenrechnung
@@ -222,6 +263,7 @@ python -m venv .venv && .venv/bin/pip install numpy scipy
 .venv/bin/python tests/battcalib_test.py    # Speicher-η-Kalibrierung
 .venv/bin/python tests/pv_hp_shift_test.py  # WP-Verschiebung in PV-Stunden
 .venv/bin/python tests/settings_overlay_test.py # Integrations-Bridge
+.venv/bin/python tests/kennfelder_db_test.py    # Speicher-/Wallbox-Kennfelder
 ```
 
 Der Server ist bewusst Python-stdlib + SQLite (kein Framework, kein venv),

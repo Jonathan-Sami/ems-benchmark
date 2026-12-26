@@ -39,20 +39,32 @@
         "title": "Speicher",
         "description": "Capacity need not be known: the benchmark measures it from operation (charge/discharge segments against state of charge). A provided value serves as a starting point until the measurement is valid.",
         "data_description": {
-          "Kapazität in kWh": "Optional — if known, otherwise we measure it from operation."
+          "Kapazität in kWh": "Optional — if known, otherwise we measure it from operation.",
+          "Speichermodell (Hersteller/Modell)": "From the curated catalogue (researched datasheets, quality A/B only). After you pick a model the flow shows the adopted values with their source — review and correct if needed. 'Eigene Angabe' keeps all fields manual."
         }
       },
       "waermepumpe": {
         "title": "Wärmepumpe"
       },
       "wallbox": {
-        "title": "Wallbox"
+        "title": "Wallbox",
+        "data_description": {
+          "Wallboxmodell (Hersteller/Modell)": "From the curated catalogue (researched datasheets, quality A/B only). Adopts max power and minimum current; if the wallbox is not dynamically controllable the flow points out the benchmark limit. 'Eigene Angabe' keeps all fields manual."
+        }
       },
       "tarif": {
         "title": "Tarif"
       },
       "teilen": {
         "title": "Datenteilung"
+      },
+      "speicher_uebernommen": {
+        "title": "Battery — check datasheet values",
+        "description": "The values below were taken from the datasheet and can be corrected — press Next to confirm.\n\n{uebernommen}"
+      },
+      "wallbox_uebernommen": {
+        "title": "Wallbox — check datasheet values",
+        "description": "The values below were taken from the datasheet and can be corrected — press Next to confirm.\n\n{uebernommen}"
       }
     },
     "error": {

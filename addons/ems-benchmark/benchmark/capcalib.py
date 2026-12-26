@@ -257,7 +257,8 @@ def nennwert(brand, cap_cfg, path=None, tol=0.15):
         dev = abs(ref - cap_cfg) / cap_cfg
         if dev > tol:
             continue
-        rank = (0 if m.get("datenqualitaet") == "A" else 1, dev)
+        q = m.get("qualitaet") or m.get("datenqualitaet")  # v0.25 Schema, alt: datenqualitaet
+        rank = (0 if q == "A" else 1, dev)
         if best is None or rank < best[0]:
             best = (rank, m, ref)
     if not best:
@@ -267,4 +268,4 @@ def nennwert(brand, cap_cfg, path=None, tol=0.15):
             "nennwert_kwh": ref,
             "nennwert_art": ("nutzbar" if m.get("kapazitaet_nutzbar_kwh")
                              else "nominal"),
-            "datenqualitaet": m.get("datenqualitaet")}
+            "datenqualitaet": m.get("qualitaet") or m.get("datenqualitaet")}

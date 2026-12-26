@@ -12,6 +12,9 @@ import tempfile
 
 SCHEMA_VERSION = 1
 
+# Sentinel des Modell-Dropdowns: Nutzer will alle Felder manuell lassen.
+EIGENE_ANGABE = "__eigene__"
+
 # Deutsche Schluessel je Schritt — MÜSSEN mit dem schema:-Block in
 # addons/ems-benchmark/config.yaml uebereinstimmen (tests/settings_overlay_test.py
 # prueft das gegen config.yaml).
@@ -22,6 +25,7 @@ ZAHLER_KEYS = [
     "Hausverbrauch",
 ]
 SPEICHER_KEYS = [
+    "Speicher-Modell",
     "Kapazität in kWh",
     "Ladeleistung in kW",
     "Entladeleistung in kW",
@@ -40,6 +44,7 @@ WB_KEYS = [
     "Auto anwesend (Binärsensor)",
     "Mindestleistung in kW",
     "Höchstleistung in kW",
+    "Wallbox-Modell",
 ]
 TARIF_KEYS = [
     "Preis Bezug (Sensor)",
@@ -54,6 +59,12 @@ def _s(v):
     return str(v or "").strip()
 
 
+def _modell(v):
+    """Dropdown-Wert -> freitextliche Modellangabe ('Eigene Angabe' -> leer)."""
+    v = _s(v)
+    return "" if not v or v == EIGENE_ANGABE else v
+
+
 def build_options(collected: dict) -> dict:
     """Gesammelte Flow-Eingaben -> Options-Dict in Add-on-Form (deutsche Keys).
 
@@ -66,6 +77,7 @@ def build_options(collected: dict) -> dict:
         "Zähler": {k: _s(collected.get(k)) for k in ZAHLER_KEYS},
         "Wechselrichter": {"PV Leistung": _s(collected.get("PV Leistung"))},
         "Speicher": {
+            "Speicher-Modell": _modell(collected.get("Speichermodell (Hersteller/Modell)")),
             "Kapazität in kWh": float(collected.get("Kapazität in kWh") or 0),
             "Ladeleistung in kW": float(collected.get("Ladeleistung in kW") or 0),
             "Entladeleistung in kW": float(collected.get("Entladeleistung in kW") or 0),
@@ -83,6 +95,7 @@ def build_options(collected: dict) -> dict:
             "Auto anwesend (Binärsensor)": _s(collected.get("Auto anwesend (Binärsensor)")),
             "Mindestleistung in kW": float(collected.get("Mindestleistung in kW") or 1.0),
             "Höchstleistung in kW": float(collected.get("Höchstleistung in kW") or 11.0),
+            "Wallbox-Modell": _modell(collected.get("Wallboxmodell (Hersteller/Modell)")),
         },
         "Tarif": {
             "Preis Bezug (Sensor)": _s(collected.get("Preis Bezug (Sensor)")),
@@ -114,6 +127,7 @@ def flow_prefill(options: dict) -> dict:
     out = {
         "Auflösung": options.get("Auflösung") or "1 Minute",
         "PV Leistung": g("Wechselrichter", "PV Leistung"),
+        "Speichermodell (Hersteller/Modell)": g("Speicher", "Speicher-Modell"),
         "Kapazität in kWh": (options.get("Speicher") or {}).get("Kapazität in kWh", 0.0),
         "Ladeleistung in kW": (options.get("Speicher") or {}).get("Ladeleistung in kW", 0.0),
         "Entladeleistung in kW": (options.get("Speicher") or {}).get("Entladeleistung in kW", 0.0),
@@ -126,6 +140,7 @@ def flow_prefill(options: dict) -> dict:
         "Raumtemperatur (Sensor)": g("Wärmepumpe", "Raumtemperatur (Sensor)"),
         "Sensor (Wallbox)": g("Wallbox", "Sensor"),
         "Auto anwesend (Binärsensor)": g("Wallbox", "Auto anwesend (Binärsensor)"),
+        "Wallboxmodell (Hersteller/Modell)": g("Wallbox", "Wallbox-Modell"),
         "Mindestleistung in kW": (options.get("Wallbox") or {}).get("Mindestleistung in kW", 1.0),
         "Höchstleistung in kW": (options.get("Wallbox") or {}).get("Höchstleistung in kW", 11.0),
         "Preis Bezug (Sensor)": g("Tarif", "Preis Bezug (Sensor)"),

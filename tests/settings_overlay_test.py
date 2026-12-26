@@ -150,6 +150,7 @@ FLOW_EINGABE = {
     "Netz Einspeisung (nur bei getrennten Sensoren)": None,
     "Hausverbrauch": "sensor.house",
     "PV Leistung": "sensor.pv",
+    "Speichermodell (Hersteller/Modell)": "E3DC S10 E 9.75",
     "Kapazität in kWh": 9.9,
     "Ladeleistung in kW": 2.2,
     "Entladeleistung in kW": 2.2,
@@ -161,6 +162,7 @@ FLOW_EINGABE = {
     "Vorlauf-Soll (Sensor)": "sensor.flow",
     "Raumtemperatur (Sensor)": None,
     "Sensor (Wallbox)": "sensor.wb",
+    "Wallboxmodell (Hersteller/Modell)": "go-eCharger (go-e GmbH) HOME+ 11 kW",
     "Auto anwesend (Binärsensor)": "binary_sensor.wb_conn",
     "Mindestleistung in kW": 1.0,
     "Höchstleistung in kW": 11.0,
@@ -236,7 +238,9 @@ def test_options_flow_deckung():
                 walk(v)
 
     walk(helpers.build_options(FLOW_EINGABE))
-    renames = {"Sensor (Wärmepumpe)", "Sensor (Wallbox)"}  # -> Block.Sensor
+    renames = {"Sensor (Wärmepumpe)", "Sensor (Wallbox)",
+               "Speichermodell (Hersteller/Modell)",   # -> Speicher.Speicher-Modell
+               "Wallboxmodell (Hersteller/Modell)"}   # -> Wallbox.Wallbox-Modell
     missing = {k for k in shown if k not in flat and k not in renames}
     ok(not missing, f"Flow-Felder alle in build_options ({len(shown)} Felder, fehlen: {missing})")
 

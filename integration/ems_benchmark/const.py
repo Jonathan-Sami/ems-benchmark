@@ -2,7 +2,7 @@
 from datetime import timedelta
 
 DOMAIN = "ems_benchmark"
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 
 CONF_BASE_URL = "base_url"
 CONF_OPTIONS = "options"

@@ -28,6 +28,7 @@ from benchmark.model import (BenchConfig, BatteryConfig, DeviceLimits, DayData,
                              run_day, run_day_band_eta, run_day_thermal,
                              shapley_split)
 from benchmark import kennfeld
+from benchmark import kennfelder_db
 
 # Die echte Add-on-Version wird beim Build aus dem Supervisor-Build-Arg
 # in /opt/benchmark/VERSION gebrannt (Env-Var HASSIO_ADDON_VERSION gibt es nicht).
@@ -157,7 +158,31 @@ def _run_opts_v6(raw: dict) -> dict:
     }.get(s(raw.get("Auflösung", raw.get("Aufloesung"))), 60)
     modus = s(tf.get("Einspeisung"))
     fix = tf.get("Feste Vergütung in €/kWh (nur bei Einspeisevergütung)")
-    eff = float(sp.get("Wirkungsgrad in %", 100))
+    # v0.25.0 Kennfeld-Übernahme: settings.json darf 'Speicher-Modell' /
+    # 'Wallbox-Modell' als Freitext tragen. Priorität: explizite Nutzerzahl >
+    # Kennfeldwert > Default. Ein vom Flow gesetzter Wert ist immer eine
+    # Nutzerzahl (der Flow schreibt die geprüften Datenblattwerte), der
+    # Kennfeld-Pfad füllt also vor allem handgeschriebene settings.json.
+    sp_kb = kennfelder_db.lookup_speicher(s(sp.get("Speicher-Modell")))
+    wb_kb = kennfelder_db.lookup_wallbox(s(wb.get("Wallbox-Modell")))
+
+    def _kb(v, kb_wert):
+        """Explizite Zahl (>0) gewinnt; leer/0/Müll -> Kennfeldwert."""
+        try:
+            f = float(v)
+        except (TypeError, ValueError):
+            f = 0.0
+        if f > 0:
+            return f
+        try:
+            return float(kb_wert) if kb_wert else 0.0
+        except (TypeError, ValueError):
+            return 0.0
+
+    eff = _kb(sp.get("Wirkungsgrad in %"),
+              (sp_kb["eta_rt"] * 100) if sp_kb and sp_kb.get("eta_rt") else None)
+    if not eff:
+        eff = 100.0
     if eff > 1.5:
         eff /= 100.0
     # Kennfeld-Modell: Dropdown-Label (neu) oder alt: Modell-ID (Bestandsanlagen)
@@ -192,9 +217,12 @@ def _run_opts_v6(raw: dict) -> dict:
             "t_room": s(wp.get("Raumtemperatur (Sensor)")),
         },
         "battery": {
-            "capacity_kwh": float(sp.get("Kapazität in kWh", 0) or 0),
-            "p_charge_max": float(sp.get("Ladeleistung in kW", 0) or 0),
-            "p_discharge_max": float(sp.get("Entladeleistung in kW", 0) or 0),
+            "capacity_kwh": _kb(sp.get("Kapazität in kWh"),
+                                sp_kb and sp_kb.get("kapazitaet_kwh")),
+            "p_charge_max": _kb(sp.get("Ladeleistung in kW"),
+                                sp_kb and sp_kb.get("ladeleistung_kw")),
+            "p_discharge_max": _kb(sp.get("Entladeleistung in kW"),
+                                   sp_kb and sp_kb.get("leistung_kw")),
             "eta": eff,
         },
         "hp": {"p_min": _lim(wp.get("Mindestleistung in kW"), 0.5),
@@ -205,18 +233,20 @@ def _run_opts_v6(raw: dict) -> dict:
                              "niveau": float(wp.get("Heizkurve Niveau")
                                              or wp.get("Heizkurz Niveau") or 25.0)}
                             if kf_modell else None)},
-        "wallbox": {"p_min": _lim(wb.get("Mindestleistung in kW"), 1.0),
-                    "p_max": _lim(wb.get("Höchstleistung in kW"), 11.0)},
+        "wallbox": {"p_min": _lim(wb.get("Mindestleistung in kW"),
+                                  kennfelder_db.wallbox_min_kw(wb_kb) or 1.0),
+                    "p_max": _lim(wb.get("Höchstleistung in kW"),
+                                  (wb_kb and wb_kb.get("leistung_kw")) or 11.0)},
         # Gerät ohne Sensor => existiert für das Optimum nicht (Grenzen 0)
         "_devices_on": {"hp": bool(s(wp.get("Sensor"))),
                         "wb": bool(s(wb.get("Sensor")))},
         "devices": {
             "ems_product": norm_hems(s(h.get("Hersteller"))),
-            "battery_brand": s(sp.get("Hersteller")),
+            "battery_brand": s(sp.get("Hersteller")) or (sp_kb and sp_kb["hersteller"]) or "",
             "pv_brand": s(wr.get("Hersteller") or h.get("Wechselrichter")),
             "hp_brand": (kennfeld.model_brand(kf_modell) if kf_modell
                          else s(wp.get("Hersteller"))),
-            "wallbox_brand": s(wb.get("Hersteller")),
+            "wallbox_brand": s(wb.get("Hersteller")) or (wb_kb and wb_kb["hersteller"]) or "",
         },
     }
 

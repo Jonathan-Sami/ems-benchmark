@@ -39,20 +39,32 @@
         "title": "Speicher",
         "description": "Die Kapazität muss nicht bekannt sein: der Benchmark misst sie aus dem Betrieb (Lade-/Entladesegmente gegen den Ladezustand). Ein getragener Wert dient als Startwert, bis die Messung gültig ist.",
         "data_description": {
-          "Kapazität in kWh": "Optional — wenn bekannt, sonst messen wir sie aus dem Betrieb."
+          "Kapazität in kWh": "Optional — wenn bekannt, sonst messen wir sie aus dem Betrieb.",
+          "Speichermodell (Hersteller/Modell)": "Aus dem Kuratkatalog (recherchierte Datenblätter, nur Datenqualität A/B). Nach der Auswahl zeigt der Flow die übernommenen Werte mit Quelle — prüfen und bei Bedarf korrigieren. 'Eigene Angabe' lässt alle Felder manuell."
         }
       },
       "waermepumpe": {
         "title": "Wärmepumpe"
       },
       "wallbox": {
-        "title": "Wallbox"
+        "title": "Wallbox",
+        "data_description": {
+          "Wallboxmodell (Hersteller/Modell)": "Aus dem Kuratkatalog (recherchierte Datenblätter, nur Datenqualität A/B). Übernommen werden Höchstleistung und Mindeststrom; bei nicht dynamisch steuerbaren Wallboxen weist der Flow auf die Benchmark-Grenze hin. 'Eigene Angabe' lässt alle Felder manuell."
+        }
       },
       "tarif": {
         "title": "Tarif"
       },
       "teilen": {
         "title": "Datenteilung"
+      },
+      "speicher_uebernommen": {
+        "title": "Speicher — Datenblattwerte prüfen",
+        "description": "Die Werte unten sind aus dem Datenblatt übernommen und können korrigiert werden — mit Weiter bestätigst du sie.\n\n{uebernommen}"
+      },
+      "wallbox_uebernommen": {
+        "title": "Wallbox — Datenblattwerte prüfen",
+        "description": "Die Werte unten sind aus dem Datenblatt übernommen und können korrigiert werden — mit Weiter bestätigst du sie.\n\n{uebernommen}"
       }
     },
     "error": {
