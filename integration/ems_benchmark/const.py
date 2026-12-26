@@ -2,7 +2,7 @@
 from datetime import timedelta
 
 DOMAIN = "ems_benchmark"
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 CONF_BASE_URL = "base_url"
 CONF_OPTIONS = "options"
@@ -64,6 +64,14 @@ EXTRAS = [
      ("eta", "datenblatt_pct"), ""),
     ("wirkungsgrad_segmente", "Wirkungsgrad Segmente", None, None, "measurement", 0,
      ("eta", "n_segmente"), ""),
+    ("gemessene_kapazitaet", "Gemessene Kapazität", "kWh", None, "measurement", 2,
+     ("kapazitaet", "kapazitaet_kwh"), ""),
+    ("nennkapazitaet", "Nennkapazität", "kWh", None, None, 2,
+     ("kapazitaet", "nennwert_kwh"), ""),
+    ("degradation_nennwert", "Degradation ggü. Nennwert", "%", None,
+     "measurement", 1, ("kapazitaet", "degradation_pct"), ""),
+    ("kapazitaet_status", "Kapazität Status", None, None, None, None,
+     ("kapazitaet", "status"), "diagnostic"),
     ("rc_warmekapazitaet", "RC Wärmekapazität", "Wh/K", None, "measurement", 0,
      ("rc", "c_wh_k"), ""),
     ("rc_warmeverlust", "RC Wärmeverlust", "W/K", None, "measurement", 0,

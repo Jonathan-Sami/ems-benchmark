@@ -97,7 +97,10 @@ def schema_pv(p):
 
 def schema_speicher(p):
     return vol.Schema({
-        _req("Kapazität in kWh", p): _num(0.1, 10000, 0.1, "kWh"),
+        # v1.3.0: Kapazität ist optional — der Benchmark misst sie aus dem
+        # Betrieb (capcalib, v0.24.0). Ein getragener Wert ist Startschätzung
+        # und Anker, bis die Messung gueltig ist.
+        _opt("Kapazität in kWh", p): _num(0.1, 10000, 0.1, "kWh"),
         _req("Ladeleistung in kW", p): _num(0, 1000, 0.1, "kW"),
         _req("Entladeleistung in kW", p): _num(0, 1000, 0.1, "kW"),
         _req("Wirkungsgrad in %", p): _num(1, 100, 1, "%"),

@@ -31,6 +31,14 @@ CREATE TABLE IF NOT EXISTS rc_potential (
   c_wh_k REAL, g_w_k REAL, r2 REAL,
   k_buffer REAL, k_real REAL, potential_pct REAL
 );
+CREATE TABLE IF NOT EXISTS cap_calib (
+  datum TEXT PRIMARY KEY,
+  segs_json TEXT,
+  n_full INTEGER, n_joint INTEGER,
+  c_full REAL, c_joint REAL,
+  kapazitaet REAL, methode TEXT,
+  gueltig INTEGER
+);
 """
 
 # Spalten, die erst mit v0.17.0 in die days-Tabelle kamen — Altdatenbanken
@@ -144,6 +152,50 @@ def batt_calib_latest(con):
         return None
     return {"datum": row[0], "eta_rt": row[1],
             "n_lade": row[2] or 0, "n_entlade": row[3] or 0}
+
+
+# --- Kapazitäts-Kalibrierung (v0.24.0, Konzept §1b) --------------------------
+
+def save_cap_calib(con, datum, rec, agg=None):
+    """Segment-Pool eines Tages (capcalib.day_record) + die Fenster-
+    Aggregation desselben Laufs (Diagnose-Felder; Autorität für die MILP ist
+    der jeweils frische capcalib.estimate-Lauf im Daemon)."""
+    agg = agg or {}
+    con.execute(
+        "INSERT OR REPLACE INTO cap_calib VALUES (?,?,?,?,?,?,?,?,?)",
+        (datum, json.dumps(rec.get("segs") or []),
+         agg.get("n_full", 0), agg.get("n_joint", 0),
+         agg.get("c_full"), agg.get("c_joint"),
+         agg.get("kapazitaet"), agg.get("methode"),
+         int(bool(agg.get("gueltig")))))
+    con.commit()
+
+
+def cap_calib_rows(con, since=None, until=None):
+    """Tagesdatensätze des Fensters als capcalib.estimate-kompatible Dicts."""
+    sql = "SELECT segs_json FROM cap_calib"
+    conds, args = [], []
+    if since:
+        conds.append("datum>=?")
+        args.append(since)
+    if until:
+        conds.append("datum<=?")
+        args.append(until)
+    if conds:
+        sql += " WHERE " + " AND ".join(conds)
+    return [{"segs": json.loads(r[0])} for r in con.execute(sql, args)
+            .fetchall() if r[0]]
+
+
+def cap_calib_latest_valid(con):
+    """Letzter gültiger Messwert {datum, kapazitaet, methode} oder None."""
+    row = con.execute(
+        "SELECT datum, kapazitaet, methode FROM cap_calib"
+        " WHERE gueltig=1 AND kapazitaet IS NOT NULL"
+        " ORDER BY datum DESC LIMIT 1").fetchone()
+    if not row:
+        return None
+    return {"datum": row[0], "kapazitaet": row[1], "methode": row[2]}
 
 
 # --- RC-Vorheiz-Analyse (v0.18.0, Konzept §3) -------------------------------

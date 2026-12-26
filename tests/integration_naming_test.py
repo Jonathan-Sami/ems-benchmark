@@ -7,8 +7,10 @@ sensor.ems_benchmark_real_kosten_*, sensor.ems_benchmark_optimum_kosten_*,
 sensor.ems_benchmark_autarkie_*, sensor.ems_benchmark_eigenverbrauch_*.
 
 Seit v0.23.0 kommen die EXTRAS dazu (Shapley, η, RC, Qualitaet/Meta) plus ein
-Binary-Sensor 'Speicher kalibriert'. Geproeft werden Doppel-Prefix-Freiheit
-und Einheiten/device_class beider Gruppen.
+Binary-Sensor 'Speicher kalibriert'; seit v0.24.0 auch die Kapazitaets-Sensoren
+(Gemessene Kapazitaet, Nennkapazitaet, Degradation, Status) — 51 Namen + 1
+Binary. Geproeft werden Doppel-Prefix-Freiheit und Einheiten/device_class
+beider Gruppen.
 
 HA leitet die entity_id aus Geraetename ("EMS Benchmark") plus Uebersetzungs-
 name ab. Enthaelt der Uebersetzungsname selbst schon "EMS Benchmark", entsteht
@@ -75,8 +77,8 @@ def const_list(name):
 
 extras = const_list("EXTRAS")            # (key, label, unit, dc, sc, prec, pfad, kat)
 extras_binary = const_list("EXTRA_BINARY")
-ok(len(extras) == 23 and len(extras_binary) == 1,
-   f"const.py: 23 Extras + 1 Binary ({len(extras)}/{len(extras_binary)})")
+ok(len(extras) == 27 and len(extras_binary) == 1,
+   f"const.py: 27 Extras + 1 Binary ({len(extras)}/{len(extras_binary)})")
 
 # Geraetename und unique_id-Muster (stabil lassen! nur entity_id-Leitung aendern)
 ok('name="EMS Benchmark"' in sensor_src,
@@ -106,7 +108,7 @@ for lang in ("de", "en"):
     data = json.load(open(path, encoding="utf-8"))
     names = data.get("entity", {}).get("sensor", {})
     bin_names = data.get("entity", {}).get("binary_sensor", {})
-    ok(len(names) == 47, f"{lang}.json: 47 Sensornamen ({len(names)})")
+    ok(len(names) == 51, f"{lang}.json: 51 Sensornamen ({len(names)})")
     keys_expect = ({f"{m}_{p}" for m, _ in metrics for p, _ in periods}
                    | {key for key, *_r in extras})
     ok(set(names) == keys_expect, f"{lang}.json: Schluessel = METRICS x PERIODS + EXTRAS")
@@ -142,8 +144,8 @@ for key, label, unit, dc, sc, prec, pfad, kat in extras:
 ok(any(k == "letzter_lauf" and dc == "timestamp"
        for k, _l, _u, dc, *_r in extras),
    "EXTRAS: 'Letzter Lauf' ist timestamp")
-ok(sum(1 for *_r, kat in extras if kat == "diagnostic") == 4,
-   "EXTRAS: genau 4 Betriebs-Meta-Sensoren sind diagnostic")
+ok(sum(1 for *_r, kat in extras if kat == "diagnostic") == 5,
+   "EXTRAS: genau 5 Betriebs-Meta-Sensoren sind diagnostic")
 
 print(f"\n{len(fails)} Fehler" if fails else "\nAlle Checks bestanden")
 sys.exit(1 if fails else 0)

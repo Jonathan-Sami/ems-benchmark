@@ -36,7 +36,11 @@
         "title": "Photovoltaik"
       },
       "speicher": {
-        "title": "Speicher"
+        "title": "Speicher",
+        "description": "Capacity need not be known: the benchmark measures it from operation (charge/discharge segments against state of charge). A provided value serves as a starting point until the measurement is valid.",
+        "data_description": {
+          "Kapazität in kWh": "Optional — if known, otherwise we measure it from operation."
+        }
       },
       "waermepumpe": {
         "title": "Wärmepumpe"
@@ -170,6 +174,18 @@
       },
       "wirkungsgrad_segmente": {
         "name": "Wirkungsgrad Segmente"
+      },
+      "gemessene_kapazitaet": {
+        "name": "Gemessene Kapazität"
+      },
+      "nennkapazitaet": {
+        "name": "Nennkapazität"
+      },
+      "degradation_nennwert": {
+        "name": "Degradation ggü. Nennwert"
+      },
+      "kapazitaet_status": {
+        "name": "Kapazität Status"
       },
       "rc_warmekapazitaet": {
         "name": "RC Wärmekapazität"

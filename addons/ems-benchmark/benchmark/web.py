@@ -788,6 +788,85 @@ def _batt_eta_tile(db_path, sheet_pct):
     return out
 
 
+def _cap_state(db_path, opts):
+    """Daten zur gemessenen Batteriekapazität (v0.24.0, Konzept §1b).
+
+    Autorität ist der Daemon: die letzte cap_calib-Zeile enthält die
+    Fenster-Aggregation seines Laufs (Anker und η_rt korrekt gesetzt) — hier
+    wird nichts nachgerechnet, nur gelesen. Degradation nur, wenn die
+    Nennwert-Referenz aus der Recherche bekannt ist (Hersteller + Kapazität).
+    status: 'gemessen' | 'beobachtung' (zu wenig Segmente) | 'abgelehnt'
+    (Guard) | 'keine_daten'.
+    """
+    from benchmark import capcalib
+    sp = opts.get("Speicher") or {}
+    try:
+        cap_cfg = float(sp.get("Kapazität in kWh", 0) or 0)
+    except (TypeError, ValueError):
+        cap_cfg = 0.0
+    out = {"status": "keine_daten", "kapazitaet_kwh": None,
+           "konfiguriert_kwh": round(cap_cfg, 3) if cap_cfg else None,
+           "nennwert_kwh": None, "nennwert_modell": None,
+           "degradation_pct": None, "methode": None,
+           "n_full": 0, "n_joint": 0, "n_segmente": 0, "grund": None,
+           "gueltig": False, "milp": None}
+    try:
+        con = sqlite3.connect(db_path, timeout=5)
+        try:
+            raw = con.execute(
+                "SELECT v FROM meta WHERE k='cap_milp_last'").fetchone()
+            if raw and raw[0]:
+                out["milp"] = json.loads(raw[0])
+            row = con.execute(
+                "SELECT datum, n_full, n_joint, c_full, c_joint, kapazitaet,"
+                " methode, gueltig FROM cap_calib"
+                " ORDER BY datum DESC LIMIT 1").fetchone()
+        finally:
+            con.close()
+    except Exception:
+        return out  # alte DB ohne cap_calib
+    if not row:
+        return out
+    out["n_full"], out["n_joint"] = row[1] or 0, row[2] or 0
+    out["n_segmente"] = out["n_joint"]
+    out["gueltig"] = bool(row[7])
+    if out["gueltig"]:
+        out["status"] = "gemessen"
+        out["kapazitaet_kwh"] = row[5]
+        out["methode"] = row[6]
+    else:
+        # grund steht im meta (Daemon-Log-Zeiling), dort liegt der Text
+        out["status"] = ("beobachtung" if (out["n_joint"] or out["n_full"])
+                         else "keine_daten")
+        out["grund"] = (out["milp"] or {}).get("grund")
+        if out["grund"] and not out["grund"].startswith("zu wenig"):
+            out["status"] = "abgelehnt"
+    ref = capcalib.nennwert(sp.get("Hersteller") or "",
+                            out["kapazitaet_kwh"] or cap_cfg)
+    if ref:
+        out["nennwert_kwh"] = ref["nennwert_kwh"]
+        out["nennwert_modell"] = ref["modell"]
+        if out["kapazitaet_kwh"]:
+            out["degradation_pct"] = round(
+                100.0 * (ref["nennwert_kwh"] - out["kapazitaet_kwh"])
+                / ref["nennwert_kwh"], 1)
+    return out
+
+
+def _cap_note(cap):
+    """Kurze Zeile im Dashboard-Sub (Muster wie η-Messzeile)."""
+    if cap["status"] == "gemessen":
+        c = f"{cap['kapazitaet_kwh']:.2f}".replace(".", ",")
+        deg = (f", {cap['degradation_pct']:.0f} % unter Nennwert"
+               if cap.get("degradation_pct") is not None else "")
+        return f" · C gemessen: {c} kWh (n={cap['n_segmente']}{deg})"
+    if cap["status"] == "beobachtung":
+        return f" · C-Messung: noch zu wenig Daten (n={cap['n_segmente']})"
+    if cap["status"] == "abgelehnt":
+        return " · C-Messung: Schätzung unplausibel (Guard)"
+    return ""
+
+
 def _rc_state(db_path, room_set):
     """Daten für die Vorheiz-Analyse-Kachel (v0.18.0, Konzept §3).
 
@@ -903,6 +982,9 @@ def _summary_extras(db_path, version, tz):
             "n_segmente": (sc.get("n_lade") or 0) + (sc.get("n_entlade") or 0),
             "milp": eta.get("milp"), "bands": eta.get("bands"),
         }
+
+        # --- Gemessene Kapazität + Degradation (v0.24.0, Konzept §1b) ------
+        out["kapazitaet"] = _cap_state(db_path, opts)
 
         # --- RC-Vorheiz-Analyse (Kachel 'Vorheiz-Analyse') -----------------
         room_set = bool(((opts.get("Wärmepumpe") or {})
@@ -1058,7 +1140,8 @@ def render(db_path, version):
         sheet_pct *= 100.0
     eta_note = _batt_eta_note(db_path, sheet_pct)
     eta_tile = _batt_eta_tile(db_path, sheet_pct)
-    sub = (f"HEMS: {hems_name} · Speicher: {batt_name}{eta_note}"
+    cap_note = _cap_note(_cap_state(db_path, opts))
+    sub = (f"HEMS: {hems_name} · Speicher: {batt_name}{eta_note}{cap_note}"
            f" · Auflösung {res_txt} · Haushalt {hhid[:8] or '–'}")
     hp_on = bool(((opts.get("Wärmepumpe") or {}).get("Sensor") or "").strip())
     wb_on = bool(((opts.get("Wallbox") or {}).get("Sensor") or "").strip())

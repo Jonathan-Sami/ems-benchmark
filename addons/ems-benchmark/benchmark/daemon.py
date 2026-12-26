@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from benchmark import ha, quality, store, push, userconfig, series, battcalib, rcfit
+from benchmark import ha, quality, store, push, userconfig, series, battcalib, rcfit, capcalib
 from benchmark.manufacturers import MANUFACTURERS
 from benchmark.model import (BenchConfig, BatteryConfig, DeviceLimits, DayData,
                              run_day, run_day_band_eta, run_day_thermal,
@@ -377,6 +377,14 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
         d_soc = float(f01[-1] - f01[0])
         bb = o["battery"]
         cap = float(bb["capacity_kwh"])
+        # v0.24.0: gültige Messkapazität ist näher an der Wahrheit als die
+        # Konfiguration (Gate-Toleranz; der frische Lauf kommt weiter unten).
+        try:
+            _cv = store.cap_calib_latest_valid(con)
+            if _cv:
+                cap = float(_cv["kapazitaet"])
+        except Exception:
+            pass
         eta_1w = math.sqrt(float(bb.get("eta", 1.0)) or 1.0)
         batt_net_kwh = d_soc * cap / eta_1w if d_soc > 0 else d_soc * cap * eta_1w
 
@@ -420,6 +428,7 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
     eta_rt_milp = eta_sheet
     eta_c_meas = eta_d_meas = None                  # gemessene Einweg-η
     agg = agg_band = None
+    segs = []
     try:
         segs = battcalib.find_segments(
             batt_net, soc, dt_h, float(b["capacity_kwh"]),
@@ -468,6 +477,61 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
     except Exception as e:
         print(f"{day}: η-Kalibrierung fehlgeschlagen — Datenblatt-Wert bleibt "
               f"({e})")
+    # --- Batteriekapazität aus Messung (v0.24.0, Konzept §1b) ---------------
+    # C und η sind gekoppelt; die Joint-Schätzung sqrt(a·b) (capcalib) löst
+    # das ohne zirkulären η-Eingang. Gültige Messkapazität ersetzt die
+    # konfigurierte im MILP; die mit C_konf gerechneten Einweg-η werden
+    # konsistent reskaliert (k = C_mess/C_konf, η_rt invariant).
+    cap_cfg = float(b["capacity_kwh"])
+    cap_eff = cap_cfg
+    capagg = None
+    try:
+        csegs = segs if cap_cfg > 0 else capcalib.find_segments(
+            batt_net, soc, dt_h, 0.0,
+            float(b["p_charge_max"]), float(b["p_discharge_max"]))
+        prev = store.cap_calib_latest_valid(con)
+        anchor = cap_cfg if cap_cfg > 0 else float(
+            (prev or {}).get("kapazitaet") or 0.0)
+        rec_cap = capcalib.day_record(csegs)
+        rows_cap = store.cap_calib_rows(
+            con,
+            (day - dtm.timedelta(days=capcalib.WINDOW_DAYS - 1)).isoformat(),
+            day.isoformat())
+        capagg = capcalib.estimate(rows_cap + [rec_cap], anchor_cap=anchor,
+                                   eta_rt=(agg or {}).get("eta_rt"),
+                                   eta_sheet=eta_sheet)
+        store.save_cap_calib(con, day.isoformat(), rec_cap, capagg)
+        if capagg["gueltig"]:
+            cap_eff = float(capagg["kapazitaet"])
+            t = lambda v: f"{v:.2f}".replace(".", ",")
+            print(f"{day}: Kapazität: gemessen {t(cap_eff)} kWh "
+                  f"(Methode {capagg['methode']}, {capagg['n_full']} Voll-Lade-, "
+                  f"{capagg['n_joint']} Joint-Segmente, "
+                  f"{capcalib.WINDOW_DAYS}-Tage-Fenster) statt konfiguriert "
+                  f"{t(cap_cfg) if cap_cfg else '—'}")
+        else:
+            print(f"{day}: Kapazität: Messung noch nicht gültig — "
+                  f"{capagg['grund']}")
+    except Exception as e:
+        print(f"{day}: Kapazitäts-Messung fehlgeschlagen — konfigurierter "
+              f"Wert bleibt ({e})")
+    k_cap = (cap_eff / cap_cfg
+             if cap_cfg > 0 and cap_eff > 0 and cap_eff != cap_cfg else 1.0)
+    if k_cap != 1.0:
+        agg = capcalib.rescale_agg(agg, k_cap)
+        agg_band = capcalib.rescale_agg(agg_band, k_cap)
+        if agg and agg.get("valid"):
+            eta_c_meas = min(float(agg["eta_lade"]), 1.0)
+            eta_d_meas = min(float(agg["eta_entlade"]), 1.0)
+    if cap_eff <= 0:
+        print(f"{day}: SKIPPED — Kapazität weder konfiguriert noch gültig "
+              f"messbar (Segment-Pool beobachten)")
+        if quiet_empty:
+            print(f"{day}: Backfill — ohne Eintrag übersprungen")
+            return None
+        store.save_skipped(con, day.isoformat(), BENCHMARK_VERSION, res_sec,
+                           {"coverage": 1.0, "reason": "Kapazität fehlt"})
+        return None
     dd = DayData(
         pv=tr["pv"], base_load=tr["base_load"],
         price_imp=tr["price_imp"], price_exp=tr["price_exp"],
@@ -479,7 +543,7 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
     on = o.get("_devices_on", {"hp": True, "wb": True})
     cfg = BenchConfig(
         battery=BatteryConfig(
-            capacity_kwh=float(b["capacity_kwh"]),
+            capacity_kwh=cap_eff,
             p_charge_max=float(b["p_charge_max"]),
             p_discharge_max=float(b["p_discharge_max"]),
             eta=eta_rt_milp,
@@ -595,6 +659,20 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
                           if eta_info else None),
             "n_lade": (agg or {}).get("n_lade", 0),
             "n_entlade": (agg or {}).get("n_entlade", 0)}))
+    except Exception:
+        pass
+    # Dasselbe Muster für die Kapazität: was im MILP steckt und warum.
+    try:
+        store.meta_set(con, "cap_milp_last", json.dumps({
+            "datum": day.isoformat(),
+            "kapazitaet": round(cap_eff, 3),
+            "konfiguriert": round(cap_cfg, 3) if cap_cfg else None,
+            "quelle": "gemessen" if (capagg or {}).get("gueltig")
+                      else "konfiguriert",
+            "methode": (capagg or {}).get("methode"),
+            "n_full": (capagg or {}).get("n_full", 0),
+            "n_joint": (capagg or {}).get("n_joint", 0),
+            "grund": ((capagg or {}).get("grund") or None)}))
     except Exception:
         pass
     if not (result.quotient is not None and 0 < result.quotient <= 1.0):

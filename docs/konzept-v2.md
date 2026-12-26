@@ -57,6 +57,59 @@ Es ist keine Schätzung, sondern eine Energiebilanzmessung über viele Zyklen.
 Systematische Fehler (SOC-Drift des BMS) mitteln sich über Wochen heraus;
 deshalb Median + 14-Tage-Fenster + Live-Update statt Einmalkalibrierung.
 
+## 1b. Batteriekapazität messen statt fragen (v0.24.0)
+
+### Das Problem
+Die konfigurierte Kapazität ist eine Fehlerquelle — besonders bei Degradation
+kennt die Ist-Kapazität niemand auf die Prozent genau. Schlimmer: das BMS
+referenziert den SOC auf seine angelernte Ist-Kapazität, nicht auf den
+Datenblattwert (auf 144 über die E3DC-Energiezähler gemessen: 4,34 kWh/100 pp
+statt 4,8 kWh). Die Kapazität wird deshalb gemessen, die Konfiguration bleibt
+Startschätzung und Anker.
+
+### Kernproblem: C und η sind gekoppelt
+EOS dokumentiert es wörtlich: *„A single interval cannot independently identify
+both capacity and efficiencies."* Der naivste Joint-Ansatz — C-Schätzung mit η
+aus der §1-Bandkalibrierung — ist zirkulär: battcalib misst η_c = C_konf·δ/E_ac;
+zurückeingesetzt in C = Σ(E·η_c·δ)/Σ(δ²) kürzt alles auf C_konf zusammen
+(als Gegenprobe im Test verankert).
+
+### Was ohne C messbar ist — und reicht
+δ kommt aus dem BMS-SOC, E_ac ist gemessen. Die gepoolten Regressionen durch
+den Ursprung über die Segmente liefern zwei reine Messgrößen:
+
+    Lade-Pool:     E_ac = (C/η_c)·δ   → Steigung a = C/η_c
+    Entlade-Pool:  E_ac =  C·η_d·δ    → Steigung b = C·η_d
+
+Das Produkt kürzt die Richtungs-Wirkungsgrade: **C = sqrt(a·b)** (exakt bei
+η_c = η_d; bei realistischer Asymmetrik wirkt nur sqrt(η_d/η_c), < 2,5 %).
+Das ist dieselbe Invarianz, die η_rt = η_c·η_d kapazitätsunabhängig macht —
+hier umgekehrt genutzt. Zweiter Schätzer mit BMS-Attest: **Voll-Ladesegmente**
+(Ende ≥ 97 %, das BMS bestätigt SOC=100 %) liefern pro Segment
+C_i = E_ac·sqrt(η_rt)/δ; Median über das Fenster.
+
+### Guards und Gültigkeit
+- Segmente = exakt der battcalib-Pool (≥5 min, |ΔSOC| ≥ 10 pp, Std/Mittel ≤ 0,5).
+- Gültig ab ≥5 Voll-Lade- ODER ≥10 Joint-Segmenten im 90-Tage-Fenster.
+- Plausibilität: abgelehnt außerhalb [0,3; 1,2]× des Ankers
+  (Anker = konfigurierte Kapazität, sonst letzter gültiger Messwert);
+  ohne jeden Anker absolute Schranke 0,5–200 kWh. Ablehnung wird geloggt.
+
+### Einbau
+Gültige Messkapazität ersetzt die konfigurierte im MILP (und in der
+Gate-Bilanz). Die mit C_konf gerechneten Einweg-η werden konsistent
+reskaliert: η_c' = η_c·k, η_d' = η_d/k mit k = C_mess/C_konf — η_rt bleibt
+invariant; sonst rechnete das MILP mit zwei Kapazitäten gleichzeitig.
+Dashboard zeigt die Zeile „C gemessen: X kWh (n=…, … % unter Nennwert)";
+die Integration bekommt Sensoren „Gemessene Kapazität", „Nennkapazität",
+„Degradation ggü. Nennwert" (nur wenn die Recherche-Referenz aus Hersteller +
+Kapazität matcht — A-Einträge, nutzbare Kapazität) und „Kapazität Status".
+Der Config-Flow der Integration fragt die Kapazität nur noch optional
+(„Wenn bekannt, sonst messen wir"). EOS-Vergleich: EOS schreibt seinen
+manuellen Schätzer bewusst nie in die aktive Kapazität und modelliert
+Degradation nirgends — die automatische Übernahme ab Gültigkeit plus
+Degradations-Sensor ist unser Mehrwert.
+
 ---
 
 ## 2. Geräte-Indizes: „Woran hats gelegen" (Shapley)
