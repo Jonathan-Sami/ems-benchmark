@@ -19,7 +19,7 @@
       "https://de.ecoflow.com/products/powerstream-microinverter?variant=46699492901199",
       "https://www.ecoflow.com/de/powerstream"
     ],
-    "anmerkung": "Mikro-Wechselrichter ohne eigenen Akku: 2 MPPT (je 400 W PV, 11-55 V), DC-Batterieanschluss 30-58 V / max. 600 W Lade-/Entladeleistung an tragbare EcoFlow-Powerstations (DELTA 2/2 Max/Pro, RIVER u.a.) — Speicher extern, daher Kapazität null. AC-Ausgang 600 W (EFWN511B) bzw. 800 W (EFWN511, DE-Version; per App/Support von 600 auf 800 W umschaltbar), IP67. Kein Wirkungsgrad im Datenblatt. In der Aufgabenliste genannte 'Stream DC' existiert nicht als Produktname — das DC-gekoppelte Balkonmodell ist dieses PowerStream-System; ein Produkt 'Deltaprobe' existiert ebenfalls nicht (weder EcoFlow-Produkt noch DE-Balkonprodukt auffindbar)."
+    "anmerkung": "Mikro-Wechselrichter ohne eigenen Akku: 2 MPPT (je 400 W PV, 11-55 V), DC-Batterieanschluss 30-58 V / max. 600 W Lade-/Entladeleistung an tragbare EcoFlow-Powerstations (DELTA 2/2 Max/Pro, RIVER u.a.) — Speicher extern, daher Kapazität null. AC-Ausgang 600 W (EFWN511B) bzw. 800 W (EFWN511, DE-Version; per App/Support von 600 auf 800 W umschaltbar), IP67. Kein Wirkungsgrad im Datenblatt. In der Aufgabenliste genannte 'Stream DC' existiert nicht als Produktname — das DC-gekoppelte Balkonmodell ist dieses PowerStream-System; ein Produkt 'Deltaprobe' existiert ebenfalls nicht (weder EcoFlow-Produkt noch DE-Balkonprodukt auffindbar). STATUS 12/2026: PowerStream wurde Mitte 2025 aus dem Programm genommen, Nachfolger ist der STREAM Wechselrichter (siehe eigener Eintrag); bestehende PowerStream-Systeme laufen weiter und lassen sich laut EcoFlow-Kompatibilitätsliste an STREAM AC Pro anschließen."
   },
   {
     "hersteller": "EcoFlow",
@@ -41,7 +41,7 @@
       "https://solarhandel24.de/cdn/shop/files/Datenblatt_Ecoflow_Stream_Batteriespeicher.pdf",
       "https://manuals.plus/m/e55fd54f4a2bebc08a43fab658169b76880c810e9c4a7b08c621494e5a7fb0e5"
     ],
-    "anmerkung": "All-in-One-Balkonspeicher: 1,92 kWh LFP (19,2 V, 6.000 Zyklen bis 70 %), 4 MPPT à 500 W (PV gesamt 2.000 W, 15-60 V/14 A), netzgekoppelter AC-Ausgang 800 W (DE-Version; 600-W-Variante EF-EA-HD-U2K-600), AC-Ladeeingang 1.050 W, 2 bidirektionale AC-Steckdosen mit 1.200 W (Bypass 2.300 W, umgeht Einspeiselimit für Direktverbraucher), IP65, bis 6 Einheiten/11,52 kWh erweiterbar. Nutzbare Kapazität nicht angegeben. Kein Wirkungsgrad im Datenblatt."
+    "anmerkung": "All-in-One-Balkonspeicher: 1,92 kWh LFP (19,2 V, 6.000 Zyklen bis 70 %), 4 MPPT à 500 W (PV gesamt 2.000 W, 15-60 V/14 A), netzgekoppelter AC-Ausgang 800 W (DE-Version; 600-W-Variante EF-EA-HD-U2K-600), AC-Ladeeingang 1.050 W, 2 bidirektionale AC-Steckdosen mit 1.200 W (Bypass 2.300 W, umgeht Einspeiselimit für Direktverbraucher), IP65, bis 6 Einheiten/11,52 kWh erweiterbar. Nutzbare Kapazität nicht angegeben. Kein Wirkungsgrad im Datenblatt. 'Stream Ultra 2' aus der Aufgabe ist KEIN eigenständiges Modell: das idealeo-Gewerbe 'Stream Ultra 2 Stk.' ist ein 2er-Bundle zweier STREAM Ultra (2×1,92 = 3,84 kWh) — kein Nachfolger, nichts Neues."
   },
   {
     "hersteller": "EcoFlow",
@@ -152,5 +152,66 @@
       "https://de.ecoflow.com/products/stream-ac-pro-ac"
     ],
     "anmerkung": "Basis-Zusatzspeicher ohne PV-Eingang und ohne eigene AC-Steckdosen/Bypass: 1,92 kWh LFP, netzgekoppelt 800 W bidirektional (max. Ladeleistung über Netz 800 W / 3,48 A), IP65, 21,2 kg. Nutzbare Kapazität und Wirkungsgrad nicht angegeben. In der Aufgabenliste genannte 'Battery X200/X200 Pro/X300' existieren nicht als EcoFlow-Balkonprodukte (Recherche ergab nur die TRAIL-Campingserie 200/300, kein DE-Balkonkraftwerk) — die Zusatz-/Erweiterungsspeicher von EcoFlow heißen STREAM AC/AC Pro."
+  },
+  {
+    "hersteller": "EcoFlow",
+    "modell": "STREAM Wechselrichter (EF-PS-800)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "WLAN/Bluetooth + EcoFlow App; bedarfsgerechte Abgabe mit kompatiblem Smart Meter/Smart Plug; koppelt mit STREAM-Speichern (AC Pro, 5000-Serie); keine offene Modbus-API dokumentiert",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.balkonkraftwerk-fachhandel.de/ecoflow-powerstream",
+      "https://de.ecoflow.com/products/powerstream-microinverter?variant=46699492901199"
+    ],
+    "anmerkung": "Antwort auf 'PowerStream 800 neuere Rev.' aus der Aufgabe: EcoFlow hat den PowerStream (600/800 W) Mitte 2025 ersatzlos gestrichen; Nachfolger ist dieser STREAM Wechselrichter — 800 W, 2 PV-Eingänge à 16 A (auch leistungsstarke Module 320-600 W+), IP67, lüfterlos (Gehäusekühlung). Der PowerStream-Anschluss für tragbare Powerstations ist entfallen: Powerstations sind als Balkonspeicher nicht mehr nutzbar; bestehende PowerStreams können laut EcoFlow-Kompatibilitätsliste direkt an STREAM AC Pro angeschlossen werden. Reiner Mikro-WR ohne Batterie (Konvention 'wr' wie in hoymiles.json). Daten aus Fachhändler-Übersicht mit Handbuchbelegen (EF-PS-800), kein EcoFlow-Datenblatt direkt abgerufen → B."
+  },
+  {
+    "hersteller": "EcoFlow",
+    "modell": "STREAM 5000",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.0,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "WLAN/Bluetooth + EcoFlow App; Smart-Meter-/Smart-Plug-Regelung wie STREAM-Serie; keine offene Modbus-API dokumentiert",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.balkonkraftwerk-fachhandel.de/ecoflow-powerstream"
+    ],
+    "anmerkung": "Neue 5-kWh-Klasse der STREAM-Serie (2026): 5 kWh, 4 Solareingänge mit zusammen bis 5000 W PV-Direktanschluss (kein Mikro-WR nötig), mit bis zu 2 Erweiterungsbatterien auf ~10 kWh ausbaubar. Über Steckdose max. 800 W Abgabe (DE-Balkongrenze); mehr (bis 3000 W) nur über festen eigenen Stromkreis mit Elektrofachkraft — dann kein Balkonkraftwerk mehr. Daten nur aus einem Fachhändler-Übersichtsartikel, kein offizielles Datenblatt → C, Details (Ladeleistung, η, Zyklen) nachreichen."
+  },
+  {
+    "hersteller": "EcoFlow",
+    "modell": "STREAM AC 5000",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.0,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "WLAN/Bluetooth + EcoFlow App; Smart-Meter-Regelung wie STREAM-Serie; keine offene Modbus-API dokumentiert",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.balkonkraftwerk-fachhandel.de/ecoflow-powerstream"
+    ],
+    "anmerkung": "AC-gekoppelte Variante der 5000-Klasse ohne PV-Direktanschluss (Nachrüstung zu bestehender Anlage/Mikro-WR): 5 kWh, mit bis zu 2 Erweiterungsbatterien auf ~15 kWh ausbaubar; über Steckdose max. 800 W, mehr nur per Festanschluss durch Elektrofachkraft. Daten nur aus einem Fachhändler-Übersichtsartikel → C, Details nachreichen."
   }
 ]

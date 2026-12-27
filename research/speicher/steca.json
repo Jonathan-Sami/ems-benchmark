@@ -1,0 +1,97 @@
+[
+  {
+    "hersteller": "Steca (Brand of Kontron / KATEK Memmingen)",
+    "modell": "Kubus R42 / RAI 3.0 / RAI 4.0 (Serien nicht verifizierbar)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.kontron-solar.com/SolBrid",
+      "https://www.mein-energieberater.at/_files/ugd/ace2af_134f7d2bf32c4cbba45b294026fd2aff.pdf?index=true"
+    ],
+    "anmerkung": "RECHERCHEFEHLER im Auftrag wahrscheinlich: 'Kubus R42' und 'RAI 3.0/4.0' sind in mehreren Suchläufen nicht als Steca-Produkte belegbar. 'RAI-3K-48ES' ist ein AC-gekoppelter Speicher-Wechselrichter von SOLIS/Ginlong (nicht Steca); 'Kubus' ist kein dokumentierter Steca-Serienname. Historie: Die Steca Electronics GmbH (Neu-Ulm, Wechselrichter 'StecaGrid'/Insel-Wechselrichter 'Solarix') ging 2018 in Insolvenz; die Marke gehört heute zu Kontron (Kontron Solar GmbH, Memmingen, vormals KATEK Memmingen — dort liefen die Steca-WR bereits zuvor vom Band). Nach-2020-Heimspeicherportfolio der Marke = 'Steca Store' (Batteriemodule) + 'SolBrid' (Hybrid-WR), beide unten als eigene Objekte dokumentiert. Für die genannten Serien: nichts erfunden, alle Felder null"
+  },
+  {
+    "hersteller": "Steca (Brand of Kontron / KATEK Memmingen)",
+    "modell": "Steca Store 12.4 (3× Battery-Unit à 4,14 kWh)",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 12.42,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Modbus TCP (Händlerangabe); Anbindung an Steca/KATEK-Hybrid-Wechselrichter SolBrid; keine weiteren offenen Schnittstellen dokumentiert",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://tela.at/shop/photovoltaik-gesamtubersicht/speichersysteme/steca-speichersysteme/steca-a-007042-battery-uni-store-battery-unit-414kwh/",
+      "https://www.mein-energieberater.at/_files/ugd/ace2af_134f7d2bf32c4cbba45b294026fd2aff.pdf?index=true"
+    ],
+    "anmerkung": "Aktueller Heimspeicher der reaktivierten Marke (gefertigt in Österreich, 'Steca — a Brand of Kontron'). Modul 'Battery-Unit' A-007042 à 4,14 kWh (LiFePO4, IP55, seitliche Steckverbindungen, Griffe); Turm mit 3-7 Modulen = 12,4/16,6/20,7/24,9/29,0 kWh — Größen durch österreichische 'Made in Europe Bonus'-Bestätigungsliste (OVE) bestätigt; nominaler Lade-/Entladestrom 30 A, Systemspannung und Leistung vom Wechselrichter (SolBrid, max. 25 A / 400-700 V) begrenzt → Leistung null (nicht separat publiziert); ob 4,14 kWh nominal oder nutzbar ist, ist nicht eindeutig dokumentiert → nutzbare Kapazität null; 10 Jahre Garantie; kein öffentliches Herstellerdatenblatt mit RT-Wirkungsgrad/Temperatur gefunden (Datenqualität B: Fachhändler + offizielle Förderliste, kein Primär-PDF)"
+  },
+  {
+    "hersteller": "Steca (Brand of Kontron / KATEK Memmingen)",
+    "modell": "Steca Store 20.7 (5× Battery-Unit à 4,14 kWh)",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 20.7,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Modbus TCP (Händlerangabe); Anbindung an SolBrid-Hybrid-Wechselrichter",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://tela.at/shop/photovoltaik-gesamtubersicht/speichersysteme/steca-speichersysteme/steca-a-007042-battery-uni-store-battery-unit-414kwh/",
+      "https://www.mein-energieberater.at/_files/ugd/ace2af_134f7d2bf32c4cbba45b294026fd2aff.pdf?index=true"
+    ],
+    "anmerkung": "Mittelste dokumentierte Ausbaustufe der Steca-Store-Serie (5 Module à 4,14 kWh = 20,7 kWh, in OVE-Förderliste bestätigt); Randbedingungen wie beim 12.4-Objekt (Leistung/DoD/Temperatur nicht primär publiziert → null)"
+  },
+  {
+    "hersteller": "Steca (Brand of Kontron / KATEK Memmingen)",
+    "modell": "Steca Store 29.0 (7× Battery-Unit à 4,14 kWh)",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 28.98,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Modbus TCP (Händlerangabe); Anbindung an SolBrid-Hybrid-Wechselrichter",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://tela.at/shop/photovoltaik-gesamtubersicht/speichersysteme/steca-speichersysteme/steca-a-007042-battery-uni-store-battery-unit-414kwh/",
+      "https://www.mein-energieberater.at/_files/ugd/ace2af_134f7d2bf32c4cbba45b294026fd2aff.pdf?index=true"
+    ],
+    "anmerkung": "Größte dokumentierte Ausbaustufe (7 Module à 4,14 kWh = 28,98/29,0 kWh, OVE-Liste: 29,0 kWh); Kippschutz vorhanden; Randbedingungen wie beim 12.4-Objekt → null-Werte"
+  },
+  {
+    "hersteller": "Steca (Brand of Kontron / KATEK Memmingen)",
+    "modell": "SolBrid 10-3-4 (Hybrid-Wechselrichter, Batterie extern z. B. Steca Store)",
+    "chemie": "Batterie extern (freigegeben: Steca Store, BYD HVS/HVM, SOLARWATT Battery flex, BMZ Hypersion SE u. a. HV-Batterien)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 10.0,
+    "ladeleistung_max_kw": 10.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Wechselrichter -25 bis +60 °C (Derating ab 35 °C Umgebung; Batterie abhängig von Fremdbatterie)",
+    "ems_schnittstelle": "LAN (RJ45), WiFi, RS485 A/B/C (B = Batterieschnittstelle, C = Gridswitch/Zähler); Notstrom über Gridswitch/hy-switch; Steca Store kommuniziert Modbus TCP",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.kontron-solar.com/SolBrid",
+      "https://www.photovoltaikshop.eu/mediafiles/Sonstiges/Steca/Steca%20SolBrid%2010-3-2%2010%20kW.pdf"
+    ],
+    "anmerkung": "Dreiphasiger 10-kW-Hybrid-Wechselrichter der reaktivierten Steca-Marke (Kontron Solar, Memmingen): Batteriezweig 1 Eingang, 85-700 V (bei Nennleistung 400-700 V), max. 25 A, max. Eingangsleistung 10.300 W → Lade-/Entladeleistung ~10 kW WR-seitig; 4 MPP-Tracker, max. 15 kWp PV; Wirkungsgrad max. 97,5 % / europ. 97,1 % (nur WR-Wert, kein Batterie-RT publiziert → null); IP65, innen/außen; Notstromfunktion mit Notstrombox/Netztrenneinheit (Umschaltzeit ca. 20 s laut SOLARWATT-Datenblatt zur Kombination); Nachfolger des KATEK/Steca SolBrid von 2024 (damals noch KATEK-Memmingen-Datenblatt)"
+  }
+]

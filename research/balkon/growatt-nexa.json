@@ -1,0 +1,65 @@
+[
+  {
+    "hersteller": "Growatt",
+    "modell": "NEXA 2000",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 2.048,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 2.0,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0~55 °C, Entladen -20~55 °C (Selbstheizung aktiviert unter 0 °C, Start ab -20 °C)",
+    "ems_schnittstelle": "WLAN + Bluetooth, ShinePhone-App; Modus 'Smart Self-Consumption' mit Shelly Pro 3EM / Shelly 3EM / GroPlug-X (dynamische Ausgangsleistung an Hauslast); Power+ ändert On-Grid-Leistung per App (bis 1000 W, in DE nicht zulässig); kein offenes Modbus/API dokumentiert",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://de.growatt.com/upload/file/Nexa2000_Datenblatt_202504_DE.pdf",
+      "https://de.growatt.com/upload/file/Nexa2000_Handbuch_202504_DE.pdf",
+      "https://de.growatt.com/products/nexa-2000-all-in-one-speicher"
+    ],
+    "anmerkung": "All-in-One-Balkonspeicher mit integriertem Wechselrichter: 4 MPPT (16-60 V, 20 A, 2600 W PV gesamt), On-Grid AC 800 W (3,5 A), separater Off-Grid-Anschluss 800 W; max. Ladeleistung 2000 W (40 A), max. Entladeleistung 800 W (60 A) bei 51,2 V Nennspannung; mit 3 NEXA-2000-Erweiterungsbatterien auf 8192 Wh ausbaubar; >6000 Zyklen, 10 Jahre Garantie, IP66. Growatt bewirbt GaN-3. Generation, ohne Wirkungsgradzahl — Datenblatt-η fehlt komplett (Kennfeld-Lücke). η-Messung siehe balkon-eta.json: 0,715 (balkonkraftwerkberater.de, 14-Tage-AC-Bilanz via Shelly; Photovoltaikforum unabhängig bestätigt: 72,9 % bei ~190 W, 64,2 % bei 150 W, 79,5 % bei Maximalleistung; Standby 8-12 W) — Ausreißer der Messreihe, stark lastabhängig. Nutzbare Kapazität nicht angegeben (Forum-Messung deutet auf ~1536 Wh ≈ 75 %). 'Nexa 1000' und 'Nexa 4000' aus der Aufgabe existieren nicht: Growatts Balkon-Speicherlinie ist NOAH 2000 (Akku + externer Mikro-WR), NEXA 2000 (All-in-One) und VETA 2000 (Plug-in)."
+  },
+  {
+    "hersteller": "Growatt",
+    "modell": "NOAH 2000 (Plug & Play Battery)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 2.048,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 1.8,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -20 bis +45 °C (Händlerangabe)",
+    "ems_schnittstelle": "Bluetooth + WLAN, App; Akku ohne eigenen Wechselrichter — Einspeisung/Regelung nur über externen Mikro-Wechselrichter (in Sets Growatt NEO 800M-X, 800 W)",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://actec.eu/de/balkonkraftwerk-1000-wp-nexa-2000-ja-solar-500w.html",
+      "https://www.energiemagazin.com/growatt-noah-2000-balkonkraftwerk-speicher-test/"
+    ],
+    "anmerkung": "Nicht in der Aufgabenliste, aber reales DE-Balkonprodukt und η-seitig schon erfasst: DC-Plug&Play-Batterie (51,2 V, max. Ladestrom 40 A → 1800 W Ladeleistung, 800 W Entladung) OHNE eingebauten Wechselrichter — Ausgang nur auf 51,2 V DC an externen Mikro-WR, daher steuerbar_dynamisch nein (kein Smart-Meter-Pfad der Batterie selbst). Labormessung (energiemagazin, balkon-eta.json): η_rt 0,892 bei 800 W Entladung, 0,795 bei 150 W — deutlich besser als der baugleich große NEXA 2000, weil DC→AC-Pfad über separaten WR läuft; nutzbare Kapazität 1,66 kWh ≈ 81 %. 6000 Zyklen, IP66, 10 Jahre Garantie, bis 8,192 kWh erweiterbar. Daten nur aus Händler-/Testquellen, daher B."
+  },
+  {
+    "hersteller": "Growatt",
+    "modell": "VETA 2000 (Plug-in All-in-one)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +60 °C",
+    "ems_schnittstelle": "App; 'umfassende Smart-Meter-Kompatibilität' und KI-gestützte Optimierung dynamischer Stromtarife laut Produktseite; Details/Schnittstelle und Datenblatt nicht öffentlich auffindbar",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://de.growatt.com/products/veta-2000-plug-in-all-in-one-speicher"
+    ],
+    "anmerkung": "Neuestes Growatt-Balkonmodell (Plug-in All-in-one): 800 W AC, 1800 W PV-Leistung, IP66, 10.000 Ladezyklen, Temperaturbereich -20~60 °C — mehr nennt die offizielle Produktseite nicht; Kapazität (Name deutet auf 2 kWh), Ladeleistung und η sind nicht beziffert und das verlinkte Datenblatt war nicht abrufbar. Reiner C-Stub als Nachlass-Marker, nicht für Kennfeld-Übernahme geeignet."
+  }
+]

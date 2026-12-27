@@ -1,7 +1,80 @@
 [
   {
-    "hersteller": "BSB Energy",
-    "modell": "solarstor (Baureihe)",
+    "hersteller": "BSB Energy / neoom (ehem. BSB Hauskraftwerk, Freistadt AT)",
+    "modell": "neoom STAAK mit NEEO (4 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP)",
+    "kapazitaet_nominal_kwh": 14.2,
+    "kapazitaet_nutzbar_kwh": 13.49,
+    "leistung_max_kw": 7.1,
+    "ladeleistung_max_kw": 7.1,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb max. 0 bis +50 °C (empfohlen 20–30 °C), Lagerung -20 bis +60 °C",
+    "ems_schnittstelle": "NEEO-Hybrid-WR: Ethernet, CAN, Bluetooth, Modbus TCP; neoom App/Cloud, neoom Ai (dynamische Tarife); integrierter Energiezähler SMAART EM540/EM530; Dritt-EMS via Modbus TCP",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://neoom.com/hubfs/Produkt_Downloads/STAAK/Handbuch_neoom_STAAK_und_STAAK_Eco_mit_NEEO_DE.pdf",
+      "https://wissen.neoom.com/renaming-neoom-heimspeicher-april2024"
+    ],
+    "anmerkung": "REBRANDING GEFUNDEN: BSB Energy/BSB Hauskraftwerk (bsb.energy, Freistadt/OÖ) firmiert heute als neoom international gmbh — bsb.energy liefert daher nur HTTP 500; die Download-Plattform listet weiterhin 'BSB'-Dokumente unter neoom.com. Produktnamen im April 2024 umbenannt (wissensdatenbank.neoom 'Renaming neoom Heimspeicher'): alte KJUUBE-Light-S-Varianten → 'STAAK + Sofar/Solax/GoodWe'. Das alte 'BSB ESS Luxury 14,3 kWh' (Stub-Vermutung) entspricht auffällig dem STAAK 4-Modul (14,2 kWh brutto) — plausible Vorgängerin, nicht belegt. Daten aus offiziellem Datenblatt V7 (2409-DE): Brutto 14,20 / nutzbar 13,49 kWh, DoD 95 % (Eigenreserve 5–10 %), max. Lade-/Entladeleistung 7,10 kW (batterie-seitig, WR NEEO 10 kW), Systemspannung 192 V, max. 37 A, Wirkungsgrad 'bis zu 96 %' → eta_rt 0,96 (Systemwirkungsgrad-Datenblattangabe, kein Laborwert), IP55, 10 J. Garantie; kaskadierbar bis 6 idente Systeme"
+  },
+  {
+    "hersteller": "BSB Energy / neoom (ehem. BSB Hauskraftwerk, Freistadt AT)",
+    "modell": "neoom STAAK mit NEEO (7 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP)",
+    "kapazitaet_nominal_kwh": 24.86,
+    "kapazitaet_nutzbar_kwh": 23.61,
+    "leistung_max_kw": 12.43,
+    "ladeleistung_max_kw": 12.43,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb max. 0 bis +50 °C (empfohlen 20–30 °C), Lagerung -20 bis +60 °C",
+    "ems_schnittstelle": "wie STAAK 4-Modul: Modbus TCP, CAN, Ethernet, neoom App/Cloud",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://neoom.com/hubfs/Produkt_Downloads/STAAK/Handbuch_neoom_STAAK_und_STAAK_Eco_mit_NEEO_DE.pdf"
+    ],
+    "anmerkung": "Größte STAAK-Ausbaustufe: 7 Module, brutto 24,86 / nutzbar 23,61 kWh, Systemspannung 336 V, batterie-seitige max. Lade-/Entladeleistung 12,43 kW (begrenzt durch NEEO-WR-Variante 10/15/20 kW); Wirkungsgrad 'bis zu 96 %'; IP55"
+  },
+  {
+    "hersteller": "BSB Energy / neoom (ehem. BSB Hauskraftwerk, Freistadt AT)",
+    "modell": "neoom STAAK Eco mit NEEO (2 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP)",
+    "kapazitaet_nominal_kwh": 7.1,
+    "kapazitaet_nutzbar_kwh": 6.74,
+    "leistung_max_kw": 3.55,
+    "ladeleistung_max_kw": 3.55,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb max. 0 bis +50 °C (empfohlen 20–30 °C), Lagerung -20 bis +60 °C",
+    "ems_schnittstelle": "Modbus TCP, CAN, Ethernet, neoom App/Cloud",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://neoom.com/hubfs/Produkt_Downloads/STAAK/Handbuch_neoom_STAAK_und_STAAK_Eco_mit_NEEO_DE.pdf"
+    ],
+    "anmerkung": "Eco-Linie: kleinere Module, max. Strom nur 18,5 A → 3,55 kW bei 2 Modulen (192 V); skaliert 2–5 Module (7,10–17,75 kWh brutto / 6,74–16,86 nutzbar); DoD 95 %, IP55, 10 J. Garantie"
+  },
+  {
+    "hersteller": "BSB Energy / neoom (ehem. BSB Hauskraftwerk, Freistadt AT)",
+    "modell": "neoom STAAK Eco mit NEEO (5 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP)",
+    "kapazitaet_nominal_kwh": 17.75,
+    "kapazitaet_nutzbar_kwh": 16.86,
+    "leistung_max_kw": 8.88,
+    "ladeleistung_max_kw": 8.88,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb max. 0 bis +50 °C (empfohlen 20–30 °C), Lagerung -20 bis +60 °C",
+    "ems_schnittstelle": "Modbus TCP, CAN, Ethernet, neoom App/Cloud",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://neoom.com/hubfs/Produkt_Downloads/STAAK/Handbuch_neoom_STAAK_und_STAAK_Eco_mit_NEEO_DE.pdf"
+    ],
+    "anmerkung": "Größte STAAK-Eco-Stufe: 5 Module, 17,75 kWh brutto / 16,86 nutzbar, 480 V Systemspannung, max. 18,5 A → 8,88 kW"
+  },
+  {
+    "hersteller": "BSB Energy (bsb.energy, historisch)",
+    "modell": "solarstor / BSB ESS (Baureihen, Vorgänger von neoom STAAK/KJUUBE)",
     "chemie": "Lithium-Eisen-Phosphat (LFP, laut BSB-ESS-Produktangaben)",
     "kapazitaet_nominal_kwh": null,
     "kapazitaet_nutzbar_kwh": null,
@@ -14,8 +87,9 @@
     "datenqualitaet": "C",
     "quellen": [
       "https://intechsolar.vn/du-an-dien-mat-troi-hoa-luoi-luu-tru-7-44-kwp-tai-bac-ninh/",
-      "https://www.bsbpower.com/ESS.html"
+      "https://www.bsbpower.com/ESS.html",
+      "https://neoom.com/partner/downloads"
     ],
-    "anmerkung": "BSB Energy (bsb.energy, Freistadt/Österreich) führt Heimspeicher der Linien 'solarstor' und 'BSB ESS' (u. a. BSB ESS Luxury 14,3 kWh, LiFePO4, integriertes BMS — einzige belastbare Sekundärquelle, ein vietnamesisches Installationsprojekt). Zweiter Recherchelauf 2026-12: bsb.energy liefert HTTP 500, kein Datenblatt via pvplug/Händler-PDFs auffindbar. Vorsicht Namensverwechslung: 'BSB Power' (bsbpower.com, Hongkong) listet zwar ein '5 kWh All-in-one Residential ESS' und 204V-HV-Systeme, ist aber nach Aktenstand ein anderes Unternehmen als die österreichische BSB Energy — Werte daraus wurden nicht übernommen. Alle Zahlenfelder bleiben null statt geraten; Datenblatt beim Händler anfragen"
+    "anmerkung": "Historischer Stub-Eintrag (Werte bleiben null): Für die alten Baureihen 'solarstor' und 'BSB ESS' (u. a. ESS Luxury 14,3 kWh) ist kein Datenblatt mehr online — bsb.energy liefert HTTP 500, Nachfolge-Dokumente liegen nur für die neoom-Linien (oben) vor. Auftragshinweis 'LIOHOME' (2026-12) NICHT verifizierbar: Suchen nach 'LIOHOME' + BSB/neoom ergeben nur einen niederländischen Türschlösschen-Händler und eine Doorlock-App — kein Speicherprodukt; vermutlich Tippfehler/Verwechslung (am nächsten liegen KJUUBE/STAAK). 'BSB Power' (bsbpower.com, Hongkong) bleibt firmenfremd, Werte nicht übernommen"
   }
 ]

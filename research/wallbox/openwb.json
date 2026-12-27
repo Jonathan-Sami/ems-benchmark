@@ -1,0 +1,93 @@
+[
+  {
+    "hersteller": "openWB GmbH & Co. KG",
+    "modell": "openWB series2 standard+ (11/22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3 (automatische 1↔3-Phasenumschaltung serienmäßig bei standard+)",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (Open-Source-EMS 'software2' läuft komplett lokal, PV-Überschussladen ab ~1,4 kW einphasig / ~4,1 kW dreiphasig mit Phasenumschaltung, sekundengenaue Regelung über EVU-Zähler; Lademodi PV/Sofort/Ziel/ECO/Stop mit dynamischen Tarifen; dynamisches Lastmanagement; §14a konform per Kontakt oder digital)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "MQTT (Broker port 1883/8883, openWB/set-Topics), Modbus TCP (port 1502, secondary mode, Register 10171 Sollstrom/10180 Phasenziel, Heartbeat 60-80 s), HTTP REST/simpleAPI, JSON; mitteilendes OCPP 1.6 (keine OCPP-Steuerung); 2 potentialfreie Eingänge (Reduzierung/Ladestopp); offene, frei erweiterbare Software (Open Source)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://wiki.openwb.de/doku.php?id=openwb%3Atechnische-daten%3Aopenwb_series2_standard_plus",
+      "https://wiki.openwb.de/doku.php?id=openwb%3Avc%3A2.4.x%3Aapi",
+      "https://openwb.de/main/faq/"
+    ],
+    "anmerkung": "Beste HEMS-Relevanz im Feld: vollwertiges, lokal arbeitendes EMS ohne Cloud-Zwang, Hersteller-Wechselrichter/Speicher/Zähler herstellerübergreifend anbindbar (SMA, Fronius, KOSTAL, E3/DC, Huawei, Victron, SolarEdge u.v.m.). MID-geeichter Zähler, allstromsensitiver FI Typ B, IP66, Standby ~3 W (mit Display ~6 W), 7\"-Touchdisplay. series2-Familie: standard (ohne Display/Phasenumschaltung), standard+ (mit beidem), custom (frei konfigurierbar), Duo (2 LP), Satellite (nur Ladepunkt). Auftragsnamen 'book' und 'mobile' sind im aktuellen openWB-Katalog/Wiki nicht enthalten (Produktmatrix: SE, series2, Pro/Pro+, Standalone, DC BiDi, Powertrailer) — nicht verifizierbar, daher keine Einträge. Phasenumschaltung inkompatibel mit Zoe/Twingo und ältem Kona/e-Niro (Kabelbrücke deaktivierbar)."
+  },
+  {
+    "hersteller": "openWB GmbH & Co. KG",
+    "modell": "openWB series2 Buchse (11/22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3 (Phasenumschaltung optional)",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (wie series2 standard+: lokales Open-Source-EMS, PV-Überschussladen, Lastmanagement, §14a per Kontakt oder digital)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP / MQTT / HTTP REST; mitteilendes OCPP 1.6; 2 potentialfreie Eingänge",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://wiki.openwb.de/doku.php?id=openwb%3Atechnische-daten%3Aopenwb_series2_buchse"
+    ],
+    "anmerkung": "Variante mit Typ-2-Buchse (ohne festes Kabel) und Verriegelung, ohne Display, IP44; MID-Zähler, FI Typ B, Standby ~3 W. Ansonsten baugleich series2."
+  },
+  {
+    "hersteller": "openWB GmbH & Co. KG",
+    "modell": "openWB Pro (22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3 (automatische 1↔3-Phasenumschaltung serienmäßig, steuerndes EMS erforderlich)",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja, aber nur mit steuernder openWB/EMS (reiner Ladepunkt ohne eigenes Energiemanagement; PV-Überschussladen, Lastmanagement, dynamische Tarife über Primary wie Standalone/Pro+/series2; Ladeleistung per Poti durch Elektrofachkraft einstellbar)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP / MQTT / HTTP REST (secondary mode: Sollstrom 6-32 A, Phasenziele, CP-Unterbrechung per Topic/Register); mitteilendes OCPP 1.6 mit steuernder software2; ISO 15118-20 HLC (Plug & Charge, SoC-Auslesung, fahrzeugseitig); V2G/V2H vorbereitet",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://wiki.openwb.de/doku.php?id=openwb%3Atechnische-daten%3Aopenwb_pro",
+      "https://openwb.de/shop/?product=openwb-pro",
+      "https://openwb.de/main/wallbox-pro-proplus/"
+    ],
+    "anmerkung": "Pro-Hardware: MID-geeichter Zähler, allstromsensitiver FI Typ B-30 mA integriert, IP66, Standby ~3 W, Ethernet RJ45, kein Display. Einphasig bis 32 A (7,4 kW) → vermeidet die PV-Gap zwischen 3,7 kW (1p16A) und 4,1 kW (3p6A). §14a: volldigital per openWB-EMS (EEBUS oder optionales Dimm&Control-Kit). Als Zoe-kompatible Phasenumschaltung explizit freigegeben (im Gegensatz zur series2)."
+  },
+  {
+    "hersteller": "openWB GmbH & Co. KG",
+    "modell": "openWB Pro+ (22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3 (automatische Phasenumschaltung)",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (integrierter Steuercontroller mit openWB software2 = Primärgerät ohne separates EMS nötig; PV-Überschussladen, dynamische Tarife, Lastmanagement; auch als Secondary betreibbar)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP / MQTT / HTTP REST; mitteilendes OCPP 1.6; ISO 15118-20 HLC mit Plug & Charge und SoC-Auslesung; V2G/V2H vorbereitet (softwareseitig noch deaktiviert, mangels Fahrzeugen/Regulatorik)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://openwb.de/shop/?product=openwb-pro-mit-touchscreen-display",
+      "https://openwb.de/main/wallbox-pro-proplus/"
+    ],
+    "anmerkung": "Pro-Hardware + 7\"-Touchdisplay + integrierte software2: vereint Ladepunkt und EMS in einem Gerät (Primär- oder Sekundärbetrieb), PIN-Authentifizierung am Display. Seit 2026 auch als Pro SE / Pro+ SE mit 11 kW (1.699/1.999 €). Bidirektionales AC-Laden (V2G/V2H) hardwareseitig vorbereitet."
+  },
+  {
+    "hersteller": "openWB GmbH & Co. KG",
+    "modell": "openWB SE (11 kW)",
+    "leistung_max_kw": 11,
+    "phasen": "1 oder 3 (1↔3-Phasenumschaltung, auch für beide LP der DUO)",
+    "strom_min_a": 6,
+    "strom_max_a": 20,
+    "dynamik": "ja (PV-Überschussladen über EVU-Zähler des Wechselrichters/Speichers oder openWB EVU-Kit, Lademodi wie series2, Lastmanagement; §14a per Kontakt oder digital)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP / MQTT / HTTP REST; mitteilendes OCPP 1.6; 2 potentialfreie Eingänge (mit Addon-Platine)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://wiki.openwb.de/doku.php?do=export_pdf&id=openwb%3Atechnische-daten%3Aopenwb_se",
+      "https://openwb.de/main/faq/"
+    ],
+    "anmerkung": "Einstiegs-/Preis-Leistungs-Modell: 6–16 A dreiphasig / 6–20 A einphasig (max. 3×20 A), MID-geeichter Zähler, FI Typ B, IP66, optionales 7\"-Display, DUO-Variante mit 2 Ladepunkten (2 Zähler). Steuerung wie alle openWB lokal/open source."
+  }
+]

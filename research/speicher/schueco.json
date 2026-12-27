@@ -52,8 +52,9 @@
     "ems_schnittstelle": null,
     "datenqualitaet": "C",
     "quellen": [
-      "https://www.solaranlagen-portal.com/photovoltaik/stromspeicher/schueco-energiemanager"
+      "https://www.solaranlagen-portal.com/photovoltaik/stromspeicher/schueco-energiemanager",
+      "https://bydbatterybox.com/uploads/downloads/BCU2.0_261010_BYD_Battery_Box_Premium_HVS&HVM_Compatible_Inverter_List_V2.22-6ac9cfeb73807.pdf"
     ],
-    "anmerkung": "Für die im Auftrag genannten Größen HSP 5.1/8.2/10.3/16.4 war auch im zweiten Suchlauf (2026-12, u. a. 'Schüco HSP 8.2/16.4', Kombination mit BYD-HVS/HVM-Vermutung — die Kapazitäten 5,1/8,3/10,2/16,6 kWh entsprechen auffällig nah den BYD-Battery-Box-Werten, Beleg fehlt aber) kein öffentliches technisches Datenblatt auffindbar; Schüco hat das Speicher-/Wechselrichter-Geschäft laut solaranlagen-portal-Stand 2024 komplett aufgegeben, Dokumente aus dem Docu Center entfernt. Alle Werte null statt geschätzt. Bestandsgeräte (ca. 5/8/10/16-kWh-Klasse, verkauft ~2014–2018 mit Hybrid-WR) — Daten nur über Installateur/Unterlagen des Verbauers"
+    "anmerkung": "BYD-HVS-OEM-HYPOTHESE GEPRÜFT UND NICHT BESTÄTIGT (2026-12): Die offizielle BYD Battery-Box Premium HVS/HVM-Kompatibilitätsliste V2.22 (Stand 2026-10-10, 19 Wechselrichter-Hersteller: Fronius, SMA, KOSTAL, GoodWe, Sungrow, KACO, Solis, Deye, Viessmann, Canadian Solar, Ingeteam, GE, Western CO, Solplanet, Afore, Sosen, Hoymiles, Kontron Solar, Maxhub) nennt Schüco NICHT — ein BYD-HVS-Setup mit Schüco-Hybrid-WR wäre sonst dort gelistet. Die Größen 5,1/8,2/10,3/16,4 kWh bleiben damit nur eine oberflächliche Ähnlichkeit zu BYD-Werten, ohne Beleg; HSP war vermutlich ein eigenbeschriftetes System mit Schüco-Hybrid-WR. Weiterhin kein öffentliches technisches Datenblatt auffindbar; Schüco hat das Speicher-/Wechselrichter-Geschäft laut solaranlagen-portal-Stand 2024 komplett aufgegeben, Dokumente aus dem Docu Center entfernt. Alle Werte null statt geschätzt. Bestandsgeräte (ca. 5/8/10/16-kWh-Klasse, verkauft ~2014–2018) — Daten nur über Installateur/Unterlagen des Verbauers"
   }
 ]

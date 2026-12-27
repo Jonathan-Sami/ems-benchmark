@@ -1,0 +1,41 @@
+[
+  {
+    "hersteller": "LONGi (eHome)",
+    "modell": "eHome U5 5.12 kWh (LGie-BL5-XX05K66-D)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 4.864,
+    "leistung_max_kw": 2.56,
+    "ladeleistung_max_kw": 2.56,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +55 °C, Entladen -20 bis +55 °C",
+    "ems_schnittstelle": "CAN 2.0, RS485; LONGi Cloud / eHome-App (HEMS)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://cdn.enfsolar.com/z/pp/2026/8/hzw7gos03yz1/lon-gi-e-home-u5-battery-dce6e33adc.pdf",
+      "https://de.enfsolar.com/pv/storage-system-datasheet/18975",
+      "https://www.longi.com/en/solutions/ehome/"
+    ],
+    "anmerkung": "LONGis Heimspeicher-Linie heißt 'eHome' (nicht 'Hi-MO Home' — 'Hi-MO' ist LONGis Modul-Marke, z. B. Hi-MO 6/X6/X10/X12; eine Speicher-Serie 'Hi-MO Home 5/8/12' war in zwei Suchläufen nicht als LONGi-Produkt verifizierbar, 8-/12-kWh-Varianten nicht dokumentiert). U5: LV-Wand-/Bodenmontage-Batterie 51,2 V/100 Ah, Nenn-/nutzbare Energie 5,12/4,864 kWh, Nennleistung 2560 W (Ladung und Entladung je 2,56 kW; max. Strom 75/100 A), bis 50 Einheiten parallel (5,12–256 kWh), 6000 Zyklen (80 % DoD, EOL 70 %), IP66, 5 J. Garantie, 54,4 kg; Round-Trip-Wirkungsgrad nicht im Datenblatt → null. DE-Vertrieb: eHome primär Asien/Australien/LATAM, in DE v. a. Module — Marktgängigkeit des Speichers in DE unklar"
+  },
+  {
+    "hersteller": "LONGi (eHome)",
+    "modell": "eHome 16 kWh LV (LGie-LV16-H)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP)",
+    "kapazitaet_nominal_kwh": 16.0,
+    "kapazitaet_nutzbar_kwh": 14.4,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "integriertes BMS; Kommunikation nicht im Händlereintrag ausgewiesen",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://loockph.com/longi-solar/",
+      "https://linkedin.com/company/longi-ehome"
+    ],
+    "anmerkung": "16-kWh-LV-Batterie der eHome-Linie (314 Ah, Betriebsspannung 40–58,4 V, empfohlene DoD 90 % → 14,4 kWh nutzbar abgeleitet, bis 4 Einheiten parallel, IP65); Datenqualität C: Werte nur aus Händlerdarstellung (PH-Vertrieb) + Hersteller-LinkedIn ('5 kWh or 16 kWh batteries'), kein offizielles Datenblatt mit Leistung/Temperatur auffindbar → Leistungs- und Temperaturfelder bewusst null"
+  }
+]

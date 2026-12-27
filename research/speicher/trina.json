@@ -1,0 +1,117 @@
+[
+  {
+    "hersteller": "Trina Storage",
+    "modell": "Nexeos TRB 7.5K-HT (3 Module TRBM 2.5K-H)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei, Trina-eigene Zellen)",
+    "kapazitaet_nominal_kwh": 7.68,
+    "kapazitaet_nutzbar_kwh": 6.9,
+    "leistung_max_kw": 4.6,
+    "ladeleistung_max_kw": 3.84,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C",
+    "ems_schnittstelle": "CAN (Module→BMS→Hybrid-WR TRH); System Schnittstelle MyNex-App/WLAN/Ethernet; Modbus-TCP-Kompatibilität für Dritt-EMS laut Hersteller",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.aceflex.de/wp-content/uploads/2024/09/c-252F7-252Fa-252F7-252Fc7a7385dd548d6adb691f066b878e968939e16e6_krannich_stor_trina_Nexeos_trh6_12K_t2_t3_trb7-5_20k_ht_datasheet_tsm_de_2024_b.pdf",
+      "https://residentialstorage.trinasolar.com/home-2/",
+      "https://www.trinasolar.com/de/resources/newsroom/mon-20240610-0324/"
+    ],
+    "anmerkung": "DE-Heimspeicherlinie von Trina (Markteinführung Juni 2024): HV-System, Module TRBM 2.5K-H à 2,56 kWh/51,2 V (nutzbar 2,3 kWh, 90 % DoD), max. Ladestrom 25 A / Entladestrom 30 A je Modul → Batterie max. 4,6 kW Entladung / 3,84 kW Ladung (3 Module); effektive Systemleistung durch Hybrid-WR TRH 6/8/10/12K-T2/T3 begrenzt (max. Lade-/Entladeleistung WR-seitig 6–12 kW); Nennspannung 153,6 V; 7000 Zyklen, 10 J. Garantie (Registrierung), IP65; Round-Trip-Wirkungsgrad im Datenblatt nicht ausgewiesen → null. AUFTRAGS-HINWEIS: Die im Auftrag genannte Serie 'Elementa G2 5/10/15/20' ist KEIN Heimspeicher — 'Elementa 2'/'Elementa 2 Pro' sind Trinas Grid-Scale-Container (4,073/5,015 MWh, 20 ft, Flüssigkeitskühlung); die Trina-Heimspeicher-Serie heißt Nexeos (TRB xK-HT)"
+  },
+  {
+    "hersteller": "Trina Storage",
+    "modell": "Nexeos TRB 10K-HT (4 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 10.24,
+    "kapazitaet_nutzbar_kwh": 9.2,
+    "leistung_max_kw": 6.1,
+    "ladeleistung_max_kw": 5.12,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C",
+    "ems_schnittstelle": "CAN; MyNex-App (WLAN/Ethernet); Modbus TCP für Dritt-EMS",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.aceflex.de/wp-content/uploads/2024/09/c-252F7-252Fa-252F7-252Fc7a7385dd548d6adb691f066b878e968939e16e6_krannich_stor_trina_Nexeos_trh6_12K_t2_t3_trb7-5_20k_ht_datasheet_tsm_de_2024_b.pdf",
+      "https://residentialstorage.trinasolar.com/home-2/"
+    ],
+    "anmerkung": "4 Module à 2,56 kWh = 10,24 kWh nominal / 9,2 kWh nutzbar (90 % DoD); Nennspannung 204,8 V; Batterie max. 6,1 kW Entladung (4×30 A×51,2 V) / 5,12 kW Ladung (4×25 A); mit TRH-Wechselrichtern bis 10 kW Notstrom-Ausgabe; 138,4 kg, Höhe 730 mm; 10 J. Garantie"
+  },
+  {
+    "hersteller": "Trina Storage",
+    "modell": "Nexeos TRB 12.5K-HT (5 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 12.8,
+    "kapazitaet_nutzbar_kwh": 11.5,
+    "leistung_max_kw": 7.7,
+    "ladeleistung_max_kw": 6.4,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C",
+    "ems_schnittstelle": "CAN; MyNex-App; Modbus TCP",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.aceflex.de/wp-content/uploads/2024/09/c-252F7-252Fa-252F7-252Fc7a7385dd548d6adb691f066b878e968939e16e6_krannich_stor_trina_Nexeos_trh6_12K_t2_t3_trb7-5_20k_ht_datasheet_tsm_de_2024_b.pdf",
+      "https://residentialstorage.trinasolar.com/home-2/"
+    ],
+    "anmerkung": "5 Module = 12,8 kWh nominal / 11,5 kWh nutzbar; Nennspannung 256 V; max. 7,7 kW Entladung / 6,4 kW Ladung (Modulstrom); 169 kg"
+  },
+  {
+    "hersteller": "Trina Storage",
+    "modell": "Nexeos TRB 15K-HT (6 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 15.36,
+    "kapazitaet_nutzbar_kwh": 13.8,
+    "leistung_max_kw": 9.2,
+    "ladeleistung_max_kw": 7.68,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C",
+    "ems_schnittstelle": "CAN; MyNex-App; Modbus TCP",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.aceflex.de/wp-content/uploads/2024/09/c-252F7-252Fa-252F7-252Fc7a7385dd548d6adb691f066b878e968939e16e6_krannich_stor_trina_Nexeos_trh6_12K_t2_t3_trb7-5_20k_ht_datasheet_tsm_de_2024_b.pdf",
+      "https://residentialstorage.trinasolar.com/home-2/"
+    ],
+    "anmerkung": "6 Module = 15,36 kWh nominal / 13,8 kWh nutzbar; Nennspannung 307,2 V; max. 9,2 kW Entladung / 7,68 kW Ladung; 199,6 kg"
+  },
+  {
+    "hersteller": "Trina Storage",
+    "modell": "Nexeos TRB 17.5K-HT (7 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 17.92,
+    "kapazitaet_nutzbar_kwh": 16.1,
+    "leistung_max_kw": 10.8,
+    "ladeleistung_max_kw": 8.96,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C",
+    "ems_schnittstelle": "CAN; MyNex-App; Modbus TCP",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.aceflex.de/wp-content/uploads/2024/09/c-252F7-252Fa-252F7-252Fc7a7385dd548d6adb691f066b878e968939e16e6_krannich_stor_trina_Nexeos_trh6_12K_t2_t3_trb7-5_20k_ht_datasheet_tsm_de_2024_b.pdf",
+      "https://residentialstorage.trinasolar.com/home-2/"
+    ],
+    "anmerkung": "7 Module = 17,92 kWh nominal / 16,1 kWh nutzbar; Nennspannung 358,4 V; max. 10,8 kW Entladung / 8,96 kW Ladung; 230,2 kg"
+  },
+  {
+    "hersteller": "Trina Storage",
+    "modell": "Nexeos TRB 20K-HT (8 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 20.48,
+    "kapazitaet_nutzbar_kwh": 18.4,
+    "leistung_max_kw": 12.0,
+    "ladeleistung_max_kw": 10.24,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C",
+    "ems_schnittstelle": "CAN; MyNex-App; Modbus TCP",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.aceflex.de/wp-content/uploads/2024/09/c-252F7-252Fa-252F7-252Fc7a7385dd548d6adb691f066b878e968939e16e6_krannich_stor_trina_Nexeos_trh6_12K_t2_t3_trb7-5_20k_ht_datasheet_tsm_de_2024_b.pdf",
+      "https://residentialstorage.trinasolar.com/home-2/"
+    ],
+    "anmerkung": "Größte Ausbaustufe: 8 Module = 20,48 kWh nominal / 18,4 kWh nutzbar; Nennspannung 409,6 V; max. 12 kW Entladung / 10,24 kW Ladung (Modulstrom 30/25 A × 8); mit TRH 12K-T3 bis 12 kW Entladung; 260,8 kg, Höhe 1250 mm; Skalierung in 2,5-kWh-Schritten (Modul); Notstrom <10 ms Umschaltzeit, 100 % schieflastfähig"
+  }
+]

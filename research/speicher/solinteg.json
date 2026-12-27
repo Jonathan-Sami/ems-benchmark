@@ -1,0 +1,94 @@
+[
+  {
+    "hersteller": "Solinteg",
+    "modell": "EBS-S5K1-B (2× EBS-B2K5-B, HV-Stapel)",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 4.61,
+    "leistung_max_kw": 5.12,
+    "ladeleistung_max_kw": 5.12,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0 bis +55 °C, Entladung -10 bis +55 °C",
+    "ems_schnittstelle": "CAN (RJ45) zu Solinteg-Hybrid-Wechselrichtern (MHS/MHT-Serien); Solinteg Cloud / IntegHub-App; keine offene Dritt-EMS-Schnittstelle dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solinteginverter.hu/wp-content/uploads/2025/03/User-Manual_Solinteg-EBS-B2K5-High-Voltage-Stacked-Battery-UM-EN-20240711.pdf",
+      "https://www.solinteg.com/products"
+    ],
+    "anmerkung": "NAMENSCLARSTELLUNG: 'iStorage' ist nach Aktenstand KEIN Solinteg-Produktname (iStorage = britischer Daten-Verschlüsselungshersteller bzw. israelischer AlphaESS-Importeur); Solintegs HV-Heimstapel heißt EBS-B-Serie (Module EBS-B2K5-B à 2,56 kWh nominal / 2,3 kWh nutzbar, 51,2 V/50 Ah). Die im Auftrag genannten Größen 6/8/10/12 kWh entsprechen am ehesten dieser Serie (5,12/7,68/10,24/12,8 kWh). Leistung abgeleitet: max. 50 A × 102,4 V Nennspannung (empfohlen 25 A); reale Grenze = Hybrid-WR (z. B. MHT-4-12K-25: max. 25 A Batteriestrom). 90 % DoD; IP54; 10 J. Leistungsgarantie; CE/IEC62619/UN38.3; max. 3 Cluster parallel"
+  },
+  {
+    "hersteller": "Solinteg",
+    "modell": "EBS-S7K5-B (3× EBS-B2K5-B, HV-Stapel)",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 7.68,
+    "kapazitaet_nutzbar_kwh": 6.91,
+    "leistung_max_kw": 7.68,
+    "ladeleistung_max_kw": 7.68,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0 bis +55 °C, Entladung -10 bis +55 °C",
+    "ems_schnittstelle": "CAN (RJ45) zu Solinteg-Hybrid-Wechselrichtern; Solinteg Cloud / IntegHub-App; keine offene Dritt-EMS-Schnittstelle dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solinteginverter.hu/wp-content/uploads/2025/03/User-Manual_Solinteg-EBS-B2K5-High-Voltage-Stacked-Battery-UM-EN-20240711.pdf"
+    ],
+    "anmerkung": "Nennspannung 153,6 V, 50 Ah; Spannungsbereich 134,4-175,2 V; empfohlen 25 A / max. 50 A Lade-/Entladestrom (Leistung = 50 A × 153,6 V abgeleitet, WR-seitig begrenzt); nutzbare Energie 6,91 kWh (90 % DoD); Gewicht 122 kg; stapelbar, max. 3 Cluster parallel; IP54; 10 J. Leistungsgarantie"
+  },
+  {
+    "hersteller": "Solinteg",
+    "modell": "EBS-S10K-B (4× EBS-B2K5-B, HV-Stapel)",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.24,
+    "kapazitaet_nutzbar_kwh": 9.22,
+    "leistung_max_kw": 10.24,
+    "ladeleistung_max_kw": 10.24,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0 bis +55 °C, Entladung -10 bis +55 °C",
+    "ems_schnittstelle": "CAN (RJ45) zu Solinteg-Hybrid-Wechselrichtern; Solinteg Cloud / IntegHub-App; keine offene Dritt-EMS-Schnittstelle dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solinteginverter.hu/wp-content/uploads/2025/03/User-Manual_Solinteg-EBS-B2K5-High-Voltage-Stacked-Battery-UM-EN-20240711.pdf"
+    ],
+    "anmerkung": "Nennspannung 204,8 V, 50 Ah; Bereich 179,2-233,6 V; empfohlen 25 A / max. 50 A (Leistung = 50 A × 204,8 V abgeleitet, WR-seitig begrenzt); nutzbare Energie 9,22 kWh (90 % DoD); Gewicht 154 kg; IP54; 10 J. Leistungsgarantie"
+  },
+  {
+    "hersteller": "Solinteg",
+    "modell": "EBS-S12K-B (5× EBS-B2K5-B, HV-Stapel)",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 12.8,
+    "kapazitaet_nutzbar_kwh": 11.52,
+    "leistung_max_kw": 12.8,
+    "ladeleistung_max_kw": 12.8,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0 bis +55 °C, Entladung -10 bis +55 °C",
+    "ems_schnittstelle": "CAN (RJ45) zu Solinteg-Hybrid-Wechselrichtern; Solinteg Cloud / IntegHub-App; keine offene Dritt-EMS-Schnittstelle dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solinteginverter.hu/wp-content/uploads/2025/03/User-Manual_Solinteg-EBS-B2K5-High-Voltage-Stacked-Battery-UM-EN-20240711.pdf"
+    ],
+    "anmerkung": "Nennspannung 256 V, 50 Ah; Bereich 224-292 V; empfohlen 25 A / max. 50 A (Leistung = 50 A × 256 V abgeleitet, WR-seitig begrenzt); nutzbare Energie 11,52 kWh (90 % DoD); Gewicht 186 kg; IP54; 10 J. Leistungsgarantie"
+  },
+  {
+    "hersteller": "Solinteg",
+    "modell": "IntegDuo 10 / E2BA-B10K3 (Split-Pack HV-Batterie, aktuelle Generation)",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4, zylindrische Zellen, 30 Ah)",
+    "kapazitaet_nominal_kwh": 10.36,
+    "kapazitaet_nutzbar_kwh": 9.32,
+    "leistung_max_kw": 10.36,
+    "ladeleistung_max_kw": 10.36,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "CAN zu Solinteg-Hybrid-Wechselrichtern (Gen1 MHS/MHT, Gen2 M2HS/M2HT); Solinteg Cloud / IntegHub; keine offene Dritt-EMS-Schnittstelle dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solinteg.com/integ-e/2075111484931522560",
+      "https://bomoenergy.hu/wp-content/uploads/2026/10/Solinteg-Residential-Battery-Introduction-E2BA-B10K3-V2.pdf"
+    ],
+    "anmerkung": "Nachfolger-Batterie der EBS-B-Ära: Dual-Pack ('Split-Pack', 54+48 kg), Nennenergie 10,36 kWh, DoD 90 % → 9,32 kWh nutzbar; Nennspannung 345,6 V (Bereich 270-394,2 V), max. 30 A Lade-/Entladestrom = 1C → 10,36 kW (explizit als 'up to 10.36 kW charge and discharge' dokumentiert); 1-2 Cluster parallel (max. 20,72 kWh); IP65; Boden-/Wandmontage. Betriebstemperatur im Datenblatt-Extrakt nicht genannt → null. Kein RT-Wirkungsgrad publiziert (nur C&I-Linie IntegOne nennt 97,5 % Batteriewirkungsgrad)"
+  }
+]

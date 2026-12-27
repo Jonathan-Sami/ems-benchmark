@@ -1,0 +1,100 @@
+[
+  {
+    "hersteller": "AlphaESS",
+    "modell": "SMILE5 (SMILE5-INV + 1× SMILE5-BAT 5.7 kWh)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.7,
+    "kapazitaet_nutzbar_kwh": 5.5,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C (unter 0 °C / über 40 °C Leistungseinschränkung)",
+    "ems_schnittstelle": "Ethernet / WiFi zum Hybrid-WR; AlphaCloud-Monitoring; Batterie-BMS-Kommunikation herstellerintern; kein offenes Dritt-EMS-Modbus dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.alphaess.com/Public/Uploads/uploadfile/files/20230612/Datasheet_EN_SMILE5_S_V02.01062023.pdf",
+      "https://www.alpha-ess.co.uk/images/datasheet/Smile%205%20Flyer.pdf",
+      "https://alphaess.de/smile5-5kw-residential-energy-storage-system"
+    ],
+    "anmerkung": "Einphasiges DC-gekoppeltes Hybrid-System (Klassiker-Baureihe, Nachfolger: SMILE-G3). AC-Nennleistung 5000 W / 4600 W (DE); max. Lade-/Entladeleistung 5000 W, max. Strom 100 A. Moduloptionen: M4856-P 2,9 kWh (51,2 V, 56 A, 10.000 Zyklen), SMILE5-BAT 5,7 kWh (51,2 V, 56 A, 10.000 Zyklen), SMILE-BAT-10.1P 10,1 kWh (48 V, 100 A, 8000 Zyklen), SMILE-BAT-13.3P 13,3 kWh (48 V, 100 A, 8000 Zyklen); je 1-6 parallel, bis 80 kWh. DoD 96 % (13.3P: 100 %) → nutzbare Kapazität abgeleitet. WR-Effizienz max. 96,5 % (nur Wechselrichterwert, kein RT-Wirkungsgrad publiziert → null); IP65/IP21; 5 J. Produkt-/10 J. Batterieggarantie"
+  },
+  {
+    "hersteller": "AlphaESS",
+    "modell": "SMILE-T10-HV / Storion SMILE-Hi10 (SMILE-T10-HV-INV + 1× SMILE-BAT-8.2PH)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, LiFePO4, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 8.2,
+    "kapazitaet_nutzbar_kwh": 7.8,
+    "leistung_max_kw": 10.0,
+    "ladeleistung_max_kw": 10.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C (optimal +15 bis +30/+50 °C, Derating bei Abweichung)",
+    "ems_schnittstelle": "Ethernet / WiFi / 4G (DE-Datenblatt: Ethernet/WiFi/Modbus); AlphaCloud; Batterie-Kommunikation CAN, RS485-kompatibel; kein offenes Dritt-EMS dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.alphaess.com/Public/Uploads/uploadfile/files/20230612/Datasheet_EN_SMILE-T10-HV_V07.01062023.pdf",
+      "https://oe-ag.de/wp-content/uploads/2026-09-6890725373066eb8c9c35a9c_Alpha_Datenblatt_SMILE-Hi10_DE.pdf",
+      "https://www.alphaess.com/smile-t10-hv-10kw-residential-energy-storage-system"
+    ],
+    "anmerkung": "Dreiphasiges HV-Hybrid-System (380/400 V), 10 kW AC, max. PV 16 kW, 2 MPPT; max. Lade-/Entladestrom WR-seitig 40 A (10 kW). HV-Modul SMILE-BAT-8.2PH: 8,2 kWh nominal / 7,8 kWh nutzbar (95 % DoD), 256 V, max. 32 A (→ moduleseitig ~8,2 kW; DE-Datenblatt: bei nur einer Batterie max. 7,8 kW), 10.000 Zyklen, 1-6 parallel bis 49,2 kWh (DE-Angabe: 7,8-46,8 kWh nutzbar). WR-Wirkungsgrad >98,4 % max / >97,7 % EU (nur WR-Wert, kein System-RT publiziert → null); IP65 outdoor / IP21 indoor; USV/Notstrom"
+  },
+  {
+    "hersteller": "AlphaESS",
+    "modell": "SMILE-G3-T10 + 1× SMILE-G3-BAT-9.3S (aktuelle Generation)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, LiFePO4, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 9.6,
+    "kapazitaet_nutzbar_kwh": 9.3,
+    "leistung_max_kw": 10.0,
+    "ladeleistung_max_kw": 10.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Modul -20 bis +50 °C (Laden und Entladen, mit 760-W-Batterieheizung); BAT-3.8S: Laden 0 bis +50 °C, Entladen -10 bis +50 °C; optimal +15 bis +30 °C",
+    "ems_schnittstelle": "Ethernet / WiFi / Modbus / API (Datenblatt T12/T15/T20); AlphaCloud; BMS-Kommunikation CAN; Multi-BMS mit Bypass-Funktion je Modul",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://partnershop.alphaess.de/wp-content/uploads/2025/06/Datasheet_DE_SMILE-G3-T4T6T8T10_22072025-2.pdf",
+      "https://internal.alphaess.com/Public/Uploads/uploadfile/files/20251125/Datasheet_SMILE-G3-T12&15&20_V2.1_16102025-289.pdf",
+      "https://www.alpha-ess.co.uk/files/datasheet/Datasheet_SMILE-G3-BAT-9.3S_21072025_UK.pdf"
+    ],
+    "anmerkung": "Aktuelle Nachfolger-Serie der im Auftrag genannten SMILE5/10-Reihe (deutsche Herstellerseite führt 2026 nur noch G3). T10: 10 kW AC dreiphasig, max. PV 20 kW, WR-Wirkungsgrad max. 98 % / europ. 97,5 % (nur WR-Wert, kein RT → null). Module: BAT-3.8S (3,84/3,65 kWh, 96 V, 40 A, IP21), BAT-4.5S (4,8/4,56 kWh, 50 A), BAT-9.3S (9,6/9,3 kWh, 96 V, 52,5 A → moduleseitig nur ~5,0 kW; volle 10 kW erst ab ~3 kleinen bzw. 2 großen Modulen); 1-6 in Reihe, bis 12 in 2 Clustern (max. 111,6 kWh nutzbar). 10.000 Zyklen, 10 J. Garantie; Stand-by-Verlust ~30 W (Sekundärquelle solar.red)"
+  },
+  {
+    "hersteller": "AlphaESS",
+    "modell": "EMA-T (Serie nicht verifizierbar)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.alpha-ess.co.uk/product-datasheets",
+      "https://alphaess.de/smile5-5kw-residential-energy-storage-system"
+    ],
+    "anmerkung": "RECHERCHEFEHLER im Auftrag wahrscheinlich: Eine AlphaESS-Serie 'EMA-T' war in mehreren Suchläufen (inkl. exaktem Phrase-Search '\"Alpha-ESS\" \"EMA-T\"') nicht nachweisbar. Die AlphaESS-Heimspeicher-Serien heißen SMILE/SMILE-G3 (privat) und Storion (C&I); die vollständigen Datasheet-Indizes von alpha-ess.co.uk und alphaess.com enthalten kein 'EMA-T'-Produkt. Mögliche Verwechslung: 'EMA Solutions' (italienischer EMS-Anbieter myHOME/B-Link, kein Speicherhersteller) oder interne Alpha-Artikelnummern. Nichts erfunden — alle Felder null"
+  },
+  {
+    "hersteller": "AlphaESS",
+    "modell": "SMILE7 (in diesem Recherchelauf nicht belegbar)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.alpha-ess.co.uk/product-datasheets",
+      "https://www.alphaess.com/index.php?s=%2FEn%2FIndex%2Fsearch%2Fmodules%2Fdownload%2Fupdatetime%2F1628956800%2C1660579199.html"
+    ],
+    "anmerkung": "Ein 'SMILE7' war in diesem Recherchelauf (3 gezielte Suchen + Datasheet-Indizes DE/UK/Global) nicht als dokumentiertes AlphaESS-Produkt belegbar — die Indizes listen SMILE5, SMILE-B3, SMILE-T10-HV/Hi10, SMILE-S6-HV, SMILE-SP/SPB (US) und SMILE-G3, aber kein SMILE7 mit Datenblatt. Möglicherweise historische Nennung eines 7-kW-Ablegers der SMILE5-Plattform ohne öffentliches EU-Datenblatt; ohne Quelle keine Werte. Nichts erfunden — alle Felder null; gemeint gewesen sein könnte das US-Modell SMILE-SP7.6 (7,6 kW, 8,2-kWh-Modul, 256 V, DoD 95 %, max. 96,6 % DC/AC-Wirkungsgrad laut US-Datenblatt)"
+  }
+]

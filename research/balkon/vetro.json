@@ -1,0 +1,23 @@
+[
+  {
+    "hersteller": "Vetro",
+    "modell": "Home Storage — nicht nachweisbar",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.photovoltaikforum.com/mdb/hersteller/1464-vetro-polska-sp-z-o-o-eneeko/",
+      "https://www.vetrohome.com/"
+    ],
+    "anmerkung": "NEGATIVBEFUND: Kein Balkon-/Heimspeicher 'Vetro Home Storage' auffindbar. Gefundene Namensvettern: 'Vetro Polska Sp. z o.o.' (Marke eneeko) = polnischer Glas-/PV-Modulhersteller ohne Speicher; 'VETRO-POLSKA' (Czeladź) = Flachglasverarbeitung; vetrohome.com = Möbelhändler (Schränke, Schuhbänke). In den Balkon-Speicher-Marktübersichten (pvinsider, machdeinenstrom) taucht 'Vetro' nicht auf. Suchen: 'Vetro Home Storage', 'Vetro Stromspeicher Balkon', 'Vetro Balkonkraftwerk Speicher'. Nichts erfunden — reiner C-Stub als Marker, damit die Marke nicht erneut recherchiert wird."
+  }
+]

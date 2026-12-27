@@ -1,0 +1,24 @@
+[
+  {
+    "hersteller": "Zonneplan",
+    "modell": "Thuisbatterij ('Thuis Accu') — nur NL, kein DE-Vertrieb",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Cloud-Steuerung 'Zonneplan Powerplay' (KI, Tag-ahead-/Intraday-/Ausgleichsmarkt); Festanschluss an Unterverteilung, separater Batteriewechselrichter; keine offene lokale Schnittstelle dokumentiert",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.zonneplan.nl/thuisbatterij",
+      "https://www.zonneplan.nl/thuisbatterij/hoe-werkt-het/uitgebreide-uitleg",
+      "https://www.zonneplan.nl/blog/introductie-zonneplan-thuisbatterij"
+    ],
+    "anmerkung": "NEGATIVBEFUND für DE: Zonneplan ist ein niederländischer Energieversorger/PV-Installateur ohne DE-Vertrieb (kein DE-Shop, keine DE-Angebote auffindbar). Die 'Thuisbatterij' ist zudem KEIN Balkonkraftwerk-Produkt, sondern ein fest installierter Haus-speicher: 1-phasig 10/15/20 kWh (10 kWh mit 4,4-kW-Wechselrichter), 3-phasig 20-35 kWh mit bis zu 10-11 kW Lade-/Entladeleistung, Netzladen/Entladen weit über der 800-VA-Balkongrenze, Festanschluss durch Fachbetrieb, ca. 4690-9090 EUR (NL, nach BTW-Rückerstattung). Alleinstellungsmerkmal: vollautomatische Marktansteuerung (Eigenverbrauch + Ausgleichsmarkt + Day-ahead/Intraday) — konzeptionell interessant für dynamische Tarife, aber für die Balkon-Kategorie/DE-Kennfeld-DB nicht übernehmbar. Kapazität/Leistung bewusst null (kein DE-Marktgängigkeits-Bezug)."
+  }
+]

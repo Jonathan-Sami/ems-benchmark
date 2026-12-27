@@ -1,0 +1,89 @@
+[
+  {
+    "hersteller": "Hoymiles",
+    "modell": "MS-A2",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 2.24,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 1.0,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0~55 °C, Entladen -20~55 °C (Betrieb -20 bis 55 °C)",
+    "ems_schnittstelle": "Bluetooth + WLAN 2,4 GHz, S-Miles Home App; Nulleinspeisung/dynamische Steuerung über Shelly Pro 3EM (laut Forum auch Pro 3EM-3CT63) oder everHome EcoTracker IR, Anbindung direkt in der App; TOU-/Eigenverbrauchsmodi; ETSI EN 303645 (Cybersecurity); kein offenes Modbus dokumentiert",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.hoymiles.com/statics/1/hoymiles/picture/Datasheet-MS-A2_EU_EN_V202412.pdf",
+      "https://open-energy.hoymiles.com/de/products/micro-storage/",
+      "https://online-batterien.de/pdf/9897037_1471648.pdf"
+    ],
+    "anmerkung": "Gemeint mit '3EM Pro 2,24 kWh Speicher' aus der Aufgabe: Bei Hoymiles existiert KEIN Produkt namens '3EM' — 3EM/Pro 3EM ist der Shelly-Smart-Meter, der für Nulleinspeisung an den Hoymiles-Speicher angeschlossen wird (ein heise-Video nennt die Kombination lose 'Hoymiles 3EM Pro'); ein Produkt '3EM-MAX' existiert ebenfalls nicht. Reale 2,24-kWh-Balkonbatterie ist die MS-A2: erstes AC-gekoppeltes Balkonspeichersystem, On-Grid 800 VA (per App bis 1000 VA einstellbar, in DE nicht zulässig), Off-Grid-Port 800 VA (Spitze 1200 VA/10 s, Schuko), max. Eingang 1800 VA (Mikro-WR oder Netz), Batterie-nennscheinleistung 1000 VA (Laden+Entladen → hier 1,0 kW eingetragen), ≥6000 Zyklen, mit 2 Geräten auf 4480 Wh erweiterbar, IP65 (außer Standard-AC-Buchse), 32 kg, 10 Jahre Garantie. Kein Wirkungsgrad im Datenblatt."
+  },
+  {
+    "hersteller": "Hoymiles",
+    "modell": "HiBattery HB-1920-AC",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 1.92,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": 0.87,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Bluetooth + WLAN, S-Miles Home App; Nulleinspeisung via Shelly Pro 3EM / everHome EcoTracker IR; TOU-Modus + KI-Verbrauchsprognose; kein offenes MQTT (erst ab 4020-Serie)",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.oekostromhelden.de/produkt/hoymiles-hibattery-hb-1920-ac-sv-speicher/",
+      "https://solarway.shop/products/hoymiles-hibattery-1920-ac",
+      "https://solarscouts.de/Hoymiles-Batteriespeicher"
+    ],
+    "anmerkung": "AC-gekoppelter Plug&Play-Balkonspeicher 1,92 kWh: Nennausgangsscheinleistung 800 VA (Händler: per App bis 2000 VA — in DE nicht zulässig), max. Eingang 1800 VA, Off-Grid-Modus manuell aktivierbar bis 800 W, mit bis zu 6 Einheiten auf 11,52 kWh erweiterbar, ≥6000 Zyklen, 10 Jahre Garantie, lüfterlos <17 dB(A), Selbstheizung. η_rt 0,87 laut Händler-Datentabelle (ökostromhelden) — keine offizielle Datenblattquelle, daher Klasse B. IP-Angabe in Händlershops uneinheitlich (IP65 vs. IP66). Ladeleistung nicht separat beziffert (null). In der heise-Bestenliste als 'Hoymiles Hi Battery 1,92 kWh' geführt."
+  },
+  {
+    "hersteller": "Hoymiles",
+    "modell": "HiBattery 4020 X (HB-4020-X)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 4.02,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "hybrid",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Hoymiles-App (WLAN/Bluetooth) + OFFENES MQTT-Protokoll für Energiemanagement/Smart Home (Home Assistant); Smart-Meter-Integration (Hoymiles Smart Meter CT-T120-RW, Shelly, everHome EcoTracker); KI-Ladeplan alle 3 h",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://e4mobility.de/hoymiles-hibattery-4020-x-4-02-kwh-balkonkraftwerk-speicher/HM.HB-4020-X",
+      "https://solarscouts.de/Hoymiles-Batteriespeicher",
+      "https://holmwerk.de/kategorie/balkonkraftwerke-speicher/"
+    ],
+    "anmerkung": "All-in-One-Plug-in-Speicher: PV-Module (bis 8) direkt an 4 MPPT à 1000 W (4000 W PV gesamt), kein externer Mikro-WR nötig; zusätzlich AC-Laden über Netzanschluss möglich → hybrid. 800 W Netzausgang (DE-konform), separater Off-Grid-Ausgang bis 2500 W; mit 3 Erweiterungsbatterien auf 16,08 kWh ausbaubar; IP66, Batterieheizung, KI-Energiemanagement. Offenes MQTT = bestes EMS-Profil der Hoymiles-Speicherfamilie. Daten aus Händlerübersichten (kein offizielles Datenblatt abgerufen), daher B; Ladeleistung und η nicht beziffert."
+  },
+  {
+    "hersteller": "Hoymiles",
+    "modell": "HiBattery 4020 AC",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 4.02,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Hoymiles-App (WLAN/Bluetooth), Open MQTT (4020-Serie); Smart-Meter-Freigaben wie 4020 X",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://holmwerk.de/kategorie/balkonkraftwerke-speicher/",
+      "https://e4mobility.de/hoymiles-hibattery-4020-x-4-02-kwh-balkonkraftwerk-speicher/HM.HB-4020-X"
+    ],
+    "anmerkung": "AC-gekoppelte Nachrüstvariante der 4020 (ohne PV-Direktanschluss — bestehender Mikro-Wechselrichter läuft unverändert weiter): 4,02 kWh, 800 W Einspeisung, erweiterbar auf 16,08 kWh. Daten nur aus Händlerauflistungen, Details (Ladeleistung, η, Temperatur) nicht belegt — C-Stub, Nachreichung nötig."
+  }
+]

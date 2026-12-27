@@ -1,0 +1,57 @@
+[
+  {
+    "hersteller": "Elli (Volkswagen Group Charging GmbH, Hardware: Kontron eSystems)",
+    "modell": "Elli Charger Connect 2 (11 kW)",
+    "leistung_max_kw": 11,
+    "phasen": "1 oder 3 (dynamische Phasenumschaltung: sinkt der Überschuss unter 4,2 kW, automatisch 3→1)",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (PV-Überschuss-Laden 1,4–11 kW dynamisch ab Werk, benötigt dafür einen kompatiblen Modbus-Energiezähler am Netzanschluss oder ein HEMS; zusätzlich cloud-basiertes Solar-Prognose-Laden ohne Zusatz-Hardware; dynamisches Lastmanagement Hub/Satellite; preisoptimiertes Laden mit dynamischen Tarifen; Modus SolarOnly/Solar+Grid)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 2.0.1J (Elli-Backend) / OCPP 1.6 Open Backend (TLS Security Profile 2, eigenes CSMS konfigurierbar); EEBUS (LPC- und MPC-Use-Case, §14a-konform); Modbus TCP/RTU (Energiezähler-Anbindung); LAN 100 Mbit + WLAN 2.4 GHz; ISO 15118-2 Fahrzeugkommunikation",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.elli.eco/media/pages/downloads/technisches-datenblatt/b82b261a6b-1776425956/charger_2_tech_sheet_en_v1.6.pdf",
+      "https://vw.elli.eco/de-DE/products/139915002",
+      "https://www.elli.eco/media/pages/downloads/manual-lastmanagement-und-intelligentes-laden/8a9dc7a5c1-1776424749/acng_manual_lastmanagement_smart_functions_v1.0.3-de.pdf"
+    ],
+    "anmerkung": "2. Generation (2024), baugleich als ID. Charger Connect 2 / Škoda Charger / CUPRA Charger 2. Einstellbarer Ladestrom 6–16 A (1-ph 3,7 kW / 3-ph 11 kW); Mindestladeleistung 0,023 kW bei ISO-15118-Fahrzeugen (VW ISO+VAS: nahtlos 800 W–22 kW ohne Phasenumschaltung). Kein MID-Zähler, nicht eichrechtskonform; integrierter Stromzähler. DC-Fehlerstromerkennung 6 mA integriert, externer RCD Typ A erforderlich. IP55/IK10, Standby <6,5 W, RFID + App. §14a über EEBUS. Auch als Connect 2 22 kW (6–32 A, 1-ph 7,4/3-ph 22 kW) erhältlich."
+  },
+  {
+    "hersteller": "Elli (Volkswagen Group Charging GmbH, Hardware: Kontron eSystems)",
+    "modell": "Elli Charger Pro 2 (22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3 (dynamische Phasenumschaltung)",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (PV-Überschuss-Laden 1,4–22 kW dynamisch mit Modbus-Zähler/HEMS; Solar-Prognose-Laden; Lastmanagement Hub/Satellite; Überlastschutz)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 2.0.1J (Elli) / OCPP 1.6 Open Backend; EEBUS (§14a-konform, LPC/MPC); Modbus TCP/RTU; LAN + WLAN + LTE (eSIM, 10 Jahre Datenvolumen beim Elli-Backend); ISO 15118-2",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.elli.eco/media/pages/downloads/technisches-datenblatt/b82b261a6b-1776425956/charger_2_tech_sheet_en_v1.6.pdf",
+      "https://www.elli.eco/de/faq-uebersicht/laden-zuhause"
+    ],
+    "anmerkung": "Pro 2: MID-Zähler (Genauigkeit für Dienstwagen-Abrechnung), 6–32 A, 1-ph 7,4 / 3-ph 22 kW, Standby <8 W, SIM-Kartenhalter für Open-Backend-Betrieb. Variante 'Pro 2 Eichrecht' mit eichrechtskonformem Zähler (Genauigkeitsklasse A, nur DE/AT) für Abrechnung im öffentlichen Bereich. Konform zu §14a EnWG (DE) und TOR (AT)."
+  },
+  {
+    "hersteller": "Elli (Volkswagen Group Charging GmbH)",
+    "modell": "Elli Charger Connect / Pro (1. Generation, 11 kW)",
+    "leistung_max_kw": 11,
+    "phasen": "1 oder 3 (Modellvarianten: 1-ph 32 A = 7,4 kW oder 3-ph 16 A = 11 kW; keine automatische Phasenumschaltung)",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "eingeschränkt (EEBus-Anbindung für HEMS/Überschussladen dokumentiert; dynamisches PV-Laden via EEBus bzw. Backend; Lastmanagement mittels optionaler AC-Stromsensoren; kein lokales Modbus-Steuerprotokoll im Datenblatt)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 2.0J (Backend), EEBus (HEMS); WLAN 2,4/5 GHz + Ethernet (Pro zusätzlich LTE); RFID (IEC 14443 A/B, ISO 15693)",
+    "ocpp": true,
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.elli.eco/media/pages/downloads/elli-charger-elli-charger-connect-and-elli-charger-pro/ed56bc5c90-1683012675/20220307_techsheet_ellicharger_de_v1.6.pdf",
+      "https://www.elli.eco/media/pages/downloads/id-charger-manual/b71c955cb1-1718387309/idcharger_manual_de_fr_it_nl_v1.5.pdf"
+    ],
+    "anmerkung": "Baugleich als ID. Charger Connect/Pro vertrieben (Technik von Ohme/Kontron). Datenblatt nennt Nennstrom 1×32 A bzw. 3×16 A, aber keinen Mindestladestrom — daher null (nicht erfunden; 6 A-Betrieb nicht dokumentiert). Pro-Variante mit MID-Zähler. IP54/IK10, DC-Fehlerstromerkennung ≥6 mA, externer RCD Typ A + LS erforderlich. 2024 von der 2. Generation abgelöst."
+  }
+]

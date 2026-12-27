@@ -1,0 +1,198 @@
+[
+  {
+    "hersteller": "TESVOLT",
+    "modell": "ONE-Serie (ONE 5.6 / 7.5 / 9.4 / 11.3 / 13.1 / 15.0) — Produkt nicht auffindbar",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.tesvolt.com/de/produkte.html",
+      "https://www.tesvolt.com/de/service/downloads.html",
+      "https://www.tesvolt.com/de/service/faq.html",
+      "https://comparepv.com/batteries/tesvolt"
+    ],
+    "anmerkung": "RECHERCHEFEHLER im Auftrag vermutlich: Eine TESVOLT 'ONE'-Serie (ONE 5.6/7.5/9.4/11.3/13.1/15.0) existiert nicht auf tesvolt.com — Produktauflistung, Download-Bereich, FAQ und Drittdatenbanken (ComparePV, Energidea, Solarics) am 27.12.2026 geprüft, kein Treffer. Aktuelles TESVOLT-Portfolio (Dez. 2026): TAYTAN (ab 5 kW, stapelbare 6,25-kWh-Module), FORTON (ab 50 kW), PowerCore G2 (ab 250 kW), TALLON (ab 2,5 MW); A-Serie (TS 48 V, TS HV 70, TS-I HV 80) und E-Serie (TS HV 30-80 E, TS-I HV 80/100 E, TPS, TMS flex) sind seit Sommer 2026 ausverkauft/ausgelistet. Die genannten ONE-Kapazitäten (~1,875-kWh-Schritte) passen zu keiner TESVOLT-Modulraster (TS 48 V: 4,8-kWh-Schritte, TAYTAN: 6,25-kWh-Schritte). Daten zur realen aktuellen Baureihe TAYTAN siehe Einträge darunter (Datenqualität A)."
+  },
+  {
+    "hersteller": "TESVOLT",
+    "modell": "TAYTAN/02-40 (2 Module à 6,25 kWh)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": 12.5,
+    "kapazitaet_nutzbar_kwh": 12.5,
+    "leistung_max_kw": 12.5,
+    "ladeleistung_max_kw": 12.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -17 bis +57 °C; Umgebung -17 bis +50 °C (empfohlen 15–30 °C)",
+    "ems_schnittstelle": "Kommunikation herstellerintern zum Batteriewechselrichter (KOSTAL Plenticore G3 M/L DC-gekoppelt, max. 0,4C; oder SMA Sunny Island X AC-gekoppelt, bis 1C); TESVOLT Energy Manager + IoT Gateway (Cloud-EMS/Monitoring); keine offene Dritt-EMS-Schnittstelle (Modbus) im Datenblatt dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tesvolt.com/_media/02%20PRODUKTE/10_Taytan/Taytan_2026/Technisches_Datenblatt_TESVOLT_TAYTANKOSTAL_Plenticore_M_L_DE_261027.pdf",
+      "https://www.tesvolt.com/_media/05%20SERVICE/03%20Downloads/TAYTAN/RD.TI.149.E.de-DE.pdf",
+      "https://www.tesvolt.com/de/produkte/taytan.html"
+    ],
+    "anmerkung": "Kleinste TAYTAN-Konfiguration (nur mit KOSTAL Plenticore G3, 2–8 Module). Datenblatt nennt Energieinhalt bei 100 % DoD (nominal = nutzbar), Nennleistung Batterie = 1C, AC-seitig durch Wechselrichter begrenzt (KOSTAL PC G3 M 8,5 kW: 5,0 kW/0,40C). Nennspannung 166 V. RT-Wirkungsgrad im Datenblatt 'In Entwicklung' → null. 12 Jahre Kapazitätsgarantie / 10 Jahre Produktgarantie, 15.000 erwartete Zyklen @100 % DoD (0,5C/0,5C, 65 % SoH), IP55, passiv gekühlt."
+  },
+  {
+    "hersteller": "TESVOLT",
+    "modell": "TAYTAN/03-40 (3 Module à 6,25 kWh)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": 18.75,
+    "kapazitaet_nutzbar_kwh": 18.75,
+    "leistung_max_kw": 18.75,
+    "ladeleistung_max_kw": 18.75,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -17 bis +57 °C; Umgebung -17 bis +50 °C (empfohlen 15–30 °C)",
+    "ems_schnittstelle": "Kommunikation herstellerintern zum Batteriewechselrichter (KOSTAL Plenticore G3 M/L DC-gekoppelt, max. 0,4C; oder SMA Sunny Island X AC-gekoppelt, bis 1C); TESVOLT Energy Manager + IoT Gateway (Cloud-EMS/Monitoring); keine offene Dritt-EMS-Schnittstelle (Modbus) im Datenblatt dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tesvolt.com/_media/05%20SERVICE/03%20Downloads/TAYTAN/RD.TI.149.E.de-DE.pdf",
+      "https://www.tesvolt.com/_media/02%20PRODUKTE/10_Taytan/Taytan_2026/Technisches_Datenblatt_TESVOLT_TAYTANKOSTAL_Plenticore_M_L_DE_261027.pdf",
+      "https://www.tesvolt.com/de/produkte/taytan.html"
+    ],
+    "anmerkung": "Energieinhalt bei 100 % DoD @25 °C/0,3C; Nennleistung Batterie 1C (nomineller/max. Strom 75 A / 88 A für 5 s); Nennspannung 249 V; AC-Leistung wechselrichterbegrenzt (KOSTAL 8,5 kW: 7,5 kW/0,40C; SMA SI X 30: 30 kW/1,00C). RT-Wirkungsgrad 'In Entwicklung' → null. 12 J. Kapazitätsgarantie, 15.000 Zyklen @0,5C, IP55."
+  },
+  {
+    "hersteller": "TESVOLT",
+    "modell": "TAYTAN/04-40 (4 Module à 6,25 kWh)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": 25.0,
+    "kapazitaet_nutzbar_kwh": 25.0,
+    "leistung_max_kw": 25.0,
+    "ladeleistung_max_kw": 25.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -17 bis +57 °C; Umgebung -17 bis +50 °C (empfohlen 15–30 °C)",
+    "ems_schnittstelle": "Kommunikation herstellerintern zum Batteriewechselrichter (KOSTAL Plenticore G3 M/L DC-gekoppelt, max. 0,4C; oder SMA Sunny Island X AC-gekoppelt, bis 1C); TESVOLT Energy Manager + IoT Gateway (Cloud-EMS/Monitoring); keine offene Dritt-EMS-Schnittstelle (Modbus) im Datenblatt dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tesvolt.com/_media/05%20SERVICE/03%20Downloads/TAYTAN/RD.TI.149.E.de-DE.pdf",
+      "https://www.tesvolt.com/_media/02%20PRODUKTE/10_Taytan/Taytan_2026/Technisches_Datenblatt_TESVOLT_TAYTANKOSTAL_Plenticore_M_L_DE_261027.pdf",
+      "https://www.tesvolt.com/de/produkte/taytan.html"
+    ],
+    "anmerkung": "Energieinhalt bei 100 % DoD; Nennleistung Batterie 1C; Nennspannung 332 V; 75 Ah Bemessungskapazität; AC-Leistung wechselrichterbegrenzt (KOSTAL PC G3 M 10 kW: 10,0 kW/0,40C). RT-Wirkungsgrad 'In Entwicklung' → null. 12 J. Kapazitätsgarantie, 15.000 Zyklen @0,5C, IP55."
+  },
+  {
+    "hersteller": "TESVOLT",
+    "modell": "TAYTAN/05-40 (5 Module à 6,25 kWh)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": 31.25,
+    "kapazitaet_nutzbar_kwh": 31.25,
+    "leistung_max_kw": 31.25,
+    "ladeleistung_max_kw": 31.25,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -17 bis +57 °C; Umgebung -17 bis +50 °C (empfohlen 15–30 °C)",
+    "ems_schnittstelle": "Kommunikation herstellerintern zum Batteriewechselrichter (KOSTAL Plenticore G3 M/L DC-gekoppelt, max. 0,4C; oder SMA Sunny Island X AC-gekoppelt, bis 1C); TESVOLT Energy Manager + IoT Gateway (Cloud-EMS/Monitoring); keine offene Dritt-EMS-Schnittstelle (Modbus) im Datenblatt dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tesvolt.com/_media/05%20SERVICE/03%20Downloads/TAYTAN/RD.TI.149.E.de-DE.pdf",
+      "https://www.tesvolt.com/de/produkte/taytan.html"
+    ],
+    "anmerkung": "Energieinhalt bei 100 % DoD; Nennleistung Batterie 1C; Nennspannung 416 V; mit SMA SI X 30: 30 kW/1,00C. RT-Wirkungsgrad 'In Entwicklung' → null. 12 J. Kapazitätsgarantie, 15.000 Zyklen @0,5C, IP55."
+  },
+  {
+    "hersteller": "TESVOLT",
+    "modell": "TAYTAN/06-40 (6 Module à 6,25 kWh)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": 37.5,
+    "kapazitaet_nutzbar_kwh": 37.5,
+    "leistung_max_kw": 37.5,
+    "ladeleistung_max_kw": 37.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -17 bis +57 °C; Umgebung -17 bis +50 °C (empfohlen 15–30 °C)",
+    "ems_schnittstelle": "Kommunikation herstellerintern zum Batteriewechselrichter (KOSTAL Plenticore G3 M/L DC-gekoppelt, max. 0,4C; oder SMA Sunny Island X AC-gekoppelt, bis 1C); TESVOLT Energy Manager + IoT Gateway (Cloud-EMS/Monitoring); keine offene Dritt-EMS-Schnittstelle (Modbus) im Datenblatt dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tesvolt.com/_media/05%20SERVICE/03%20Downloads/TAYTAN/RD.TI.149.E.de-DE.pdf",
+      "https://www.tesvolt.com/de/produkte/taytan.html"
+    ],
+    "anmerkung": "Energieinhalt bei 100 % DoD; Nennleistung Batterie 1C; Nennspannung 499 V; mit SMA SI X 30: 30 kW/0,84C. RT-Wirkungsgrad 'In Entwicklung' → null. 12 J. Kapazitätsgarantie, 15.000 Zyklen @0,5C, IP55."
+  },
+  {
+    "hersteller": "TESVOLT",
+    "modell": "TAYTAN/07-40 (7 Module à 6,25 kWh)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": 43.75,
+    "kapazitaet_nutzbar_kwh": 43.75,
+    "leistung_max_kw": 43.75,
+    "ladeleistung_max_kw": 43.75,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -17 bis +57 °C; Umgebung -17 bis +50 °C (empfohlen 15–30 °C)",
+    "ems_schnittstelle": "Kommunikation herstellerintern zum Batteriewechselrichter (KOSTAL Plenticore G3 M/L DC-gekoppelt, max. 0,4C; oder SMA Sunny Island X AC-gekoppelt, bis 1C); TESVOLT Energy Manager + IoT Gateway (Cloud-EMS/Monitoring); keine offene Dritt-EMS-Schnittstelle (Modbus) im Datenblatt dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tesvolt.com/_media/05%20SERVICE/03%20Downloads/TAYTAN/RD.TI.149.E.de-DE.pdf",
+      "https://www.tesvolt.com/de/produkte/taytan.html"
+    ],
+    "anmerkung": "Energieinhalt bei 100 % DoD; Nennleistung Batterie 1C; Nennspannung 582 V; mit SMA SI X 30: 30 kW/0,72C. RT-Wirkungsgrad 'In Entwicklung' → null. 12 J. Kapazitätsgarantie, 15.000 Zyklen @0,5C, IP55."
+  },
+  {
+    "hersteller": "TESVOLT",
+    "modell": "TAYTAN/08-40 (8 Module à 6,25 kWh)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": 50.0,
+    "kapazitaet_nutzbar_kwh": 50.0,
+    "leistung_max_kw": 50.0,
+    "ladeleistung_max_kw": 50.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -17 bis +57 °C; Umgebung -17 bis +50 °C (empfohlen 15–30 °C)",
+    "ems_schnittstelle": "Kommunikation herstellerintern zum Batteriewechselrichter (KOSTAL Plenticore G3 M/L DC-gekoppelt, max. 0,4C; oder SMA Sunny Island X AC-gekoppelt, bis 1C); TESVOLT Energy Manager + IoT Gateway (Cloud-EMS/Monitoring); keine offene Dritt-EMS-Schnittstelle (Modbus) im Datenblatt dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tesvolt.com/_media/05%20SERVICE/03%20Downloads/TAYTAN/RD.TI.149.E.de-DE.pdf",
+      "https://www.tesvolt.com/_media/02%20PRODUKTE/10_Taytan/Taytan_2026/Technisches_Datenblatt_TESVOLT_TAYTANKOSTAL_Plenticore_M_L_DE_261027.pdf",
+      "https://www.tesvolt.com/de/produkte/taytan.html"
+    ],
+    "anmerkung": "Größte TAYTAN-Konfiguration mit KOSTAL Plenticore G3 (max. 8 Module); Nennleistung Batterie 1C; Nennspannung 665 V; mit SMA SI X 30: 30 kW/0,63C. RT-Wirkungsgrad 'In Entwicklung' → null. 12 J. Kapazitätsgarantie, 15.000 Zyklen @0,5C, IP55."
+  },
+  {
+    "hersteller": "TESVOLT",
+    "modell": "TAYTAN/09-40 (9 Module à 6,25 kWh)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": 56.25,
+    "kapazitaet_nutzbar_kwh": 56.25,
+    "leistung_max_kw": 56.25,
+    "ladeleistung_max_kw": 56.25,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -17 bis +57 °C; Umgebung -17 bis +50 °C (empfohlen 15–30 °C)",
+    "ems_schnittstelle": "Kommunikation herstellerintern zum Batteriewechselrichter (nur SMA Sunny Island X AC-gekoppelt, ab 9 Modulen; KOSTAL max. 8 Module); TESVOLT Energy Manager + IoT Gateway (Cloud-EMS/Monitoring); keine offene Dritt-EMS-Schnittstelle (Modbus) im Datenblatt dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tesvolt.com/_media/05%20SERVICE/03%20Downloads/TAYTAN/RD.TI.149.E.de-DE.pdf",
+      "https://www.tesvolt.com/de/produkte/taytan.html"
+    ],
+    "anmerkung": "Energieinhalt bei 100 % DoD; Nennleistung Batterie 1C; Nennspannung 748 V; mit SMA SI X 50: 50 kW/0,93C. RT-Wirkungsgrad 'In Entwicklung' → null. 12 J. Kapazitätsgarantie, 15.000 Zyklen @0,5C, IP55."
+  },
+  {
+    "hersteller": "TESVOLT",
+    "modell": "TAYTAN/10-40 (10 Module à 6,25 kWh)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": 62.5,
+    "kapazitaet_nutzbar_kwh": 62.5,
+    "leistung_max_kw": 62.5,
+    "ladeleistung_max_kw": 62.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -17 bis +57 °C; Umgebung -17 bis +50 °C (empfohlen 15–30 °C)",
+    "ems_schnittstelle": "Kommunikation herstellerintern zum Batteriewechselrichter (nur SMA Sunny Island X AC-gekoppelt, ab 9 Modulen; KOSTAL max. 8 Module); TESVOLT Energy Manager + IoT Gateway (Cloud-EMS/Monitoring); keine offene Dritt-EMS-Schnittstelle (Modbus) im Datenblatt dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tesvolt.com/_media/05%20SERVICE/03%20Downloads/TAYTAN/RD.TI.149.E.de-DE.pdf",
+      "https://www.tesvolt.com/de/produkte/taytan.html"
+    ],
+    "anmerkung": "Größter TAYTAN-Turm (10 Module); Energieinhalt bei 100 % DoD; Nennleistung Batterie 62,5 kW (1C); Nennspannung 832 V; mit SMA SI X 50: 50 kW/0,80C; bis 4 Türme je Sunny Island X (bis 250 kWh pro WR, mit 5× SI X 50 bis 1.250 kWh). RT-Wirkungsgrad 'In Entwicklung' → null. 12 J. Kapazitätsgarantie, 15.000 Zyklen @0,5C, IP55, VDE-AR-E 2510-50-zertifiziert (auch Privathaushalte)."
+  }
+]

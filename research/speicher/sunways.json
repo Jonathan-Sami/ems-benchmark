@@ -1,0 +1,223 @@
+[
+  {
+    "hersteller": "Sunways",
+    "modell": "STE-MS5 (5.12 kWh, LV Wandmontage)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.1,
+    "kapazitaet_nutzbar_kwh": 4.6,
+    "leistung_max_kw": 5.1,
+    "ladeleistung_max_kw": 5.1,
+    "eta_rt_datenblatt": 0.975,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +60 °C (Betrieb), natürliche Kühlung",
+    "ems_schnittstelle": "CAN + RS485 zum Hybrid-Wechselrichter (explizit 'kompatibel mit Wechselrichtern namhafter Hersteller'); Monitoring über Sunways Cloud/Portal via WiFi-/GPRS-Modul des WR; kein offenes Dritt-EMS-Protokoll dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sunways-tech.com/wp-content/uploads/2026-06-26_SWS_DataSheet_STE-MS510kWh_EN_20250909.pdf",
+      "https://www.sunways-tech.com/ste-ms-5-10kwh/",
+      "https://www.enfsolar.com/pv/storage-system-datasheet/19603"
+    ],
+    "anmerkung": "Niedervolt-Wandmontage-Speicher (51,2 V, 100 Ah), indoor IP21, max. 16 parallel. Max. Lade-/Entladestrom 100 A → 5,12 kW; empfohlen 50 A → 2,56 kW; Peak-Ausgangsleistung 7,7 kW (10 s). Nutzbar 4,6 kWh laut Datenblatt (90 % DoD empfohlen). Round-Trip-Efficiency 97,5 % laut Datenblatt (ENF-Datenbank bestätigt 97,5 %) — einziger Sunways-Speicher mit publiziertem RTE-Wert. >6.000 Zyklen @90 % DoD, 5 Jahre Garantie. AC-seitige Leistung hängt vom Hybrid-WR ab (STH-LS/HS/HT-Serien)"
+  },
+  {
+    "hersteller": "Sunways",
+    "modell": "STE-MS10 (10.24 kWh, LV Wandmontage)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.2,
+    "kapazitaet_nutzbar_kwh": 9.2,
+    "leistung_max_kw": 7.7,
+    "ladeleistung_max_kw": 7.7,
+    "eta_rt_datenblatt": 0.975,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +60 °C (Betrieb), natürliche Kühlung",
+    "ems_schnittstelle": "CAN + RS485 zum Hybrid-Wechselrichter; Sunways Cloud/Portal-Monitoring via WR-Datenlogger; kein offenes Dritt-EMS-Protokoll dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sunways-tech.com/wp-content/uploads/2026-06-26_SWS_DataSheet_STE-MS510kWh_EN_20250909.pdf",
+      "https://www.sunways-tech.com/ste-ms-5-10kwh/",
+      "https://www.enfsolar.com/pv/storage-system-datasheet/19603"
+    ],
+    "anmerkung": "Niedervolt-Wandmontage-Speicher (51,2 V, 200 Ah), indoor IP21, max. 16 parallel. Max. Lade-/Entladestrom 150 A → 7,68 kW; empfohlen 100 A → 5,12 kW; Peak 10,2 kW (10 s). Nutzbar 9,2 kWh laut Datenblatt (90 % DoD). RTE 97,5 % (Datenblatt/ENF). >6.000 Zyklen @90 % DoD, 5 Jahre Garantie. Betriebsspannung 44–58,4 V"
+  },
+  {
+    "hersteller": "Sunways",
+    "modell": "STE-OS5 (5.12 kWh, LV stapelbar Outdoor)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 4.6,
+    "leistung_max_kw": 5.1,
+    "ladeleistung_max_kw": 5.1,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C, Lagerung 0 bis +35 °C",
+    "ems_schnittstelle": "CAN zum Hybrid-Wechselrichter; IoT-Fernüberwachung/-Upgrade (BMS); Sunways Cloud via WR; kein offenes Dritt-EMS dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sunways-tech.com/wp-content/uploads/2026/06/DataSheet_STE-OS520_EN_20250710.pdf",
+      "https://www.sunways-tech.com/ste-os-520kwh/",
+      "https://de.enfsolar.com/pv/storage-system-datasheet/19606"
+    ],
+    "anmerkung": "Niedervolt-Stapel-Speicher (51,2 V, 100 Ah/Modul), bodenstehend, IP65 outdoor. Max. Lade-/Entladestrom 100 A → ~5,1 kW; kontinuierlicher Entladeausgang 5 kW. Gesamtenenergie 5,12 kWh, empfohlene DoD 90 % → nutzbar ~4,6 kWh abgeleitet (Datenblatt-Fußnote nennt 5,12 kWh teils als 'DC Usable Energy @90 % DOD' — Auslegung unscharf, hier nominal=Rechenwert, nutzbar=90 % DoD). 6.000 Zyklen @90 % DoD, 5 J. Produkt-/10 J. Leistungsgarantie"
+  },
+  {
+    "hersteller": "Sunways",
+    "modell": "STE-OS10 (10.24 kWh, LV stapelbar Outdoor)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.24,
+    "kapazitaet_nutzbar_kwh": 9.2,
+    "leistung_max_kw": 6.1,
+    "ladeleistung_max_kw": 6.1,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C, Lagerung 0 bis +35 °C",
+    "ems_schnittstelle": "CAN zum Hybrid-Wechselrichter; IoT-Fernüberwachung/-Upgrade (BMS); Sunways Cloud via WR",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sunways-tech.com/wp-content/uploads/2026/06/DataSheet_STE-OS520_EN_20250710.pdf",
+      "https://www.sunways-tech.com/ste-os-520kwh/",
+      "https://de.enfsolar.com/pv/storage-system-datasheet/19606"
+    ],
+    "anmerkung": "2× 51,2-V-Module (je 5,12 kWh) gestapelt, IP65. Max. Lade-/Entladestrom 120 A → ~6,1 kW; kontinuierlicher Entladeausgang 6 kW. DoD 90 % → nutzbar ~9,2 kWh. 6.000 Zyklen @90 % DoD. Ab 10 kWh drosselt die Stromgrenze (120 A) die Leistung auf ~6 kW — Leistung wächst also nicht proportional mit Kapazität"
+  },
+  {
+    "hersteller": "Sunways",
+    "modell": "STE-OS15 (15.36 kWh, LV stapelbar Outdoor)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, LiFePO4)",
+    "kapazitaet_nominal_kwh": 15.36,
+    "kapazitaet_nutzbar_kwh": 13.8,
+    "leistung_max_kw": 6.1,
+    "ladeleistung_max_kw": 6.1,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C, Lagerung 0 bis +35 °C",
+    "ems_schnittstelle": "CAN zum Hybrid-Wechselrichter; IoT-Fernüberwachung/-Upgrade (BMS); Sunways Cloud via WR",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sunways-tech.com/wp-content/uploads/2026/06/DataSheet_STE-OS520_EN_20250710.pdf",
+      "https://www.sunways-tech.com/ste-os-520kwh/",
+      "https://de.enfsolar.com/pv/storage-system-datasheet/19606"
+    ],
+    "anmerkung": "3× 51,2-V-Module gestapelt, IP65. Max. Strom wie OS10: 120 A → ~6,1 kW (kontinuierlich 6 kW) — bei 15 kWh also nur ~0,4 C. DoD 90 % → nutzbar ~13,8 kWh. 6.000 Zyklen @90 % DoD"
+  },
+  {
+    "hersteller": "Sunways",
+    "modell": "STE-OS20 (20.48 kWh, LV stapelbar Outdoor)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, LiFePO4)",
+    "kapazitaet_nominal_kwh": 20.48,
+    "kapazitaet_nutzbar_kwh": 18.4,
+    "leistung_max_kw": 6.1,
+    "ladeleistung_max_kw": 6.1,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C, Lagerung 0 bis +35 °C",
+    "ems_schnittstelle": "CAN zum Hybrid-Wechselrichter; IoT-Fernüberwachung/-Upgrade (BMS); Sunways Cloud via WR",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sunways-tech.com/wp-content/uploads/2026/06/DataSheet_STE-OS520_EN_20250710.pdf",
+      "https://www.sunways-tech.com/ste-os-520kwh/",
+      "https://de.enfsolar.com/pv/storage-system-datasheet/19606"
+    ],
+    "anmerkung": "4× 51,2-V-Module gestapelt, IP65. Max. Strom 120 A → ~6,1 kW (kontinuierlich 6 kW), bei 20 kWh nur ~0,3 C — schwache Leistung/Kapazität-Relation der LV-OS-Linie. DoD 90 % → nutzbar ~18,4 kWh. 6.000 Zyklen @90 % DoD"
+  },
+  {
+    "hersteller": "Sunways",
+    "modell": "STE-BS5 (5.12 kWh, HV stapelbar)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 5.12,
+    "leistung_max_kw": 5.1,
+    "ladeleistung_max_kw": 5.1,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "0 bis +50 °C (Betrieb), Lagerung 0 bis +35 °C",
+    "ems_schnittstelle": "CAN/RJ45 zum Sunways-Hybrid-WR (STH-HS/HT-Serien); Ferndiagnose/-Upgrade; Sunways Cloud/Portal; auf Sunways-WR abgestimmt, kein offenes Dritt-EMS dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sunways-tech.com/wp-content/uploads/2026-06-16_SWS-Data-Sheet-STE-BS5-20kWh_EN-20240423.pdf",
+      "https://www.sunways-tech.com/ste-bs-5-20kwh/",
+      "https://greentechdistributors.ie/wp-content/uploads/2024/05/Sunways-STE-BS-Datasheet.pdf"
+    ],
+    "anmerkung": "Hochvolt-Stapel-Speicher, 2× Modul STE-P2560 (je 2,56 kWh), 102,4 V / 50 Ah. Datenblatt publiziert 'Battery Usable Energy' direkt (5,12 kWh) — nominal ≈ nutzbar angesetzt. Max. Lade-/Entladestrom 50 A → ~5,1 kW; empfohlen dauerhaft 25 A → ~2,6 kW. IP54, 6.000 Zyklen @90 % DoD, CE/IEC62619/UN38.3. 'Laden in einer Stunde' (1C) beworben. Hauptserie in deutschen Referenzprojekten (Firmenbroschüre)"
+  },
+  {
+    "hersteller": "Sunways",
+    "modell": "STE-BS10 (10.24 kWh, HV stapelbar)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.24,
+    "kapazitaet_nutzbar_kwh": 10.24,
+    "leistung_max_kw": 10.2,
+    "ladeleistung_max_kw": 10.2,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "0 bis +50 °C (Betrieb), Lagerung 0 bis +35 °C",
+    "ems_schnittstelle": "CAN/RJ45 zum Sunways-Hybrid-WR; Ferndiagnose/-Upgrade; Sunways Cloud/Portal",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sunways-tech.com/wp-content/uploads/2026-06-16_SWS-Data-Sheet-STE-BS5-20kWh_EN-20240423.pdf",
+      "https://www.sunways-tech.com/ste-bs-5-20kwh/",
+      "https://greentechdistributors.ie/wp-content/uploads/2024/05/Sunways-STE-BS-Datasheet.pdf"
+    ],
+    "anmerkung": "4× Modul STE-P2560, 204,8 V / 50 Ah. Max. 50 A → ~10,2 kW; empfohlen 25 A → ~5,1 kW dauerhaft (Forum photovoltaikforum bestätigt Rechenwerte 50 A·204,8 V = 10,24 kW max / 5,1 kW dauerhaft). Usable Energy laut Datenblatt 10,24 kWh. IP54, 6.000 Zyklen @90 % DoD. Passend zu STH 3~8KTL-HS und STH 4~12KTL-HT"
+  },
+  {
+    "hersteller": "Sunways",
+    "modell": "STE-BS15 (15.36 kWh, HV stapelbar)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, LiFePO4)",
+    "kapazitaet_nominal_kwh": 15.36,
+    "kapazitaet_nutzbar_kwh": 15.36,
+    "leistung_max_kw": 15.4,
+    "ladeleistung_max_kw": 15.4,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "0 bis +50 °C (Betrieb), Lagerung 0 bis +35 °C",
+    "ems_schnittstelle": "CAN/RJ45 zum Sunways-Hybrid-WR; Ferndiagnose/-Upgrade; Sunways Cloud/Portal",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sunways-tech.com/wp-content/uploads/2026-06-16_SWS-Data-Sheet-STE-BS5-20kWh_EN-20240423.pdf",
+      "https://www.sunways-tech.com/ste-bs-5-20kwh/",
+      "https://greentechdistributors.ie/wp-content/uploads/2024/05/Sunways-STE-BS-Datasheet.pdf"
+    ],
+    "anmerkung": "6× Modul STE-P2560, 307,2 V / 50 Ah. Max. 50 A → ~15,4 kW; empfohlen 25 A → ~7,7 kW dauerhaft. Usable Energy laut Datenblatt 15,36 kWh. IP54, 6.000 Zyklen @90 % DoD. HV-Konzept skaliert die Leistung mit der Modulzahl (C-1-Verhalten je Baugröße), anders als die strombegrenzte LV-OS-Linie"
+  },
+  {
+    "hersteller": "Sunways",
+    "modell": "STE-BS20 (20.48 kWh, HV stapelbar)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, LiFePO4)",
+    "kapazitaet_nominal_kwh": 20.48,
+    "kapazitaet_nutzbar_kwh": 20.48,
+    "leistung_max_kw": 20.5,
+    "ladeleistung_max_kw": 20.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "0 bis +50 °C (Betrieb), Lagerung 0 bis +35 °C",
+    "ems_schnittstelle": "CAN/RJ45 zum Sunways-Hybrid-WR; Ferndiagnose/-Upgrade; Sunways Cloud/Portal",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sunways-tech.com/wp-content/uploads/2026-06-16_SWS-Data-Sheet-STE-BS5-20kWh_EN-20240423.pdf",
+      "https://www.sunways-tech.com/ste-bs-5-20kwh/",
+      "https://greentechdistributors.ie/wp-content/uploads/2024/05/Sunways-STE-BS-Datasheet.pdf"
+    ],
+    "anmerkung": "8× Modul STE-P2560, 409,6 V / 50 Ah. Max. 50 A → ~20,5 kW; empfohlen 25 A → ~10,2 kW dauerhaft. Usable Energy laut Datenblatt 20,48 kWh. IP54, 6.000 Zyklen @90 % DoD. Größter BS-Strang; darüber hinaus gibt es die HV-Serien STE-ES (5~30 kWh, 50-A-Module à 5,12 kWh, IP54) und STE-FS (10~60 kWh, IP65) — Datenblatt STE-ES separat belegt, hier nicht als Einzelobjekte angelegt"
+  },
+  {
+    "hersteller": "Sunways",
+    "modell": "SUNWAYS Home 5/10/15 (Serie nicht als Speicher belegbar)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://de.wikipedia.org/wiki/Sunways",
+      "https://www.pv-magazine.de/2014-05-02/sunways-verkauft-wechselrichter-sparte/",
+      "https://www.sunways-tech.com/downloads/",
+      "https://sunways.de/"
+    ],
+    "anmerkung": "Namens-/Markenkonflikt im Auftrag: Eine Batteriespeicher-Linie 'SUNWAYS Home 5/10/15' war in diesem Recherchelauf nicht belegbar. Die historische Sunways AG (Konstanz, gegr. 1993, Insolvenz 2013/2014, Wechselrichtersparte an Shunfeng-Tochter verkauft) stellte Wechselrichter (NT/AT/PT/ST-Serien) her, keine dokumentierten Heimspeicher dieses Namens; sunways.de existiert nur als Legacy-Stub. Die heutige Marke gehört Ningbo Sunways Technologies (Puze-Group-Investment 2018; Deutschland: Sunways Energie GmbH, Frankfurt) — deren aktuelle Speicher heißen STE-MS/OS/NS/QS (LV) und STE-BS/ES/FS (HV) und sind oben mit Datenblatt-Werten erfasst. Nichts erfunden — alle Felder null"
+  }
+]

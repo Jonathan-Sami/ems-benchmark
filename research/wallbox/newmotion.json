@@ -1,0 +1,56 @@
+[
+  {
+    "hersteller": "NewMotion (heute Shell Recharge, Teil von Shell Mobility)",
+    "modell": "Home Advanced 2.1 (3,7–22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3 (Gerät per Backend/Fernwartung konfigurierbar; 3-ph-Gerät kann einphasig angeschlossen werden, lädt dann nur 1-ph; keine automatische Phasenumschaltung dokumentiert)",
+    "strom_min_a": 10,
+    "strom_max_a": 32,
+    "dynamik": "eingeschränkt (Steuerung vollständig über OCPP-Backend NewMotion/Shell Recharge — ohne Backoffice-Verbindung keine Online-Dienste; Smart-Meter-Anschluss RJ11/RJ12 DSMR >4.0 für Lastmanagement dokumentiert; dynamisches Lastmanagement 'Dynamic Power Solutions' v.a. Business-Linie; lokales PV-Überschuss-Laden ohne Cloud nicht dokumentiert)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J zum Backoffice (TCP 443/80, FTP 21 für Firmware); Ethernet (DHCP) oder GPRS 2G / 2-3-4G via Shell-Router; Smart-Meter-Schnittstelle RJ11/RJ12 CAT5 max. 20 m (DSMR >4.0, NL); kein lokales Modbus/HTTP/MQTT",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://assets.ctfassets.net/ulfvrpf1itxm/48a0WSiow8G2Wi6uuYEqsY/9a4b28b8b35b938628a53c1965ab531b/0382NM02_Home_Advanced_Installation_Manual_V3_digital_2.1.pdf",
+      "https://assets.ctfassets.net/ulfvrpf1itxm/524gR4t8Qwou8CoAggwWYK/56ccd8f5d195dc4c0ad73d58a2678d4c/Catalogue_Price_List_DE_digital.pdf",
+      "https://community.home-assistant.io/t/my-new-motion-integration-ev-charging-from-shell-newmotion/369593?page=14"
+    ],
+    "anmerkung": "Max. 1-ph 32 A (7,4 kW) / 3-ph 32 A (22 kW), ab Werk standardmäßig auf 16 A konfiguriert; Installationshandbuch nennt Einstellbereich 10–16/32 A; Nutzerbericht: Mindeststrom werksseitig 8 A, per Shell-Support auf 6 A änderbar (chargepoint.min.amp.per.phase) — daher min. 10 A laut Handbuch, 6 A nur nach Fernwartung. MID-Zähler, RFID Mifare (IEC 14443 A/B), DC-Fehlerstromerkennung 6 mA integriert (2.1), IP54/IK10, Standby 3–5 W. NewMotion wurde zu Shell Recharge umgebrandet; Neukauf in DE kaum noch relevant (Bestandsgeräte mit Pflicht-Backend)."
+  },
+  {
+    "hersteller": "NewMotion (heute Shell Recharge)",
+    "modell": "Home Advanced View (3,7–22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3 (per Backend konfigurierbar)",
+    "strom_min_a": 10,
+    "strom_max_a": 32,
+    "dynamik": "eingeschränkt (wie Home Advanced: OCPP-Backend-Steuerung, DSMR-Smart-Meter-Anschluss, kein dokumentiertes lokales Überschuss-Laden)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J; Ethernet/GPRS; Smart Meter RJ12 (6P6C) DSMR >4.0; LED + LCD-Display mit Näherungssensor",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://assets.ctfassets.net/ulfvrpf1itxm/7dGAF6RUQBql9D4YLLpeZS/87a0262f8c1730584c698aa9b331fe52/075NM_Home_Advanced_VIEW_Installation_Manual_digital.pdf"
+    ],
+    "anmerkung": "Wie Home Advanced 2.1, zusätzlich MID-Zähler Genauigkeitsklasse B mit MessEV/MessEG-Zertifizierung (eichrechtskonform DE), Standby 3–6 W, Klasse I/II je nach Montage."
+  },
+  {
+    "hersteller": "NewMotion (heute Shell Recharge)",
+    "modell": "Business Pro 2.1 / 3.0 (22 kW)",
+    "leistung_max_kw": 22,
+    "phasen": "3 (400 V)",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "ja, cloudbasiert ('Master'-Ladestation in Dynamic-Power-Solutions-Konfigurationen — dynamisches Lastmanagement mehrerer Ladepunkte über Backend)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6 (vom belgischen Register für steuerbare Ladepunkte als kommunikationsfähig gelistet); Backend-Pflicht",
+    "ocpp": true,
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://assets.ctfassets.net/ulfvrpf1itxm/524gR4t8Qwou8CoAggwWYK/56ccd8f5d195dc4c0ad73d58a2678d4c/Catalogue_Price_List_DE_digital.pdf",
+      "https://economie.fgov.be/sites/default/files/Files/Energy/Lijst-geregistreerde-stuurbare-laadpalen.pdf"
+    ],
+    "anmerkung": "Auftragsname 'EV Advanced/Pro' = Home Advanced + Business Pro. Business Pro 2.1/2.2/3.0: 22 kW/400 V, OCPP 1.6, Master für Dynamic Power Solutions (Lastmanagement-Verbund); Business Lite als Satellite. Mindeststrom im Datenblatt nicht angegeben (daher null). Reine Backend-/OCPP-Steuerung, kein offenes lokales Protokoll — für lokale HEMS-Integration nur über eigenes CSMS mit OCPP nutzbar."
+  }
+]

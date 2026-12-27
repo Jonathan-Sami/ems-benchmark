@@ -1,0 +1,60 @@
+[
+  {
+    "hersteller": "KACO new energy",
+    "modell": "Power Storage / blueplanet TS / Hyb-Storage (Serien nicht verifizierbar)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://kaco-newenergy.com/de/produkte",
+      "https://kaco-newenergy.com/fileadmin/downloads/documents/Portfolio_KACO_2025_DE.pdf"
+    ],
+    "anmerkung": "GRUNDLEGENDER RECHERCHEBEFUND: KACO new energy (Neckarsulm) baut seit Auslauf der olden powador/powador-Hybrid-Ära KEINE eigenen Batteriespeicher. Herstellerzitat Produktseite: 'Das Speichern von Energie im privaten und kleinen gewerblichen Umfeld erleichtern wir Ihnen mit einem Hybrid-Wechselrichter.' Die im Auftrag genannten Serien 'Power Storage', 'Blueplanet TS' und 'Hyb-Storage' existieren im aktuellen Portfolio (Portfolio 2025, Produktseite, Download-Datenbank) nicht — 'blueplanet' ist die Wechselrichter-Marke (TL3/G3/NH3/NX3), nicht eine Speicher-Serie; 'TS' ist vermutlich Verwechslung mit 'TL3'. Speicherlösungen = Hybrid-Wechselrichter plus freigegebene Fremdbatterien (BYD Battery-Box HVS/HVM, Pylontech Force H1/H2/H3, AXITEC Li SV1/SV2, Dyness Tower Pro, Energy Depot DOMUS). Nichts erfunden — alle Felder null; die dokumentierbaren Hybrid-Wechselrichter sind als separate Objekte angelegt"
+  },
+  {
+    "hersteller": "KACO new energy",
+    "modell": "blueplanet hybrid 10.0 TL3 (Hybrid-Wechselrichter, Batterie extern z. B. BYD HVS/HVM)",
+    "chemie": "Batterie extern (freigegeben: LFP-HV BYD HVS/HVM, Energy Depot DOMUS — Lithium-Ionen)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 9.99,
+    "ladeleistung_max_kw": 9.99,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Wechselrichter +5 bis +40 °C (Batteriebereich abhängig von Fremdbatterie)",
+    "ems_schnittstelle": "2× RS485 (RJ45) + Ethernet; Batteriekommunikation CAN/RS485 herstellerintern zur Freigabeliste; blueplanet smartcloud; kein offenes Batterie-Modbus für Dritt-EMS (Wechselrichter-seitig Leistungsvorgaben über hy-switch/externes EMS)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://cdn.enfsolar.com/z/pp/j0arp55ryi/DTS-bp-hybrid-10TL3-en.pdf",
+      "https://kaco-newenergy.com/index.php?eID=dumpFile&f=9227&t=f&token=94e1d1183155cea6b284e0abdfcc185ede176ce8"
+    ],
+    "anmerkung": "DC-gekoppelter HV-Hybrid-Wechselrichter (ältere Baureihe, Nachfolger NH3): Batteriezweig Nenn-DC 425 V, Bereich 96-450 V, max. 25 A, Nenn-Lade-/Entladeleistung je 9990 W; AC 9990 W / max. 11000 VA, Notstrom max. 10 kW (4 kW/Phase), schwarzstartfähig. Einzelwandlungswirkungsgrade Datenblatt: PV→BAT >98,8 %, BAT→AC >97,7 %, PV→AC >98,1 %/EU >97,8 % — kein klassischer Roundtrip-Wirkungsgrad publiziert → null; Standby <20 W, Nacht <0,1 W; IP20 (Innenraum); Freigabe: BYD Battery-Box HVS 5.1-10.2 / HVM 8.3-22.1, Energy Depot DOMUS 2.5; 5 J. Garantie"
+  },
+  {
+    "hersteller": "KACO new energy",
+    "modell": "blueplanet hybrid 10.0 NH3 M3 (aktuelle Serie, Batterie extern)",
+    "chemie": "Batterie extern (freigegeben: BYD HVS/HVM, Pylontech Force H1/H2/H3, AXITEC Li SV1/SV2, Dyness Tower Pro — Lithium-Ionen/LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 10.0,
+    "ladeleistung_max_kw": 10.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Wechselrichter -25 bis +60 °C (Batterie abhängig von Fremdbatterie)",
+    "ems_schnittstelle": "Kommunikation BMS: CAN; Zähler: SunSpec Modbus RTU; Portal: blueplanet smartcloud (Connect-NH, WLAN/LAN); offenes HEMS 'Leaflet HEMS – blueplanet edition' (Sektorkopplung, §14a EnWG); Energie Manager im Lieferumfang",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://kaco-newenergy.com/index.php?eID=dumpFile&f=11314&t=f&token=c17eb02dc238a20a000736bf94f59b896942342b",
+      "https://kaco-newenergy.com/de/produkte/blueplanet-hybrid-60-nh3-120-nh3",
+      "https://kaco-newenergy.com/fileadmin/downloads/documents/Portfolio_KACO_2025_DE.pdf"
+    ],
+    "anmerkung": "Dreiphasiger Hybrid-Wechselrichter (Serie 6.0/8.0/10.0/12.0 NH3), hier 10.0-Variante: Batteriezweig max. 30 A, Nenn-Lade-/Entladeleistung 10 kW (modellabhängig 6/8/10/12 kW), auch als reiner AC-gekoppelter Batteriewechselrichter für Repowering nutzbar; max. PV 15 kWp, 3 MPPT; Wirkungsgrad PV→AC max. 98,11 % / EU 96,46 % (nur WR-Wert, kein Batterie-RT publiziert → null); Notstrom/EPS 3-phasig <10 ms, schwarzstartfähig, USV-fähig bis 22 kW Hauslast; dreifache Parallelschaltung; IP66, Standby <10 W; Smart Meter + CT im Lieferumfang"
+  }
+]

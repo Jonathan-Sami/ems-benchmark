@@ -1,0 +1,57 @@
+[
+  {
+    "hersteller": "KOSTAL Solar Electric GmbH",
+    "modell": "ENECTOR AC 3.7/11 (G1)",
+    "leistung_max_kw": 11,
+    "phasen": "1 oder 3 (Gerät fest konfiguriert; Phasenumschaltung nur in Kombination mit KSEM/PLENTICORE plus Aktivierungscode)",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja, aber nur im KOSTAL-System (PV-Überschussladen Solar Pure/Solar Plus ab 1,4 kW einphasig / 4,1 kW dreiphasig über KOSTAL Smart Energy Meter mit Aktivierungscode; dynamische Phasenumschaltung 1,4–11 kW; Downgrade-Eingang dimmt auf 6 A / 4,1 kW für §14a EnWG)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus RTU (Anbindung an KOSTAL Smart Energy Meter, Datenleitung); Downgrade-Eingang (potentialfreier Kontakt, §14a); kein LAN/WLAN, kein OCPP an der Box (G1)",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/DB/ENECTOR/DB_Wallbox_ENECTOR-AC-3_7-11_de.pdf",
+      "https://www.kostal-solar-electric.com/de/produkte/wallbox/enector-g1/",
+      "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/FS_Paragraph_14a_final.pdf"
+    ],
+    "anmerkung": "Auftragsname 'ALPLUG plus 7.4/11' ist abgekündigt und taucht im aktuellen KOSTAL-Downloadbereich nicht mehr auf — die Wallbox-Historie bei KOSTAL beginnt offiziell mit dem ENECTOR (2022, German Design Award); zur ALPLUG plus ist kein Datenblatt mehr auffindbar, daher kein eigener Eintrag (nicht erfunden). ENECTOR G1: Standby <1 W, IP54/IK10, DC-Fehlerstromerkennung >6 mA (nur RCD Typ A extern nötig), 7,5 m Typ-2-Kabel, max. 16 A/Phase, KFW-442-förderfähig mit KSEM. Kein 22-kW-Modell (Elektronik auf 11 kW ausgelegt)."
+  },
+  {
+    "hersteller": "KOSTAL Solar Electric GmbH",
+    "modell": "ENECTOR AC 7.4 (G1, einphasig)",
+    "leistung_max_kw": 7.4,
+    "phasen": "1",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja im KOSTAL-System (PV-Überschussladen ab 1,4 kW über KSEM; Downgrade-Eingang für §14a)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus RTU zu KOSTAL Smart Energy Meter; Downgrade-Eingang; kein OCPP",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.kostal-solar-electric.com/de/ueber-uns/produkt-meilensteine/",
+      "https://www.kostal-solar-electric.com/de/produkte/wallbox/enector-g1/"
+    ],
+    "anmerkung": "Einphasige Variante des ENECTOR G1 (seit 2023), lädt mit bis zu 32 A/7,4 kW an 230 V. Ansonsten wie AC 3.7/11 G1."
+  },
+  {
+    "hersteller": "KOSTAL Solar Electric GmbH",
+    "modell": "ENECTOR AC 3.7/11 G2",
+    "leistung_max_kw": 11,
+    "phasen": "1 oder 3 (automatische Phasenumschaltung 1,4–11 kW, Steuerung über PLENTICORE G3 mit MDC oder KSEM G2)",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (Solar Pure/Power/Lock/Time-Modi, dynamische Phasenumschaltung mit Wolkenzug-Hysterese ~5 min, Start ab 1,4 kW einphasig / 4,1 kW dreiphasig — benötigt KOSTAL-Energiezähler KSEM G2 oder PLENTICORE G3; dynamische Ladestromsteuerung über OCPP-Smart-Charging möglich; Downgrade-Eingang + Schieflastbegrenzung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J (Backend/Smart Charging); EEBUS-Anbindung an externes EMS; LAN (RJ45) + WLAN 2.4 GHz, eigenes Web-Interface; ISO 15118 vorbereitet (ISO 15118-20 per Software-Update für 2027 angekündigt); Downgrade-Eingang (§14a)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/DB/ENECTOR/DB_Wallbox_ENECTOR-AC-3_7-11-G2_de.pdf",
+      "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/BA/ENECTOR-G2/BA_ENECTOR-AC-3_7-11-G2_de.pdf"
+    ],
+    "anmerkung": "Systemlader: PV-Überschuss-Laden und Phasenumschaltung nur mit KOSTAL-System (KSEM G2 ab SW 2.8.0 bzw. PLENTICORE G3 ab SW 3.07.10, ohne separaten Aktivierungscode); ohne KOSTAL-System nur Laden mit fest eingestellter Leistung. RFID (3 Karten), Autostart, lokaler Blackoutschutz, Standby 5 W, IP54, 7,5 m Typ-2-Kabel. MID-Zähler nur in der Variante G2 MID (mess- und eichrechtskonform, für Dienstwagen-Abrechnung). Kein 22-kW-Modell."
+  }
+]

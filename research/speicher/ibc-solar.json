@@ -1,0 +1,198 @@
+[
+  {
+    "hersteller": "IBC SOLAR",
+    "modell": "IBC Storage 7.5 AS-HV1 (IBC HomeOne)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, prismatische Zellen)",
+    "kapazitaet_nominal_kwh": 7.68,
+    "kapazitaet_nutzbar_kwh": 6.91,
+    "leistung_max_kw": 4.61,
+    "ladeleistung_max_kw": 3.84,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C; Lagerung -20 bis +45 °C",
+    "ems_schnittstelle": "BMU/BMS-Schnittstelle CAN zum IBC HomeOne Hybrid-Wechselrichter; Inbetriebnahme/Energiemanagement über IBC HomeOne System (HomeOne Guide App); kein offenes Dritt-EMS-Interface (Modbus) dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solar-haus-technik.de/datasheets/40ade56c.pdf",
+      "https://shop.ibc-solar.de/products/de/shop/pv/ibc_homeone/ibc_homeone_speicher/ibc-storage-7-5-as-hv1/?card=47103",
+      "https://kiosk.ibc-solar.com/ibc-solar-battery-matrix/61320395"
+    ],
+    "anmerkung": "Aktuelle IBC-Eigenmarke (HomeOne-Komplettsystem, HV-Turm, 3-8 Module à 2,56 kWh, max. 4 Türme parallel). Nennspannung 153,6 V; max. Ladestrom 25 A / Entladestrom 30 A; DoD 90 %; Wirkungsgrad laut Datenblatt >=95 % (Roundtrip-Kontext nicht näher spezifiziert); 6.000 Zyklen; IP65; Bodenmontage innen/außen; 10 Jahre Produktgarantie (12 Jahre Systemgarantie Basic 12 bei Komplettsystem für HomeOne-Partner). Hinweis zum Auftrag: Eine Serie 'Solar Home Battery 5.1/10.2/15.3' existiert bei IBC SOLAR nicht — die Größen 5,1/10,2/15,3 kWh entsprechen den BYD Battery-Box Premium HVS 5.1 / HVM 10.2 / HVM 15.3, die IBC nur als Händler vertreibt (siehe byd.json); IBCs eigene Serien sind era:powerbase (Alt) und IBC Storage AS-HV1 (aktuell)."
+  },
+  {
+    "hersteller": "IBC SOLAR",
+    "modell": "IBC Storage 10 AS-HV1 (IBC HomeOne)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, prismatische Zellen)",
+    "kapazitaet_nominal_kwh": 10.24,
+    "kapazitaet_nutzbar_kwh": 9.21,
+    "leistung_max_kw": 6.14,
+    "ladeleistung_max_kw": 5.12,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C; Lagerung -20 bis +45 °C",
+    "ems_schnittstelle": "BMU/BMS-Schnittstelle CAN zum IBC HomeOne Hybrid-Wechselrichter; Inbetriebnahme/Energiemanagement über IBC HomeOne System (HomeOne Guide App); kein offenes Dritt-EMS-Interface (Modbus) dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solar-haus-technik.de/datasheets/40ade56c.pdf",
+      "https://shop.ibc-solar.de/products/de/shop/pv/ibc_homeone/ibc_homeone_speicher/",
+      "https://kiosk.ibc-solar.com/ibc-solar-battery-matrix/61320395"
+    ],
+    "anmerkung": "4 Batteriemodule à 2,56 kWh; Nennspannung 204,8 V; max. Ladestrom 25 A / Entladestrom 30 A; DoD 90 %; Wirkungsgrad >=95 %; 6.000 Zyklen; IP65; Abmessungen 540 x 390 x 730 mm, 137 kg"
+  },
+  {
+    "hersteller": "IBC SOLAR",
+    "modell": "IBC Storage 12.5 AS-HV1 (IBC HomeOne)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, prismatische Zellen)",
+    "kapazitaet_nominal_kwh": 12.8,
+    "kapazitaet_nutzbar_kwh": 11.52,
+    "leistung_max_kw": 7.68,
+    "ladeleistung_max_kw": 6.4,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C; Lagerung -20 bis +45 °C",
+    "ems_schnittstelle": "BMU/BMS-Schnittstelle CAN zum IBC HomeOne Hybrid-Wechselrichter; Inbetriebnahme/Energiemanagement über IBC HomeOne System (HomeOne Guide App); kein offenes Dritt-EMS-Interface (Modbus) dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solar-haus-technik.de/datasheets/40ade56c.pdf",
+      "https://shop.ibc-solar.de/products/de/shop/pv/ibc_homeone/ibc_homeone_speicher/ibc-storage-12-5-as-hv1/?card=47115",
+      "https://kiosk.ibc-solar.com/ibc-solar-battery-matrix/61320395"
+    ],
+    "anmerkung": "5 Batteriemodule à 2,56 kWh; Nennspannung 256 V; max. Ladestrom 25 A / Entladestrom 30 A; DoD 90 %; Wirkungsgrad >=95 %; 6.000 Zyklen; IP65; Abmessungen 540 x 390 x 860 mm, 167,5 kg"
+  },
+  {
+    "hersteller": "IBC SOLAR",
+    "modell": "IBC Storage 15 AS-HV1 (IBC HomeOne)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, prismatische Zellen)",
+    "kapazitaet_nominal_kwh": 15.36,
+    "kapazitaet_nutzbar_kwh": 13.82,
+    "leistung_max_kw": 9.22,
+    "ladeleistung_max_kw": 7.68,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C; Lagerung -20 bis +45 °C",
+    "ems_schnittstelle": "BMU/BMS-Schnittstelle CAN zum IBC HomeOne Hybrid-Wechselrichter; Inbetriebnahme/Energiemanagement über IBC HomeOne System (HomeOne Guide App); kein offenes Dritt-EMS-Interface (Modbus) dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solar-haus-technik.de/datasheets/40ade56c.pdf",
+      "https://shop.ibc-solar.de/products/de/shop/pv/ibc_homeone/ibc_homeone_speicher/ibc-storage-15-0-as-hv1/?card=47121",
+      "https://kiosk.ibc-solar.com/ibc-solar-battery-matrix/61320395"
+    ],
+    "anmerkung": "6 Batteriemodule à 2,56 kWh; Nennspannung 307,2 V; max. Ladestrom 25 A / Entladestrom 30 A; DoD 90 %; Wirkungsgrad >=95 %; 6.000 Zyklen; IP65; Abmessungen 540 x 390 x 990 mm, 198 kg"
+  },
+  {
+    "hersteller": "IBC SOLAR",
+    "modell": "IBC Storage 17.5 AS-HV1 (IBC HomeOne)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, prismatische Zellen)",
+    "kapazitaet_nominal_kwh": 17.92,
+    "kapazitaet_nutzbar_kwh": 16.12,
+    "leistung_max_kw": 10.75,
+    "ladeleistung_max_kw": 8.86,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C; Lagerung -20 bis +45 °C",
+    "ems_schnittstelle": "BMU/BMS-Schnittstelle CAN zum IBC HomeOne Hybrid-Wechselrichter; Inbetriebnahme/Energiemanagement über IBC HomeOne System (HomeOne Guide App); kein offenes Dritt-EMS-Interface (Modbus) dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solar-haus-technik.de/datasheets/40ade56c.pdf",
+      "https://shop.ibc-solar.de/products/de/shop/pv/ibc_homeone/ibc_homeone_speicher/ibc-storage-17-5-as-hv1/?card=47127",
+      "https://kiosk.ibc-solar.com/ibc-solar-battery-matrix/61320395"
+    ],
+    "anmerkung": "7 Batteriemodule à 2,56 kWh; Nennspannung 358,4 V; max. Ladestrom 25 A / Entladestrom 30 A; DoD 90 %; Wirkungsgrad >=95 %; 6.000 Zyklen; IP65; Abmessungen 540 x 390 x 1120 mm, 228,5 kg"
+  },
+  {
+    "hersteller": "IBC SOLAR",
+    "modell": "IBC Storage 20 AS-HV1 (IBC HomeOne)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, prismatische Zellen)",
+    "kapazitaet_nominal_kwh": 20.48,
+    "kapazitaet_nutzbar_kwh": 18.43,
+    "leistung_max_kw": 12.29,
+    "ladeleistung_max_kw": 10.24,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C; Lagerung -20 bis +45 °C",
+    "ems_schnittstelle": "BMU/BMS-Schnittstelle CAN zum IBC HomeOne Hybrid-Wechselrichter; Inbetriebnahme/Energiemanagement über IBC HomeOne System (HomeOne Guide App); kein offenes Dritt-EMS-Interface (Modbus) dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solar-haus-technik.de/datasheets/40ade56c.pdf",
+      "https://shop.ibc-solar.de/products/de/shop/pv/ibc_homeone/ibc_homeone_speicher/ibc-storage-20-0-as-hv1/?card=47133",
+      "https://kiosk.ibc-solar.com/ibc-solar-battery-matrix/61320395"
+    ],
+    "anmerkung": "8 Batteriemodule à 2,56 kWh (max. Turmgröße); Nennspannung 409,6 V; max. Ladestrom 25 A / Entladestrom 30 A; DoD 90 %; Wirkungsgrad >=95 %; 6.000 Zyklen; IP65; Abmessungen 540 x 390 x 1250 mm, 259 kg. Größter Turm der Serie, max. 4 Türme parallel"
+  },
+  {
+    "hersteller": "IBC SOLAR",
+    "modell": "era:powerbase 7.5 HV (Altserie)",
+    "chemie": "Lithium-Ion NMC",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 7.5,
+    "leistung_max_kw": 4.6,
+    "ladeleistung_max_kw": 4.6,
+    "eta_rt_datenblatt": 0.951,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb 0 bis +45 °C (Derating <10 °C / >40 °C); Lagerung -20 bis +60 °C",
+    "ems_schnittstelle": "CAN-Kommunikationsschnittstelle; ausgelegt für SMA Sunny Boy Storage 3.7/5.0/6.0 (AC-gekoppelter Batteriewechselrichter); kein offenes Dritt-EMS-Interface dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://echtsolar.de/wp-content/uploads/2021/10/IBC-Solar_era_powerbase-10.0-HV_Datenblat.pdf",
+      "https://www.ibc-solar.de/installateure/produkte/speichersysteme/"
+    ],
+    "anmerkung": "Ausgelaufene IBC-Eigenmarke (Nachfolger: IBC Storage AS-HV1). Datenblatt nennt nur nutzbare Energie (7,5 kWh, Beginn Lebenszeit bei 25 °C), Nennkapazität nicht angegeben. 3 Batteriemodule à 2,5 kWh; Nennspannung 155 V; max. Entladespitze 6,2 kW (3 s); IP21; MADE IN GERMANY; 10 Jahre Garantie (80 % Kapazität, 3000 Zyklen). eta_rt = Batteriewirkungsgrad 95,1 % laut Effizienzleitfaden 2.0 (System mit SMA Sunny Boy Storage 5.0)"
+  },
+  {
+    "hersteller": "IBC SOLAR",
+    "modell": "era:powerbase 10.0 HV (Altserie)",
+    "chemie": "Lithium-Ion NMC",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 10.0,
+    "leistung_max_kw": 6.2,
+    "ladeleistung_max_kw": 6.2,
+    "eta_rt_datenblatt": 0.951,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb 0 bis +45 °C (Derating <10 °C / >40 °C); Lagerung -20 bis +60 °C",
+    "ems_schnittstelle": "CAN-Kommunikationsschnittstelle; ausgelegt für SMA Sunny Boy Storage 3.7/5.0/6.0 (AC-gekoppelter Batteriewechselrichter); kein offenes Dritt-EMS-Interface dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://echtsolar.de/wp-content/uploads/2021/10/IBC-Solar_era_powerbase-10.0-HV_Datenblat.pdf",
+      "https://www.ibc-solar.de/installateure/produkte/speichersysteme/"
+    ],
+    "anmerkung": "Ausgelaufene IBC-Eigenmarke. 4 Batteriemodule à 2,5 kWh; Nennspannung 207 V; max. Entladespitze 8,3 kW (3 s); max. Ladestrom 30 A; IP21; 10 Jahre Garantie (80 % Kapazität, 3000 Zyklen). eta_rt = Batteriewirkungsgrad 95,1 % laut Effizienzleitfaden 2.0 (gemessen am System era:powerbase 15.0 HV + SMA SBS 5.0)"
+  },
+  {
+    "hersteller": "IBC SOLAR",
+    "modell": "era:powerbase 12.5 HV (Altserie)",
+    "chemie": "Lithium-Ion NMC",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 12.5,
+    "leistung_max_kw": 7.7,
+    "ladeleistung_max_kw": 7.7,
+    "eta_rt_datenblatt": 0.951,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb 0 bis +45 °C (Derating <10 °C / >40 °C); Lagerung -20 bis +60 °C",
+    "ems_schnittstelle": "CAN-Kommunikationsschnittstelle; ausgelegt für SMA Sunny Boy Storage 3.7/5.0/6.0 (AC-gekoppelter Batteriewechselrichter); kein offenes Dritt-EMS-Interface dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://echtsolar.de/wp-content/uploads/2021/10/IBC-Solar_era_powerbase-10.0-HV_Datenblat.pdf",
+      "https://www.ibc-solar.de/installateure/produkte/speichersysteme/"
+    ],
+    "anmerkung": "Ausgelaufene IBC-Eigenmarke. 5 Batteriemodule à 2,5 kWh; Nennspannung 258 V; max. Entladespitze 10,3 kW (3 s); max. Ladestrom 30 A; IP21; 10 Jahre Garantie (80 % Kapazität, 3000 Zyklen). eta_rt = Batteriewirkungsgrad 95,1 % laut Effizienzleitfaden 2.0"
+  },
+  {
+    "hersteller": "IBC SOLAR",
+    "modell": "era:powerbase 15.0 HV (Altserie)",
+    "chemie": "Lithium-Ion NMC",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 15.0,
+    "leistung_max_kw": 9.3,
+    "ladeleistung_max_kw": 9.3,
+    "eta_rt_datenblatt": 0.951,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb 0 bis +45 °C (Derating <10 °C / >40 °C); Lagerung -20 bis +60 °C",
+    "ems_schnittstelle": "CAN-Kommunikationsschnittstelle; ausgelegt für SMA Sunny Boy Storage 3.7/5.0/6.0 (AC-gekoppelter Batteriewechselrichter); kein offenes Dritt-EMS-Interface dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://echtsolar.de/wp-content/uploads/2021/10/IBC-Solar_era_powerbase-10.0-HV_Datenblat.pdf",
+      "https://www.ibc-solar.de/installateure/produkte/speichersysteme/"
+    ],
+    "anmerkung": "Ausgelaufene IBC-Eigenmarke. 6 Batteriemodule à 2,5 kWh; Nennspannung 310 V; max. Entladespitze 12,4 kW (3 s); max. Ladestrom 30 A; bis 3 Speicher parallel = 45 kWh (mit SMA SB Storage); IP21; 10 Jahre Garantie (80 % Kapazität, 3000 Zyklen). eta_rt = Batteriewirkungsgrad 95,1 % laut Effizienzleitfaden 2.0 (dieses Modell + SMA SBS 5.0 war die Messkonfiguration)"
+  }
+]

@@ -103,7 +103,7 @@
       "https://de.ankersolix.com/products/a17c5",
       "https://www.notebookcheck.com/Maechtiges-Balkonkraftwerk-System-mit-KI-Anker-Solix-Solarbank-3-Pro-im-Praxis-Test.1030280.0.html"
     ],
-    "anmerkung": "Bidirektionaler Wechselrichter: datenblattmäßig max. 1200 W AC-Ein-/Ausgang, DE-Verkaufskonfiguration auf 800 W Einspeisung begrenzt (MSEBG; Handel/Tests listen 800 W Wechselrichter-Ausgangsleistung) — hier konservativ 0.8 kW eingetragen. 4 MPPT, 3600 W PV-Eingang (nur mit mind. 1 BP2700; Basis solo 1800 W Ladeleistung), bis 8 Module. Notstrom 1200 W (mit Zusatzakku), Bypass 2000 W. Mit 5× BP2700 auf 16.128 Wh erweiterbar, abwärtskompatibel zu BP1600. Aufgabe nannte 'Solarbank 3 Pro E1600+': ein DE-Modell 'Solarbank 3 E1600' ist nicht belegbar — Solarbank 3 gibt es als E2700 Pro; 'E1600+' verweist vermutlich auf BP1600-Erweiterbarkeit."
+    "anmerkung": "Bidirektionaler Wechselrichter: datenblattmäßig max. 1200 W AC-Ein-/Ausgang, DE-Verkaufskonfiguration auf 800 W Einspeisung begrenzt (MSEBG; Handel/Tests listen 800 W Wechselrichter-Ausgangsleistung) — hier konservativ 0.8 kW eingetragen. 4 MPPT, 3600 W PV-Eingang (nur mit mind. 1 BP2700; Basis solo 1800 W Ladeleistung), bis 8 Module. Notstrom 1200 W (mit Zusatzakku), Bypass 2000 W. Mit 5× BP2700 auf 16.128 Wh erweiterbar, abwärtskompatibel zu BP1600. Aufgabe nannte 'Solarbank 3 Pro E1600+': ein DE-Modell 'Solarbank 3 E1600' ist nicht belegbar — Solarbank 3 gibt es als E2700 Pro; 'E1600+' verweist vermutlich auf BP1600-Erweiterbarkeit. (Bestätigt 27.12.: idealo-Suche 'Solarbank 3 E1600 Pro' leitet auf Solarbank 2 E1600 Pro weiter — kein eigenes Solarbank-3-E1600-Produkt.)"
   },
   {
     "hersteller": "Anker SOLIX",
@@ -125,6 +125,28 @@
       "https://solarkasten.de/rezension/anker-solix-s2000/",
       "https://www.main-balkonkraftwerk.de/powerstations/anker-solix-s2000/"
     ],
-    "anmerkung": "Tragbare Powerstation, KEIN Balkonkraftwerk-Speicher: keine Netzeinspeisung (Handbuch beschreibt nur Verbraucher-/Bypass-Steckdosen), daher leistung_max_kw=null. AC-Ladung 1150 W (UltraFast per App 1500 W lt. Anker / 1600 W lt. Handbuch), Solar nur XT60i max. 400 W. AC-Dauer 1500 W, Spitze 3000 W, Bypass 2300 W. eta_gemessen 0.775 = Roundtrip aus techtest.org-Messung (2449 Wh rein / ~1893 Wh raus, Mittelwert 1.893 Wh = ~95% nutzbar); Notebookcheck maß ~0.78. Kapazität: Anker nennt 2000 Wh, Handbuch/Listungen teils 2010 Wh. Aufgabe nannte zusätzlich 'S2000H' und 'S3000': keine belegbaren DE-Modelle (Anker hat F3000/C3000, aber kein S2000H/S3000) — nicht aufgenommen."
+    "anmerkung": "Tragbare Powerstation, KEIN Balkonkraftwerk-Speicher: keine Netzeinspeisung (Handbuch beschreibt nur Verbraucher-/Bypass-Steckdosen), daher leistung_max_kw=null. AC-Ladung 1150 W (UltraFast per App 1500 W lt. Anker / 1600 W lt. Handbuch), Solar nur XT60i max. 400 W. AC-Dauer 1500 W, Spitze 3000 W, Bypass 2300 W. eta_gemessen 0.775 = Roundtrip aus techtest.org-Messung (2449 Wh rein / ~1893 Wh raus, Mittelwert 1.893 Wh = ~95% nutzbar); Notebookcheck maß ~0.78. Kapazität: Anker nennt 2000 Wh, Handbuch/Listungen teils 2010 Wh. Aufgabe nannte zusätzlich 'S2000H' und 'S3000': keine belegbaren DE-Modelle (Anker hat F3000/C3000, aber kein S2000H/S3000) — nicht aufgenommen. SOLIX C1000 (Nachtrag 27.12.): ebenfalls tragbare Powerstation ohne Netzeinspeisung (wie S2000), kein Balkonkraftwerk-Speicher — nicht aufgenommen."
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "Solarbank 4 E5000 Pro",
+    "chemie": "LFP",
+    "kapazitaet_nominal_kwh": 5.024,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "App/Cloud (Bluetooth + WLAN) + Anker SOLIX Smart Meter / Smart Meter Gen 2 (freigegeben laut 1asol-Übersicht Okt. 2026 zusätzlich: Shelly 3EM, Shelly Pro 3EM, everHome EcoTracker IR); dynamische Tarife + KI ('Anker Intelligence'); kein offenes Modbus",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.balkonstrom.com/collections/anker-balkonkraftwerk",
+      "https://solarmars.de/pages/balkonkraftwerke-angebote",
+      "https://www.heise.de/bestenlisten/testsieger/top-10-speicher-fuer-balkonkraftwerk-im-test-ohne-cloud-lokal-steuerbar/9g7b03h"
+    ],
+    "anmerkung": "Aktuelles Topmodell der Balkon-Linie (in der Datei fehlte es bisher): 5,024 kWh LFP, 4 MPPT bis 5000 W PV-Eingang (bis 12 Module), mit 5× BP5000 (je 5024 Wh) auf ~30 kWh erweiterbar, 10.000 Zyklen, IP66, 50 kg, Notstrom 2500 W. AC-Netz-Einspeisung in DE auf 800 W begrenzt (heise-Bestenliste 12/2026: 'Einspeiseleistung anhand Strombedarf: ja', Notstromsteckdose 2500 W; Händler-Sets listen 800 W Einspeisung). Hersteller-Angaben zu Max-AC-Leistung beziehen sich auf Notstrom/Bypass (bis 2500 W), nicht auf Netzeinspeisung — daher konservativ 0.8 kW. Ladeleistung und η nicht einheitlich beziffert (null). Daten aus Händler-Vergleichstabellen + heise, kein abgerufenes offizielles Datenblatt → B. Solarbank Max / Max AC (7 kWh, 3,5-4,6 kW) sind wegen >800 W keine Balkonprodukte und wurden nicht aufgenommen."
   }
 ]

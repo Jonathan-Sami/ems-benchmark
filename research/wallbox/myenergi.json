@@ -1,0 +1,58 @@
+[
+  {
+    "hersteller": "myenergi",
+    "modell": "zappi v2.1 (22 kW, 3-phasig)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3 (automatische Phasenumschaltung im ECO+-Modus ab Firmware 5.300, ca. 90 s Ladeunterbrechung pro Wechsel)",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (PV-Überschuss-Laden ab Werk über mitgelieferte CT-Klemmen bzw. funk-gespeisten harvi-CT; Lademodi ECO/ECO+/FAST, Grünstrom-Niveau 0–100 % konfigurierbar; dynamischer Lastausgleich; Mindestüberschuss 1,4 kW einphasig / 4,2 kW dreiphasig)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6 über myenergi Cloud; WLAN 2.4 GHz/Ethernet; 868 MHz proprietäre Funk-Sensorschnittstelle (harvi); eSense-Eingang für potentialfreien Kontakt (§14a-Steuersignale); kein dokumentiertes lokales EMS-Protokoll (kein Modbus/HTTP lokal)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.myenergi.com/de/wp-content/uploads/2024/07/zappi_datasheet.pdf",
+      "https://www.myenergi.com/de/wp-content/uploads/2023/11/D3404-zappi-Full-Manual-V2_1_9-T-Juli-2023-Deutsch-Version.pdf",
+      "https://www.myenergi.com/de/zappi/",
+      "https://wallboxcenter.de/myenergi-zappi-wallboxen/"
+    ],
+    "anmerkung": "PV-Überschuss-Klassiker: misst am Hausanschluss (CT im Lieferumfang, Wechselrichter-unabhängig), kein externer Smart Meter nötig. Ladestrom 6–32 A variabel, von der Elektrofachkraft per Einstellung auf 11 kW begrenzbar. Integrierter FI (30 mA Typ A + 6 mA DC, EN 62955), IP65/IK10, Standby 3 W. Keine 'Pro'/'mini'-Varianten der Zappi 2.0 im Sortiment — aktuelle Generationen sind v2/v2.1 und die neue Zappi 3 (Dez. 2026, MID-Zähler Klasse B, RFID, LTE, hardwareseitig für bidirektionales Laden/ISO 15118-20 vorbereitet). Wirkungsgrad nicht publiziert."
+  },
+  {
+    "hersteller": "myenergi",
+    "modell": "zappi v2.1 (7,4 kW, 1-phasig)",
+    "leistung_max_kw": 7.4,
+    "phasen": "1",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (PV-Überschuss-Laden ab Werk, ECO/ECO+/FAST, Start ab ca. 1,4 kW Überschuss; dynamischer Lastausgleich)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6 über myenergi Cloud; WLAN/Ethernet; harvi-Funksensoren (868 MHz proprietär); eSense-Eingang (potentialfreier Kontakt); kein lokales EMS-Protokoll dokumentiert",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.myenergi.com/de/wp-content/uploads/2024/07/zappi_datasheet.pdf",
+      "https://www.myenergi.com/wp-content/uploads/2023/03/zappi-v2.1-Datasheet-Rev-2.1.7-ENGLISH-June-2023.pdf"
+    ],
+    "anmerkung": "Einphasige Variante (Modelle ZAPPI-2H07xx), Nennleistung 7 kW bei 230 V/32 A; Ladestrom 6–32 A variabel. Ansonsten baugleich mit der 3-phasigen Version. In Deutschland ist 1-phasiges Laden mit >20 A (4,6 kW) installationsrechtlich nur mit entsprechender Verdrahtung zulässig."
+  },
+  {
+    "hersteller": "myenergi",
+    "modell": "eddi (Energieüberschuss-Regler, 3,68 kW)",
+    "leistung_max_kw": 3.68,
+    "phasen": "1",
+    "strom_min_a": 0.65,
+    "strom_max_a": 16,
+    "dynamik": "ja (PV-Überschuss-Umlenkung auf Heizstäbe ab Werk; VariSine-PWM-Leistungsregelung mit 0,1 % Auflösung; 2 Heizgeräte sequenziell; Netzlimit- und Boost-Funktion; Mindestlast 150 W)",
+    "wirkungsgrad": 97.5,
+    "ems_schnittstelle": "myenergi-Ökosystem (App/Cloud, 868 MHz harvi-Funksensoren, CT-Klemmen); Ethernet/WLAN; eSense-Eingang; kein OCPP (kein EV-Lader), kein lokales EMS-Protokoll dokumentiert",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.myenergi.com/de/wp-content/uploads/2024/07/eddi_datasheet.pdf",
+      "https://www.myenergi.com/de/wp-content/uploads/sites/7/2023/03/2023-01_eddi-V2.1-Gebrauchsanleitung.pdf"
+    ],
+    "anmerkung": "Keine Wallbox, sondern der Überschuss-Klassiker für Heizstab/Warmwasser (EDDI-16A1P02H): 3,68 kW/16 A einphasig, ohmsche Last 0,15–3,68 kW, Wirkungsgrad Leistungsumwandlung max. 97,5 % (dokumentiert — einer der wenigen publizierten η-Werte im myenergi-Sortiment). CT-Sensor im Lieferumfang, harvi optional. strom_min_a ≈ 0,65 A entspricht der dokumentierten Mindestlast von 150 W bei 230 V."
+  }
+]

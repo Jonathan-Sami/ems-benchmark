@@ -1,0 +1,249 @@
+[
+  {
+    "hersteller": "SMA",
+    "modell": "Sunny Boy Storage 3.7-10 (SBS3.7-10)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 3.68,
+    "ladeleistung_max_kw": 3.68,
+    "eta_rt_datenblatt": 0.975,
+    "eta_gemessen": null,
+    "temp_bereich": "-25 bis +60 °C (Batteriebetrieb)",
+    "ems_schnittstelle": "Ethernet, WLAN, CAN, RS485; Modbus (SMA/Sunspec), Modbus RTU; Batteriekommunikation CAN; SMA DataConnection / Sunny Portal",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://files.sma.de/downloads/SBSxx-10-DS-de-31.pdf",
+      "https://manuals.sma.de/SBS-Batteries-TI-de.pdf"
+    ],
+    "anmerkung": "Kein Speicher, sondern Batteriewechselrichter (AC-Kopplung) für bis zu 3 Hochvolt-Batterien unterschiedlicher Hersteller; Kapazität hängt von der angebundenen Batterie ab (daher null). leistung_max_kw = Bemessungsleistung AC 3680 W; Überlast 4600 W (60 s). eta_rt_datenblatt = max. Wechselrichter-Wirkungsgrad 97,5 %, NICHT Batterie-Roundtrip. Notstrom Secure Power Supply max. 16 A manuell."
+  },
+  {
+    "hersteller": "SMA",
+    "modell": "Sunny Boy Storage 5.0-10 (SBS5.0-10)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": 0.975,
+    "eta_gemessen": null,
+    "temp_bereich": "-25 bis +60 °C (Batteriebetrieb)",
+    "ems_schnittstelle": "Ethernet, WLAN, CAN, RS485; Modbus (SMA/Sunspec), Modbus RTU; Batteriekommunikation CAN; SMA DataConnection / Sunny Portal",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://files.sma.de/downloads/SBSxx-10-DS-de-31.pdf",
+      "https://manuals.sma.de/SBS-Batteries-TI-de.pdf"
+    ],
+    "anmerkung": "Batteriewechselrichter (AC-Kopplung), Kapazität von Batterie abhängig (null). Bemessungsleistung 5000 W; laut Datenblatt-Fußnote gilt für Deutschland VDE-AR-N 4105 mit PAC 4600 W / Smax 4600 VA (in DE also auf 4,6 kW begrenzt). eta_rt_datenblatt = max. WR-Wirkungsgrad 97,5 %, nicht Batterie-Roundtrip."
+  },
+  {
+    "hersteller": "SMA",
+    "modell": "Sunny Boy Storage 6.0-10 (SBS6.0-10)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 6.0,
+    "ladeleistung_max_kw": 6.0,
+    "eta_rt_datenblatt": 0.975,
+    "eta_gemessen": null,
+    "temp_bereich": "-25 bis +60 °C (Batteriebetrieb)",
+    "ems_schnittstelle": "Ethernet, WLAN, CAN, RS485; Modbus (SMA/Sunspec), Modbus RTU; Batteriekommunikation CAN; SMA DataConnection / Sunny Portal",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://files.sma.de/downloads/SBSxx-10-DS-de-31.pdf",
+      "https://manuals.sma.de/SBS-Batteries-TI-de.pdf"
+    ],
+    "anmerkung": "Batteriewechselrichter (AC-Kopplung), Kapazität von Batterie abhängig (null). Bemessungsleistung 6000 W, Überlast 7500 W (60 s); Datenblatt-Fußnote VDE-AR-N 4105 (PAC 4600 W) ebenfalls angehängt, DE-Drosselung beachten. eta_rt_datenblatt = max. WR-Wirkungsgrad 97,5 %, nicht Batterie-Roundtrip. Hinweis: offizielle Modellreihe ist 3.7/5.0/6.0 (kein Modell '3.0')."
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVS 5.1 (SMA-Kombi)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 5.12,
+    "leistung_max_kw": 5.12,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485 (Batteriekommunikation an SMA Sunny Boy Storage via CAN)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://api.solartraders.com/uploads/production/data_sheet/file/28616/11-Premium_HVM_230530_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.7_DE.pdf",
+      "https://manuals.sma.de/SBS-Batteries-TI-de.pdf"
+    ],
+    "anmerkung": "2 HVS-Module à 2,56 kWh / 102,4 V, Nennspannung 204,8 V, nutzbare DC-Kapazität 5,12 kWh (100 % DOD, 0,2C, 25 °C; herstellerseitige Datenblattangabe, nominal = nutzbar). leistung_max_kw abgeleitet: Nennspannung 204,8 V × Max. Ausgangsstrom 25 A ≈ 5,12 kW DC; ladeleistung_max_kw vom Datenblatt nicht separat genannt (null). eta_rt_datenblatt: Batteriewirkungsgrad ≥96 %. Von SMA für SBS3.7/5.0/6.0 freigegeben (SBS5.0/6.0 nur beschränkte Freigabe). Leistung von -10 bis +5 °C gedrosselt."
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVS 7.7 (SMA-Kombi)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 7.68,
+    "kapazitaet_nutzbar_kwh": 7.68,
+    "leistung_max_kw": 7.68,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485 (Batteriekommunikation an SMA Sunny Boy Storage via CAN)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://api.solartraders.com/uploads/production/data_sheet/file/28616/11-Premium_HVM_230530_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.7_DE.pdf",
+      "https://manuals.sma.de/SBS-Batteries-TI-de.pdf"
+    ],
+    "anmerkung": "3 HVS-Module à 2,56 kWh, Nennspannung 307,2 V, nutzbare DC-Kapazität 7,68 kWh (100 % DOD, 0,2C, 25 °C). leistung_max_kw abgeleitet: 307,2 V × 25 A ≈ 7,68 kW DC; Ladeleistung nicht separat angegeben (null). Batteriewirkungsgrad ≥96 %. Von SMA für alle SBS-Modelle freigegeben."
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVS 10.2 (SMA-Kombi)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.24,
+    "kapazitaet_nutzbar_kwh": 10.24,
+    "leistung_max_kw": 10.24,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485 (Batteriekommunikation an SMA Sunny Boy Storage via CAN)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://api.solartraders.com/uploads/production/data_sheet/file/28616/11-Premium_HVM_230530_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.7_DE.pdf",
+      "https://manuals.sma.de/SBS-Batteries-TI-de.pdf"
+    ],
+    "anmerkung": "4 HVS-Module à 2,56 kWh, Nennspannung 409,6 V, nutzbare DC-Kapazität 10,24 kWh (100 % DOD, 0,2C, 25 °C). leistung_max_kw abgeleitet: 409,6 V × 25 A ≈ 10,24 kW DC; Ladeleistung nicht separat angegeben (null). Batteriewirkungsgrad ≥96 %. Von SMA für alle SBS-Modelle freigegeben."
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVM 8.3 (SMA-Kombi)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 8.28,
+    "kapazitaet_nutzbar_kwh": 8.28,
+    "leistung_max_kw": 7.68,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485 (Batteriekommunikation an SMA Sunny Boy Storage via CAN)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://api.solartraders.com/uploads/production/data_sheet/file/28616/11-Premium_HVM_230530_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.7_DE.pdf",
+      "https://manuals.sma.de/SBS-Batteries-TI-de.pdf"
+    ],
+    "anmerkung": "3 HVM-Module à 2,76 kWh, Nennspannung 153,6 V, nutzbare DC-Kapazität 8,28 kWh (100 % DOD, 0,2C, 25 °C). leistung_max_kw abgeleitet: 153,6 V × 50 A ≈ 7,68 kW DC; Ladeleistung nicht separat angegeben (null). Batteriewirkungsgrad ≥96 %. SMA-TI: HVM 8.3 am SBS3.7 nur SOC-abhängig volle Leistung (beschränkte Freigabe für SBS5.0/6.0 wegen Überdimensionierung). Anmerkung zur Aufgabenstellung: gemeint ist die HVM-Serie ('HCM' existiert nicht als BYD-Modell)."
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVM 11.0 (SMA-Kombi)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 11.04,
+    "kapazitaet_nutzbar_kwh": 11.04,
+    "leistung_max_kw": 10.24,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485 (Batteriekommunikation an SMA Sunny Boy Storage via CAN)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://api.solartraders.com/uploads/production/data_sheet/file/28616/11-Premium_HVM_230530_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.7_DE.pdf",
+      "https://manuals.sma.de/SBS-Batteries-TI-de.pdf"
+    ],
+    "anmerkung": "4 HVM-Module à 2,76 kWh, Nennspannung 204,8 V, nutzbare DC-Kapazität 11,04 kWh (100 % DOD, 0,2C, 25 °C). leistung_max_kw abgeleitet: 204,8 V × 50 A ≈ 10,24 kW DC; Ladeleistung nicht separat angegeben (null). Batteriewirkungsgrad ≥96 %. Von SMA für SBS freigegeben."
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVM 13.8 (SMA-Kombi)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 13.8,
+    "kapazitaet_nutzbar_kwh": 13.8,
+    "leistung_max_kw": 12.8,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485 (Batteriekommunikation an SMA Sunny Boy Storage via CAN)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://api.solartraders.com/uploads/production/data_sheet/file/28616/11-Premium_HVM_230530_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.7_DE.pdf",
+      "https://manuals.sma.de/SBS-Batteries-TI-de.pdf"
+    ],
+    "anmerkung": "5 HVM-Module à 2,76 kWh, Nennspannung 256 V, nutzbare DC-Kapazität 13,80 kWh (100 % DOD, 0,2C, 25 °C). leistung_max_kw abgeleitet: 256 V × 50 A ≈ 12,8 kW DC; Ladeleistung nicht separat angegeben (null). Batteriewirkungsgrad ≥96 %. Von SMA für alle SBS-Modelle freigegeben."
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVM 16.6 (SMA-Kombi)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 16.56,
+    "kapazitaet_nutzbar_kwh": 16.56,
+    "leistung_max_kw": 15.36,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485 (Batteriekommunikation an SMA Sunny Boy Storage via CAN)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://api.solartraders.com/uploads/production/data_sheet/file/28616/11-Premium_HVM_230530_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.7_DE.pdf",
+      "https://manuals.sma.de/SBS-Batteries-TI-de.pdf"
+    ],
+    "anmerkung": "6 HVM-Module à 2,76 kWh, Nennspannung 307,2 V, nutzbare DC-Kapazität 16,56 kWh (100 % DOD, 0,2C, 25 °C). leistung_max_kw abgeleitet: 307,2 V × 50 A ≈ 15,36 kW DC; Ladeleistung nicht separat angegeben (null). Batteriewirkungsgrad ≥96 %. Von SMA für alle SBS-Modelle freigegeben."
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVM 19.3 (SMA-Kombi)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 19.32,
+    "kapazitaet_nutzbar_kwh": 19.32,
+    "leistung_max_kw": 17.92,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485 (Batteriekommunikation an SMA Sunny Boy Storage via CAN)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://api.solartraders.com/uploads/production/data_sheet/file/28616/11-Premium_HVM_230530_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.7_DE.pdf",
+      "https://manuals.sma.de/SBS-Batteries-TI-de.pdf"
+    ],
+    "anmerkung": "7 HVM-Module à 2,76 kWh, Nennspannung 358,4 V, nutzbare DC-Kapazität 19,32 kWh (100 % DOD, 0,2C, 25 °C). leistung_max_kw abgeleitet: 358,4 V × 50 A ≈ 17,92 kW DC; Ladeleistung nicht separat angegeben (null). Batteriewirkungsgrad ≥96 %. Von SMA für alle SBS-Modelle freigegeben."
+  },
+  {
+    "hersteller": "BYD",
+    "modell": "Battery-Box Premium HVM 22.1 (SMA-Kombi)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 22.08,
+    "kapazitaet_nutzbar_kwh": 22.08,
+    "leistung_max_kw": 20.48,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "-10 bis +50 °C",
+    "ems_schnittstelle": "CAN / RS485 (Batteriekommunikation an SMA Sunny Boy Storage via CAN)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://api.solartraders.com/uploads/production/data_sheet/file/28616/11-Premium_HVM_230530_BYD_Battery-Box_Premium_HVS_HVM_Datenblatt_V1.7_DE.pdf",
+      "https://manuals.sma.de/SBS-Batteries-TI-de.pdf"
+    ],
+    "anmerkung": "8 HVM-Module à 2,76 kWh, Nennspannung 409,6 V, nutzbare DC-Kapazität 22,08 kWh (100 % DOD, 0,2C, 25 °C). leistung_max_kw abgeleitet: 409,6 V × 50 A ≈ 20,48 kW DC; Ladeleistung nicht separat angegeben (null). Batteriewirkungsgrad ≥96 %. Von SMA für alle SBS-Modelle freigegeben. Bis 3 Türme parallel = max. 66,2 kWh."
+  },
+  {
+    "hersteller": "SMA",
+    "modell": "Sunny Home Manager 2.0",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "EEBUS, SEMP, SMA DataConnection; integrierter Energiezähler (Netzanschlusspunkt); Steuerung von Verbrauchern via Funksteckdose/Relais/SG-Ready/Modbus",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sma.de/produkte/energiemanagement/sunny-home-manager",
+      "https://files.sma.de/downloads/HM-20-BE-de-23.pdf"
+    ],
+    "anmerkung": "Kein Speicher, sondern Haus-Energiemanagement (EMS) — für den Benchmark nur als EMS-Schnittstelle relevant: prognosebasierte Batteriesteuerung (48-h-Wetter-/Lastprognose), dynamische Tarife (15-Min-Preise), bis 24 Geräte / 12 aktiv steuerbar. Max. Einsatztemperatur etc. hier nicht erfasst (null, nicht recherchiert)."
+  }
+]

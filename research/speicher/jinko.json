@@ -1,0 +1,171 @@
+[
+  {
+    "hersteller": "Jinko Solar",
+    "modell": "JKS-B19237-CS (HV-Serie, 2 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 7.1,
+    "kapazitaet_nutzbar_kwh": 6.39,
+    "leistung_max_kw": 4.26,
+    "ladeleistung_max_kw": 4.26,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -10 bis +50 °C",
+    "ems_schnittstelle": "CAN (zum Jinko-HV-Wechselrichter JKS-XXH-EI); keine offene Dritt-EMS-Schnittstelle dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://cdn.enfsolar.com/z/pp/2025/11/9k7tp35jc14geu7u/jks-bxxx37-cs-a5-ds.pdf",
+      "https://www.ibesalliance.org/wp-content/uploads/2024/09/Jinko-ESS-HV-System-Battery-Datasheet-English.pdf",
+      "https://new.jinkosolar.eu/downloads/ress-downloads/"
+    ],
+    "anmerkung": "EU-Heimserie (RESS) von Jinko: HV-Stapelbatterie aus Modulen JKS-B9637-CS à 3,55 kWh/96 V, 37 Ah; Nennspannung 192 V, Nennstrom 18,5 A, max. Dauerstrom 22,5 A → max. Lade-/Entladeleistung 4,26 kW (0,6C bei WR-Kommunikation); nutzbare Kapazität 6,39 kWh bei empfohlener 90 % DoD; >6000 Zyklen (0,2C/25 °C/80 % DoD), 10 J. Garantie, IP54; Round-Trip-Wirkungsgrad im Datenblatt nicht ausgewiesen → null. AUFTRAGS-HINWEIS: Die im Auftrag genannte Serie 'SolarBank 4/5/8/10/16' existiert nicht als Jinko-Produkt — 'Solarbank' ist die Balkonkraftwerk-Speicherlinie von Anker SOLIX; Jinkos Heimspeicher heißen SunTank (LV) und JKS-BXXX37-CS (HV, EU)"
+  },
+  {
+    "hersteller": "Jinko Solar",
+    "modell": "JKS-B28837-CS (HV-Serie, 3 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 10.66,
+    "kapazitaet_nutzbar_kwh": 9.59,
+    "leistung_max_kw": 6.39,
+    "ladeleistung_max_kw": 6.39,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -10 bis +50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://cdn.enfsolar.com/z/pp/2025/11/9k7tp35jc14geu7u/jks-bxxx37-cs-a5-ds.pdf",
+      "https://www.ibesalliance.org/wp-content/uploads/2024/09/Jinko-ESS-HV-System-Battery-Datasheet-English.pdf"
+    ],
+    "anmerkung": "Wie JKS-B19237-CS: 3 Module JKS-B9637-CS, Nennspannung 288 V, 37 Ah, max. 22,5 A → 6,39 kW; nutzbar 9,59 kWh (90 % DoD); >6000 Zyklen, 10 J. Garantie, IP54"
+  },
+  {
+    "hersteller": "Jinko Solar",
+    "modell": "JKS-B38437-CS (HV-Serie, 4 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 14.21,
+    "kapazitaet_nutzbar_kwh": 12.78,
+    "leistung_max_kw": 8.52,
+    "ladeleistung_max_kw": 8.52,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -10 bis +50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://cdn.enfsolar.com/z/pp/2025/11/9k7tp35jc14geu7u/jks-bxxx37-cs-a5-ds.pdf",
+      "https://www.ibesalliance.org/wp-content/uploads/2024/09/Jinko-ESS-HV-System-Battery-Datasheet-English.pdf"
+    ],
+    "anmerkung": "4 Module JKS-B9637-CS, Nennspannung 384 V, 37 Ah, max. 22,5 A → 8,52 kW; nutzbar 12,78 kWh (90 % DoD); >6000 Zyklen, 10 J. Garantie, IP54"
+  },
+  {
+    "hersteller": "Jinko Solar",
+    "modell": "JKS-B48037-CS (HV-Serie, 5 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 17.76,
+    "kapazitaet_nutzbar_kwh": 15.98,
+    "leistung_max_kw": 10.65,
+    "ladeleistung_max_kw": 10.65,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -10 bis +50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://cdn.enfsolar.com/z/pp/2025/11/9k7tp35jc14geu7u/jks-bxxx37-cs-a5-ds.pdf",
+      "https://www.ibesalliance.org/wp-content/uploads/2024/09/Jinko-ESS-HV-System-Battery-Datasheet-English.pdf"
+    ],
+    "anmerkung": "5 Module JKS-B9637-CS, Nennspannung 480 V, 37 Ah, max. 22,5 A → 10,65 kW; nutzbar 15,98 kWh (90 % DoD); >6000 Zyklen, 10 J. Garantie, IP54"
+  },
+  {
+    "hersteller": "Jinko Solar",
+    "modell": "JKS-B57637-CS (HV-Serie, 6 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 21.31,
+    "kapazitaet_nutzbar_kwh": 19.17,
+    "leistung_max_kw": 12.78,
+    "ladeleistung_max_kw": 12.78,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -10 bis +50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://cdn.enfsolar.com/z/pp/2025/11/9k7tp35jc14geu7u/jks-bxxx37-cs-a5-ds.pdf",
+      "https://www.ibesalliance.org/wp-content/uploads/2024/09/Jinko-ESS-HV-System-Battery-Datasheet-English.pdf"
+    ],
+    "anmerkung": "Größte Ausbaustufe: 6 Module JKS-B9637-CS, Nennspannung 576 V, 37 Ah, max. 22,5 A → 12,78 kW; nutzbar 19,17 kWh (90 % DoD); >6000 Zyklen, 10 J. Garantie, IP54; kompatible WR JKS-6/8/10/12/15/20H-EI (dreiphasig)"
+  },
+  {
+    "hersteller": "Jinko Solar",
+    "modell": "SunTank JKS-B51100-BI (LV, 2 Module à 2,56 kWh)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 4.6,
+    "leistung_max_kw": 4.9,
+    "ladeleistung_max_kw": 4.9,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Entladen -10 bis +50 °C, Laden 0 bis +50 °C",
+    "ems_schnittstelle": "CAN (kommuniziert mit Jinko-Hybrid-WR JKS-5HLVS-ABI); RS485 am System",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.solarquotes.com.au/wp-content/uploads/2023/05/jinko-suntank-battery.pdf",
+      "https://www.jinkosolar.com/en/site/newsdetail/1755"
+    ],
+    "anmerkung": "SunTank-Niederspannungsserie (Modul JKS-B5150-BI à 2,56 kWh/51,2 V, stapelbar 1–10 Module = 2,56–25,64 kWh nominal / 2,3–23 kWh nutzbar); Konfiguration 2 Module = 5,12 kWh nominal / 4,6 kWh nutzbar; max. Lade-/Entladeleistung 4,9 kW (ab 3 Modulen 5,63 kW, begrenzt durch Hybrid-WR 5 kW); >6000 Zyklen, 10 J. Garantie, IP65; Datenqualität B: Primär-Datenblatt, aber AU-Marktfassung (DE-Vertrieb primär über HV-CS-Serie)"
+  },
+  {
+    "hersteller": "Jinko Solar",
+    "modell": "SunTank JKS-B51200-BI (LV, 4 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 10.24,
+    "kapazitaet_nutzbar_kwh": 9.2,
+    "leistung_max_kw": 5.1,
+    "ladeleistung_max_kw": 5.1,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Entladen -10 bis +50 °C, Laden 0 bis +50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.solarquotes.com.au/wp-content/uploads/2023/05/jinko-suntank-battery.pdf"
+    ],
+    "anmerkung": "4 Module à 2,56 kWh = 10,24 kWh nominal / 9,2 kWh nutzbar; Nenn-DC-Leistung 5,1 kW, max. Lade-/Entladeleistung 5,63 kW (auf WR-Seite durch JKS-5HLVS-ABI mit 5 kW begrenzt → 5,1 kW eingetragen); IP65, 10 J. Garantie"
+  },
+  {
+    "hersteller": "Jinko Solar",
+    "modell": "SunTank JKS-B51300-BI (LV, 6 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 15.35,
+    "kapazitaet_nutzbar_kwh": 13.8,
+    "leistung_max_kw": 5.1,
+    "ladeleistung_max_kw": 5.1,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Entladen -10 bis +50 °C, Laden 0 bis +50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.solarquotes.com.au/wp-content/uploads/2023/05/jinko-suntank-battery.pdf"
+    ],
+    "anmerkung": "6 Module = 15,35 kWh nominal / 13,8 kWh nutzbar; Leistung wie 4-Modul-Konfiguration (durch Hybrid-WR begrenzt); IP65, 10 J. Garantie"
+  },
+  {
+    "hersteller": "Jinko Solar",
+    "modell": "SunTank JKS-B51400-BI (LV, 8 Module)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 20.48,
+    "kapazitaet_nutzbar_kwh": 18.4,
+    "leistung_max_kw": 5.1,
+    "ladeleistung_max_kw": 5.1,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Entladen -10 bis +50 °C, Laden 0 bis +50 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.solarquotes.com.au/wp-content/uploads/2023/05/jinko-suntank-battery.pdf"
+    ],
+    "anmerkung": "8 Module = 20,48 kWh nominal / 18,4 kWh nutzbar; max. 10 Module (25,64 kWh); Leistung durch 5-kW-Hybrid-WR begrenzt; IP65, 10 J. Garantie. Hinweis: im Japan-Datenblatt (GI-Variante, 5,12-kWh-Module) sind 5,12/10,24/15,36/20,48 kWh mit 4,6/9,36/13,82/18,43 kWh nutzbar und 4,86 kW dokumentiert"
+  }
+]

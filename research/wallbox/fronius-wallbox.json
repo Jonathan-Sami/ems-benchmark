@@ -1,0 +1,75 @@
+[
+  {
+    "hersteller": "Fronius International GmbH",
+    "modell": "Wattpilot Flex Home 11 C6",
+    "leistung_max_kw": 11,
+    "phasen": "1 oder 3 (automatische 1-/3-Phasenumschaltung beim PV-Überschussladen)",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (dynamische PV-Überschussladung 1,38–11 kW ab Werk, automatische Phasenumschaltung; benötigt Fronius Smart Meter am Netzanschluss + kompatiblen Fronius-Wechselrichter GEN24/Verto/Tauro/SnapINverter oder Drittanbieter-Smart-Meter-Lösung; Dynamic Load Balancing für beliebig viele Wallboxen, Internetverbindung nötig; Lademodi Standard/Eco/Next Trip, dynamische Tarife)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J; LAN 10/100 (RJ45/LSA) + WLAN 802.11 b/g/n; 2 digitale Eingänge + Relaisausgang (§14a-Steuersignale); ISO 15118 hardwareseitig vorbereitet; kein lokales Modbus/HTTP-Steuerprotokoll im Datenblatt",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.fronius.com/en/~/downloads/Solar%20Energy/Datasheets/SE_DS_Fronius_Wattpilot_Flex_DE.pdf",
+      "https://www.fronius.com/en/solar-energy/solar-solutions/e-mobility/wattpilot-flex",
+      "https://nova-es.de/fronius-wattpilot-flex-home"
+    ],
+    "anmerkung": "Auftragsname 'Ohmypower S 6/11' existiert nicht — Fronius' Wallbox-Serie heißt Wattpilot ('Ohmpilot' ist der Heizstab-Regler, 'Hybrid Power Control' ist kein Fronius-Produktbegriff). Flex Home: 6 m Typ-2-Kabel fix, RFID, ungeeichter Zähler, IP66/IK08, Standby 3,5–6,8 W, Fehlerstromerkennung 20 mA AC/6 mA DC integriert (externer RCD Typ A 30 mA + LS vorgeschaltet). Bei der 'Wallbox-Inspektion 2025' erreichte Flex Home 22 94,4 % Wallbox Performance Index (Platz 2) — PV-Wirkungsgrad-Messung, kein klassischer Lade-Wirkungsgrad (der ist nicht publiziert)."
+  },
+  {
+    "hersteller": "Fronius International GmbH",
+    "modell": "Wattpilot Flex Home 22 C6",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3 (automatische 1-/3-Phasenumschaltung)",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (dynamische PV-Überschussladung 1,38–22 kW ab Werk; Dynamic Load Balancing; Eco-/Next-Trip-Modi mit dynamischen Stromtarifen)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J; LAN + WLAN; 2 digitale Eingänge + Relaisausgang; ISO 15118 vorbereitet",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.fronius.com/en/~/downloads/Solar%20Energy/Datasheets/SE_DS_Fronius_Wattpilot_Flex_DE.pdf",
+      "https://www.fronius.com/en/solar-energy/solar-solutions/e-mobility/wattpilot-flex"
+    ],
+    "anmerkung": "Wie Flex Home 11, Nennstrom 6–32 A (7,36 kW einphasig / 22 kW dreiphasig); Derating auf 3×27 A bei 45 °C nach 1 h. Derating bei direkter Sonneneinstrahlung möglich."
+  },
+  {
+    "hersteller": "Fronius International GmbH",
+    "modell": "Wattpilot Flex Pro 22 C6E (MID)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3 (automatische 1-/3-Phasenumschaltung)",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (dynamische PV-Überschussladung 1,38–22 kW; Dynamic Load Balancing; für gewerbliche Anwendungen/Dienstwagen-Abrechnung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J (Integration in Energie-/Monitoring-/Abrechnungssysteme); LAN + WLAN; RFID-Authentifizierung",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.fronius.com/en/~/downloads/Solar%20Energy/Datasheets/SE_DS_Fronius_Wattpilot_Flex_DE.pdf",
+      "https://www.fronius.com/de/ueber-uns/aktuelles/news-und-presse/fronius-wattpilot-flex-pro-16112026"
+    ],
+    "anmerkung": "Gewerbliche Variante (seit 11/2026 auch 22 kW, parallel 11 kW): MID-Zähler Klasse B integriert, mess- und eichrechtskonform, CSV-Export der Ladevorgänge. Antriebs-/Elektronikdaten wie Flex Home."
+  },
+  {
+    "hersteller": "Fronius International GmbH",
+    "modell": "Wattpilot Home 11 J 2.0",
+    "leistung_max_kw": 11,
+    "phasen": "1 oder 3 (automatische 1-/3-Phasenumschaltung)",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (dynamische PV-Überschussladung 1,38–11 kW; Dynamic Load Balancing integriert; RFID)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J; WLAN 802.11 b/g/n (kein LAN); App Solar.wattpilot",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.fronius.com/de-de/~/downloads/Solar%20Energy/Datasheets/SE_DS_Fronius_Wattpilot_DE.pdf",
+      "https://manuals.fronius.com/html/4204260400/de.html"
+    ],
+    "anmerkung": "Vorgängergeneration (Go/Home 2.0): Home 11 J 6–16 A, Home 22 J 6–32 A, Go-Varianten mit CEE-Stecker (Mode 2). PV-Überschuss nur mit Fronius Smart Meter am Wechselrichter; Typ-2-Dose infrastrukturseitig, IP65. Es gibt kein 'Ohmypower S 6' — die 6-kW-Klasse deckt Fronius nicht ab (11/22-kW-Klassen, einphasig 3,68/7,36 kW)."
+  }
+]
