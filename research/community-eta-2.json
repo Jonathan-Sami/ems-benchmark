@@ -1,0 +1,164 @@
+[
+  {
+    "hersteller": "Fox ESS",
+    "modell": "PQ-H3-Ultra-10.0 + EQ3300-5",
+    "eta_rt_gemessen": 0.954,
+    "methode": "Labormessung (Effizienzleitfaden / DIN VDE V 0510-200, HTW+aquu Stromspeicher-Inspektion 2026); eta_rt = Produkt mittlerer Pfadwirkungsgrad AC2BAT (97,7 %) × BAT2AC (97,6 %), Mittel über 10 Stützstellen 5–95 % Nennleistung",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-aquu-Stromspeicher-Inspektion-2026.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "HTW-SPI 10 kW 2026: 97,0 % (neuer Rekord, Klasse A, Testsieger); Batteriewirkungsgrad 97,1 % (Bestwert 2026); Stand-by nur 4 W; Teillast BAT2AC bei 200 W ~81 %"
+  },
+  {
+    "hersteller": "Energy Depot",
+    "modell": "Centurio 10 + DOMUS 2.5",
+    "eta_rt_gemessen": 0.938,
+    "methode": "Labormessung (Effizienzleitfaden / DIN VDE V 0510-200, HTW+aquu Stromspeicher-Inspektion 2026); eta_rt = Produkt AC2BAT (96,9 %) × BAT2AC (96,8 %)",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-aquu-Stromspeicher-Inspektion-2026.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "HTW-SPI 10 kW 2026: 95,4 % (Klasse A, Platz 3); schnellste Einschwingzeit 0,2 s; Teillast BAT2AC bei 200 W ~86 %"
+  },
+  {
+    "hersteller": "Fronius",
+    "modell": "Symo GEN24 10.0 Plus SC + BYD Reserva 12.6",
+    "eta_rt_gemessen": 0.938,
+    "methode": "Labormessung (Effizienzleitfaden / DIN VDE V 0510-200, HTW+aquu Stromspeicher-Inspektion 2026); eta_rt = Produkt AC2BAT (96,7 %) × BAT2AC (97,0 %)",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-aquu-Stromspeicher-Inspektion-2026.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "HTW-SPI 10 kW 2026: 95,3 % (Klasse A); andere Systemkombination als der bestehende GEN24+BYD-HVS-Eintrag (2025); HTW-Beispielrechnung Netzstromspeicherung 4 kW laden / 200 W entladen: Systemwirkungsgrad 78 % (bestes 2026er System)"
+  },
+  {
+    "hersteller": "SMA",
+    "modell": "Sunny Boy Smart Energy 5.0 + Home Storage 6.5",
+    "eta_rt_gemessen": 0.924,
+    "methode": "Labormessung (Effizienzleitfaden / DIN VDE V 0510-200, HTW+aquu Stromspeicher-Inspektion 2026); eta_rt = Produkt AC2BAT (96,0 %) × BAT2AC (96,2 %)",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-aquu-Stromspeicher-Inspektion-2026.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "Höchster SPI 5 kW 2026 unter den Hybridwechselrichtern; Systemkürzel C1 (Zuordnung aus 5-kW-Dreiergruppe SAX/KOSTAL MP/SMA in Bild 20, Teillast BAT2AC bei 200 W ~86 %)"
+  },
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE G3 M 10 (AC-Kopplung) + BYD Battery-Box Premium HVS 12.8",
+    "eta_rt_gemessen": 0.938,
+    "methode": "Labormessung (Effizienzleitfaden / DIN VDE V 0510-200, HTW+aquu Stromspeicher-Inspektion 2026); eta_rt = Produkt AC2BAT (96,8 %) × BAT2AC (96,9 %)",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-aquu-Stromspeicher-Inspektion-2026.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "HTW-SPI 10 kW 2026: 94,3 % (Klasse B); Testsieger AC-gekoppelt 10 kW; identische Hardware wie bestehender Kostal-DC-Eintrag, hier explizit im AC-gekoppelten Betrieb vermessen (SPI 95,1 % DC vs. 94,3 % AC)"
+  },
+  {
+    "hersteller": "RCT Power",
+    "modell": "Power Storage DC 10.0 + Power Battery 11.5",
+    "eta_rt_gemessen": 0.956,
+    "methode": "Labormessung (Effizienzleitfaden / DIN VDE V 0510-200, HTW+aquu Stromspeicher-Inspektion 2026); eta_rt = Produkt AC2BAT (97,7 %) × BAT2AC (97,8 %)",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-aquu-Stromspeicher-Inspektion-2026.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite unabhängige Messung (2026) des im Bestand bereits für 2025 erfassten Systems; HTW-SPI 10 kW 2026: 96,4 % (Platz 2); BAT2AC-Bestwert 2026; Teillast BAT2AC bei 200 W ~92 %"
+  },
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE MP G3 M 4.6 (DC) + BYD Battery-Box HVS+ 7.7",
+    "eta_rt_gemessen": 0.902,
+    "methode": "Labormessung (Effizienzleitfaden / DIN VDE V 0510-200, HTW+aquu Stromspeicher-Inspektion 2026); eta_rt = Produkt AC2BAT (94,8 %) × BAT2AC (95,1 %)",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-aquu-Stromspeicher-Inspektion-2026.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "HTW-SPI 5 kW 2026: 92,7 % (Klasse A, Platz 3); kleiner 4,6-kW-Wechselrichter — AC2BAT deutlich unter den 10-kW-Geräten; Teillast BAT2AC bei 200 W ~85 %"
+  },
+  {
+    "hersteller": "sonnen",
+    "modell": "sonnenBatterie (HTW-Test 2019)",
+    "eta_rt_gemessen": 0.886,
+    "methode": "HTW Stromspeicher-Inspektion 2019, SPI als gemessene Gesamtsystemeffizienz (Labortests nach Effizienzleitfaden, Prüfinstitute unabhängig)",
+    "quelle": "https://www.pv-magazine.de/2019-06-24/htw-speicher-inspektion-2019-byd-kostal-und-rct-power-im-effizienzvergleich-vorn/",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 88,6 % — formal kein Wirkungsgrad, sondern verlustbasierter Effizienzindex (inkl. Stand-by/Regelung), hier als beste verfügbare Messkennzahl eingetragen; AC-gekoppeltes System mit separatem Batteriewechselrichter"
+  },
+  {
+    "hersteller": "Victron Energy",
+    "modell": "MultiPlus II MP2 5000 GX + 15 kWh Batterie",
+    "eta_rt_gemessen": 0.81,
+    "methode": "Inhaber-Messung: MID-geprüfter Zwischenzähler an der AC-Seite der Anlage; Energiebilanz über Monate (Start Dez 2024): 257,8 kWh Zufuhr WR+Batterie vs. 208,6 kWh Abgabe = 81 %, inkl. Eigenverbrauch des Wechselrichters",
+    "quelle": "https://www.photovoltaikforum.com/thread/242754-real-gemessene-wirkungsgrade-inkl-wechselrichter-von-ac-gekoppelten-speichern/",
+    "datenqualitaet": "B",
+    "anmerkung": "Überwiegend Winter-Messphase (Stand-by-/Eigenanteil rechnerisch höher); Verluste 49,2 kWh in Gebäudehülle als Wärme genutzt; Inhaber erwartet im Sommer leichten Anstieg"
+  },
+  {
+    "hersteller": "SMA",
+    "modell": "Sunny Boy Storage 5.0 + BYD Battery-Box Premium HVS 10.2 (mit Sunny Tripower 8.0)",
+    "eta_rt_gemessen": 0.78,
+    "methode": "Inhaber-Messung: Zähler-Auswertung über mehrere Wochen, AC-seitige Energiebilanz Ladung/Entladung inkl. Eigenverbrauch des Sunny Boy Storage; bei höheren Entladeleistungen ~0,84, lange Lastnacht-Schwachphasen drücken den Mittelwert auf 0,78",
+    "quelle": "https://www.hausbau-forum.de/threads/wie-hoch-ist-der-tatsaechliche-wirkungsgrad-von-sma-smart-energy-im-speicherbetrieb.m6c9p5/",
+    "datenqualitaet": "B",
+    "anmerkung": "AC-Kopplung über separaten Batteriewechselrichter; Inhaber hat Nächte <200 W separat markiert — Teillast dominiert die Bilanz (passt zu HTW-Teillastbefunden)"
+  },
+  {
+    "hersteller": "E3/DC",
+    "modell": "S10E Compact + 11 kWh",
+    "eta_rt_gemessen": 0.911,
+    "methode": "Inhaber-Auswertung Portal-Energiebilanz Juni 2022: 236 kWh Speicherladung vs. 215 kWh Speicherentladung (E3DC-Portalwerte, keine unabhängige Zählermessung)",
+    "quelle": "https://www.photovoltaikforum.com/thread/176702-erfahrungsbericht-zu-e3-dc-hauskraftwerk/",
+    "datenqualitaet": "C",
+    "anmerkung": "Portalwert-Obergrenze: E3DC-Systemverbrauch (~50–100 W) ist in der Bilanz nur teilweise enthalten; DC-gekoppeltes 48-V-System mit DC/DC-Wandlung"
+  },
+  {
+    "hersteller": "Pylontech",
+    "modell": "12-kWh-Batteriesystem (Modell vom Nutzer nicht angegeben)",
+    "eta_rt_gemessen": 0.9,
+    "methode": "Inhaber-Messung: Lade-/Entladeströme der Batterie über Zeit integriert, Eigenverbrauchsstrom von 0,3–0,4 A abgezogen → ~90 % (Rohwerte aus Battery-Input/Output-Energien ohne Korrektur: 60–73 %)",
+    "quelle": "https://www.photovoltaikforum.com/thread/226899-wirkungsgrad-und-ladezyklen-von-pylontech-batteriespeicher/?pageNo=2",
+    "datenqualitaet": "C",
+    "anmerkung": "Zeigt Größe des Eigenverbrauchs-Effekts (WR+Batterie bis 2 kWh/Tag); korrigierter Wert liegt im Bereich der HTW-Laborwerte; Modell nicht spezifiziert"
+  },
+  {
+    "hersteller": "GoodWe",
+    "modell": "GW10K-ET Hybrid + 14,2-kWh-Batterie (Batteriemodell nicht angegeben)",
+    "eta_rt_gemessen": 0.924,
+    "methode": "Inhaber-Monatsbilanz (April–Juni): PV-DC-Erzeugung − Einspeisung − Eigenverbrauch − SOC-Saldo = Gesamtverluste; abzgl. angenommener WR-Verlust 1,5 % → Batterieverluste ins Verhältnis zum Zyklusdurchsatz (Zyklen × 14,2 kWh); Ergebnisse 93,4 / 92,6 / 91,1 %, Mittel 92,4 %",
+    "quelle": "https://www.energiesparhaus.at/forum-effizienz-speicher/80088",
+    "datenqualitaet": "C",
+    "anmerkung": "Wechselrichter-Verlust als Annahme (1,5 %) extrahiert; Durchsatz über Zyklenzähler plausibilisiert (Integration der Batterieleistung weicht <1 % ab)"
+  },
+  {
+    "hersteller": "E.ON Solar",
+    "modell": "Heimspeicher 9,6 kWh nutzbar",
+    "eta_rt_gemessen": 0.835,
+    "methode": "Inhaber-Messung: App-Energiebilanz über mehrere Tage (SOC-Morgen 31 % → 28 %): 46,8 kWh Ladeenergie vs. 39,1 kWh Entladeenergie = 83,5 %; SOC-Differenz leicht korrigierend nach oben",
+    "quelle": "https://www.hausbau-forum.de/threads/wie-misst-man-den-wirkungsgrad-eines-speichers-von-e-on-solar-im-alltag.x7b7g0/",
+    "datenqualitaet": "C",
+    "anmerkung": "App-interne Werte statt unabhängiger Zähler; Messgrenze (vor/nach WR) laut Thread-Diskussion nicht abschließend geklärt"
+  },
+  {
+    "hersteller": "Hoymiles",
+    "modell": "3EM Pro Speicher (2,24 kWh, Schuko-AC-Kopplung)",
+    "eta_rt_gemessen": 0.8,
+    "methode": "Jahres-Auswertung im Testvideo (Kanal c't Phasenlage, 20.06.2026, 'Wie sehr sich mein Balkonkraftwerk lohnt'): interne Effizienzzähler der Hoymiles-App, 303 Wh abgegeben vs. 379 Wh aufgenommen bzw. ~300 kWh Entladung vs. ~380 kWh Ladung im Jahreslauf",
+    "quelle": "https://www.youtube.com/watch?v=TM3zTVQ9jJ8",
+    "datenqualitaet": "C",
+    "anmerkung": "App-interne Zähler, vom Videomacher selbst als einzige vertrauenswürdige Größe seiner Messkette benannt (Shelly-Summen unbrauchbar); realer AC/AC-Jahreswert inkl. Stand-by"
+  },
+  {
+    "hersteller": "SunLit",
+    "modell": "BK215 (2,15 kWh, DC-gekoppelt)",
+    "eta_rt_gemessen": 0.835,
+    "methode": "Testvideo (Kanal energiemagazin | Testberichte, 04.07.2025): Vollladung per Labornetzteil (2,18 kWh DC laut Wattmeter), dann Entladung bei 800 W Dauerlast bis Mindestgrenze → 1,82 kWh AC = 83,5 %",
+    "quelle": "https://www.youtube.com/watch?v=LX__K9KUHio",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite Messung im Video: bei nur 150 W Dauereinspeisung 72,4 % — starker Teillast-Einbruch; Gerät wurde im Test auffällig heiß"
+  },
+  {
+    "hersteller": "EcoFlow",
+    "modell": "Stream Ultra X",
+    "eta_rt_gemessen": 0.8,
+    "methode": "Testvideo (Kanal VoltAmpereLux, 25.01.2026): PV-Roundtrip — Laden über PV-Eingänge, Entladen über Netzausgang; nutzbare Kapazität 3,26 kWh bis 5 % Entladetiefe, Energievergleich rein/raus → ~80 % (deckt sich mit früheren Stream-Modellen desselben Testers)",
+    "quelle": "https://www.youtube.com/watch?v=wUEZYKUeXWw",
+    "datenqualitaet": "B",
+    "anmerkung": "Als 'ungefähr 80 %' angegeben; identische WR-Einheit wie kleinere Stream-Modelle → Messung repliziert Vorserie"
+  },
+  {
+    "hersteller": "E3/DC",
+    "modell": "S10E PRO + 17,55 kWh (48 V)",
+    "eta_rt_gemessen": 0.943,
+    "methode": "Inhaber-Jahresbilanz: E3DC-Portal-Erzeugung (DC-seitig) 26.300 kWh vs. EVU-Erzeugungszähler (AC) 24.800 kWh → 1.500 kWh Gesamtverluste (~171 W Schnitt) = 94,3 % Gesamtsystemwirkungsgrad inkl. Batterie",
+    "quelle": "https://www.photovoltaikforum.com/thread/160592-e3-dc-s10-pro-verlust-bei-batterieentladung/",
+    "datenqualitaet": "C",
+    "anmerkung": "Kein reiner Lade-/Entlade-Zykluswirkungsgrad, sondern PV→AC-Systemeffizienz über das Jahr (vergleichbar SPI-Charakter); nächtliche Verluste bei Kleinstlast gemessen ~80–100 W, daher E3DC-Empfehlung Ladeschwelle 65 W"
+  }
+]

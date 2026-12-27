@@ -15,7 +15,7 @@
     "quellen": [
       "https://enphase.com/de-de/download/iq-battery-3t-datenblatt"
     ],
-    "anmerkung": "AC-gekoppelt mit 4 integrierten IQ8X-BAT-Mikro-Wechselrichtern; 1,28 kVA Dauerleistung; RT-Wirkungsgrad AC 89 % / DC 96 % (BOL); Garantie 15 J./6000 Zyklen auf >60 %; IP55; DACH-Datenblatt: nutzbare Kapazität = Gesamtkapazität 3,5 kWh"
+    "anmerkung": "AC-gekoppelt mit 4 integrierten IQ8X-BAT-Mikro-Wechselrichtern; 1,28 kVA Dauerleistung; RT-Wirkungsgrad AC 89 % / DC 96 % (BOL); Garantie 15 J./6000 Zyklen auf >60 %; IP55; DACH-Datenblatt: nutzbare Kapazität = Gesamtkapazität 3,5 kWh; Basiseinheit des IQ Battery 10T (3× 3T + Gehäuse-Kit)"
   },
   {
     "hersteller": "Enphase",
@@ -27,48 +27,107 @@
     "ladeleistung_max_kw": null,
     "eta_rt_datenblatt": 0.89,
     "eta_gemessen": null,
-    "temp_bereich": "-15 bis +55 °C (nicht kondensierend)",
+    "temp_bereich": "-15 bis +55 °C (nicht kondensierend); Lade-Derating <15 °C und >45 °C, Entlade-Derating <5 °C und >50 °C",
     "ems_schnittstelle": "Enphase-eigene Funkkommunikation 2,4 GHz; Enphase API; kein lokales Modbus",
     "datenqualitaet": "A",
     "quellen": [
       "https://enphase.com/de-de/download/iq-battery-10t-datenblatt"
     ],
-    "anmerkung": "3× IQ Battery 3T + 12 IQ8X-BAT-Mikro-Wechselrichter; 3,84 kVA; RT-Wirkungsgrad AC 89 % / DC 96 % (BOL); DACH-Version: nutzbare Kapazität 10,5 kWh (US-Version 10,08 kWh); Garantie 15 J./6000 Zyklen auf >60 %; IP55"
+    "anmerkung": "3× IQ Battery 3T + 12 IQ8X-BAT-Mikro-Wechselrichter; 3,84 kVA; RT-Wirkungsgrad AC 89 % / DC 96 % (BOL); DACH-Version: nutzbare Kapazität 10,5 kWh (US-Version 10,08 kWh); DC-Nennspannung 67,2 V; Garantie 15 J./6000 Zyklen auf >60 %; IP55"
   },
   {
     "hersteller": "Enphase",
     "modell": "IQ Battery 5P with FlexPhase",
     "chemie": "Lithium-Eisen-Phosphat (LFP)",
-    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nominal_kwh": 5.0,
     "kapazitaet_nutzbar_kwh": 5.0,
     "leistung_max_kw": 3.84,
     "ladeleistung_max_kw": null,
     "eta_rt_datenblatt": 0.9,
     "eta_gemessen": null,
-    "temp_bereich": "Laden -20 bis +50 °C, Entladen -20 bis +55 °C",
-    "ems_schnittstelle": "Enphase-eigene Funkkommunikation 2,4 GHz; Enphase API; kein lokales Modbus",
+    "temp_bereich": "Betrieb -20 bis +55 °C; Laden -20 bis +50 °C (Derating <15 °C und >45 °C), Entladen -20 bis +55 °C (Derating <5 °C und >50 °C)",
+    "ems_schnittstelle": "kabelgebundene Steuerkommunikation; Enphase Installer Platform / App / API; kein lokales Modbus",
     "datenqualitaet": "A",
     "quellen": [
-      "https://enphase.com/de-de/download/iq-battery-5p-flexphase-datenblatt"
+      "https://enphase.com/de-de/download/iq-battery-5p-flexphase-datenblatt",
+      "https://enphase.com/en-eu/media/17563"
     ],
-    "anmerkung": "Umschaltbar 1-phasig/dreiphasig (3P: 1,28 kVA/Phase); AC-Gesamtwirkungsgrad 90 %, DC 96 % (BOL); DC-Nennspannung 76,8 V; 6 IQ8T-BAT-Mikro-Wechselrichter; Garantie 15 J./6000 Zyklen auf >60 %; IP55"
+    "anmerkung": "Umschaltbar 1-phasig/dreiphasig (3P: 1,28 kVA/Phase); AC-Gesamtwirkungsgrad 90 %, DC 96 % (BOL); DC-Nennspannung 76,8 V; 6 IQ8T-BAT-Mikro-Wechselrichter; Spitze 7,68 kVA (Backup, einphasig); Garantie 15 J./6000 Zyklen auf >60 %; IP55 (Batterie) / IP67 (Mikro-WR); bis 14× 5P kaskadierbar (70 kWh); DE-Netz: VDE-AR-N 4105"
   },
   {
     "hersteller": "Enphase",
     "modell": "IQ Battery 5P (IQ8D-BAT, Vorversion)",
     "chemie": "Lithium-Eisen-Phosphat (LFP)",
-    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nominal_kwh": 5.0,
     "kapazitaet_nutzbar_kwh": 5.0,
     "leistung_max_kw": 3.84,
     "ladeleistung_max_kw": null,
     "eta_rt_datenblatt": 0.9,
     "eta_gemessen": null,
-    "temp_bereich": "Laden -20 bis +50 °C, Entladen -20 bis +55 °C",
-    "ems_schnittstelle": "Enphase-eigene Funkkommunikation 2,4 GHz; Enphase API; kein lokales Modbus",
+    "temp_bereich": "Laden -20 bis +50 °C, Entladen -20 bis +55 °C (nicht kondensierend); optimal 0 bis +30 °C",
+    "ems_schnittstelle": "kabelgebundene Steuerkommunikation; Enphase Installer Platform / App / API; kein lokales Modbus",
     "datenqualitaet": "A",
     "quellen": [
+      "https://enphase.com/en-eu/media/19263",
+      "https://enphase.com/download/iq-battery-5p-data-sheet"
+    ],
+    "anmerkung": "INT-Version (230 V) mit 6 IQ8D-BAT-Mikro-Wechselrichtern, in DE ca. 2023–2025 verkauft; AC-RT 90 %, DC-RT 96 %; Gesamtkapazität = nutzbare Kapazität 5,0 kWh (US-Datenblatt DSH-00010); US-Version mit Spitze 7,68 kVA (3 s); IQ Battery 10P = Kombination 2× 5P (10 kWh); UK-Variante nur 3,2 kVA"
+  },
+  {
+    "hersteller": "Enphase",
+    "modell": "IQ Battery 5T",
+    "chemie": "Lithium-Eisen-Phosphat (LFP)",
+    "kapazitaet_nominal_kwh": 5.0,
+    "kapazitaet_nutzbar_kwh": 5.0,
+    "leistung_max_kw": 3.84,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.9,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden -20 bis +50 °C (Derating <15 °C und >45 °C), Entladen -20 bis +55 °C (Derating <5 °C und >50 °C), nicht kondensierend",
+    "ems_schnittstelle": "Enphase-System (IQ Gateway, Enphase App, API); kein lokales Modbus",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://france-solaire.fr/batterie-encharge-enphase-iq-battery-5t",
       "https://enphase.com/en-eu/media/19263"
     ],
-    "anmerkung": "INT-Version (230 V) mit 6 IQ8D-BAT-Mikro-Wechselrichtern, in DE ca. 2023–2025 verkauft; AC-RT 90 %, DC-RT 96 %; IQ Battery 10P = Kombination 2× 5P (10 kWh); Datenblatt INT (enphase.com/en-eu/media/19263)"
+    "anmerkung": "Vertriebsname 'IQ Battery 5T' bezeichnet im EU-/FR-Handel das IQ-Battery-5P-System (INT) mit 6 IQ8D-BAT-Mikro-Wechselrichtern: 5,0 kWh nutzbar, 3,84 kVA Dauerleistung einphasig 230 V, AC-RT 90 % / DC-RT 96 %, DC-Nennspannung 76,8 V, IP55 — Werte aus dem offiziellen 5P-INT-Datenblatt; Datenqualität B, weil die Bezeichnung '5T' nur aus Händlerlisten stammt und kein eigenes Enphase-Datenblatt '5T' existiert (Vorsicht: AI-generierte Meldungen beschreiben zusätzlich eine für 2026 angekündigte neue 5T-Generation mit höherer Energiedichte — nicht verifiziert)"
+  },
+  {
+    "hersteller": "Enphase",
+    "modell": "IQ Battery 10P (2× IQ Battery 5P)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP)",
+    "kapazitaet_nominal_kwh": 10.0,
+    "kapazitaet_nutzbar_kwh": 10.0,
+    "leistung_max_kw": 7.68,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.9,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden -20 bis +50 °C, Entladen -20 bis +55 °C (nicht kondensierend)",
+    "ems_schnittstelle": "Enphase-System (IQ Gateway/System Controller, Enphase App, API); kein lokales Modbus",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.warmtebeheer.nl/10-kwh-3-fase-enphase-iq-2x5p-batterijsysteem-met-flexphase-1.html",
+      "https://www.aktiebv.nl/product/enphase-iq-batterij-10p/"
+    ],
+    "anmerkung": "Kombination aus 2× IQ Battery 5P (12 Mikro-Wechselrichter) mit Cover-Kit: 10,0 kWh nutzbar; Dauerleistung 2×3,84 kVA = 7,68 kVA (FlexPhase-Dreiphasig-Ausbau: 2,56 kVA/Phase); AC-RT 90 % je Einheit; Datenqualität B, da kein eigenständiges Enphase-Datenblatt für die '10P'-Kombination existiert — Werte aus Händlersystemen + 5P-Datenblatt abgeleitet; nicht zu verwechseln mit dem US-'IQ Battery 10' (3× Basiseinheit IQ Battery 3)"
+  },
+  {
+    "hersteller": "Enphase",
+    "modell": "IQ Battery 10 (US-Version, Vorgänger des 10T)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP)",
+    "kapazitaet_nominal_kwh": 10.5,
+    "kapazitaet_nutzbar_kwh": 10.08,
+    "leistung_max_kw": 3.84,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": 0.89,
+    "eta_gemessen": null,
+    "temp_bereich": "-15 bis +55 °C (nicht kondensierend); optimal 0 bis +30 °C",
+    "ems_schnittstelle": "Enphase-eigene Funkkommunikation; Enphase API; kein lokales Modbus",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://enphase.com/en-eu/media/2469",
+      "https://enphase.com/download/iq-battery-10-data-sheet"
+    ],
+    "anmerkung": "US-Produkt (ENCHARGE-10-1P-NA): 3× IQ-Battery-3-Basiseinheiten (je 3,36 kWh) + 12 IQ8X-BAT-Mikro-Wechselrichter; Gesamtkapazität 10,5 kWh, nutzbar 10,08 kWh; 3,84 kVA Dauer, Spitze 5,7 kVA (10 s); RT-Wirkungsgrad AC 89 % / DC 96 %; DC-Nennspannung 67,2 V; 240 V Split-Phase, 60 Hz; 10 J. Garantie (US) — DACH-Pendant ist das IQ Battery 10T"
   }
 ]

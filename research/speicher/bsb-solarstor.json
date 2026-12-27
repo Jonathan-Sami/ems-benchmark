@@ -13,8 +13,9 @@
     "ems_schnittstelle": null,
     "datenqualitaet": "C",
     "quellen": [
-      "https://intechsolar.vn/du-an-dien-mat-troi-hoa-luoi-luu-tru-7-44-kwp-tai-bac-ninh/"
+      "https://intechsolar.vn/du-an-dien-mat-troi-hoa-luoi-luu-tru-7-44-kwp-tai-bac-ninh/",
+      "https://www.bsbpower.com/ESS.html"
     ],
-    "anmerkung": "BSB Energy (bsb.energy, Freistadt/Österreich) führt Heimspeicher der Linien 'solarstor' und 'BSB ESS' (u. a. BSB ESS Luxury 14,3 kWh, LiFePO4, integriertes BMS — einzige belastbare Sekundärquelle, die die Suchmaschine ausspuckte). Nach 3 gezielten Suchläufen war kein öffentliches technisches Datenblatt mit Kapazität nominal/nutzbar, Lade-/Entladeleistung oder Wirkungsgrad auffindbar; alle Zahlenfelder bleiben null statt geraten. Recherche-Nachholbedarf: Datenblatt direkt beim Händler/anfragen"
+    "anmerkung": "BSB Energy (bsb.energy, Freistadt/Österreich) führt Heimspeicher der Linien 'solarstor' und 'BSB ESS' (u. a. BSB ESS Luxury 14,3 kWh, LiFePO4, integriertes BMS — einzige belastbare Sekundärquelle, ein vietnamesisches Installationsprojekt). Zweiter Recherchelauf 2026-12: bsb.energy liefert HTTP 500, kein Datenblatt via pvplug/Händler-PDFs auffindbar. Vorsicht Namensverwechslung: 'BSB Power' (bsbpower.com, Hongkong) listet zwar ein '5 kWh All-in-one Residential ESS' und 204V-HV-Systeme, ist aber nach Aktenstand ein anderes Unternehmen als die österreichische BSB Energy — Werte daraus wurden nicht übernommen. Alle Zahlenfelder bleiben null statt geraten; Datenblatt beim Händler anfragen"
   }
 ]

@@ -1,0 +1,115 @@
+[
+  {
+    "hersteller": "sonnen",
+    "modell": "sonnenBatterie evo 10 (2 Module)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 11.0,
+    "kapazitaet_nutzbar_kwh": 10.0,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Umgebung -5 bis +45 °C (Betrieb -10 bis +50 °C mit Derating); Lagerung 0 bis +40 °C",
+    "ems_schnittstelle": "Ethernet, sonnenPortal/sonnenCommunity; keine offene Dritt-EMS-Schnittstelle (kein Modbus/REST dokumentiert)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://media.sonnengroup.com/419fc645-910a-494b-8f6b-2516be4535fc-en",
+      "https://media.sonnengroup.com/46661666-295c-4e4b-bd89-aa060e412425-en-download"
+    ],
+    "anmerkung": "AC-gekoppeltes All-in-One, einphasig 230 V, Batterienennspannung 204,8 V (HV), max. 40 A dauerhaft, DoD 90 %. Wechselrichter-Wirkungsgrad 94,4 % (peak); kein RT-Wirkungsgrad publiziert (SolarQuotes-Schätzung <85 %, nicht Herstellerangabe). Notstrom 5 kW / 7,05 kVA (60 s). IP56, outdoorfähig. 10 Jahre Garantie / 10.000 Zyklen. Hinweis: deutsche evo-Reihe = evo 5/8/10/13/16 (kein 'evo 12'); öffentliches Datenblatt nur für evo 10."
+  },
+  {
+    "hersteller": "sonnen",
+    "modell": "sonnenBatterie evo 5 / 8 / 13 / 16 (Baureihe)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-5 bis +45 °C (Reihe)",
+    "ems_schnittstelle": "Ethernet, sonnenPortal; keine offene Dritt-EMS-Schnittstelle",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://media.sonnengroup.com/4691b274-3da3-42ad-bc5d-90e51ea8e8c5-en",
+      "https://www.sonnen.de/stromspeicher"
+    ],
+    "anmerkung": "evo-Baureihe (ab 2021) mit modularem Aufbau à 5,5-kWh-Modulen, in DE als evo 5/8/10/13/16 vermarktet; für die anderen Größen als evo 10 sind keine vollständigen Hersteller-Datenblätter öffentlich. evo wurde von der sonnenBatterie-10-Familie (10/10 hybrid/10 performance) abgelöst. Nicht erfundene Werte bleiben null."
+  },
+  {
+    "hersteller": "sonnen",
+    "modell": "sonnenBatterie 10 hybrid (10h/11, 2 Module)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": 11.0,
+    "kapazitaet_nutzbar_kwh": 10.0,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-5 bis +45 °C (optimal +5 bis +35 °C, Leistungsreduzierung darunter/darüber)",
+    "ems_schnittstelle": "sonnen-eigenes Energiemanagement, Ethernet; keine offene Dritt-EMS-Schnittstelle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://media.sonnengroup.com/9110a941-4438-46b3-adf7-4e639ca3321f-de-download"
+    ],
+    "anmerkung": "DC-gekoppelter aktueller Speicher (Stand 07/2025): Größen 10h/5,5 bis 10h/27,5 (nutzbar 5-25 kWh); DC Nennleistung 2,6-10,3 kW, AC 2,5-10 kW je Ausbaustufe. Easy Backup bis 63 A. IP30, 10.000 Zyklen, 20 Jahre Lebensdauer."
+  },
+  {
+    "hersteller": "sonnen",
+    "modell": "sonnenBatterie 10 (10/11, 2 Module)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": 11.0,
+    "kapazitaet_nutzbar_kwh": 10.0,
+    "leistung_max_kw": 4.6,
+    "ladeleistung_max_kw": 4.6,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-5 bis +45 °C (optimal +5 bis +30 °C)",
+    "ems_schnittstelle": "sonnen-eigenes Energiemanagement; keine offene Dritt-EMS-Schnittstelle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://cdn-sonnen-media.s3.amazonaws.com/8c6fa3c1-e788-41e4-818d-c8e4b2d4833b-de",
+      "https://media.sonnengroup.com/dd373a24-6f4c-498b-b1a7-f222bebef369-de"
+    ],
+    "anmerkung": "Einphasig AC-gekoppelt (230 V), WR-Nennleistung 3,4 kW (5,5 kWh) bzw. 4,6 kW (≥11 kWh). Max. WR-Wirkungsgrad 95 %, Batterie 96,8-98 % (je nach Datenblattversion); kein RT-Wirkungsgrad publiziert. Kaskadierung bis 9 Anlagen (bis 225 kWh nutzbar). 10 Jahre / 10.000 Zyklen."
+  },
+  {
+    "hersteller": "sonnen",
+    "modell": "sonnenBatterie eco 8.0/8 (8 kWh, ältere Baureihe 2014-2020)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 8.0,
+    "leistung_max_kw": 3.3,
+    "ladeleistung_max_kw": 3.3,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +30 °C",
+    "ems_schnittstelle": "sonnen-eigenes Energiemanagement (sonnenPortal); keine offene Dritt-EMS-Schnittstelle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sksolar.de/site/assets/files/1713/informationsblatt_sonnenbatterie_eco.pdf",
+      "https://saegroup.com.au/wp-content/uploads/2019/09/sonnenbatterie_eco_8.0.pdf"
+    ],
+    "anmerkung": "All-in-One AC-gekoppelt, dreiphasig; Baureihe eco 8.0/4 bis /16 (nutzbar 4-16 kWh), WR-Nennleistung 2,5-3,3 kW, max. WR-Wirkungsgrad 96 %, max. Batterie-Wirkungsgrad 98 % (kein RT publiziert). IP21, 10 Jahre Garantie / 10.000 Zyklen. Vorgänger 'eco 8/2-8/16' mit 1,5-3,3 kW."
+  },
+  {
+    "hersteller": "sonnen",
+    "modell": "sonnenBatterie classic S (8 kWh, Altbestand)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 8.0,
+    "kapazitaet_nutzbar_kwh": 5.7,
+    "leistung_max_kw": 3.0,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +25 °C",
+    "ems_schnittstelle": "sonnen-eigenes System (48 V LV, keine offene Schnittstelle)",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.stromtankstellen.eu/sonnenbatterie-eco-classic-comfort.html",
+      "https://www.solarchoice.net.au/blog/sonnenbatterie-energy-storage-systems?replytocom=232030"
+    ],
+    "anmerkung": "Frühe Baureihe (classic Basic/S/M/L/XL/XXL: 4,5-40 kWh nominal, nur 70 % DoD freigegeben für >5000 Zyklen; Nutzbar Basic 3,2 / S 5,7 / M 7,1 / L 14,3 kWh). Inselbetrieb-Topologie, 48 V. Geräte bis ca. 2013 teils Blei-Säure-Altbestand (Recyclingwerk-Angabe). Sekundärquellen, kein Hersteller-Datenblatt mehr verfügbar."
+  }
+]

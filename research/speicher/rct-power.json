@@ -1,0 +1,152 @@
+[
+  {
+    "hersteller": "RCT Power",
+    "modell": "Power Battery 3.8 (2 Module)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 3.84,
+    "kapazitaet_nutzbar_kwh": 3.46,
+    "leistung_max_kw": 3.1,
+    "ladeleistung_max_kw": 3.1,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb +5 bis +40 °C (Lagerung/Betrieb laut BA -5 bis +45 °C mit Derating, unter 0 °C keine Ladung)",
+    "ems_schnittstelle": "CAN zur RCT-Power-Wechselrichterserie; RCT Power Portal/App; keine offene Dritt-EMS-Schnittstelle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.rct-power.com/de/download-bereich-de.html?file=files%2FDownload-Bereich%2FDownload+Bereich+DE%2F2_RCT+Power+Battery%2FDatenblatt+Power+Battery+3.8-11.5.pdf",
+      "https://www.rct-power.com/files/Bilder/Produkte/Power%20Battery/Downloads/Data%20Sheet_RCT%20Power%20Battery.pdf"
+    ],
+    "anmerkung": "HV-Batterie (154 V Nenn, 120-173 V), 25 A max. (aktuell), älteres Datenblatt 20 A: 3,1 kW be-/entladen. DoD 90 %, 5000 Zyklen auf 80 %, Eigenverbrauch <5 W, IP42, indoor. Reine DC-Batterie ohne eigenen Wirkungsgrad-Angabe (RT hängt vom RCT-Wechselrichter ab)."
+  },
+  {
+    "hersteller": "RCT Power",
+    "modell": "Power Battery 5.7 (3 Module)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.76,
+    "kapazitaet_nutzbar_kwh": 5.18,
+    "leistung_max_kw": 4.6,
+    "ladeleistung_max_kw": 4.6,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb +5 bis +40 °C",
+    "ems_schnittstelle": "CAN zum RCT-Wechselrichter; keine offene Dritt-EMS-Schnittstelle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.rct-power.com/de/download-bereich-de.html?file=files%2FDownload-Bereich%2FDownload+Bereich+DE%2F2_RCT+Power+Battery%2FDatenblatt+Power+Battery+3.8-11.5.pdf",
+      "https://www.rct-power.com/files/Bilder/Produkte/Power%20Battery/Downloads/Data%20Sheet_RCT%20Power%20Battery.pdf"
+    ],
+    "anmerkung": "HV 230 V Nenn (180-260 V), 25 A max.; Altdatenblatt (20 A): 4,6 kW be-/entladen. Module à 1,92 kWh."
+  },
+  {
+    "hersteller": "RCT Power",
+    "modell": "Power Battery 7.6 (4 Module)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 7.68,
+    "kapazitaet_nutzbar_kwh": 6.91,
+    "leistung_max_kw": 6.1,
+    "ladeleistung_max_kw": 6.1,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb +5 bis +40 °C",
+    "ems_schnittstelle": "CAN zum RCT-Wechselrichter; keine offene Dritt-EMS-Schnittstelle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.rct-power.com/de/download-bereich-de.html?file=files%2FDownload-Bereich%2FDownload+Bereich+DE%2F2_RCT+Power+Battery%2FDatenblatt+Power+Battery+3.8-11.5.pdf",
+      "https://www.rct-power.com/files/Bilder/Produkte/Power%20Battery/Downloads/Data%20Sheet_RCT%20Power%20Battery.pdf"
+    ],
+    "anmerkung": "HV 307 V Nenn (240-346 V), 25 A max.; Altdatenblatt (20 A): 6,1 kW Laden / 6,0 kW Entladen."
+  },
+  {
+    "hersteller": "RCT Power",
+    "modell": "Power Battery 9.6 (5 Module)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 9.6,
+    "kapazitaet_nutzbar_kwh": 8.64,
+    "leistung_max_kw": 6.0,
+    "ladeleistung_max_kw": 7.68,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb +5 bis +40 °C",
+    "ems_schnittstelle": "CAN zum RCT-Wechselrichter; keine offene Dritt-EMS-Schnittstelle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.rct-power.com/de/download-bereich-de.html?file=files%2FDownload-Bereich%2FDownload+Bereich+DE%2F2_RCT+Power+Battery%2FDatenblatt+Power+Battery+3.8-11.5.pdf",
+      "https://www.rct-power.com/files/Bilder/Produkte/Power%20Battery/Downloads/Data%20Sheet_RCT%20Power%20Battery.pdf"
+    ],
+    "anmerkung": "HV 384 V Nenn (300-432 V), 25 A max.; Altdatenblatt (20 A): 7,68 kW Laden / 6,0 kW Entladen. Entspricht der früheren Vermarktungsgröße '~10 kWh' (alt: Power Battery 3.10)."
+  },
+  {
+    "hersteller": "RCT Power",
+    "modell": "Power Battery 11.5 (6 Module)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 11.52,
+    "kapazitaet_nutzbar_kwh": 10.37,
+    "leistung_max_kw": 6.0,
+    "ladeleistung_max_kw": 9.22,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb +5 bis +40 °C",
+    "ems_schnittstelle": "CAN zum RCT-Wechselrichter; keine offene Dritt-EMS-Schnittstelle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.rct-power.com/de/download-bereich-de.html?file=files%2FDownload-Bereich%2FDownload+Bereich+DE%2F2_RCT+Power+Battery%2FDatenblatt+Power+Battery+3.8-11.5.pdf",
+      "https://www.rct-power.com/files/Bilder/Produkte/Power%20Battery/Downloads/Data%20Sheet_RCT%20Power%20Battery.pdf"
+    ],
+    "anmerkung": "HV 461 V Nenn (360-520 V), 25 A max.; Altdatenblatt (20 A): 9,22 kW Laden / 6,0 kW Entladen."
+  },
+  {
+    "hersteller": "RCT Power",
+    "modell": "Power Battery DT 23.0 (Doppelturm, 12 Module)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 23.0,
+    "kapazitaet_nutzbar_kwh": 20.74,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb +5 bis +40 °C",
+    "ems_schnittstelle": "CAN zum RCT-Wechselrichter; keine offene Dritt-EMS-Schnittstelle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.rct-power.com/en/power-storage/downloads?file=files%2FDownload-Bereich%2FDownload+Bereich+DE%2F2_RCT+Power+Battery%2FRCT-Power-RESS+Product+Datasheets-Power+Battery-EU-2024V101-DE-PRINT-PAGES.pdf"
+    ],
+    "anmerkung": "Doppelturm-Varianten DT 15.2 / DT 19.2 / DT 23.0 (nutzbar 13,82/17,28/20,74 kWh), 25 A, Eigenverbrauch <10 W. Leistung wird durch den RCT-Wechselrichter begrenzt (z. B. Power Master 30: 9,6 kW), Batterie-Datenblatt nennt keine kW-Werte → null."
+  },
+  {
+    "hersteller": "RCT Power",
+    "modell": "Power Battery 3.10 / 3.13 / 3.20 (Altbaureihe)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "CAN zum RCT-Wechselrichter",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.rct-power.com/de/download-bereich-de.html"
+    ],
+    "anmerkung": "Frühere Modellnamen (3.10/3.13/3.20, ca. 2017-2020); die heutigen Datenblätter auf rct-power.com führen nur noch 3.8-11.5 sowie DT 15.2-23.0. Für die Altbezeichnungen ist kein öffentliches Datenblatt mehr auffindbar — Werte bleiben null statt geschätzt. Vermutliche Entsprechung: 3.10≈9.6/10,5, 3.13≈11.5, 3.20≈DT 23.0 (nicht belegt)."
+  },
+  {
+    "hersteller": "RCT Power",
+    "modell": "Power CESS 450 AC (Gewerbespeicher-Container)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 466,
+    "kapazitaet_nutzbar_kwh": 442,
+    "leistung_max_kw": 375,
+    "ladeleistung_max_kw": 375,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +45 °C (Lagerung -20 bis +50 °C)",
+    "ems_schnittstelle": "Modbus TCP/RTU, integriertes EMS",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.rct-power.com/de/gewerbespeicher/downloads.html?file=files%2FDownload-Bereich%2FDownload+Bereich+EN%2F11_Gewerbespeicher%2FDatasheet.pdf",
+      "https://www.rct-power.com/en/cess-900-ac-700-ac-450-ac"
+    ],
+    "anmerkung": "Ein 'RCT450'-Heimspeicher existiert nicht; nächstliegende Interpretation von 'RCT450' = CESS 450 AC (466 kWh nominal, 442 kWh nutzbar @95 % DoD bzw. 438 kWh @90 % je nach Dokument, 0,5 C, AC 3x125 kW=375 kW, max. Wirkungsgrad Batterie→AC 98,6 %, flüssigkeitsgekühlt, 6000 Zyklen, 10 Jahre). Produktkatalog nennt abweichend 'Usable 90 % DoD: 438 kWh'."
+  }
+]

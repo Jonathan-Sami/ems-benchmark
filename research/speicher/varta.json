@@ -15,7 +15,26 @@
     "quellen": [
       "https://www.varta-ag.com/fileadmin/varta/consumer/downloads/energy-storage/varta-element/Datasheet_VARTA_element_dach_de_4.pdf"
     ],
-    "anmerkung": "AC-gekoppeltes Komplettsystem (Batteriewechselrichter integriert, 3-phasig 400 V); nutzbare Kapazität 11,7 kWh (90 % DoD; Modulmessung 0,2 C, 25 °C); max. AC Lade-/Entladeleistung 4,0/3,7 kW; Hersteller-Effizienzangabe nur als 'System Performance Index 85,7 %' (Referenzhaus 5010 kWh/a, 5 kWp, Effizienzleitfaden 2.0) — kein klassischer RT-Wirkungsgrad → null; IP22 (DACH-Datenblatt) bzw. IP32 (EN-Datenblatt); Garantie 10 J./4000 Zyklen auf 80 %; Kaskadierung bis 5 Speicher. Hinweis Auftrag: 'Elementa' existiert nicht — gemeint ist die Linie 'VARTA element'"
+    "anmerkung": "AC-gekoppeltes Komplettsystem (Batteriewechselrichter integriert, 3-phasig 400 V); nutzbare Kapazität 11,7 kWh (90 % DoD; Modulmessung 0,2 C, 25 °C); max. AC Lade-/Entladeleistung 4,0/3,7 kW; Hersteller-Effizienzangabe nur als 'System Performance Index 85,7 %' (Referenzhaus 5010 kWh/a, 5 kWp, Effizienzleitfaden 2.0) — kein klassischer RT-Wirkungsgrad → null; IP22 (DACH-Datenblatt) bzw. IP32 (EN-Datenblatt); Garantie 10 J./4000 Zyklen auf 80 %; Kaskadierung bis 5 Speicher. Hinweis Auftrag: 'Elementa' existiert nicht — gemeint ist die Linie 'VARTA element'; die Bezeichnungen 'CLASSIC/PLUS/REVO' mit Modulgrößen 'L1.6–L8.0' waren in mehreren Suchläufen (inkl. UK-Datenblatt) nicht als Varta-Produktlinie verifizierbar — Varta nutzt die Nomenklatur element 3/6/9/12 (S2/S3/S4) mit Modulen à 3,2/3,3/6,5 kWh"
+  },
+  {
+    "hersteller": "VARTA",
+    "modell": "element 9/S4",
+    "chemie": "Lithium-Ionen NMC",
+    "kapazitaet_nominal_kwh": 9.8,
+    "kapazitaet_nutzbar_kwh": 8.8,
+    "leistung_max_kw": 3.0,
+    "ladeleistung_max_kw": 3.4,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +30 °C",
+    "ems_schnittstelle": "EMS VS-Pro 2; XML, Modbus TCP; SunSpec; VARTA Storage App / Webserver",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.varta-ag.com/fileadmin/varta/consumer/downloads/energy-storage/varta-element/Datasheet_VARTA_element_dach_de_4.pdf",
+      "https://www.varta-ag.com/fileadmin/varta_storage/downloads/products/energy/varta-element/OM_850809-12_Betriebsanleitung_element_D-A-CH_mA.pdf"
+    ],
+    "anmerkung": "Mittlere Ausbaustufe (2 Module à 3,3 kWh + 1 Modul à 6,5 kWh bzw. Modulkonfiguration 9,8 kWh nominal / 8,8 kWh nutzbar bei 90 % DoD); max. AC Lade-/Entladeleistung 3,4/3,0 kW; Gewicht 145 kg; per Nachrüstsatz auf 12 kWh erweiterbar; Effizienz wieder nur als System Performance Index angegeben → null"
   },
   {
     "hersteller": "VARTA",
@@ -34,7 +53,80 @@
       "https://www.varta-ag.com/fileadmin/varta/consumer/downloads/energy-storage/varta-element/Datasheet_VARTA_element_dach_de_4.pdf",
       "https://www.varta-ag.com/fileadmin/varta_storage/downloads/products/energy/varta-element/OM_850809-12_Betriebsanleitung_element_D-A-CH_mA.pdf"
     ],
-    "anmerkung": "Kleinste Ausbaustufe (1 Modul à 6,5 kWh nominal / 5,9 kWh nutzbar); per Nachrüstsatz auf 9 oder 12 kWh erweiterbar; asymmetrische Lade-/Entladeleistung 2,2/1,8 kW; Eigenverbrauch ca. 42 dBA Lüfter; Aufstellort nur Innenraum"
+    "anmerkung": "Kleinste Ausbaustufe der S3/S4-Generation (1 Modul à 6,5 kWh nominal / 5,9 kWh nutzbar); per Nachrüstsatz auf 9 oder 12 kWh erweiterbar; asymmetrische Lade-/Entladeleistung 2,2/1,8 kW; Geräusch 42 dBA typisch; Aufstellort nur Innenraum"
+  },
+  {
+    "hersteller": "VARTA",
+    "modell": "element 3/S3",
+    "chemie": "Lithium-Ionen NMC",
+    "kapazitaet_nominal_kwh": 3.3,
+    "kapazitaet_nutzbar_kwh": 2.9,
+    "leistung_max_kw": 1.6,
+    "ladeleistung_max_kw": 1.8,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +30 °C",
+    "ems_schnittstelle": "EMS VS-Pro; VARTA Storage App / Webserver",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://photovoltaik.granzow.de/wp-content/uploads/2018/02/VARTA_Datenblatt_element.pdf",
+      "https://www.varta-ag.com/fileadmin/varta_storage/downloads/products/energy/varta-element/OM_850809-12_Betriebsanleitung_element_D-A-CH_mA.pdf"
+    ],
+    "anmerkung": "Kleinste Ausbaustufe der älteren S3-Generation (1 Modul à 3,3 kWh nominal / 2,9–3,0 kWh nutzbar, 90 % DoD); AC Lade-/Entladeleistung 1,8/1,6 kW; Systemgewicht 95 kg; ältere S2-Module: 3,2 kWh nominal, 48 V; Nachfolger-Module S3/S4: 3,3 kWh (nutzbar 3,0) und 6,5 kWh (nutzbar 5,9), je 48 V"
+  },
+  {
+    "hersteller": "VARTA",
+    "modell": "element backup 6",
+    "chemie": "Lithium-Ionen NMC",
+    "kapazitaet_nominal_kwh": 6.5,
+    "kapazitaet_nutzbar_kwh": 5.9,
+    "leistung_max_kw": 1.8,
+    "ladeleistung_max_kw": 2.2,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +30 °C",
+    "ems_schnittstelle": "EMS VS-Pro 2; XML, Modbus TCP; VARTA Storage App / Webserver",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.varta-ag.com/fileadmin/varta/consumer/downloads/energy-storage/varta-element/Datenblatt_element_backup_DACH_DE.pdf"
+    ],
+    "anmerkung": "element 6 mit integrierter Notstromfunktion: Nennstrom Notstrombetrieb 5,8 A/Phase, Überlast max. 12 A/Phase, Umschaltzeit <90 s; erweiterbar per S5-Nachrüstsatz auf 12/18 kWh; Nachfolger: VARTA.hybrid.wall (AC-Speicher bis 20 kWh)"
+  },
+  {
+    "hersteller": "VARTA",
+    "modell": "element backup 12",
+    "chemie": "Lithium-Ionen NMC",
+    "kapazitaet_nominal_kwh": 13.0,
+    "kapazitaet_nutzbar_kwh": 11.7,
+    "leistung_max_kw": 3.7,
+    "ladeleistung_max_kw": 4.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +30 °C",
+    "ems_schnittstelle": "EMS VS-Pro 2; XML, Modbus TCP; VARTA Storage App / Webserver",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.varta-ag.com/fileadmin/varta/consumer/downloads/energy-storage/varta-element/Datenblatt_element_backup_DACH_DE.pdf"
+    ],
+    "anmerkung": "element 12 mit integrierter Notstromfunktion (5,8 A/Phase Nennstrom, max. 12 A/Phase Überlast, Umschaltzeit <90 s); Gewicht 165 kg; IP22; Garantie 10 J./4000 Zyklen"
+  },
+  {
+    "hersteller": "VARTA",
+    "modell": "element backup 18",
+    "chemie": "Lithium-Ionen NMC",
+    "kapazitaet_nominal_kwh": 19.5,
+    "kapazitaet_nutzbar_kwh": 17.6,
+    "leistung_max_kw": 4.0,
+    "ladeleistung_max_kw": 4.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "+5 bis +30 °C",
+    "ems_schnittstelle": "EMS VS-Pro 2; XML, Modbus TCP; VARTA Storage App / Webserver",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.varta-ag.com/fileadmin/varta/consumer/downloads/energy-storage/varta-element/Datenblatt_element_backup_DACH_DE.pdf"
+    ],
+    "anmerkung": "Größte Ausbaustufe der backup-Linie (S5): 19,5 kWh nominal / 17,6 kWh nutzbar, symmetrische AC Lade-/Entladeleistung 4,0/4,0 kW; Notstrom 5,8 A/Phase Nennstrom, max. 12 A/Phase; Gewicht 215 kg; Nachrüstsatz S5-12/18"
   },
   {
     "hersteller": "VARTA",
@@ -50,9 +142,10 @@
     "ems_schnittstelle": "VARTA Storage App / Webportal; Ethernet",
     "datenqualitaet": "B",
     "quellen": [
-      "https://schmidt-energiesysteme.de/index.php/varta-storage-produkte/"
+      "https://schmidt-energiesysteme.de/index.php/varta-storage-produkte/",
+      "https://web.energystorageoverview.bfh.science/database/items/vartagmbh/"
     ],
-    "anmerkung": "Modular erweiterbar von 3,7 bis 13,8 kWh (461-Wh-Schritte), AC-gekoppelt mit integriertem Batteriewechselrichter, notstromfähig (4,0 kW Notstrom); max. Lade-/Entladeleistung 4,0 kW (modulanzahlabhängig); Datenqualität B: Händlersystem-Daten statt Primärdatenblatt; nutzbare Kapazität nicht separat ausgewiesen → null. (VARTA one L: 2,8–6,9 kWh, 2,4/2,0 kW)"
+    "anmerkung": "Modular erweiterbar von 3,7 bis 13,8 kWh (461-Wh-Schritte), AC-gekoppelt mit integriertem Batteriewechselrichter, notstromfähig (4,0 kW Notstrom); max. Lade-/Entladeleistung 4,0 kW (modulanzahlabhängig); Datenqualität B: Händlersystem-/BFH-Daten statt Primärdatenblatt; nutzbare Kapazität nicht separat ausgewiesen → null. (VARTA one L: 2,8–6,9 kWh, 2,4/2,0 kW, ephasig)"
   },
   {
     "hersteller": "VARTA",

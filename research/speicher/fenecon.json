@@ -15,7 +15,7 @@
     "quellen": [
       "https://docs.fenecon.de/pdfs/home-avu/2026/de/MAR1135_FENECON_Produktblatt_H6-10-15_Web.pdf"
     ],
-    "anmerkung": "Aktuelle HOME-Generation (Nachfolger der HOME2.0-Serie); Modul 2,87 kWh nominal / 2,8 kWh nutzbar (44,8 V/62,4 Ah), Türme à 3–14 Module, bis 4 Türme (max. 156,8 kWh nutzbar); Nennleistung 10-kW-WR mit 8 Modulen: 10 kW DC; WR-Wirkungsgrad max. 98,2 % / europ. 97,5 % — reiner Wechselrichterwert, kein System-RT-Wirkungsgrad publiziert → null; Kapazität DC-seitig bei 25 °C/0,2 C; Kapazitätsgarantie 12 J./6000 Zyklen; notstromfähig inkl. Schwarzstart. Hinweis Auftrag: 'STORCH' ist kein FENECON-Produkt (Suche ohne Treffer) — abgedeckt: HOME-Generationen"
+    "anmerkung": "Aktuelle HOME-Generation (Nachfolger der HOME2.0-Serie); Modul 2,87 kWh nominal / 2,8 kWh nutzbar (44,8 V/62,4 Ah), Türme à 3–14 Module, bis 4 Türme (max. 156,8 kWh nutzbar); Nennleistung 10-kW-WR mit 8 Modulen: 10 kW DC; WR-Wirkungsgrad max. 98,2 % / europ. 97,5 % — reiner Wechselrichterwert, kein System-RT-Wirkungsgrad publiziert → null; Kapazität DC-seitig bei 25 °C/0,2 C; Kapazitätsgarantie 12 J./6000 Zyklen; notstromfähig inkl. Schwarzstart. Hinweis Auftrag: 'STORCH' ist kein FENECON-Produkt (Suche 2026-12 erneut ohne Treffer) — abgedeckt: HOME-Generationen"
   },
   {
     "hersteller": "FENECON",
@@ -33,7 +33,25 @@
     "quellen": [
       "https://docs.fenecon.de/pdfs/home-avu/2026/de/MAR1135_FENECON_Produktblatt_H6-10-15_Web.pdf"
     ],
-    "anmerkung": "Kleinste Ausbaustufe: 3 Module, Nennleistung mit 6-kW-WR und 3 Modulen auf 4,0 kW begrenzt (modulanzahlabhängig); Konvektionskühlung <30 dB; max. PV 9 kWp"
+    "anmerkung": "Kleinste Ausbaustufe: 3 Module, Nennleistung mit 6-kW-WR und 3 Modulen auf 4,0 kW begrenzt (modulanzahlabhängig); Konvektionskühlung <30 dB; max. PV 9 kWp; Notstrom 6000 VA (2000 VA/Phase)"
+  },
+  {
+    "hersteller": "FENECON",
+    "modell": "Home 15 (FINV-15-2-DAH) + 9 Module",
+    "chemie": "Lithium-Eisen-Phosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 25.8,
+    "kapazitaet_nutzbar_kwh": 25.2,
+    "leistung_max_kw": 15.0,
+    "ladeleistung_max_kw": 15.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +50 °C (optimal +15 bis +30 °C)",
+    "ems_schnittstelle": "FEMS (OpenEMS-basiert), Modbus TCP, REST-API",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://docs.fenecon.de/pdfs/home-avu/2026/de/MAR1135_FENECON_Produktblatt_H6-10-15_Web.pdf"
+    ],
+    "anmerkung": "Größte Baureihe der H6|10|15-Familie: max. Be-/Entladeleistung 15 kW, max. PV 22,5 kWp (3 MPPT), Notstrom 15.000 VA (5000 VA/Phase), Schieflast 5000 VA; Nennleistung erst ab 9 Modulen voll 15 kW (8 Module: 14,3 kW); WR max. 98,2 % / europ. 97,5 % (kein Batterie-RT publiziert → null); max. Netzanschluss 120 A; IP55"
   },
   {
     "hersteller": "FENECON",
@@ -71,5 +89,24 @@
       "https://solar.htw-berlin.de/wp-content/uploads/HTW-PPT-Stromspeicher-Inspektion-2025.pdf"
     ],
     "anmerkung": "Vorgängergeneration (die im Auftrag genannte 'HOME2.0'-Ära): Modul 2,33 kWh nominal / 2,2 kWh nutzbar, Systeme 8,8–66 kWh, PV max. 15 kWp, WR max. 98,2 % / europ. 97,5 %; exakt diese 8,8-kWh-Konfiguration wurde von der HTW-Stromspeicher-Inspektion 2025 im Labor (Karlsruhe, Juni 2024) als System D vermessen (EMS-Vergleichstest) — siehe community-eta.json"
+  },
+  {
+    "hersteller": "FENECON",
+    "modell": "HOME2.0-Serie (alt, HOME 5.0/8.0/10.0/12.0/20.0)",
+    "chemie": "Lithium-Ionen (je nach Baujahr; kein Datenblatt verifiziert)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "FEMS (OpenEMS-basiert), Modbus TCP",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.fenecon.de/",
+      "https://docs.fenecon.de/"
+    ],
+    "anmerkung": "Älteste HOME-Baureihe (ca. 2016–2019) mit den im Auftrag genannten Größen HOME 5.0/8.0/10.0/12.0/20.0; dafür war auch im zweiten Suchlauf (2026-12, 'FENECON HOME 5.0/8.0 HOME2.0') kein öffentliches Datenblatt mehr auffindbar — docs.fenecon.de führt nur aktuelle Generationen (H6|10|15, H20|30); alle Zahlenfelder null statt geschätzt; Nachfolger ist die FHI/FINV-Generation (siehe 'Home 10 alt'); Daten ggf. über FENECON-Support/Installateur nachrecherchierbar"
   }
 ]

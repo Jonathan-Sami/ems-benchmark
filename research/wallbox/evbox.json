@@ -1,0 +1,38 @@
+[
+  {
+    "hersteller": "EVBox (EnBW-A1/Siemens-JV, Amsterdam)",
+    "modell": "Elvi 11 kW",
+    "leistung_max_kw": 11,
+    "phasen": "wählbar 1- oder 3-phasig (16 A)",
+    "strom_min_a": null,
+    "strom_max_a": 16,
+    "dynamik": "ja (OCPP 1.5s/1.6J Smart Charging; RS485-Schnittstelle für lokales dynamisches Lastmanagement/Solar-Integration 'EVBox Smart Charging'; kein lokales Modbus TCP/HTTP dokumentiert)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.5s/1.6J / RS485 (EVBox Smart Charging)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://help.evaftersales.com/sfc/servlet.shepherd/version/download/068aa00000GqZ3i",
+      "https://evaftersales.com/ev-chargers/elvi"
+    ],
+    "anmerkung": "Heim-Wallbox (Nachfolgerin von Pulsar/Pulsar plus), festes Kabel oder Typ-2-Dose, RFID/Autostart, optional MID-Zähler, WLAN/BT/3G-4G; Mindestladestrom im Datenblatt nicht angegeben. Hinweis: 'Pulsar plus' ist zugleich ein Produkt von Wallbox Chargers (Barcelona) und dort bereits in wallbox.json erfasst — die gleichnamige EVBox-Pulsar-plus-Linie ist Legacy und nicht mehr dokumentiert."
+  },
+  {
+    "hersteller": "EVBox (EnBW-A1/Siemens-JV, Amsterdam)",
+    "modell": "Elvi 22 kW",
+    "leistung_max_kw": 22,
+    "phasen": "wählbar 1- oder 3-phasig (32 A)",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.5s/1.6J; RS485 für dynamisches Lastmanagement/Solar-Integration)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.5s/1.6J / RS485",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://help.evaftersales.com/sfc/servlet.shepherd/version/download/068aa00000GqZ3i",
+      "https://evaftersales.com/ev-chargers/elvi"
+    ],
+    "anmerkung": "Wie Elvi 11 kW mit 32 A (3-ph); 7,4-kW-Variante (1-ph 32 A) ebenfalls verfügbar; IP55/IK10."
+  }
+]

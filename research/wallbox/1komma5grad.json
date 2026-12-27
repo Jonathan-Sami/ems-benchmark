@@ -1,0 +1,38 @@
+[
+  {
+    "hersteller": "1KOMMA5° GmbH (Hamburg)",
+    "modell": "1KOMMA5° Wallbox Smart 11 kW",
+    "leistung_max_kw": 11,
+    "phasen": "umschaltbar (dynamische Phasenumschaltung für PV-Überschuss)",
+    "strom_min_a": null,
+    "strom_max_a": 16,
+    "dynamik": "ja (WiFi- und Modbus-Schnittstelle, vollständig in Heartbeat-AI-Energiemanagement integriert: Ladezeiten-/Preis-/PV-Optimierung, Dynamic Pulse; §14a: Leistung über 4,2 kW laut Kompatibilitätsliste ja)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP / WiFi (Heartbeat-AI-Ökosystem); OCPP nicht dokumentiert",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://1komma5.com/de/wallbox/",
+      "https://1komma5.com/api/storyblok-assets/hb4all-compatibility-list"
+    ],
+    "anmerkung": "AC-Wallbox mit festem Typ-2-Kabel, 5 Jahre Garantie; Heartbeat-Kompatibilität (HB1.0/HB2.0/Dynamic Pulse) laut offizieller Kompatibilitätsliste v4.4; kein 22-kW-Betrieb freigeschaltet; eigene Hardware, aber kein offenes Protokoll-Backend (kein OCPP dokumentiert)."
+  },
+  {
+    "hersteller": "1KOMMA5° GmbH (Hamburg)",
+    "modell": "1KOMMA5° Wallbox Premium 11 kW (Enphase-Basis, bidi-ready)",
+    "leistung_max_kw": 11,
+    "phasen": "umschaltbar (dynamische Phasenumschaltung)",
+    "strom_min_a": null,
+    "strom_max_a": 16,
+    "dynamik": "ja (Heartbeat-AI-Integration, dynamische Phasenumschaltung, §14a-konform >4,2 kW; bidi-ready nach ISO 15118-20 für V2G/V2H)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Heartbeat-AI / Enphase-Plattform (Modbus-Integration wie Smart-Variante); OCPP nicht dokumentiert",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://1komma5.com/de/wallbox/",
+      "https://1komma5.com/api/storyblok-assets/hb4all-compatibility-list"
+    ],
+    "anmerkung": "Basiert auf Enphase-Technologie (Silicon Valley); MID-Zähler für Dienstwagenabrechnung, Kindersicherung, Kabelvorrichtung; bidirektionales Laden aktiv, sobald Fahrzeuge + Regularik verfügbar; Heartbeat 2.0 + Dynamic Pulse kompatibel."
+  }
+]

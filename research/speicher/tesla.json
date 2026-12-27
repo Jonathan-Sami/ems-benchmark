@@ -9,31 +9,35 @@
     "ladeleistung_max_kw": 4.6,
     "eta_rt_datenblatt": 0.9,
     "eta_gemessen": null,
-    "temp_bereich": "-20 bis +50 °C",
+    "temp_bereich": "-20 bis +50 °C (Leistungsminderung unter 10 °C, laut NA-Datenblatt auch über 43 °C)",
     "ems_schnittstelle": "keine offene Modbus-Schnittstelle; RS485 für Tesla Remote Meter, WLAN/Ethernet, Tesla App/API",
     "datenqualitaet": "A",
     "quellen": [
-      "https://digitalassets.tesla.com/tesla-contents/image/upload/powerwall-2-ac-datasheet-de-de.pdf"
+      "https://digitalassets.tesla.com/tesla-contents/image/upload/powerwall-2-ac-datasheet-de-de.pdf",
+      "https://digitalassets.tesla.com/tesla-contents/image/upload/powerwall-2-ac-datasheet-en-na_001",
+      "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/2/InstallManual/BackupGateway/2/en-us/GUID-05D2F038-D8E2-45AF-9F8C-7A3076858433.html"
     ],
-    "anmerkung": "AC-gekoppelt (integrierter Wechselrichter), 1-phasig 230 V; AC-Effizienz 90 % (AC→Batterie→AC, BOL); Werte bei 25 °C/3,3 kW; limitiert auf 5 kW/5,8 kVA je nach Netz; IP67 (Batterie/Leistungselektronik), IP56 (Verkabelung); 10 J. Garantie; abverkauft (Nachfolger: Powerwall 3)"
+    "anmerkung": "AC-gekoppelt (integrierter Wechselrichter), 1-phasig 230 V; Gesamte Energie 14 kWh, nutzbare Energie 13,5 kWh (Werte bei 25 °C/3,3 kW); Dauerleistung DE-Datenblatt 4,6 kW / 4,6 kVA (Laden und Entladen), limitiert auf 5 kW/5,8 kVA je nach Netzanschluss; NA-Datenblatt/Installationshandbuch: 5 kW Dauer (On-Grid), 7 kW Dauer Off-Grid, Spitze 7 kW bzw. 10 kW (10 s, Off-Grid/Backup, neuere Version ab Nov. 2020); interne Batterie-DC-Spannung 50 V; AC-Effizienz 90 % (AC→Batterie→AC, BOL); IP67 (Batterie/Leistungselektronik), IP56 (Verkabelung); 10 J. Garantie; abverkauft (Nachfolger: Powerwall 3)"
   },
   {
     "hersteller": "Tesla",
     "modell": "Powerwall 3",
     "chemie": "Lithium-Ionen (Datenblatt: Lithium-Ionen)",
-    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nominal_kwh": 14.0,
     "kapazitaet_nutzbar_kwh": 13.5,
     "leistung_max_kw": 4.6,
     "ladeleistung_max_kw": 4.6,
     "eta_rt_datenblatt": 0.89,
     "eta_gemessen": null,
-    "temp_bereich": "-20 bis +50 °C",
+    "temp_bereich": "-20 bis +50 °C (Leistung kann über 40 °C herabgesetzt sein)",
     "ems_schnittstelle": "keine offene Modbus-Schnittstelle; RS485 für Tesla Remote Meter, WLAN/Ethernet/LTE, Tesla App/API",
     "datenqualitaet": "A",
     "quellen": [
-      "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/Datasheet/de-de/Powerwall-3-Datasheet-DE.pdf"
+      "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/Datasheet/de-de/Powerwall-3-Datasheet-DE.pdf",
+      "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/Datasheet/en-au/Powerwall-3-Datasheet-AU-EN.pdf",
+      "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/InstallManual/BackupGateway/2/de-de/GUID-77BFC6C0-346E-4838-8578-26A5E60C8D83.html"
     ],
-    "anmerkung": "Integrierter Hybrid-Wechselrichter (3 MPPT, 13 kWp PV); Ladeleistung AC 4,6 kW / DC 5 kW; Effizienz Solar→Batterie→Haushalt 89 %, Solar→Haushalt 97,5 % (EU-Methode); 185 A Lastanlauf; bis 4 PW3 + 3 Expansionen (94,5 kWh); IP67 Batterie/IP55 Kabelraum; 10 J. Garantie"
+    "anmerkung": "Integrierter Hybrid-Wechselrichter (3 MPPT, 13 kWp PV); nutzbare Energie 13,5 kWh AC garantiert (BOL, 25 °C, 5 kW Lade-/Entladeleistung), AU-Datenblatt nennt zusätzlich Gesamte Energie 14 kWh AC (hier als nominal eingetragen); AC-Dauerleistung DE-Datenblatt 4,6 kW / 4,6 kVA bei 230 V (max. Dauerstrom 20 A; in anderen Märkten konfigurierbar 4–11,04 kW, 15,4 kW nur bei 240 V — nicht DE); Spitze: 185 A Lastanlauf (LRA), max. Ausgangsfehlerstrom 160 A (1 s); Ladeleistung AC 4,6 kW / DC 5 kW (mit bis zu 3 Expansionen AC 4,6 kW / DC 5 kW laut DE-Datenblatt, AU/MT-Datenblatt bis 8 kW); Effizienz Solar→Batterie→Haushalt 89 %, Solar→Haushalt 97,5 % (EU-Methode); bis 4 PW3 + 3 Expansionen (94,5 kWh); IP67 Batterie/IP55 Kabelraum; 10 J. Garantie"
   },
   {
     "hersteller": "Tesla",
@@ -51,7 +55,7 @@
     "quellen": [
       "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/Datasheet/de-de/Powerwall-3-Datasheet-DE.pdf"
     ],
-    "anmerkung": "Reine Batterie-Erweiterung ohne Wechselrichter (Spannungsbereich 52–92 V DC), nur stapelbar hinter Powerwall 3 (max. 3), IP67"
+    "anmerkung": "Reine Batterie-Erweiterung ohne Wechselrichter (Spannungsbereich 52–92 V DC), nutzbare Energie 13,5 kWh je Expansion, nur stapelbar hinter Powerwall 3 (max. 3), IP67; Lade-/Entladeleistung über die Wechselrichter der übergeordneten PW3-Einheiten (System: mit Expansionen bis 8 kW Ladeleistung laut AU/MT-Datenblatt)"
   },
   {
     "hersteller": "Tesla",
@@ -63,12 +67,12 @@
     "ladeleistung_max_kw": 5.0,
     "eta_rt_datenblatt": 0.9,
     "eta_gemessen": null,
-    "temp_bereich": "-20 bis +50 °C",
+    "temp_bereich": "-20 bis +50 °C (15,4-kW-Stufe nur bei ≤25 °C und PV-Überschuss)",
     "ems_schnittstelle": "keine offene Modbus-Schnittstelle; RS485 für Tesla Remote Meter, WLAN/Ethernet/LTE, Tesla App/API",
     "datenqualitaet": "A",
     "quellen": [
       "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3P/Datasheet/de-de/Powerwall-3P-Datasheet-DE.pdf"
     ],
-    "anmerkung": "Dreiphasig 230/400 V, integrierter Hybrid-Wechselrichter (4 MPPT, 20,4 kWp); AC-Ausgang 15,4 kW nur mit PV und ≤25 °C, ohne PV bis 11,5 kW (hier als leistung_max_kw eingetragen); Ladeleistung 5 kW (nur 3P) bzw. 8 kW mit Expansion; Effizienz Solar→Batterie→Haushalt 90 %; DC 15 kWh, AC-garantiert 13,5 kWh; Peak 21 kW (3P, 1 s); bis 4 Einheiten + 3 Expansionen (94,5 kWh); IP67; 10 J. Garantie"
+    "anmerkung": "Dreiphasig 230/400 V, integrierter Hybrid-Wechselrichter (4 MPPT, 20,4 kWp); AC-Dauerleistung bis 11,5 kW über alle drei Phasen, bis 15,4 kW nur mit PV und ≤25 °C (hier 11,5 kW als leistung_max_kw eingetragen); Spitze 21 kW dreiphasig / 7,4 kW einphasig (1 Sekunde); Ladeleistung 5 kW (nur 3P) bzw. 8 kW mit Expansion; Effizienz Solar→Batterie→Haushalt 90 %; DC 15 kWh, AC-garantiert 13,5 kWh; bis 4 Einheiten + 3 Expansionen (94,5 kWh); Markteinführung DE April 2026; IP67; 10 J. Garantie"
   }
 ]

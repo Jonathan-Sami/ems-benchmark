@@ -1,0 +1,131 @@
+[
+  {
+    "hersteller": "SOLARWATT",
+    "modell": "MyReserve 800 (Basis, 2× MR Pack 2.2)",
+    "chemie": "Lithium-Ionen (NMC, laut C.A.R.M.E.N./Herstellerangaben)",
+    "kapazitaet_nominal_kwh": 4.4,
+    "kapazitaet_nutzbar_kwh": 4.4,
+    "leistung_max_kw": 2.0,
+    "ladeleistung_max_kw": 2.0,
+    "eta_rt_datenblatt": 0.92,
+    "eta_gemessen": null,
+    "temp_bereich": "optimal 0 bis +30 °C (max. 45 °C); unter -15 °C / über +45 °C kein Betrieb",
+    "ems_schnittstelle": "SOLARWATT Energy Portal (optional); AC-Sensor CAN-Bus; keine offene Dritt-EMS-Schnittstelle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solarwatt.de/canto/download/i0pd8h0it93hp4dh8e7100t24s",
+      "https://www.energie-experten.org/hersteller/solarwatt/myreserve"
+    ],
+    "anmerkung": "Älteres All-in-One-Gerät (2018), DC-seitig gekoppelt. Dauerleistung 1,5 kW, Spitze 2,0 kW; mit Extension bis 8,8 kWh nutzbar (RT-Wirkungsgrad dann 93 %). DoD 100 %."
+  },
+  {
+    "hersteller": "SOLARWATT",
+    "modell": "MyReserve 25 / Command 25 + 2× Pack 24.3 (4,8 kWh)",
+    "chemie": "Lithium-Ionen (NMC, keramisch beschichteter Separator)",
+    "kapazitaet_nominal_kwh": 4.8,
+    "kapazitaet_nutzbar_kwh": 4.8,
+    "leistung_max_kw": 1.8,
+    "ladeleistung_max_kw": 1.8,
+    "eta_rt_datenblatt": 0.92,
+    "eta_gemessen": null,
+    "temp_bereich": "Umgebung -10 bis +44 °C; volle Entladeleistung Haushalt ca. 0 bis +44 °C, Ladedrossel ab ca. +10 °C fallend",
+    "ems_schnittstelle": "SOLARWATT EnergyManager / Energy Portal; Pack-Kommunikation iso SPI, AC-Sensor CAN; keine offene Modbus-Schnittstelle für Dritt-EMS",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solarwatt.de/canto/download/ct82mb0egt70d8qqca5qlmlc70",
+      "https://www.solarwatt.de/canto/download/4076b95qqp41v18ilm4vnq0a60"
+    ],
+    "anmerkung": "Modulares DC-gekoppeltes System (Batteriekonverter zwischen PV-String und WR). 1-5 Packs à 2,4 kWh nutzbar (DoD 100 %, Batteriewirkungsgrad 99,2 %). Max. Lade-/Entladeleistung Dauerbetrieb je nach Packzahl: 2 Packs 1,0-1,8 kW. RT-Gesamtwirkungsgrad max. 92 % (Laden 97,0 %, Entladen 96,7 %). Hinweis: Eine Serie 'myReserve evo' existiert bei SOLARWATT nicht (evo ist sonnen-Namensgebung); gemeint sind die myReserve-Größen 4,8/7,2/9,6/12 kWh."
+  },
+  {
+    "hersteller": "SOLARWATT",
+    "modell": "MyReserve 25 / Command 25 + 3× Pack 24.3 (7,2 kWh)",
+    "chemie": "Lithium-Ionen (NMC)",
+    "kapazitaet_nominal_kwh": 7.2,
+    "kapazitaet_nutzbar_kwh": 7.2,
+    "leistung_max_kw": 2.7,
+    "ladeleistung_max_kw": 2.7,
+    "eta_rt_datenblatt": 0.92,
+    "eta_gemessen": null,
+    "temp_bereich": "Umgebung -10 bis +44 °C",
+    "ems_schnittstelle": "SOLARWATT EnergyManager / Energy Portal; keine offene Modbus-Schnittstelle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solarwatt.de/canto/download/ct82mb0egt70d8qqca5qlmlc70"
+    ],
+    "anmerkung": "Max. Lade-/Entladeleistung Dauerbetrieb 1,5-2,7 kW (3 Packs, temperatur-/PV-spannungsabhängig)."
+  },
+  {
+    "hersteller": "SOLARWATT",
+    "modell": "MyReserve 25 / Command 25 + 4× Pack 24.3 (9,6 kWh)",
+    "chemie": "Lithium-Ionen (NMC)",
+    "kapazitaet_nominal_kwh": 9.6,
+    "kapazitaet_nutzbar_kwh": 9.6,
+    "leistung_max_kw": 3.6,
+    "ladeleistung_max_kw": 3.6,
+    "eta_rt_datenblatt": 0.92,
+    "eta_gemessen": null,
+    "temp_bereich": "Umgebung -10 bis +44 °C",
+    "ems_schnittstelle": "SOLARWATT EnergyManager / Energy Portal; keine offene Modbus-Schnittstelle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solarwatt.de/canto/download/ct82mb0egt70d8qqca5qlmlc70"
+    ],
+    "anmerkung": "Max. Lade-/Entladeleistung Dauerbetrieb 2,0-3,6 kW (4 Packs)."
+  },
+  {
+    "hersteller": "SOLARWATT",
+    "modell": "MyReserve 25 / Command 25 + 5× Pack 24.3 (12 kWh)",
+    "chemie": "Lithium-Ionen (NMC)",
+    "kapazitaet_nominal_kwh": 12.0,
+    "kapazitaet_nutzbar_kwh": 12.0,
+    "leistung_max_kw": 4.5,
+    "ladeleistung_max_kw": 4.5,
+    "eta_rt_datenblatt": 0.92,
+    "eta_gemessen": null,
+    "temp_bereich": "Umgebung -10 bis +44 °C",
+    "ems_schnittstelle": "SOLARWATT EnergyManager / Energy Portal; keine offene Modbus-Schnittstelle",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solarwatt.de/canto/download/ct82mb0egt70d8qqca5qlmlc70",
+      "https://www.solarwatt.com/canto/download/ufhtump0jh69dd63damvqmpf0r"
+    ],
+    "anmerkung": "Max. Lade-/Entladeleistung Dauerbetrieb 2,5-4,5 kW (5 Packs). Cluster aus bis zu 6 Command-Geräten bis 72 kWh nutzbar. Vorgänger Command 20.2: max. 4 kW, RT 92 %."
+  },
+  {
+    "hersteller": "SOLARWATT",
+    "modell": "Battery vision 1.0 (2-7 Module à 2,6 kWh, 5,2-18,2 kWh)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": 5.2,
+    "leistung_max_kw": 6.6,
+    "ladeleistung_max_kw": 6.6,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "SOLARWATT EnergyManager; keine offene Dritt-EMS-Schnittstelle dokumentiert",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://echtsolar.de/pv-hersteller/solarwatt/speicher/"
+    ],
+    "anmerkung": "HV-Speicher, DC-gekoppelt, mit Inverter vision one (1P: 4,6/5,25 kW bei 2 Modulen, max. 6,0/6,6 kW) bzw. vision three (3P: bis 15 kW bei ≥5 Modulen). 10 Jahre Garantie, 10.000 Zyklen, IP65. Nutzbar-Feld = kleinste Konfiguration (2 Module); Bereich 5,2-18,2 kWh. Daten aus Sekundärquelle (echtsolar-Datenbank, die auf SOLARWATT-Datenblätter verweist)."
+  },
+  {
+    "hersteller": "SOLARWATT",
+    "modell": "Battery vision 2.0 (Modul à 4,32 kWh nutzbar, 2-6 Module/Turm)",
+    "chemie": "Lithium-Eisenphosphat (LFP)",
+    "kapazitaet_nominal_kwh": 4.8,
+    "kapazitaet_nutzbar_kwh": 4.32,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "SOLARWATT EnergyManager; keine offene Dritt-EMS-Schnittstelle dokumentiert",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://echtsolar.de/pv-hersteller/solarwatt/speicher/"
+    ],
+    "anmerkung": "Generation 2.0 je Modul 4,80 kWh nominal / 4,32 kWh nutzbar (Datenblatt 07/2026); am Inverter vision max (15-30 kW AC) zwei Türme mit zusammen bis 51,8 kWh nutzbar. Vermutlich die im Auftrag mit 'evo 2.0/3.0' gemeinte neuere Serie — SOLARWATT nutzt die Bezeichnung 'evo' nicht."
+  }
+]

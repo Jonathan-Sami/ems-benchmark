@@ -1,0 +1,93 @@
+[
+  {
+    "hersteller": "Solis (Ginlong / SolisStorage)",
+    "modell": "IntelliHome 5 kWh (All-in-One, LV)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.0,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 2.56,
+    "ladeleistung_max_kw": 2.56,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Kommunikation zum Solis-Hybrid-Wechselrichter (S6-EH1P 3-4.6K-L-PLUS); SolisCloud; kein offenes Modbus für Dritt-EMS dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solisstorage.com/dach/product/intellihome.html"
+    ],
+    "anmerkung": "Niedervolt-All-in-One (44,8-57,6 V, 100 Ah Zellen), empfohlener Lade-/Entladestrom 50 A (→ ~2,56 kW, aus Spannung×Strom gerechnet), ≥8000 Zyklen, IP66, bis 8 Systeme parallel (max. 128 kWh). Nutzbare Kapazität nicht separat angegeben → null."
+  },
+  {
+    "hersteller": "Solis (Ginlong / SolisStorage)",
+    "modell": "IntelliHome 10 kWh (All-in-One, LV)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 10.0,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 5.12,
+    "ladeleistung_max_kw": 5.12,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Solis-Hybrid-Wechselrichter; SolisCloud; kein offenes Dritt-EMS-Protokoll dokumentiert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solisstorage.com/dach/product/intellihome.html"
+    ],
+    "anmerkung": "44,8-57,6 V, 100 Ah, empfohlener Strom 100 A (→ ~5,12 kW gerechnet), ≥8000 Zyklen, IP66."
+  },
+  {
+    "hersteller": "Solis (Ginlong / SolisStorage)",
+    "modell": "IntelliHome 16 kWh (All-in-One, LV)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 16.0,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 5.12,
+    "ladeleistung_max_kw": 5.12,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Solis-Hybrid-Wechselrichter; SolisCloud",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solisstorage.com/dach/product/intellihome.html"
+    ],
+    "anmerkung": "44,8-57,6 V, 314-Ah-Zellen, 100 A empfohlen (→ ~5,12 kW gerechnet), ≥10.000 Zyklen, IP66. Kombinierbar mit Solis-Hybrid-WR 5-20 kW (1P S6-EH1P 3-4.6K-L-PLUS, 3P S6-EH3P 8-18K)."
+  },
+  {
+    "hersteller": "Solis (Ginlong / SolisStorage)",
+    "modell": "FlexHome-BAT5kWh-L (Niedervolt-Modul, 1-8 Module/Turm)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4, 1P16S)",
+    "kapazitaet_nominal_kwh": 5.0,
+    "kapazitaet_nutzbar_kwh": 5.0,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 2.56,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Entladen -20 bis +55 °C; Laden mit Heizungsausführung -20 bis +55 °C; Leistungsreduktion ab +45 °C",
+    "ems_schnittstelle": "CAN (Steuerung FlexHome-CB210A-L) zum Solis-WR, RS485 für Parallelsystem, SolisCloud; Inverter-seitig Modbus RTU via Solis-Datenlogger",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://batterado.com/de/product/solis-flexhome-bat5kwh-l-low-voltage-battery-module/",
+      "https://www.solisstorage.com/dach/product/flexhome-h.html"
+    ],
+    "anmerkung": "51,2 V / 100 Ah, DoD 100 % (nutzbar = nominal), max. 2,56 kW Laden / 5 kW Entladen je Modul (Quick Guide), ≥8000 Zyklen, IP66/C5M, Außenmontage möglich. Turm 5-40 kWh, bis 4 Türme = 160 kWh. Werte aus Händlersicht auf Solis-Datenblatt V1.5/Quick Guide V1.1 (Sekundärquelle mit Originaldokumenten)."
+  },
+  {
+    "hersteller": "Solis (Ginlong / SolisStorage)",
+    "modell": "FlexHome-H 15-40 kWh (Hochvolt-Stapelturm, Module à 5 kWh)",
+    "chemie": "Lithium-Eisenphosphat (LiFePO4)",
+    "kapazitaet_nominal_kwh": 15.0,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "CAN/RS485 zu Solis-Hybrid-WR (S6-EH3P 5-20K); SolisCloud",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solisstorage.com/dach/product/flexhome-h.html"
+    ],
+    "anmerkung": "HV-Serie 15/20/25/30/35/40 kWh (5-kWh-Module, 100 Ah, 50 A empfohlen, ≥8000 Zyklen, IP66), erweiterbar bis 160 kWh, an Solis-Hybrid-Wechselrichter 5-50 kW. Nutzbar/Leistung nicht separat publiziert → null. Hinweis: 'PVS' ist keine Solis-Speicher-Serie (PVS = ABB/Fimer-Wechselrichterreihe bzw. Installateur-Markenname) — im Auftrag vermutlich verwechselt; dazu nichts erfunden."
+  }
+]

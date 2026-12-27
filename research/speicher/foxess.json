@@ -17,7 +17,7 @@
       "https://www.fox-ess.com/Public/Uploads/uploadfile/files/Download/EN-EP5-11-Manual-V1.0.5.pdf",
       "https://www.fox-ess.com/Public/Uploads/uploadfile/files/Download/EN-EP5-Datasheet-AU-V1.1-20250915.pdf"
     ],
-    "anmerkung": "Hochvolt 192 V (Bereich 174-219 V), 27 Ah; Max. Lade-/Entladestrom 27 A (~5.18 kW), empfohlen 13.5 A; Spitze Entladung 65 A/60s, Ladung 32.4 A/5s; Roundtrip ≥95% (@25°C, 0.3C) laut Datenblatt; DOD EU-Version 90% (→ nutzbare Energie 4.66 kWh abgeleitet), AU-Version nennt 100% DOD/5.18 kWh nutzbar; ≥4000 Zyklen @90% DOD"
+    "anmerkung": "Hochvolt 192 V (Bereich 174-219 V), 27 Ah; Max. Lade-/Entladestrom 27 A (~5.18 kW), empfohlen 13.5 A; Spitze Entladung 65 A/60s, Ladung 32.4 A/5s; Roundtrip ≥95% (@25°C, 0.3C) laut Datenblatt; DOD EU-Version 90% (→ nutzbare Energie 4.66 kWh abgeleitet), AU-Version nennt 100% DOD/5.18 kWh nutzbar; ≥4000 Zyklen @90% DOD; IP65, indoor/outdoor; 10 J. Garantie (Händelangabe)"
   },
   {
     "hersteller": "FOX ESS",
@@ -36,5 +36,212 @@
       "https://www.fox-ess.com/Public/Uploads/uploadfile/files/20260812/ENEP5DatasheetV1.620260710.pdf"
     ],
     "anmerkung": "Max. 4 EP5 parallel = 20.8 kWh laut Datenblatt ('scalable to 20.8kWh'); Leistung durch Maximalstrom je Einheit begrenzt, Gesamtwert rechnerisch (4×27 A × 192 V), Wechselrichter-Limit (H1/H3: max. 26.5 A) kann niedriger liegen"
+  },
+  {
+    "hersteller": "FOX ESS",
+    "modell": "EP6 Plus (HV-Speicher, 1 Einheit)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 5.76,
+    "kapazitaet_nutzbar_kwh": 5.184,
+    "leistung_max_kw": 5.76,
+    "ladeleistung_max_kw": 5.76,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+55 °C, Entladung -10~+55 °C (mit Warm-up-Funktion optional -25~+55 °C); Lagerung -10~+40 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.fox-ess.com/Public/Uploads/uploadfile/files/20260605/ENEP6DatasheetV1.320260526.pdf",
+      "https://ro.fox-ess.com/Public/Uploads/uploadfile/files/20260630/ROEP6DatasheetV1.020260401-756.pdf"
+    ],
+    "anmerkung": "Nachfolger des EP5: Hochvolt 192 V (174–219 V), max. Lade-/Entladestrom 30 A (= 5,76 kW), empfohlen 15 A; Spitze Entladung 65 A/60s, Ladung 36 A/5s; Roundtrip ≥95 %; DOD 90 % (→ 5,184 kWh nutzbar abgeleitet); ≥6000 Zyklen (@25 °C, 70 % SOH, 90 % DoD, 1C laut RO-Datenblatt); max. 4 Einheiten parallel = 23,04 kWh; IP65, indoor/outdoor; 10 J. Garantie"
+  },
+  {
+    "hersteller": "FOX ESS",
+    "modell": "EP6 System, 4 Einheiten parallel",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 23.04,
+    "kapazitaet_nutzbar_kwh": 20.74,
+    "leistung_max_kw": 23.04,
+    "ladeleistung_max_kw": 23.04,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+55 °C, Entladung -10~+55 °C (mit Warm-up -25~+55 °C)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.fox-ess.com/Public/Uploads/uploadfile/files/20260605/ENEP6DatasheetV1.320260526.pdf"
+    ],
+    "anmerkung": "Größter EP6-Ausbau: 4×5,76 kWh = 23,04 kWh nominal ('scalable to 23.04kWh'), 90 % DoD → 20,74 kWh nutzbar; Leistung rechnerisch 4×30 A × 192 V, Wechselrichter-Limit kann niedriger liegen"
+  },
+  {
+    "hersteller": "FOX ESS",
+    "modell": "EP12 Plus (HV-Speicher, 1 Einheit)",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 11.52,
+    "kapazitaet_nutzbar_kwh": 10.368,
+    "leistung_max_kw": 11.52,
+    "ladeleistung_max_kw": 11.52,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+55 °C, Entladung -10~+55 °C (mit Warm-up-Funktion optional -25~+55 °C); Lagerung -10~+40 °C",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.fox-ess.com/Public/Uploads/uploadfile/files/20251203/ENEP12DatasheetV1.120251128.pdf",
+      "https://au.fox-ess.com/Public/Uploads/uploadfile/files/20260615/ENEP12wDatasheetAUV1.020260615.pdf"
+    ],
+    "anmerkung": "Großes HV-Modul: 384 V (Bereich 348–438 V), max. Lade-/Entladestrom 30 A (= 11,52 kW), empfohlen 15 A; Spitze Entladung 65 A/60s, Ladung 36 A/5s; Roundtrip ≥95 %; DOD 90 % (→ 10,368 kWh nutzbar abgeleitet); ≥6000 Zyklen (ITA-Datenblatt); max. 4 Einheiten parallel = 46,08 kWh; IP65; AU-Version 'EP12 Plus (w)' nennt 100 % DOD / 11,52 kWh nutzbar und 11,52 kW Nennleistung"
+  },
+  {
+    "hersteller": "FOX ESS",
+    "modell": "EP12 System, 4 Einheiten parallel",
+    "chemie": "LFP (LiFePO4)",
+    "kapazitaet_nominal_kwh": 46.08,
+    "kapazitaet_nutzbar_kwh": 41.47,
+    "leistung_max_kw": 46.08,
+    "ladeleistung_max_kw": 46.08,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+55 °C, Entladung -10~+55 °C (mit Warm-up -25~+55 °C)",
+    "ems_schnittstelle": "CAN",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.fox-ess.com/Public/Uploads/uploadfile/files/20251203/ENEP12DatasheetV1.120251128.pdf"
+    ],
+    "anmerkung": "Größter EP12-Ausbau: 4×11,52 kWh = 46,08 kWh nominal ('scalable to 46.08kWh'), 90 % DoD → 41,47 kWh nutzbar; Leistung rechnerisch 4×30 A × 384 V, Wechselrichter-Limit (H3 max. 30 kW) begrenzt real"
+  },
+  {
+    "hersteller": "FOX ESS",
+    "modell": "HV2600 Serie — HS5.2 (BMS BOX HV + 2 Module)",
+    "chemie": "LFP (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 4.608,
+    "leistung_max_kw": 5.12,
+    "ladeleistung_max_kw": 5.12,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C (neuere Version V3.5: 0~55 / -10~55); Lade-Derating zwischen 0 und +15 °C; Lagerung -20~+50 °C",
+    "ems_schnittstelle": "CAN, RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://in.fox-ess.com/wp-content/uploads/2022/12/HV2600-Battery-Datasheet-3.23.pdf",
+      "https://it.fox-ess.com/Public/Uploads/uploadfile/files/20260429/ITAHV2600DatasheetV3.520250213.pdf"
+    ],
+    "anmerkung": "HV2600-Modulserie (die im Auftrag mit 'HV2' gemeinte Baureihe; die genannten Größen 5.0/8.0/10.0/12.0/16.0 kWh entsprechen den HV2600-Systemklassen, nicht dem EP5): Modul 2,56 kWh à 51,2 V, min. 2 Module + BMS BOX HV, in Serie erweiterbar bis 8 Module (HS20.8); empfohlener Entladestrom 25 A, max. Lade-/Entladestrom 50 A (→ Leistung = 50 A × Systemspannung), Spitze 60–65 A/30 s; RTE >95 %, DoD 90 %, ≥6000 Zyklen (@25 °C, 90 % DoD, 0,5C); IP21, nur Innenraum; Betriebsspannungsbereich HS5.2: 80–116,8 V"
+  },
+  {
+    "hersteller": "FOX ESS",
+    "modell": "HV2600 Serie — HS7.8 (BMS BOX HV + 3 Module)",
+    "chemie": "LFP (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": 7.68,
+    "kapazitaet_nutzbar_kwh": 6.912,
+    "leistung_max_kw": 7.68,
+    "ladeleistung_max_kw": 7.68,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C (V3.5: 0~55 / -10~55); Lade-Derating 0~+15 °C",
+    "ems_schnittstelle": "CAN, RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://in.fox-ess.com/wp-content/uploads/2022/12/HV2600-Battery-Datasheet-3.23.pdf",
+      "https://it.fox-ess.com/Public/Uploads/uploadfile/files/20260429/ITAHV2600DatasheetV3.520250213.pdf"
+    ],
+    "anmerkung": "3× HV2600 (2,56 kWh/Modul), Nennspannung 153,6 V, Arbeitsbereich 120–175,2 V; Leistung 50 A × 153,6 V = 7,68 kW; übrige Daten wie HS5.2"
+  },
+  {
+    "hersteller": "FOX ESS",
+    "modell": "HV2600 Serie — HS10.4 (BMS BOX HV + 4 Module)",
+    "chemie": "LFP (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": 10.24,
+    "kapazitaet_nutzbar_kwh": 9.216,
+    "leistung_max_kw": 10.24,
+    "ladeleistung_max_kw": 10.24,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C (V3.5: 0~55 / -10~55); Lade-Derating 0~+15 °C",
+    "ems_schnittstelle": "CAN, RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://in.fox-ess.com/wp-content/uploads/2022/12/HV2600-Battery-Datasheet-3.23.pdf",
+      "https://it.fox-ess.com/Public/Uploads/uploadfile/files/20260429/ITAHV2600DatasheetV3.520250213.pdf"
+    ],
+    "anmerkung": "4× HV2600, Nennspannung 204,8 V, Arbeitsbereich 160–233,6 V; Leistung 50 A × 204,8 V = 10,24 kW; übrige Daten wie HS5.2"
+  },
+  {
+    "hersteller": "FOX ESS",
+    "modell": "HV2600 Serie — HS13 (BMS BOX HV + 5 Module)",
+    "chemie": "LFP (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": 12.8,
+    "kapazitaet_nutzbar_kwh": 11.52,
+    "leistung_max_kw": 12.8,
+    "ladeleistung_max_kw": 12.8,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C (V3.5: 0~55 / -10~55); Lade-Derating 0~+15 °C",
+    "ems_schnittstelle": "CAN, RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://in.fox-ess.com/wp-content/uploads/2022/12/HV2600-Battery-Datasheet-3.23.pdf",
+      "https://it.fox-ess.com/Public/Uploads/uploadfile/files/20260429/ITAHV2600DatasheetV3.520250213.pdf"
+    ],
+    "anmerkung": "5× HV2600, Nennspannung 256 V, Arbeitsbereich 200–292 V; Leistung 50 A × 256 V = 12,8 kW; übrige Daten wie HS5.2"
+  },
+  {
+    "hersteller": "FOX ESS",
+    "modell": "HV2600 Serie — HS15.6 (BMS BOX HV + 6 Module)",
+    "chemie": "LFP (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": 15.36,
+    "kapazitaet_nutzbar_kwh": 13.824,
+    "leistung_max_kw": 15.36,
+    "ladeleistung_max_kw": 15.36,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C (V3.5: 0~55 / -10~55); Lade-Derating 0~+15 °C",
+    "ems_schnittstelle": "CAN, RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://in.fox-ess.com/wp-content/uploads/2022/12/HV2600-Battery-Datasheet-3.23.pdf",
+      "https://it.fox-ess.com/Public/Uploads/uploadfile/files/20260429/ITAHV2600DatasheetV3.520250213.pdf"
+    ],
+    "anmerkung": "6× HV2600, Nennspannung 307,2 V, Arbeitsbereich 240–350,4 V; Leistung 50 A × 307,2 V = 15,36 kW; übrige Daten wie HS5.2"
+  },
+  {
+    "hersteller": "FOX ESS",
+    "modell": "HV2600 Serie — HS18.2 (BMS BOX HV + 7 Module)",
+    "chemie": "LFP (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": 17.92,
+    "kapazitaet_nutzbar_kwh": 16.128,
+    "leistung_max_kw": 17.92,
+    "ladeleistung_max_kw": 17.92,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C (V3.5: 0~55 / -10~55); Lade-Derating 0~+15 °C",
+    "ems_schnittstelle": "CAN, RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://in.fox-ess.com/wp-content/uploads/2022/12/HV2600-Battery-Datasheet-3.23.pdf",
+      "https://it.fox-ess.com/Public/Uploads/uploadfile/files/20260429/ITAHV2600DatasheetV3.520250213.pdf"
+    ],
+    "anmerkung": "7× HV2600, Nennspannung 358,4 V, Arbeitsbereich 280–408,8 V; Leistung 50 A × 358,4 V = 17,92 kW; übrige Daten wie HS5.2"
+  },
+  {
+    "hersteller": "FOX ESS",
+    "modell": "HV2600 Serie — HS20.8 (BMS BOX HV + 8 Module)",
+    "chemie": "LFP (LiFePO4, prismatisch)",
+    "kapazitaet_nominal_kwh": 20.48,
+    "kapazitaet_nutzbar_kwh": 18.432,
+    "leistung_max_kw": 20.48,
+    "ladeleistung_max_kw": 20.48,
+    "eta_rt_datenblatt": 0.95,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0~+50 °C, Entladung -10~+50 °C (V3.5: 0~55 / -10~55); Lade-Derating 0~+15 °C",
+    "ems_schnittstelle": "CAN, RS485",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://in.fox-ess.com/wp-content/uploads/2022/12/HV2600-Battery-Datasheet-3.23.pdf",
+      "https://it.fox-ess.com/Public/Uploads/uploadfile/files/20260429/ITAHV2600DatasheetV3.520250213.pdf"
+    ],
+    "anmerkung": "Maximalausbau 8× HV2600 = 20,48 kWh ('scalable to 20.48 kWh'), Nennspannung 409,6 V, Arbeitsbereich 320–467,2 V; Leistung 50 A × 409,6 V = 20,48 kW; übrige Daten wie HS5.2"
   }
 ]

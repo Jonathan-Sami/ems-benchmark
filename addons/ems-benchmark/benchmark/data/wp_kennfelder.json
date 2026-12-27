@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated": "2026-12-15",
+  "generated": "2026-12-27",
   "hinweise": "Kennfelder nach EN 14511/14825 aus Hersteller-Datenblättern, Prüfberichten und Community-Messungen. null = Punkt nicht belegbar (nie geschätzt). Schema: wp_kennfelder.schema.json. Checks: scripts/wp_kennfeld_check.py. Herkunft je Modell: quelle + quality-Feld.",
   "modelle": [
     {
@@ -1656,6 +1656,102 @@
       "kommentar": "Task-Vorgabe nannte 'ERLA08BA6V3' — diese Typbezeichnung existiert nicht; das Monoblock-Außengerät der Altherma 3 H MT Baugröße 8 heißt EPRA08EW1 (400 V) bzw. EPRA08EAV3 (230 V). Daten für EPRA08EW1; die 230-V-Säule (EAV3) weicht leicht ab (COP A7/W35 4,92 statt 5,10). Offizielle Tabellen kennen nur W35/W45/W55 — A2/W50 und A-7/W50 nirgends abgedruckt. Nenn-Heizleistung A7/W35 (6,17 kW) liegt unter der Klassennummer 8, da die Baugröße sich am A-7-Punkt orientiert (7,49 kW)."
     },
     {
+      "id": "daikin-altherma-3-m-ebla08e3v3",
+      "hersteller": "Daikin",
+      "modell": "Daikin Altherma 3 M EBLA08E3V3 (Außengerät EBLA08E3V3)",
+      "baureihe": "Altherma 3 M",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A7/W35 (EN 14511, offizielle Daikin-Kataloge)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.5,
+          "cop": 4.6,
+          "P_el_kW": 1.63,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.6,
+          "cop": 3.65,
+          "P_el_kW": 1.53,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.0,
+          "cop": 2.7,
+          "P_el_kW": 2.22,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 7.9,
+          "cop": 3.5,
+          "P_el_kW": 2.23,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "quelle": {
+        "url": "https://www.emax-haustechnik.de/shop/images/products/media/DK25422_Technisches_Datenblatt__dat-de.pdf",
+        "dokumenttyp": "katalog",
+        "abrufdatum": "2026-12-27",
+        "hinweis": "DAIKIN Altherma Gesamtprogramm 10/2022 (Händler-Spiegel emax), Technische Daten Altherma 3 M 4–8 kW EBLA08E3V3: A-7/W35 nom. 6.00 kW COP 2.70; A2/W35 5.60 COP 3.65; A7/W35 7.50 COP 4.60. A7/W55 7.90 kW/2.23 kW/COP 3.50 aus offiziellem Produktkatalog ECPEN22-764 (daikin.eu, Nom. 7.50(1)/7.90(2)). P_el für A7-Punkte abgedruckt, A2/A-7 abgeleitet. Betriebsbereich Wasser max 65 °C."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Altherma 3 M (R32-Monobloc) fehlte komplett; Altherma 3 H/W bereits im Datensatz. Modulation im Datenblatt nicht abgedruckt. Quellen sind offizielle Daikin-KATALOGe (Gesamtprogramm + ECPEN22-764), kein Einzel-Datenblatt → Qualität B. Alle Werte 1:1 aus den Katalog-Tabellen verifiziert."
+    },
+    {
       "id": "daikin-altherma-3-w-erga08",
       "hersteller": "Daikin",
       "modell": "Altherma 3 W / 3 R W (Außengerät ERGA08EAV3 + Innengerät EHVH/EHBX 08)",
@@ -2781,6 +2877,110 @@
       "kommentar": null
     },
     {
+      "id": "hitachi-yutaki-m-rasm-3vre",
+      "hersteller": "Hitachi",
+      "modell": "Hitachi Yutaki M 8 kW (RASM-3VRE)",
+      "baureihe": "Yutaki M R32",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 8.0,
+      "bezugspunkt": "A7/W35 (EN 14511, Technical data Yutaki M)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.0,
+          "cop": 4.6,
+          "P_el_kW": 1.74,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.8,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "cop_null:A-7/W35"
+          ]
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.1,
+        "p_max_kW": 11.0,
+        "quelle": "Technical data: Heizleistung min./nom./max. A7/W35 2.1/8/11 kW"
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://www.theheatpumpwarehouse.co.uk/wp-content/Manuals/Yutaki-M-data-sheet.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-27",
+        "hinweis": "Hitachi Technical data Yutaki M (Händler-Spiegel des offiziellen Datenblatts): Yutaki M 8 kW: A7/W35 nom. 8 kW COP 4.6 (EN14511); A-7/W35 nom./max. 5.8/7.5 kW (COP nicht abgedruckt); A-7/W55 nom./max. 5.0/5.5 kW. Modulation min/max aus Heizleistung-Zeile. A2/W35 und A7/W55 im Datenblatt nicht publiziert."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W35",
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "cop_null:A-7/W35"
+      ],
+      "kommentar": "Aufgaben-Marke 'Yutampo' existiert nicht — Hitachi-Luft/Wasser heißt Yutaki; Yutaki M (R32-Monobloc) fehlte (Datensatz hatte nur Yutaki S Combi). Qualität B: Datenblatt publiziert nur COP für A7/W35; A-7-Leistungen ohne COP abgedruckt. P_el(A7) abgeleitet."
+    },
+    {
       "id": "hitachi-yutaki-s-combi-rwd-40nw1e",
       "hersteller": "Hitachi",
       "modell": "Yutaki S Combi RWD-4.0NW1E (Monobloc mit DHW-Speicher 200/260 l)",
@@ -3730,6 +3930,198 @@
         "p_th_a7_kleiner_p_th_a-7"
       ],
       "kommentar": "Ersatz für geplante 'EU-L 7 LW' (Altgerät R410A, nicht mehr im Sortiment); EU10L = kleinste aktuelle Baugröße. Datenblatt weist Heizleistung mit fallender Außentemperatur steigend aus (A7 3,6 / A2 5,6 / A-7 9,7 kW) — vermutlich Modulationsmaximum je Punkt, so abgedruckt; COP A7/W35 6,02 über typischem Band → Flags. Sole-Modell 'EU-LW 7' nicht aufgenommen: aktuelle Lambda-Palette ist luftig, altes Sole-Datenblatt nicht auffindbar."
+    },
+    {
+      "id": "lambda-eureka-eu13l",
+      "hersteller": "Lambda",
+      "modell": "Lambda Eureka EU13L",
+      "baureihe": "Eureka EU-L",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 12.0,
+      "bezugspunkt": "A7/W35 (EN 14511, Technisches Datenblatt 2026/4)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.2,
+          "cop": 6.04,
+          "P_el_kW": 0.86,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.3,
+          "cop": 5.22,
+          "P_el_kW": 1.59,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 13.0,
+          "cop": 3.7,
+          "P_el_kW": 3.51,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 5.4,
+          "cop": 3.77,
+          "P_el_kW": 1.43,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 3.3,
+        "p_max_kW": 16.8,
+        "quelle": "Datenblatt 2026/4: Heizleistung variabel A7W35 3,3–16,8 kW"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.lambda-wp.com/fileadmin/userdaten/docs/downloads/eu-l_serie/DE_TEC-Datenblatt_EU35L_.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-27",
+        "hinweis": "Lambda Technisches Datenblatt EU-L Serie v2026/4 §1.3 Effizienzkennwerte nach EN14511: EU13L A7W35 5.2/6.04; A2W35 8.3/5.22; A-7W35 13.0/3.70; A7W45 5.2/4.61; A7W55 5.4/3.77; A-7W55 12.4/2.62. P_el abgeleitet. A-15W35 10.8/3.05 zusätzlich abgedruckt."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "nur_max_output_abgedruckt"
+      ],
+      "kommentar": "Aufgaben-Marke 'AMW/LTAW' (Altserien der Vorgängerfirma): keine öffentlichen EN-14511-Datenblätter auffindbar (4 Suchen, nur EU-L-Serie publiziert) — Negativ-Befund; stattdessen fehlende EU-L-Größen ergänzt. EN14511-Tabelle mischt Nenn- (A7=PdesignH-Niveau) und Maximal-Leistung (A-7 = max output), daher P_th(A-7)>P_th(A7). COP A7/W35 6.04 und A2/W35 5.22 außerhalb der Checker-Plausibänder (R290-Supergerät, Herstellerwert unverändert)."
+    },
+    {
+      "id": "lambda-eureka-eu20l",
+      "hersteller": "Lambda",
+      "modell": "Lambda Eureka EU20L",
+      "baureihe": "Eureka EU-L",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 20.0,
+      "bezugspunkt": "A7/W35 (EN 14511, Technisches Datenblatt 2026/4)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.1,
+          "cop": 5.74,
+          "P_el_kW": 1.76,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 12.0,
+          "cop": 5.04,
+          "P_el_kW": 2.38,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 20.0,
+          "cop": 3.7,
+          "P_el_kW": 5.41,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 12.1,
+          "cop": 3.69,
+          "P_el_kW": 3.28,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 6.7,
+        "p_max_kW": 28.3,
+        "quelle": "Datenblatt 2026/4: Heizleistung variabel A7W35 6,7–28,3 kW"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://www.lambda-wp.com/fileadmin/userdaten/docs/downloads/eu-l_serie/DE_TEC-Datenblatt_EU35L_.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-27",
+        "hinweis": "Lambda Technisches Datenblatt EU-L v2026/4 §1.3: EU20L A7W35 10.1/5.74; A2W35 12.0/5.04; A-7W35 20.0/3.70; A7W45 10.6/4.56; A7W55 12.1/3.69; A-7W55 21.0/2.62. P_el abgeleitet."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "nur_max_output_abgedruckt"
+      ],
+      "kommentar": "Wie EU13L: EN14511-Tabelle mischt Nenn- (A7) und Maximal-Werte (A-7), daher P_th(A-7)>P_th(A7). COP A7/W35 5.74 und A2/W35 5.04 außerhalb Checker-Band (R290, Herstellerwert). Fehlende EU-L-Größe als Ersatz für nicht mehr publizizierte Altserien AMW/LTAW."
     },
     {
       "id": "m-tec-wplk-412",
@@ -5313,6 +5705,102 @@
       "kommentar": "Zusatzaufnahme: verbreitete Ochsner-Luft/Wasser-Baureihe 'AIR' (Horizontal-Split). A7/W55 und A-7/W50 im Datenblatt nicht abgedruckt (nur W60-Punkte). Festdrehzahl-Scroll -> keine Modulation."
     },
     {
+      "id": "ochsner-gmlw-14-plus",
+      "hersteller": "Ochsner",
+      "modell": "Ochsner GMLW 14 PLUS (Art.-Nr. 284599)",
+      "baureihe": "Golf Maxi Plus",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R407C",
+      "leistungsklasse_kW": 12.0,
+      "bezugspunkt": "A7/W35 (EN 14511, Produktdatenblatt)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 15.1,
+          "cop": 5.0,
+          "P_el_kW": 3.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 13.2,
+          "cop": 4.4,
+          "P_el_kW": 3.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 10.6,
+          "cop": 3.6,
+          "P_el_kW": 3.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": 12.3,
+          "cop": 3.1,
+          "P_el_kW": 4.0,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 65.0,
+      "quelle": {
+        "url": "https://www.ochsner.com/fileadmin/downloads/OP/284599-GMLW%2014%20plus_EN.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-27",
+        "hinweis": "OCHSNER Produktdatenblatt GMLW 14 PLUS (Status 2018-08-20), 'HEATING MODE PERFORMANCE FIGURES (to EN 14511)': A7/W35 15.10 kW/COP 5.00/P_el 3.00; A2/W35 13.20/4.40/3.00; L-7/W35 10.60/3.60/3.00; A2/W50 12.30/3.10/4.00. P_el überall abgedruckt. A7/W55 und A-7/W50 nicht publiziert. TF max 65 °C, Prated 9/12/13 kW (kälter/mittel/wärmer)."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Aufgaben-Marke 'GMW' existiert nicht als Luft/Wasser-Baureihe: Ochsner GMLW = Luft/Wasser (Split mit horizontalem Verdampfer VHS-M 14), GMWW = Grundwasser/Wasser, GMSW (bereits im Datensatz) = Sole/Wasser. GMLW ist die fehlende Ochsner-Luft-Baureihe. P_el abgedruckt, nicht abgeleitet."
+    },
+    {
       "id": "ochsner-gmsw-12-hk-plus",
       "hersteller": "Ochsner",
       "modell": "GMSW 12 HK plus",
@@ -5849,6 +6337,199 @@
         "max_vl_unbekannt"
       ],
       "kommentar": "Ersatz für geplante F-Generation WH-MDC07F3E5 (R410A); J-Generation ist deren offizieller Nachfolger mit vollständiger EN-14511-Tabelle. P_el abgeleitet (nur P_th+COP abgedruckt)."
+    },
+    {
+      "id": "panasonic-aquarea-k-wh-udz09ke5",
+      "hersteller": "Panasonic",
+      "modell": "Panasonic Aquarea High Performance Bi-bloc K-Serie WH-UDZ09KE5",
+      "baureihe": "Aquarea K-Serie",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R32",
+      "leistungsklasse_kW": 9.0,
+      "bezugspunkt": "A7/W35 (EN 14511-2, offizielles Aquarea-Katalog 2026/27)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.0,
+          "cop": 4.55,
+          "P_el_kW": 1.98,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.0,
+          "cop": 3.4,
+          "P_el_kW": 2.06,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.25,
+          "cop": 2.84,
+          "P_el_kW": 2.2,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 8.9,
+          "cop": 2.93,
+          "P_el_kW": 3.04,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 60.0,
+      "quelle": {
+        "url": "https://komfo.lt/wp-content/uploads/2026/09/Panasonic-Aquarea-2026-2027-katalogas-techniniai-duomenys-EN.pdf",
+        "dokumenttyp": "katalog",
+        "abrufdatum": "2026-12-27",
+        "hinweis": "Offizieller Panasonic Aquarea Katalog 2026/27, Leistungstabelle WH-UDZ09KE5 (EN 14511-2): A7/W35 9.00/1.98/4.55; A2/W35 7.00/2.06/3.40; A-7/W35 6.25/2.20/2.84; A7/W55 8.90/3.04/2.93; A2/W55 6.30/2.89/2.18; A-7/W55 5.90/3.06/1.93. P_el abgedruckt."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "K-Serie (R32) fehlte; im Datensatz standen nur J-Monobloc und L-Hydraulic. Bi-bloc = Hydronik-Split mit Innengerät. Quelle ist der offizielle Hersteller-Katalog (keine Einzel-Datenblätter) → Qualität B."
+    },
+    {
+      "id": "panasonic-aquarea-m-wh-wxg09me5",
+      "hersteller": "Panasonic",
+      "modell": "Panasonic Aquarea T-CAP Hydraulic M-Serie WH-WXG09ME5",
+      "baureihe": "Aquarea M-Serie (T-CAP Hydraulic)",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 9.0,
+      "bezugspunkt": "A7/W35 (EN 14511-2, offizielles Aquarea-Katalog 2026/27)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.0,
+          "cop": 5.23,
+          "P_el_kW": 1.72,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.0,
+          "cop": 3.81,
+          "P_el_kW": 2.36,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.0,
+          "cop": 3.45,
+          "P_el_kW": 2.61,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": 9.0,
+          "cop": 3.24,
+          "P_el_kW": 2.78,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 75.0,
+      "quelle": {
+        "url": "https://komfo.lt/wp-content/uploads/2026/09/Panasonic-Aquarea-2026-2027-katalogas-techniniai-duomenys-EN.pdf",
+        "dokumenttyp": "katalog",
+        "abrufdatum": "2026-12-27",
+        "hinweis": "Offizieller Panasonic Aquarea Katalog 2026/27 (Händler-Spiegel), Leistungstabelle WH-WXG09ME5 ('measured by Panasonic in accordance with EN 14511-2'): HC/IP/COP bei Tamb 7/2/-7 und LWC 35/55: 9.00/1.72/5.23; 9.00/2.36/3.81; 9.00/2.61/3.45; 9.00/2.78/3.24. A-7/W55 9.00/3.83/2.35 zusätzlich. P_el abgedruckt. Einsatzgrenze bis -28 °C, bis 75 °C Vorlauf."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig",
+        "pth_gleich_a7_a-7"
+      ],
+      "kommentar": "Aufgaben-Kürzel 'Aquarea R2/R3' aufgelöst: R2 = Marketing-Name des Rotary-R2-Verdichters (H-Generation), nicht eigenständige Baureihe; ergänzt wird die aktuelle Top-Baureihe M-Serie (R290 T-CAP Hydraulic Split), die im Datensatz fehlte. T-CAP-Prinzip: konstante Heizleistung über alle Betriebspunkte (9.00 kW), daher P_th(A7)=P_th(A-7) — kein Datenfehler. Quelle ist der offizielle Hersteller-Katalog (keine Einzel-Datenblätter) → Qualität B."
     },
     {
       "id": "remko-wkf-130-neo-compact",
@@ -7537,6 +8218,105 @@
       "quality": "datenblatt",
       "flags": [],
       "kommentar": null
+    },
+    {
+      "id": "toshiba-estia-bibloc-r290-hwp-1001hw-e",
+      "hersteller": "Toshiba",
+      "modell": "Toshiba Estia BiBloc R290 HWP-1001HW-E (Außengerät HWP-100-XWHT8-H)",
+      "baureihe": "Estia BiBloc R290",
+      "typ": "luft/wasser",
+      "bauform": "split",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 10.0,
+      "bezugspunkt": "A7/W35 (EN 14511, Technical Guide Bi-Bloc R290)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.3,
+          "cop": 5.0,
+          "P_el_kW": 1.46,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 5.8,
+          "cop": 4.1,
+          "P_el_kW": 1.41,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 9.7,
+          "cop": 3.0,
+          "P_el_kW": 3.23,
+          "P_el_abgeleitet": false,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": 2.6,
+        "p_max_kW": 12.0,
+        "quelle": "Databook: Output control A7/W35 2.6–12.0 kW"
+      },
+      "max_vorlauftemperatur_C": 70.0,
+      "quelle": {
+        "url": "https://espacepro.toshiba-confort.fr/wp-content/uploads/2025/12/Databook-Bi-Bloc-R290.pdf",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-27",
+        "hinweis": "Offizielles Toshiba/Carrier Databook Bi-Bloc R290, Typ HWP-100-XWHT8-H: EN14511 A7/W35 7.3 kW/1.46 kW/COP 5.0; A2/W35 5.8/1.41/4.1; A-7/W35 9.7/3.23/3.0; A-7/W55 9.2/4.79/1.9. A7/W55 nicht abgedruckt. P_el abgedruckt."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "nur_max_output_abgedruckt"
+      ],
+      "kommentar": "Aufgaben-Marke 'Estiva' = Tippfehler für Estia; Estia BiBloc R290 (HWP-801HW-E) bereits im Datensatz — hier die 10-kW-Größe (HWP-1001HW-E) nachgezogen. A-7-Wert ist Nennleistung über A7-Nennwert (Kälteauslegung), daher P_th(A-7)>P_th(A7). BiBloc = Monobloc-Außengerät + Hydronik-Innengerät."
     },
     {
       "id": "toshiba-estia-bibloc-r290-hwp-801hw-e",
@@ -9320,6 +10100,105 @@
         "punkt_fehlt:A-7/W50"
       ],
       "kommentar": "Dokument nennt Heizleistungs-Bereiche statt Einzel-Nennwerte; P_th als Max-Wert des Bereichs angesetzt, P_el abgeleitet (P_th/COP). COP-Angaben als EN14825-1VD ausgewiesen."
+    },
+    {
+      "id": "alpha-innotec-lwd-70a",
+      "hersteller": "alpha innotec",
+      "modell": "alpha innotec LWD 70A (Art.-Nr. 813542d)",
+      "baureihe": "LWD",
+      "typ": "luft/wasser",
+      "bauform": "monoblock",
+      "kaeltemittel": "R290",
+      "leistungsklasse_kW": 8.5,
+      "bezugspunkt": "A7/W35 (DIN EN 14511-x, Techn. Daten Betriebsanleitung)",
+      "testpunkte": [
+        {
+          "bezeichnung": "A7/W35",
+          "T_amb_C": 7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 8.5,
+          "cop": 4.3,
+          "P_el_kW": 1.98,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A2/W35",
+          "T_amb_C": 2.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 7.7,
+          "cop": 3.8,
+          "P_el_kW": 2.03,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A-7/W35",
+          "T_amb_C": -7.0,
+          "T_flow_C": 35.0,
+          "P_th_kW": 6.3,
+          "cop": 3.2,
+          "P_el_kW": 1.97,
+          "P_el_abgeleitet": true,
+          "flags": []
+        },
+        {
+          "bezeichnung": "A7/W55",
+          "T_amb_C": 7.0,
+          "T_flow_C": 55.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A7/W55"
+          ]
+        },
+        {
+          "bezeichnung": "A2/W50",
+          "T_amb_C": 2.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A2/W50"
+          ]
+        },
+        {
+          "bezeichnung": "A-7/W50",
+          "T_amb_C": -7.0,
+          "T_flow_C": 50.0,
+          "P_th_kW": null,
+          "cop": null,
+          "P_el_kW": null,
+          "P_el_abgeleitet": false,
+          "flags": [
+            "punkt_fehlt:A-7/W50"
+          ]
+        }
+      ],
+      "modulation": {
+        "p_min_kW": null,
+        "p_max_kW": null,
+        "quelle": null
+      },
+      "max_vorlauftemperatur_C": 62.0,
+      "quelle": {
+        "url": "https://mw.ait-group.net/file/fc2e1a04d97213a03cc6c39bf211bfe0",
+        "dokumenttyp": "datenblatt",
+        "abrufdatum": "2026-12-27",
+        "hinweis": "ait-deutschland Techn. Daten LWD 50A/70A (83053500nDE): LWD 70A Heizleistung/COP nach DIN EN 14511-x: A7/W35 8.50/4.30; A7/W45 8.40/3.50; A2/W35 7.70/3.80; A10/W35 10.50/5.10; A-7/W35 6.30/3.20. A-7/W55 und W50-Punkte mit '–' (nicht publiziert). P_el abgeleitet. Außenaufstellung, R290 1.10 kg."
+      },
+      "quality": "datenblatt",
+      "flags": [
+        "punkt_fehlt:A7/W55",
+        "punkt_fehlt:A2/W50",
+        "punkt_fehlt:A-7/W50",
+        "modulation_unvollstaendig"
+      ],
+      "kommentar": "Aufgaben-Marke 'Stiebel Eltron LWD' ist eine Verwechslung: LWD ist eine alpha-innotec-(ait-deutschland-)Baureihe; Stiebel Eltron hat kein LWD-Modell. alpha innotec fehlte komplett im Datensatz. Baureihe laut Hersteller auslaufend, Datenblatt aber offiziell."
     },
     {
       "id": "emcal-emcalair-lwa-modular-typ-16",

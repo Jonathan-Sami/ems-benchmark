@@ -1,0 +1,74 @@
+[
+  {
+    "hersteller": "Delta Electronics (AC MAX Serie, Nachfolger der CPS-Serie)",
+    "modell": "AC MAX Basic 11 kW",
+    "leistung_max_kw": 11,
+    "phasen": "1- oder 3-phasige Installation (Gerät unterstützt beides)",
+    "strom_min_a": null,
+    "strom_max_a": 16,
+    "dynamik": "eingeschränkt (Modbus RTU über RS485 für (H)EMS-Anbindung, 8N1/19200; Konfiguration/Steuerung per Bluetooth-App; kein Ethernet/WLAN, kein OCPP)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus RTU (RS485) / Bluetooth-Konfig-App",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://support.delta-es.com.au/wp-content/uploads/2023/02/Installation-Operating-Manual_EVSE_AC-MAX_EU_Basic_20220325-English_SW.pdf",
+      "https://www.sonepar.de/resource/blob/39046/8f0a6e70f0bda6ab8ea5607d42a60d1c/delta-ac-max-data.pdf"
+    ],
+    "anmerkung": "Maximaler Ladestrom per Hardware-DIP-Schalter (8 Stufen) fix einstellbar; Freischaltung über Schlüsselschalter; RCD Typ A + RDC-DD integriert; IP55/IK09; Mindestladestrom nicht dokumentiert."
+  },
+  {
+    "hersteller": "Delta Electronics (AC MAX Serie, Nachfolger der CPS-Serie)",
+    "modell": "AC MAX Basic 22 kW",
+    "leistung_max_kw": 22,
+    "phasen": "1- oder 3-phasige Installation",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "eingeschränkt (Modbus RTU RS485; Bluetooth-App; kein OCPP)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus RTU (RS485)",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://support.delta-es.com.au/wp-content/uploads/2023/02/Installation-Operating-Manual_EVSE_AC-MAX_EU_Basic_20220325-English_SW.pdf",
+      "https://www.sonepar.de/resource/blob/39046/8f0a6e70f0bda6ab8ea5607d42a60d1c/delta-ac-max-data.pdf"
+    ],
+    "anmerkung": "Wie Basic 11 kW mit 32 A; einphasig max 7,4 kW; Standby < 3,6 W."
+  },
+  {
+    "hersteller": "Delta Electronics (AC MAX Serie, Nachfolger der CPS-Serie)",
+    "modell": "AC MAX Smart 11 kW",
+    "leistung_max_kw": 11,
+    "phasen": "1- oder 3-phasige Installation",
+    "strom_min_a": null,
+    "strom_max_a": 16,
+    "dynamik": "ja (OCPP 1.5S/1.6J (aufrüstbar 2.0), Modbus TCP, Ethernet/WLAN/internes Mobilfunkmodem; RFID-Autorisierung)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.5S/1.6J / Modbus TCP / Ethernet / WLAN / LTE",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.delta-emea.com/de-DE/products/EV-Charging/AC-MAX-Smart",
+      "https://www.sonepar.de/resource/blob/39046/8f0a6e70f0bda6ab8ea5607d42a60d1c/delta-ac-max-data.pdf"
+    ],
+    "anmerkung": "Plug-and-Play mit OTA-Updates; LED-Statusanzeige; Premium-Variante zusätzlich mit MID-Zähler und ISO 15118 Plug & Charge; CPS100/CPS200 sind die Vorgängerserie (CPS100-CAS001 u.a.)."
+  },
+  {
+    "hersteller": "Delta Electronics (AC MAX Serie, Nachfolger der CPS-Serie)",
+    "modell": "AC MAX Smart 22 kW",
+    "leistung_max_kw": 22,
+    "phasen": "1- oder 3-phasige Installation",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.5S/1.6J, Modbus TCP, Ethernet/WLAN/LTE)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.5S/1.6J / Modbus TCP",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.delta-emea.com/de-DE/products/EV-Charging/AC-MAX-Smart",
+      "https://www.citywatt-shop.de/shop/20-003-01-12460-delta-ac-max-basic-22-kw-inkl-ladekabel-5m-975/document/150"
+    ],
+    "anmerkung": "Wie Smart 11 kW mit 32 A (einphasig 7,4 kW); ISO 15118-Unterstützung je nach Konfiguration; IP55/IK08-09."
+  }
+]

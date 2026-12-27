@@ -44,7 +44,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC_SP = os.path.join(ROOT, "research", "speicher")
 SRC_WB = os.path.join(ROOT, "research", "wallbox")
-SRC_ETA = os.path.join(ROOT, "research", "community-eta.json")
 DST = os.path.join(ROOT, "addons", "ems-benchmark", "benchmark", "data")
 DST_INT = os.path.join(ROOT, "integration", "ems_benchmark")
 
@@ -155,7 +154,10 @@ def build_speicher():
         out.append(rec)
 
     # Community-Mess-η anhängen bzw. als Hinweis-Einträge ergänzen
-    ce = json.load(open(SRC_ETA, encoding="utf-8"))
+    ce = []
+    for fn in sorted(os.listdir(os.path.join(ROOT, "research"))):
+        if fn.startswith("community-eta") and fn.endswith(".json"):
+            ce.extend(json.load(open(os.path.join(ROOT, "research", fn), encoding="utf-8")))
     index = {(norm(r["hersteller"]), norm(r["modell"])): r for r in out}
     for e in ce:
         if "diverse" in str(e.get("hersteller", "")).lower():

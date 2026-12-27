@@ -1,0 +1,21 @@
+[
+  {
+    "hersteller": "ebee smart technologies GmbH (Berlin, Bender-Tochter)",
+    "modell": "Ladepunkt Berlin (Wallbox/Stele)",
+    "leistung_max_kw": 22,
+    "phasen": "1- oder 3-phasig (je nach Stromzufuhr 10–32 A)",
+    "strom_min_a": 10,
+    "strom_max_a": 32,
+    "dynamik": "ja (OCPP 1.5/1.6 JSON/SOAP Smart Charging; öffentlich dokumentierte Modbus- und EEBUS-Schnittstelle, SEMP; lokales dynamisches Lastmanagement Master/Slave bis 250 Ladepunkte; externe Leistungsmessung via Modbus TCP integrierbar; lokales Web-UI)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.5/1.6 / Modbus TCP / EEBUS / SEMP / lokales Web-UI",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://besserladen.de/wp-content/uploads/2021/02/Ebee-Ladepunkt-Berlin-Wallbox-Datenblatt.pdf",
+      "https://www.bender.de/fileadmin/content/BenderGroup/Documents/Landingpages/epush/Ebee-Zukunftsfaehige_Ladesaeulen_FLY_en_20201218.pdf",
+      "https://www.pv-magazine.de/produkte/ebee-smart-technologies-allrounder-22-kilowatt-wallbox-mit-bender-included/"
+    ],
+    "anmerkung": "Basis ist der Bender-Ladecontroller CC612 (Bender Technology included, herstellerübergreifend gleiche Schnittstellen); eichrechtskonformer eHZ-Zähler; ISO 15118 Plug & Charge; Typ-2-Dose mit Shutter; GSM/LAN/WLAN; automatische Phasenumschaltung für einphasiges Laden bei geringer Leistung (eigene EMS-Plattform); Mindeststrom 'je nach Stromzufuhr 10–32 A' laut Datenblatt."
+  }
+]

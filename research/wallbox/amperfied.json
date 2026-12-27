@@ -1,0 +1,72 @@
+[
+  {
+    "hersteller": "Amperfied GmbH (Walldorf, Heidelberg-Gruppe)",
+    "modell": "Wallbox connect.home 11 kW",
+    "leistung_max_kw": 11,
+    "phasen": "1/2/3-phasiger Ladebetrieb; keine automatische Phasenumschaltung (nur connect.solar/-pro)",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (Modbus TCP lokal dokumentiert, Register-Layout publiziert; Ladestrom 0.1-A-Schritte über Register 261, FailSafe-Strom bei Verbindungsverlust; OCPP 1.6 für Backends; potentialfreier Freigabe-Eingang; §14a EnWG-konform)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP (Port 502) / OCPP 1.6 / Freigabe-Eingang potentialfrei",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.amperfied.de/wp-content/uploads/2024-09-24_08_Data-sheet_connect.home_all-languages.pdf",
+      "https://www.amperfied.de/wp-content/uploads/2022/10/Modbus-TCP-Register-Layout-Amperfied-Wallbox-connect.home_20221019.pdf"
+    ],
+    "anmerkung": "Ladestrom 6–16 A in 2-A-Schritten (App/Cockpit); myAMPERFIED App + lokales Cockpit; Lastmanagement Leader/Follower für max. 20 connect-Wallboxen; PV-Überschussladen nur mit separatem Amperfied PowerMeter; RFID."
+  },
+  {
+    "hersteller": "Amperfied GmbH (Walldorf, Heidelberg-Gruppe)",
+    "modell": "Wallbox connect.business 11 kW",
+    "leistung_max_kw": 11,
+    "phasen": "1/2/3-phasiger Ladebetrieb; keine automatische Phasenumschaltung",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (Modbus TCP lokal + OCPP 1.6 Smart Charging; potentialfreier Eingang; §14a-konform)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP / OCPP 1.6",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.amperfied.de/wp-content/uploads/2025/03/25_03_Amperfied-Produktkatalog_EN_small-size-1.pdf",
+      "https://www.amperfied.de/support/wissensdatenbank/connect-series/"
+    ],
+    "anmerkung": "Wie connect.home, aber mit integriertem MID-Zähler zur (Dienstwagen-)Abrechnung von Ladevorgängen; OCPP 1.6 inkl. Smart Charging."
+  },
+  {
+    "hersteller": "Amperfied GmbH (Walldorf, Heidelberg-Gruppe)",
+    "modell": "Wallbox connect.solar pro 11 kW",
+    "leistung_max_kw": 11,
+    "phasen": "umschaltbar (integrierte ansteuerbare 1/3-Phasen-Umschaltung)",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (Modbus TCP lokal + OCPP 1.6 optional secure; Phasenumschaltung + PV-Überschussladen mit Amperfied PowerMeter via RS485/Modbus; §14a-konform)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP / OCPP 1.6 / RS485 (PowerMeter)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.amperfied.de/wp-content/uploads/2024-09-24_09_Data-sheet_connect.solar_.pro_all-langauges.pdf"
+    ],
+    "anmerkung": "Für PV-Überschussladen die interessanteste Amperfied-Variante: integrierte Phasenumschaltung, MID-Zähler, RCD Typ A integriert; Ladestrom 6–16 A in 2-A-Schritten; RCD Typ A 30 mA AC fest verbaut."
+  },
+  {
+    "hersteller": "Amperfied GmbH (Walldorf, Heidelberg-Gruppe)",
+    "modell": "Wallbox AC60E 22 kW (eichrechtskonform)",
+    "leistung_max_kw": 22,
+    "phasen": "umschaltbar (automatische 1-/3-Phasen-Umschaltung)",
+    "strom_min_a": null,
+    "strom_max_a": 32,
+    "dynamik": "ja (potentialfreier Kontakt, Modbus TCP, SunSpec, OCPP 1.6 JSON/SOAP, EEBUS in Planung; dynamisches Lastmanagement über Backend)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP / OCPP 1.6 / SunSpec / potentialfreier Kontakt / EEBUS (angekündigt)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://cdn.enfsolar.com/z/pp/2026/7/7gn6k4iki1m/25-03-datenblatt-wallbox-ac60e.pdf"
+    ],
+    "anmerkung": "Eichrechtskonforme Wallbox (MessEG/MessEV) mit MID-Zähler für halböffentlichen Raum; Typ-2-Dose, 32 A; LTE optional; Mindestladestrom im Datenblatt nicht explizit angegeben (adaptive Leistungsanpassung für geringe Ladeleistungen erwähnt); §14a über Kontakt oder Modbus."
+  }
+]
