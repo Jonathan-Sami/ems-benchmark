@@ -43,6 +43,7 @@ import statistics
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC_SP = os.path.join(ROOT, "research", "speicher")
+SRC_BALK = os.path.join(ROOT, "research", "balkon")
 SRC_WB = os.path.join(ROOT, "research", "wallbox")
 DST = os.path.join(ROOT, "addons", "ems-benchmark", "benchmark", "data")
 DST_INT = os.path.join(ROOT, "integration", "ems_benchmark")
@@ -107,6 +108,12 @@ def outlier_flags(entries, fields):
 
 def build_speicher():
     raw = load_dir(SRC_SP)
+    for m in raw:
+        m["kategorie"] = "haus"
+    balk = load_dir(SRC_BALK) if os.path.isdir(SRC_BALK) else []
+    for m in balk:
+        m["kategorie"] = "balkon"
+    raw.extend(balk)
     # Duplikatbereinigung
     seen = {}
     dropped_dupes = 0
@@ -134,6 +141,7 @@ def build_speicher():
         rec = {
             "hersteller": m["hersteller"],
             "modell": m["modell"],
+            "kategorie": m.get("kategorie", "haus"),
             "chemie": m.get("chemie"),
             "kapazitaet_kwh": cap,
             "kapazitaet_nominal_kwh": nom,
@@ -156,8 +164,10 @@ def build_speicher():
     # Community-Mess-η anhängen bzw. als Hinweis-Einträge ergänzen
     ce = []
     for fn in sorted(os.listdir(os.path.join(ROOT, "research"))):
-        if fn.startswith("community-eta") and fn.endswith(".json"):
-            ce.extend(json.load(open(os.path.join(ROOT, "research", fn), encoding="utf-8")))
+        if fn.endswith(".json") and (fn.startswith("community-eta") or fn.startswith("balkon-eta")):
+            for e in json.load(open(os.path.join(ROOT, "research", fn), encoding="utf-8")):
+                e["_kategorie"] = "balkon" if fn.startswith("balkon-eta") else "haus"
+                ce.append(e)
     index = {(norm(r["hersteller"]), norm(r["modell"])): r for r in out}
     for e in ce:
         if "diverse" in str(e.get("hersteller", "")).lower():
@@ -172,6 +182,7 @@ def build_speicher():
             rec = {
                 "hersteller": hersteller,
                 "modell": modell,
+                "kategorie": e.get("_kategorie", "haus"),
                 "chemie": None,
                 "kapazitaet_kwh": None,
                 "kapazitaet_nominal_kwh": None,
@@ -296,6 +307,7 @@ def build_dropdown_speicher(db):
             "eta_gemessen": r["eta_gemessen"],
             "quelle_kurz": host,
             "qualitaet": r["qualitaet"],
+            "kategorie": r.get("kategorie", "haus"),
             "hinweis": ("Aus Datenblatt übernommen: " + " / ".join(stuecke)
                         + f" — Quelle: {host}"),
         })

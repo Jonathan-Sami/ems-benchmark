@@ -1,0 +1,152 @@
+[
+  {
+    "hersteller": "Marstek",
+    "modell": "Venus C (MST-BIE2.5-2500)",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 2.56,
+    "kapazitaet_nutzbar_kwh": 2.304,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 2.5,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": 0.935,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C (Lagerung -30 bis +85 °C)",
+    "ems_schnittstelle": "Modbus über RS485 + offene API (LAN/WLAN/Bluetooth), App; kein Tuya",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://dura-solar.de/media/61/82/2e/1748864052/411511_Marstek-Venus-E-Datenblatt.pdf",
+      "https://pvhurteuro.pl/wp-content/uploads/2026/02/Manual-Venus-E-5.12-kWh-Marstek-EN.pdf"
+    ],
+    "anmerkung": "Nutzbar = Nenn × DoD 90 % (Herst.-Angabe). AC-Ausgang 0,8 kW Standard / 2,5 kW 'Premium' (nur mit Netzbetreiber-Freischaltung, dann kein BKW mehr). Wirkungsgrad-Angabe '>93,5 %' = max. Batterie-AC-Wirkungsgrad. Ursprüngliche 'Venus'-Serie gab es nur als Venus C (2,56 kWh) und Venus E (5,12 kWh) — ein eigenständiges Modell 'Venus' ohne Suffix existiert nicht. RS485-Modbus gut dokumentiert, breite Community-/HA-Nutzung."
+  },
+  {
+    "hersteller": "Marstek",
+    "modell": "Venus E (MST-BIE5-2500, Gen1/Gen2)",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 4.608,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 2.5,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": 0.935,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C (Lagerung -30 bis +85 °C)",
+    "ems_schnittstelle": "Modbus über RS485 + offene API (WLAN/Bluetooth), App; kein Tuya",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://dura-solar.de/media/61/82/2e/1748864052/411511_Marstek-Venus-E-Datenblatt.pdf",
+      "https://pvhurteuro.pl/wp-content/uploads/2026/02/Manual-Venus-E-5.12-kWh-Marstek-EN.pdf",
+      "https://kesenci.de/media/pdf/Datenblaetter/Marstek/Marstek_Batteriespeicher_Venus_5%2C12kWh.pdf"
+    ],
+    "anmerkung": "AC-gekoppelt, Nenn-Ausgang 0,8 kW Standard / 2,5 kW Premium (freischaltbar), Eingang 2,5 kVA, Backup 2,5 kVA (3,5 kVA/10 s). DoD 90 % -> 4,608 kWh nutzbar. >6000 Zyklen. Version 2.0 baulich identisch (520×224×640 mm). Betriebsmodi: KI-Optimierung, Eigenverbrauch, manuell."
+  },
+  {
+    "hersteller": "Marstek",
+    "modell": "Venus E Gen 3.0",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 5.12,
+    "kapazitaet_nutzbar_kwh": 4.608,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 2.5,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": 0.935,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C (Lagerung -30 bis +85 °C)",
+    "ems_schnittstelle": "LAN/WLAN/Bluetooth/RS485, offene API + Modbus für externes EMS (HA)",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.marstek.eu/de/marstek-venus-e-3-0",
+      "https://139708663.fs1.hubspotusercontent-eu1.net/hubfs/139708663/Fiches%20techniques/Marstek/VENUS-E3.0.pdf",
+      "https://balkonkraftwerk-sued.de/wp-content/uploads/2025/08/Bedienungsanleitung-Marstek-Venus-E-3.0-Deutsch.pdf"
+    ],
+    "anmerkung": "Standardmäßig 800 W netzgekoppelt (DE-konform), bis 2,5 kW nach Freischaltung. Nulleinspeisung mit Marstek CT002/CT003 oder Shelly-Zähler; KI-Optimierung mit Nord Pool/Tibber/Octopus (dynamische Tarife). 16S/51,2 V, >6000 Zyklen, DoD 90 %. Mit SmartBox 3 Einheiten 1-ph. (15,36 kWh) bzw. 9 dreiphasig (46 kWh). 'Venus Smart' ist kein eigenes DE-Modell, sondern ein PH-Bundle (Venus E 3.0 + Zähler)."
+  },
+  {
+    "hersteller": "Marstek",
+    "modell": "Venus E 4.0",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 5.024,
+    "kapazitaet_nutzbar_kwh": 4.42,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 3.0,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": 0.9,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +60 °C (Lagerung -30 bis +85 °C)",
+    "ems_schnittstelle": "Bluetooth/WLAN/LAN/RS485 (Modbus), App",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://marstek.group/assets/docs/venus-e-datasheet.pdf",
+      "https://www.marstek.eu/de/products"
+    ],
+    "anmerkung": "5024 Wh (314 Ah, 5S), DoD 88 % -> ~4,42 kWh nutzbar. Grid-Tied-Ausgang 800 VA Default / 3 kVA Premium, Eingang 3 kVA, >10.000 Zyklen, Backup-Umschaltung <10 ms. Datenblatt '16V' Nennspannung ist vermutlich Tippfehler für 16S/51,2 V bzw. 5S-Verbund — nicht eindeutig."
+  },
+  {
+    "hersteller": "Marstek",
+    "modell": "Venus E Mini",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 2.0,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 1.5,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "App + Smart Meter (CT); Modbus-Doku nicht geprüft",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.marstek.eu/de/products",
+      "https://marstek24.de/vergleich",
+      "https://www.solar-gen.de/collections/speicher-marstek"
+    ],
+    "anmerkung": "2 kWh (Händler: 2,01 kWh), 1,5 kW bidirektional, Notstrom 1,5 kVA (<15 ms), >10.000 Zyklen, 10,5 cm tief, wandmontiert. Einspeisung auf 800 W begrenzt. Nutzbare Kapazität und Wirkungsgrad ohne Herstellerangabe -> null."
+  },
+  {
+    "hersteller": "Marstek",
+    "modell": "Venus D",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 2.56,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 2.2,
+    "ladeleistung_max_kw": 2.2,
+    "akkukopplung": "hybrid",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "App + Smart Meter; offene Schnittstelle nicht im Datenblatt belegt",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.marstek.eu/de/products",
+      "https://marstek24.de/vergleich"
+    ],
+    "anmerkung": "Modulares System 2,56–15,36 kWh (bis 6 Module), 4 MPPT für bis zu 4 kW PV, 2,2 kW bidirektionales AC — Basisvariante überschreitet mit 2,2 kW das DE-800-W-Limit, netzseitig nur mit Reduzierung/Freischaltung als BKW tauglich. Details (DoD, η, Temperatur) nicht belegt -> null."
+  },
+  {
+    "hersteller": "Marstek",
+    "modell": "Venus E Max",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 10.0,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 3.6,
+    "ladeleistung_max_kw": 3.6,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "App + EMS; offene Schnittstelle nicht im Datenblatt belegt",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.marstek.eu/de/products",
+      "https://marstek24.de/vergleich"
+    ],
+    "anmerkung": "All-in-One 10 kWh Plug-in mit 3,6 kW WR, mit SmartBox auf 30 kWh erweiterbar, >10.000 Zyklen. 3,6 kW AC => kein 800-W-Balkonkraftwerk im engeren Sinn, eher Haussteckdose-Vollspeicher; hier der Vollständigkeit wegen gelistet."
+  }
+]

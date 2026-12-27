@@ -1,0 +1,353 @@
+[
+  {
+    "hersteller": "Growatt",
+    "modell": "Noah 2000 (2,048 kWh)",
+    "eta_rt_gemessen": 0.892,
+    "methode": "Labortest Labornetzteil (60 V/20 A, PV-Simulation): Vollladung 5→100 % = 1,86 kWh DC (DC-Wattmeter), dann Entladung über Wechselrichter bei konstant 800 W bis 5 % = 1,66 kWh AC",
+    "quelle": "https://www.energiemagazin.com/growatt-noah-2000-balkonkraftwerk-speicher-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Bei nur 150 W Dauerentladung sinkt der Wert auf 79,5 % (1,48 kWh AC); AC-Laden nicht möglich; nutzbare Kapazität 1,66 kWh ≈ 81 % der Nennangabe"
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "Solarbank 3 Pro E2700 (2,69 kWh)",
+    "eta_rt_gemessen": 0.82,
+    "methode": "Labormessung DC-Eingang zu AC-Ausgang bei 800 W Entladung (energiemagazin-Messreihe, Vergleichstabelle im Growatt-Noah-Testbericht)",
+    "quelle": "https://www.energiemagazin.com/growatt-noah-2000-balkonkraftwerk-speicher-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Übersichtsartikel derselben Redaktion nennt 82,1 % AC-Wirkungsgrad; bei 150 W Entladung nur 71 % — starkes Teillast-Defizit"
+  },
+  {
+    "hersteller": "EcoFlow",
+    "modell": "STREAM Ultra + AC Pro",
+    "eta_rt_gemessen": 0.893,
+    "methode": "Labormessung DC-zu-AC bei 800 W Entladung (energiemagazin-Vergleichstabelle im Growatt-Noah-Testbericht)",
+    "quelle": "https://www.energiemagazin.com/growatt-noah-2000-balkonkraftwerk-speicher-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Teillast (150 W) laut Tabelle nicht gemessen; anderes Gerät als das bereits erfasste Stream Ultra X"
+  },
+  {
+    "hersteller": "Solakon",
+    "modell": "ONE (2,11 kWh)",
+    "eta_rt_gemessen": 0.897,
+    "methode": "Labortest Labornetzteil (60 V/20 A): Vollladung = 1,96 kWh DC, Entladung 100→10 % bei konstant 800 W = 1,76 kWh AC; separate AC-Ladephase: 1,93 kWh Netzenergie für Vollladung (~91 %)",
+    "quelle": "https://www.energiemagazin.com/solakon-one-balkonkraftwerk-speicher-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite unabhängige Messung (Bestand: techtest 0,81 AC-Roundtrip); Messpfad hier DC→AC, nicht identisch mit AC-Roundtrip; bei 150 W nur 76 %; heise bestätigt ~89 % auf dem Entladepfad (1,7 kWh AC aus ~1,9 kWh); energienerds misst unabhängig 84,3 % AC-Roundtrip bei 800 W (mehrere Zyklen)"
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "Hyper 2000 + 2× AB2000",
+    "eta_rt_gemessen": 0.84,
+    "methode": "Inhaber-/Redaktionsmessung (PV&E, Tobias Volk): AC-Roundtrip unter standardisierten Bedingungen — Hausnetz-Ladung mit 1000 W, danach Konstanteinspeisung 150 W, Energiebilanz über Shelly-Messsteckdosen",
+    "quelle": "https://www.pvunde.de/post/deutschlands-bester-speicher-im-fr%C3%BChjahr-2025",
+    "datenqualitaet": "B",
+    "anmerkung": "Bester AC-Roundtrip im PV&E-Vergleich; PV-seitiger Pfad (DC-Ladung an Modulen) dagegen nur ~74 % mit Streuung 70–84 % (unzuverlässige SoC-Schätzung); Langzeitwert Smart-ct-Modus (Shelly 3EM-gekoppelt, max 1200 W): 80 %"
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 800 (1,92 kWh)",
+    "eta_rt_gemessen": 0.82,
+    "methode": "Inhaber-/Redaktionsmessung (PV&E): AC-Roundtrip — Ladung aus Hausnetz, Entladung ins Hausnetz, Energiebilanz über Shelly Plus PlugS-Messsteckdosen (regelmäßiger Tausch der Steckdosen gegen systematische Fehler)",
+    "quelle": "https://www.pvunde.de/post/deutschlands-bester-speicher-im-fr%C3%BChjahr-2025",
+    "datenqualitaet": "B",
+    "anmerkung": "PV-seitige Tageswerte streuten 70–84 % (SoC-Anzeige laut Tester ungenau, ±10 Prozentpunkte); Smartzone bestätigt: 1882 Wh nutzbar bei 2300 Wh AC-Vollladung ≈ 82 %"
+  },
+  {
+    "hersteller": "EcoFlow",
+    "modell": "DELTA Pro 3 + PowerStream (4 kWh)",
+    "eta_rt_gemessen": 0.76,
+    "methode": "Inhaber-/Redaktionsmessung (PV&E): AC-Roundtrip über Hausnetz-Ladung und Einspeisung, Shelly-Messsteckdosen-Bilanz",
+    "quelle": "https://www.pvunde.de/post/deutschlands-bester-speicher-im-fr%C3%BChjahr-2025",
+    "datenqualitaet": "B",
+    "anmerkung": "Schwäche laut Tester klar auf der Ladeseite: Ladewirkungsgrad nur ~85 %; PV-Effizienz des Systems dagegen ~86–90 %"
+  },
+  {
+    "hersteller": "Marstek",
+    "modell": "Venus E Gen 3.0 (5,12 kWh, AC-gekoppelt)",
+    "eta_rt_gemessen": 0.8,
+    "methode": "Labor-/Redaktionsmessung heise: geeichter Stromverbrauchsmesser EASTRON SDM120 Modbus; Energiebilanz über kumulierte Lade-/Entlademengen — 75 kWh Einlagerung für 60 kWh Entnahme; Standby separat 8 W",
+    "quelle": "https://www.heise.de/bestenlisten/testsieger/top-10-speicher-fuer-balkonkraftwerk-im-test-ohne-cloud-lokal-steuerbar/9g7b03h",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite unabhängige Messung (Bestand: techtest 0,848); AC↔DC↔AC-Doppelwandlung systembedingt; nutzbare Kapazität 4,83 kWh = 94 % der Nennkapazität (500 W Entladerate)"
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 2400 Pro (2,4 kWh)",
+    "eta_rt_gemessen": 0.87,
+    "methode": "Redaktionsmessung heise: AC-Roundtrip Laden/Entladen mit 800 W; Vergleichstabelle (Test SunEnergyXT 500 Pro): 88 % mit Zusatzakku AB3000L",
+    "quelle": "https://www.heise.de/bestenlisten/testsieger/top-10-speicher-fuer-balkonkraftwerk-im-test-ohne-cloud-lokal-steuerbar/9g7b03h",
+    "datenqualitaet": "B",
+    "anmerkung": "Entladepfad allein ~98 % bei 800 W (2350 Wh von 2400 Wh nutzbar bis 10 %-Grenze), AC-Ladung mit ~13 % Verlust; Einspeiseeffizienz fällt mit der Last: >97 % bis 500 W, 93 % bei 200 W, ~85 % bei 100 W"
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "Solarbank 4 Pro E5000 (5,02 kWh)",
+    "eta_rt_gemessen": 0.82,
+    "methode": "Redaktionsmessung heise: Roundtrip-Effizienz bei Ladung und Entladung mit 800 W",
+    "quelle": "https://www.heise.de/bestenlisten/testsieger/top-10-speicher-fuer-balkonkraftwerk-im-test-ohne-cloud-lokal-steuerbar/9g7b03h",
+    "datenqualitaet": "B",
+    "anmerkung": "heise: 'etwas weniger als beim Zendure SolarFlow 2400 Pro mit 87 %'; Vergleichstabelle nennt dasselbe Gerät (dort 'Solarbank 4') mit 82 % bei 800 W"
+  },
+  {
+    "hersteller": "SunEnergyXT (ehem. SunLit)",
+    "modell": "500 Pro (5,02 kWh)",
+    "eta_rt_gemessen": 0.8,
+    "methode": "Redaktionsmessung heise: Speicher über Netz vollgeladen, dann Entnahme bei 800 W Einspeiseleistung, Energievergleich rein/raus",
+    "quelle": "https://www.heise.de/bestenlisten/testsieger/top-10-speicher-fuer-balkonkraftwerk-im-test-ohne-cloud-lokal-steuerbar/9g7b03h",
+    "datenqualitaet": "B",
+    "anmerkung": "Folgeprodukt des SunLit BK215 (Bestand: 0,835 DC→AC, andere Messgröße/Messpfad — keine Doppelung); im selben Vergleich: Anker Solarbank 4 = 82 %, Zendure SF 2400 Pro = 88 %"
+  },
+  {
+    "hersteller": "Maxxisun",
+    "modell": "Maxxicharge V2+ (5,12 kWh)",
+    "eta_rt_gemessen": 0.83,
+    "methode": "Redaktionsmessung heise: Ladung 10→100 % = 5,22 kWh Eingang, Entladung bei 800 W = 4,33 kWh Ausgang",
+    "quelle": "https://www.heise.de/bestenlisten/testsieger/top-10-speicher-fuer-balkonkraftwerk-im-test-ohne-cloud-lokal-steuerbar/9g7b03h",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite unabhängige Messung (Bestand: techtest 0,781 für M-5.0 V2+); heise rechnet vor: bei 20 ct/kWh Ladepreis kostet die gespeicherte kWh real ~24,1 ct"
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 800 Plus (1,92 kWh)",
+    "eta_rt_gemessen": 0.856,
+    "methode": "Redaktionsmessung heise: AC-zu-AC-Roundtrip — Mittelwert zweier vollständiger AC-Ladungen 5→100 % (2,067 kWh) als Bezug; Entladung 1,757 kWh bei 800 W (= 85,0 %) bzw. 1,78 kWh bei 200 W (= 86,1 %)",
+    "quelle": "https://www.heise.de/bestenlisten/testsieger/top-10-speicher-fuer-balkonkraftwerk-im-test-ohne-cloud-lokal-steuerbar/9g7b03h",
+    "datenqualitaet": "B",
+    "anmerkung": "Auffällig: praktisch identische Entladeenergie bei 800 W und 200 W (1,76 vs 1,78 kWh) — sehr gutes Teillastverhalten; Mittelwert über beide Szenarien 85,6 %; energienerds misst 84 % AC-Roundtrip bei 800 W"
+  },
+  {
+    "hersteller": "Jackery",
+    "modell": "SolarVault 3 Pro (2,52 kWh)",
+    "eta_rt_gemessen": 0.85,
+    "methode": "Redaktionsmessung heise: Round-Trip-Effizienz bei Aufnahme/Abgabe von 800 W, über Zyklus gemittelt",
+    "quelle": "https://www.heise.de/bestenlisten/testsieger/top-10-speicher-fuer-balkonkraftwerk-im-test-ohne-cloud-lokal-steuerbar/9g7b03h",
+    "datenqualitaet": "B",
+    "anmerkung": "Bei 200 W nur ~81 % — Standby-Verbrauch knapp 30 W drückt die Teillastbilanz; anderes Gerät als das im Bestand erfasste SolarVault 3 Pro Max; CHIP: 85,7 % im Pfad PV→Akku→Hausnetz, gemessene Kapazität 2317 Wh"
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 2400 AC+",
+    "eta_rt_gemessen": 0.88,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 13.02.2026)",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite unabhängige Messung (Bestand: techtest 0,845); Bestwert des Energienerds-Benchmarks zusammen mit 2400 Pro"
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 2400 Pro (2,4 kWh)",
+    "eta_rt_gemessen": 0.88,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 19.02.2026)",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite AC-Roundtrip-Messung desselben Geräts (heise-Test in dieser Datei: 87 %); CHIP misst 88,2 % im Pfad PV→Akku→Hausnetz"
+  },
+  {
+    "hersteller": "Jackery",
+    "modell": "SolarVault 3 Pro Max AC",
+    "eta_rt_gemessen": 0.844,
+    "methode": "Energienerds: vier vollständige Zyklen, Ladung 10→100 % und Entladung 100→10 % mit je 800 W; Einzelwerte 83,8/84,7/84,2/84,8 %",
+    "quelle": "https://energienerds.de/test-jackery-solarvault-3-pro-max-balkonkraftwerk/",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite unabhängige Messung (Bestand: techtest 0,801); bei 250 W nur 71 % — Standby-/Teillastverluste dominieren; im Eigenverbrauchsalltag 75–80 %"
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 4000 Mix AC+",
+    "eta_rt_gemessen": 0.87,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie; Hochlastmessung 87 % bei 3000/3000 W (Testdatum 29.08.2026)",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": "Kaum Leistungsabhängigkeit zwischen 800 W und 3 kW"
+  },
+  {
+    "hersteller": "Hoymiles",
+    "modell": "HiBattery 1920 AC",
+    "eta_rt_gemessen": 0.86,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 16.01.2026)",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": "Anderes Gerät als der im Bestand erfasste Hoymiles 3EM Pro"
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 4000 Mix Pro",
+    "eta_rt_gemessen": 0.86,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie; Hochlastmessung 86 % bei 3000/3000 W (Testdatum 29.08.2026)",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": "VoltAmpereLux/energienerds-Korridor 84–86 % bei 800–3000 W; bei niedriger Nachtlast laut energienerds nur 78–82 %"
+  },
+  {
+    "hersteller": "Samduo",
+    "modell": "Nex E6000",
+    "eta_rt_gemessen": 0.85,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 30.07.2026); 74 % bei 300/300 W, 83 % bei 2600/2600 W",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": ""
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 3000 Mix AC+",
+    "eta_rt_gemessen": 0.85,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 27.08.2026); 74 % bei 250/250 W, 87 % bei 3000/3000 W",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": "starker Teillast-Einbruch bei 250 W"
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "Solarbank Max AC",
+    "eta_rt_gemessen": 0.84,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 16.05.2026); 84 % bei 2500/2500 W, aber nur 62 % bei 250/250 W",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": "Schlechtester gemessener Teillastwert (250 W) im Benchmark — für nächtliche Grundlast ungünstig"
+  },
+  {
+    "hersteller": "Conow",
+    "modell": "Lyra 2500 AC",
+    "eta_rt_gemessen": 0.84,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 02.07.2026)",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": ""
+  },
+  {
+    "hersteller": "Marstek",
+    "modell": "Venus A (2,12 kWh)",
+    "eta_rt_gemessen": 0.84,
+    "methode": "Energienerds: RTE-Messung bei 1200 W, Solarpanel abgeklemmt (reine AC-Bilanz); Schwankungsbreite 83–85 %",
+    "quelle": "https://energienerds.de/marstek-venus-a-balkonkraftwerk-stromspeicher-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Alltag Eigenverbrauch ~75 %; Smartzone: 1750 Wh nutzbar / 2230 Wh AC-Ladung ≈ 78,5 % (bei 100 W Entladung weitere 8–9 % schlechter); VoltAmpereLux: 76 % bei 300 W"
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 2400 AC",
+    "eta_rt_gemessen": 0.84,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 11.04.2025)",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": ""
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 800 Pro (1,92 kWh)",
+    "eta_rt_gemessen": 0.84,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 08.05.2025)",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": "Smartzone unabhängig: 1930 Wh nutzbar / 2331 Wh AC-Ladung ≈ 83 % (17 % kombinierte Verluste); heise: Entladepfad ~98 %, AC-Ladung ~18 % Verlust"
+  },
+  {
+    "hersteller": "Marstek",
+    "modell": "Venus Mini",
+    "eta_rt_gemessen": 0.82,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 06.09.2026)",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": ""
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "Solarbank 4 E5000 Pro (5,02 kWh)",
+    "eta_rt_gemessen": 0.815,
+    "methode": "Energienerds: zwei vollständige Zyklen 10→100 %/100→10 % mit je 800 W; Einzelwerte 81,6/81,3 %; separat 81 % bei 2500 W",
+    "quelle": "https://energienerds.de/anker-solix-solarbank-4-e5000-pro-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite unabhängige Messung (heise-Eintrag in dieser Datei: 82 %); CHIP: 84,3 % im Pfad PV→Akku→Hausnetz"
+  },
+  {
+    "hersteller": "Indevolt",
+    "modell": "PowerFlex 2000 ECO",
+    "eta_rt_gemessen": 0.81,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 23.12.2025)",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": ""
+  },
+  {
+    "hersteller": "Indevolt",
+    "modell": "SolidFlex 3000 AC",
+    "eta_rt_gemessen": 0.81,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 07.09.2026)",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": ""
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "Solarbank 3 E2700 (Pro)",
+    "eta_rt_gemessen": 0.8,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 18.10.2025)",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": "Ergänzt den DC→AC-Eintrag aus dieser Datei (energiemagazin: 82 % bei 800 W) um den vollständigen AC-Roundtrip"
+  },
+  {
+    "hersteller": "EcoFlow",
+    "modell": "STREAM AC 5000 (5,02 kWh)",
+    "eta_rt_gemessen": 0.8,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 27.07.2026); 60 % bei 250/250 W, 80 % bei 2500/2500 W",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": "Smartzone unabhängig: Vollladung 5,42 kWh / Entladung 4,357 kWh bei ~570 W = 79,2 %; bei ~100 W Grundlast und 9–16 °C nur ~3,65 kWh nutzbar; CHIP: unter 80 % bei 800 W bzw. unter 70 % bei 200 W (PV-Pfad), gemessene Kapazität 4530 Wh"
+  },
+  {
+    "hersteller": "Indevolt",
+    "modell": "SolidFlex 2000",
+    "eta_rt_gemessen": 0.8,
+    "methode": "Energienerds RTE-Benchmark: AC-Ladung und AC-Entladung mit konstant 800 W, RTE = entladene AC-Energie ÷ geladene AC-Energie (Testdatum 03.11.2025)",
+    "quelle": "https://energienerds.de/heimspeicher-wirkungsgrad-vergleich/",
+    "datenqualitaet": "B",
+    "anmerkung": ""
+  },
+  {
+    "hersteller": "Sigenergy",
+    "modell": "SigenMate 2700 Ultra",
+    "eta_rt_gemessen": 0.8,
+    "methode": "Smartzone: AC-Vollladung (1400 W) = 3180 Wh, Entladung bei 200/400/800 W = 2480/2520/2592 Wh (Ø 2531 Wh, bis 0 % SoC) → Gesamteffizienz 80 %",
+    "quelle": "https://www.smartzone.de/sigenergy-sigenmate-2700-ultra-balkonkraftwerkspeicher-im-test-wow-dass-kann-was/",
+    "datenqualitaet": "B",
+    "anmerkung": "Höchstwert 82 % bei 800 W; Standby ~29 W (0,7 kWh/Tag) — deutlich zu hoch; keine geeichten Messgeräte"
+  },
+  {
+    "hersteller": "EcoFlow",
+    "modell": "Stream Ultra X (3,84 kWh)",
+    "eta_rt_gemessen": 0.8,
+    "methode": "Smartzone: Netz-Vollladung, dann Entladung ins Hausnetz über Mess-Zwischensteckdose (mit Shelly abgeglichen); nutzbare Kapazität 3620 Wh = 94 %",
+    "quelle": "https://www.smartzone.de/ecoflow-stream-5000-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite unabhängige Messung (Bestand: VoltAmpereLux-Video 0,80 PV-Roundtrip) — beide Messungen unabhängig voneinander bei ~80 %"
+  },
+  {
+    "hersteller": "Bluetti",
+    "modell": "Balco 260 + BC260 (5,12 kWh)",
+    "eta_rt_gemessen": 0.876,
+    "methode": "heise-Bestenlisten-Test: drei hintereinandergeschaltete Energiezähler (Zigbee, Tasmota/Refoss, Shelly Plug S Gen3); Ladung 5→100 % SoC mit ~800 W (Ø 5,49 kWh), Entladung 100→5 % mit ~800 W (Ø 4,81 kWh)",
+    "quelle": "https://www.heise.de/bestenlisten/testbericht/speicher-fuer-balkonkraftwerk-im-test-bluetti-balco-260-laedt-auch-per-ac/kwznv95",
+    "datenqualitaet": "B",
+    "anmerkung": "Bei 200 W Entladung nur ~79 % (abgeleitet, ungepaart); Standby ~20 W aus dem Akku; PC-WELT unabhängig: ~86 % (Shelly Plug S Gen3, 5→100 %); französische Messung 85,8 % bei 400 W; Smartzone an Basis-Einheit (2,56 kWh): 79 % (2283 Wh / 2900 Wh)"
+  },
+  {
+    "hersteller": "EcoFlow",
+    "modell": "Stream Ultra (1,92 kWh)",
+    "eta_rt_gemessen": 0.826,
+    "methode": "CHIP-Testcenter: Pfad 'PV zu Akku zu Hausnetz' bei 800 W Ausgangsleistung; gemessene Kapazität 1769 Wh",
+    "quelle": "https://www.chip.de/test-kaufberatung/haushalt-garten/balkonkraftwerk-speicher-test_f9a8afb8-5ab6-4c1c-9bb4-b1569a1ee808.html",
+    "datenqualitaet": "B",
+    "anmerkung": "energiemagazin mass dasselbe Basismodell (+AC Pro) bei 800 W DC→AC mit 89,3 % — anderer Messpfad (ohne AC-Ladestufe); Gerät unterhalb des bereits erfassten Stream Ultra X"
+  },
+  {
+    "hersteller": "Growatt",
+    "modell": "Nexa 2000 (2,048 kWh)",
+    "eta_rt_gemessen": 0.715,
+    "methode": "balkonkraftwerkberater.de: Shelly Smart Plug Gen3 AC-seitig, 14-Tage-Gesamtbilanz Überschuss-Ladung/Entladung über AC (28.285 Wh rein / 20.235 Wh raus), überwiegend kleine Entladelasten 100–300 W",
+    "quelle": "https://balkonkraftwerkberater.de/growatt-nexa-2000-im-test-erfahrungen/",
+    "datenqualitaet": "B",
+    "anmerkung": "Photovoltaikforum unabhängig bestätigt: 72,9 % (2108 Wh rein/1536 Wh raus, ~190 W), 64,2 % bei 150 W, 79,5 % bei Maximalleistung, 78,6 % bei ~700 W; Standby 8–12 W → effektiver Systemwirkungsgrad im Alltag ~54 %; Stiftung Warentest 04/2026 im Labor 83–88 % (Sekundärangabe); nutzbare Kapazität nur 1536 Wh (75 %); Vgl. baugleicher Noah-2000-Eintrag (DC→AC-Pfad: 89 % bei 800 W)"
+  }
+]

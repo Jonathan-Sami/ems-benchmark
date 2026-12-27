@@ -1,0 +1,85 @@
+[
+  {
+    "hersteller": "Jackery",
+    "modell": "SolarVault 3 Pro (JS3-2500PA-GY)",
+    "chemie": "LiFePO4 (LFP)",
+    "kapazitaet_nominal_kwh": 2.52,
+    "kapazitaet_nutzbar_kwh": 2.27,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 2.3,
+    "akkukopplung": "hybrid",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "WLAN/Bluetooth/Ethernet + Jackery App; 4 Modi (Eigenverbrauch, Tarifmodus inkl. dynamische Strompreise >860 Anbieter, benutzerdefiniert, KI-Smart); Null-Einspeisung nur mit Jackery Smart Meter (z. B. 3P) oder Shelly-kompatiblem Energiemonitor; keine offene Modbus-Doku gefunden",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://de.jackery.com/products/solarvault-3-pro",
+      "https://www.reichelt.de/de/de/shop/produkt/solarvault_3_pro_solarspeicher_2_5_kwh_2300_w_bypass-442101",
+      "https://flexisolar.de/products/jackery-solarvault-3-pro"
+    ],
+    "anmerkung": "Steckerfertiger Balkonspeicher mit integriertem WR (nur in DE verkauft, 0 % MwSt.): 2.520 Wh LFP (41,6 V/60,6 Ah, 6.000 Zyklen bei 90 % DoD → ~2,27 kWh nutzbar), 4 MPPT je 1.000 W (16-60 V, 28 A; 4.000 W PV gesamt). Netz-Ausgang in DE gesetzteskonform auf 800 W begrenzt (Gerät kann 1.200 W, Anhebung nur durch Fachpersonal), bidirektionaler AC-Eingang 2.300 W (Niedertarif-Laden), Bypass 2.300 W, EPS <20 ms/1.200 W. Erweiterbar mit 5× BP2500 auf 15,12 kWh, 3 Geräte parallel → 45,36 kWh. IP65, 10 Jahre Garantie. AC-Kopplung an bestehende PV/Mikro-WR möglich (Smart Sync an Off-Grid-Port). Round-Trip-Wirkungsgrad nicht publiziert (null). Vor Netzbetreiber-Anmeldung: Einspeisegerät, zusätzlich MaStR."
+  },
+  {
+    "hersteller": "Jackery",
+    "modell": "SolarVault 3 Pro Max",
+    "chemie": "LiFePO4 (LFP)",
+    "kapazitaet_nominal_kwh": 2.52,
+    "kapazitaet_nutzbar_kwh": 2.27,
+    "leistung_max_kw": 1.2,
+    "ladeleistung_max_kw": 2.3,
+    "akkukopplung": "hybrid",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "wie SolarVault 3 Pro (App, Smart Meter, KI-Modi)",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://de.jackery.com/products/solarvault-3-pro"
+    ],
+    "anmerkung": "Größere Variante der SolarVault-3-Serie: zusätzlich zur 4.000-W-MPPT-DC-Seite unterstützt sie bis 1.200 W Solareingang per Mikrowechselrichter-AC-Kopplung (Gesamteingang 5.200 W) und 800/1.200 W bidirektionale AC-Leistung. Detail-Datenblatt (Batterie-/EPS-Werte) nicht separat gefunden — Kernwerte aus Produktseite der Serie übernommen, daher B. Für DE-Balkonbetrieb gilt die 800-W-Einspeisegrenze."
+  },
+  {
+    "hersteller": "Jackery",
+    "modell": "Navi 2000 Balkonkraftwerk",
+    "chemie": "LiFePO4 (LFP)",
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "hybrid",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "nur Jackery Home App (WLAN/Bluetooth, Pflicht zur Aktivierung); Null-Einspeisung mit Shelly Plug S / Pro 3EM / Pro EM-50; ausdrücklich KEINE IoBroker/Home-Assistant-Integration",
+    "steuerbar_dynamisch": "eingeschränkt",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://de.jackery.com/pages/balkonkraftwerk-support"
+    ],
+    "anmerkung": "All-in-one-Balkonkraftwerk mit Speicher: PV-Eingang 1.600 W, 2-Kanal-MPPT, 17,5-60 V, max. Netzabgabe 800 W, Kapazität per Stapel-Akku auf bis zu 8 kWh erweiterbar (3 Akkus); Basis-Kapazität in den FAQ nicht beziffert (2-kWh-Klasse) → Felder null statt geraten. Entlade-Stop bei 10 % SoC (5-49 % einstellbar). Kein offener Datenzugriff (nur App) → für Fremd-EMS nur über Shelly-Zähler-Indirektsteuerung. Off-Grid-Modus + automatische Netz/Insel-Umschaltung vorhanden."
+  },
+  {
+    "hersteller": "Jackery",
+    "modell": "Explorer 2000 v2",
+    "chemie": "LiFePO4 (LFP)",
+    "kapazitaet_nominal_kwh": 2.042,
+    "kapazitaet_nutzbar_kwh": 1.74,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": 1.5,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Jackery App (Bluetooth/WLAN); keine Netz-/Einspeiseregelung",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://akkurat-gsv.de/shop/produkt/jackery-explorer-2000-v2-powerstation-2042wh-2200w-lifepo4/",
+      "https://www.balkonstrom.com/collections/powerstations"
+    ],
+    "anmerkung": "Tragbare Powerstation (2.042 Wh LFP, ~85 % nutzbar, 2.200 W AC-Dauer, 0-80 % in 52 min am Netz, Solar ~400 W, keine Zusatzakkus). Kein netzgekoppelter Ausgang → als 'Explorer mit Balkon-Setup' nur DC-Puffer (Modul direkt am Solareingang, Insel) oder Laden über Hausnetz; Nulleinspeisungs-Tricks mit Shelly+Mikro-WR betreffen andere Setups (balkonstrom-Werbung), nicht die Station selbst. leistung_max_kw null (keine Einspeisung); ladeleistung_max_kw ~1,5 kW abgeleitet aus 0-80 %/52 min — Herstellerwert nicht eindeutig, daher B. Datenqualität B: Händlerspezifikationen statt offiziellem Datenblatt."
+  }
+]

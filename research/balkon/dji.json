@@ -1,0 +1,47 @@
+[
+  {
+    "hersteller": "DJI",
+    "modell": "DJI Power 2000 (DYM2000H)",
+    "chemie": "LiFePO4 (LFP)",
+    "kapazitaet_nominal_kwh": 2.048,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 3.0,
+    "ladeleistung_max_kw": 2.2,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -10 bis +45 °C, Laden 0 bis +45 °C",
+    "ems_schnittstelle": "DJI Home App (WLAN/Bluetooth); Grid-Tied-ESS-Regelung nur über kompatible Shelly-Smart-Meter (Pro 3EM, Pro EM-50, 3EM-63W/63T Gen3, Pro 3EM 3CT 63); keine offene Modbus-/EMS-Schnittstelle dokumentiert",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.dji.com/power-2000/specs",
+      "https://cdn-reichelt.de/documents/datenblatt/D400/DJI_114357_DB-DE.pdf",
+      "https://www.notebookcheck.com/DJI-Power-2000-Powerstation-laesst-sich-dank-Update-jetzt-auch-als-Balkonkraftwerk-Speicher-nutzen.1080295.0.html",
+      "https://manuals.plus/m/a27a6d65a2d22c76a334586f43aca724cb433e37580daa4bc382cb022109a97d",
+      "https://techtest.org/dji-power-2000-test-2048-wh-powerstation-mit-batteriespeicher-support/"
+    ],
+    "anmerkung": "Powerstation 2.048 Wh LFP (4.000 Zyklen auf >80 %), AC-Ausgang EU 220-240 V/13,6 A = 3.000 W Dauer (Spitze 4.400 W), AC-Eingang 220-240 V/10 A (Schnellladen ~2.200 W, 0-80 % in 45 min), erweiterbar mit 10× Zusatzakku auf 22.528 Wh. KEIN eingebauter PV-Wechselrichter und kein direkter MC4-Solareingang: Solar nur über SDC-Zubehör (1,8-kW-Solar/Auto-Ladegerät oder 400-W-MPPT-Adaptermodul). 'Solar-Inverter-Funktion' im Balkon-Sinn = Grid-Tied-ESS-Feature per Firmware v01.00.12.00 (31.07.2025, zunächst DE/FR/ES) + v01.00.13.00 (Shelly-Support): AC-gekoppelter Speicher an normaler Schuko-Steckdose, erkennt Überschuss des vorhandenen Balkon-WR über Shelly-Zähler, lädt mit bis ~2.400 W und entlädt gedeckelt auf 800 W ins Hausnetz; Modi: Zeitplan, Max-Selbstverbrauch, Time-of-Use (manuelle Lade-/Entladeleistung). Wirkungsgrad/Round-Trip vom Hersteller nicht angegeben (null). Fürs Benchmark-Schema: leistung_max_kw = AC-Nennausgang 3,0 kW (Netzeinspeisung softwareseitig auf 800 W limitiert); akkukopplung 'ac', da Netzüberschuss-Kopplung."
+  },
+  {
+    "hersteller": "DJI",
+    "modell": "DJI Power 1000 (DYM1000H)",
+    "chemie": "LiFePO4 (LFP)",
+    "kapazitaet_nominal_kwh": 1.024,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 2.2,
+    "ladeleistung_max_kw": 1.2,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Betrieb -10 bis +45 °C, Laden 0 bis +45 °C",
+    "ems_schnittstelle": "DJI Home App (WLAN/Bluetooth); keine Grid-Tied-/Smart-Meter-Funktion, keine offene EMS-Schnittstelle",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.dji.com/power-1000/specs",
+      "https://dl.djicdn.com/downloads/DJI_Power_1000_Power_500/UM/20250121/DJI_Power_1000_500_User%20Manual_v1.03_en.pdf"
+    ],
+    "anmerkung": "Powerstation 1.024 Wh LFP (4.000 Zyklen auf >70 % bzw. 3.000 auf >80 % je nach Dokument), AC-Ausgang EU 220-240 V: 1.800 W Nenn / 2.200 W Dauer / 2.600 W kurz / 4.400 W Spitze, AC-Ladung 1.200 W, Bypass 2.200 W. Solar nur über SDC/SDC-Lite-Input (32-58,4 V, max 400 W) mit DJI-Zubehör — kein Netz-Rückspeisen, keine Balkon-ESS-Funktion (Grid-Tied ESS blieb zunächst der Power 2000 vorbehalten; für Power 1000 V2 ab 2026 sind Firmware-Updates mit ESS-Optimierung in Fachmedien erwähnt, aber auf DJI-DE-Seiten nicht bestätigt → bei Bedarf Einzelfallprüfung). Balkon-tauglich höchstens als DC-Solarpuffer (Modul direkt via Adapter) oder Notstrom; als Balkonspeicher mit Einspeisung nicht geeignet. leistung_max_kw = AC-Dauerausgang 2,2 kW (keine Netzeinspeisung)."
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "hersteller": "TSUN",
+    "modell": "TSOL-MS800 (Gen3, 2-in-1)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.967,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C (Derating >50 °C bei PV-Eingang 30 V)",
+    "ems_schnittstelle": "WiFi/Bluetooth (TSUN Cloud/App); kein offizieller Modbus-Anschluss am WR; Community-Zugriff über tsun-gen3-proxy (MQTT) bzw. OpenDTU (TSOL-M-Serie, firmwareabhängig)",
+    "steuerbar_dynamisch": "eingeschränkt",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tsun-ess.com/files/datasheet-gen3-microinverter-tsol-ms600ms700ms800.pdf",
+      "https://de.tsun-ess.com/static/upload/file/20250313/1741844392752961.pdf",
+      "https://www.photovoltaikforum.com/thread/216973-tsun-tsol-ms600-wechselrichter-mit-home-assistant-verbinden/?pageNo=2",
+      "https://github.com/s-allius/tsun-gen3-proxy/discussions/92"
+    ],
+    "anmerkung": "Balkon-Mikro-WR, 2 MPPT (je 300-550 Wp, max 60 V/14 A), Nennausgang 800 W. Datenblatt: Peak 96,7 %, CEC-gewichtet 96,5 %, EU-Effizienz 96,3 % (EN-Datenblatt) bzw. 96,5 % (DE-Datenblatt 2025), MPPT 99,9 %, Nachtverbrauch <50 mW — hier Peak-Wert eingetragen. Steuerbarkeit: Rated-Power/Limit ist setzbar (Modbus-Kommandos über Community-Proxy, z. B. 600→800 W Freischaltung), aber Werte gehen teils ins Flash und WR fährt nach Setzen von 0 W hoch — für echte dynamische Null-Einspeisung laut Community ungeeignet/nicht dokumentiert; keine offizielle EMS-Schnittstelle."
+  },
+  {
+    "hersteller": "TSUN",
+    "modell": "TSOL-MS600 (Gen3, 2-in-1)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.6,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.967,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C (Derating >50 °C)",
+    "ems_schnittstelle": "WiFi (Bluetooth); kein offizieller Modbus; tsun-gen3-proxy/OpenDTU (Community)",
+    "steuerbar_dynamisch": "eingeschränkt",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tsun-ess.com/files/datasheet-gen3-microinverter-tsol-ms600ms700ms800.pdf",
+      "https://gnulinux.ch/opendtu-ertrags%C3%BCberwachung-von-hoymiles-wechselrichter-ohne-cloud"
+    ],
+    "anmerkung": "Kleinste 2-in-1-Variante (600 W, 2 MPPT je 300-550 Wp). Gleiche Effizienzdaten wie MS800 (Peak 96,7 %, EU 96,3-96,5 %). OpenDTU unterstützt TSOL-M350/M800/M1600 (firmwareabhängig) inkl. Leistungsbegrenzung per MQTT; MS600 nur über Cloud-Proxy."
+  },
+  {
+    "hersteller": "TSUN",
+    "modell": "TSOL-MS1600 (Gen3 Plus, 4-in-1)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 1.6,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.967,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C (Derating >50 °C)",
+    "ems_schnittstelle": "WiFi-Modul (Bluetooth-App); MX-Varianten teils RS485; OpenDTU-Unterstützung (TSOL-M1600, firmwareabhängig)",
+    "steuerbar_dynamisch": "eingeschränkt",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tsun-ess.com/files/datasheet-gen3-plusmicroinverter-tsol-ms1600ms1800ms2000.pdf",
+      "https://www.engolit.de/wp-content/uploads/Datenblatt_TSUN_TSOL_MS_2000_800_Balcony.pdf"
+    ],
+    "anmerkung": "4 MPPT / 4 Eingänge (je 300-700+ Wp), Nennausgang 1600 W, Peak 96,7 %, EU-Effizienz 96,5 %, MPPT 99,9 %. Balkon-Version mit 5-m-Schuko-Endkabel erhältlich (>800 W in DE nicht als Steckersolargerät zulässig — nur mit Anmeldung/feste Installation). Über 800-W-Limit per Software-Begrenzung unsicher, da keine dokumentierte dynamische Limit-Schnittstelle."
+  },
+  {
+    "hersteller": "TSUN",
+    "modell": "TSOL-MS2000 (Gen3 Plus, 4-in-1)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 2.0,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.967,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C (Derating >50 °C)",
+    "ems_schnittstelle": "WiFi-Modul; Community-Proxy (tsun-gen3-proxy) mit Rated-Load-Setzung per MQTT/Modbus",
+    "steuerbar_dynamisch": "eingeschränkt",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tsun-ess.com/files/datasheet-gen3-plusmicroinverter-tsol-ms1600ms1800ms2000.pdf",
+      "https://github.com/s-allius/tsun-gen3-proxy/discussions/92"
+    ],
+    "anmerkung": "4 MPPT, Nennausgang 2000 W (Varianten MS2000(1500)=1500 W, MS2000(800)=800 W Balkon-Ausführung mit 3,5 A), Peak 96,7 %, EU 96,5 %. In DE als 2-kW-Version kein Steckersolargerät; die auf 600 W werksbegrenzten MS2000(600) waren per Community-Modbus-Kommando auf 800 W umstellbar (firmwareabhängig)."
+  },
+  {
+    "hersteller": "TSUN",
+    "modell": "TSOL-MS2000(800) Balcony",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.967,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C (Derating >50 °C)",
+    "ems_schnittstelle": "WiFi-Modul (TSUN App); keine offizielle Modbus-/EMS-Schnittstelle",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.tsun-ess.com/files/datasheet-balcony-microinverter-tsol-balcony-ms1600ms1800ms2000.pdf",
+      "https://www.engolit.de/wp-content/uploads/Datenblatt_TSUN_TSOL_MS_2000_800_Balcony.pdf"
+    ],
+    "anmerkung": "Balkonvariante des MS2000 auf 800 W Nennausgang (3,5 A) begrenzt, 4 MPPT je 300-700+ Wp, CEC 96,7 %. Mit 5-m-Schuko-Kabel als Plug-and-Play-Balkonkraftwerk-WR vermarktet. Fest auf 800 W konfiguriert — dynamische Leistungs-Vorgabe nicht vorgesehen."
+  },
+  {
+    "hersteller": "TSUN",
+    "modell": "TSOL-MX2250 (Gen3, 4-in-1)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 2.25,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.97,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C",
+    "ems_schnittstelle": "WiFi (Bluetooth) oder RS485",
+    "steuerbar_dynamisch": "eingeschränkt",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.tsun-ess.com/files/datasheetgen3-microinverter-4-in-1-0701.pdf",
+      "https://www.tsun-ess.com/files/tsun-catalogue-250630v3-3.pdf"
+    ],
+    "anmerkung": "Stärkster 4-in-1 (2250 W, Peak 97,0 %, EU-Effizienz 96,7 %, 4×18 A Eingang). Als einziger TSUN-WR mit RS485-Option laut Datenblatt — Modbus-Register dafür aber öffentlich und offiziell undokumentiert (Datenqualität B). Kein Steckersolargerät (>800 W). Auftrag nannte 'Portafalls WR' → als Portfolio gedeutet; MS300/350/400 (1-in-1) und MX800/900/1000 existieren ebenfalls, hier nicht einzeln aufgenommen."
+  }
+]

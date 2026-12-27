@@ -237,6 +237,10 @@ def _run_opts_v6(raw: dict) -> dict:
                                   kennfelder_db.wallbox_min_kw(wb_kb) or 1.0),
                     "p_max": _lim(wb.get("Höchstleistung in kW"),
                                   (wb_kb and wb_kb.get("leistung_kw")) or 11.0)},
+        # Balkon-Kraftwerk: optionale harte Einspeise-Obergrenze in kW
+        "grid_export_limit_kw": (float(str(zh.get("Max. Netzeinspeisung in kW")).strip())
+                                 if str(zh.get("Max. Netzeinspeisung in kW") or "").strip()
+                                 else None),
         # Gerät ohne Sensor => existiert für das Optimum nicht (Grenzen 0)
         "_devices_on": {"hp": bool(s(wp.get("Sensor"))),
                         "wb": bool(s(wb.get("Sensor")))},
@@ -253,7 +257,7 @@ def _run_opts_v6(raw: dict) -> dict:
 
 def run_opts(raw: dict) -> dict:
     """Deutsche Options-Schluessel -> internes Schema (mit Alt-Fallbacks)."""
-    if any(k in raw for k in ("HEMS", "Speicher", "Wärmepumpe", "Waermepumpe",
+    if any(k in raw for k in ("HEMS", "Zähler", "Speicher", "Wärmepumpe", "Waermepumpe",
                               "Wallbox", "Tarif")):
         return _run_opts_v6(raw)
     g = lambda k, d=None: raw.get(k, d)
@@ -596,6 +600,12 @@ def run_one_day(con, o: dict, day: dtm.date, tz, quiet_empty=False):
     supply = float(np.max(dd.pv)) if dd.pv.size else 0.0
     cfg.grid_import_max = max(gi, absorb, 1.0)
     cfg.grid_export_max = max(ge, supply + float(b["p_discharge_max"]), 1.0)
+    # Optionaler Nutzer-Deckel (Balkon-Kraftwerk: 0,8 kW Einspeise-Limit).
+    # Wirkt nur als Obergrenze und bleibt immer >= gemessenes Tagesmaximum,
+    # damit ein Tag durch eine zu niedrige Eingabe nie "unmoeglich" wird.
+    exp_cap = o.get("grid_export_limit_kw")
+    if exp_cap:
+        cfg.grid_export_max = min(cfg.grid_export_max, max(float(exp_cap), ge))
     # Geraete-Grenzen bleiben, wie konfiguriert bzw. vom Kennfeld gesetzt:
     # eine Messwert-Relaxierung der Modulationsgrenzen wurde verworfen — der
     # WP-Sensor misst Standby/Umwaelzpumpen (~30 W) mit, und das Optimum hat

@@ -76,8 +76,9 @@ def _sel_modelle(modelle, eigene_label):
     optionen = [{"value": EIGENE_ANGABE, "label": eigene_label}]
     for m in sorted(modelle, key=lambda m: (m["hersteller"].lower(),
                                             m["modell"].lower())):
+        prefix = "☀ " if m.get("kategorie") == "balkon" else ""
         optionen.append({"value": m["wert"],
-                         "label": f'{m["hersteller"]} — {m["modell"]} · {_kurz(m)}'})
+                         "label": f'{prefix}{m["hersteller"]} — {m["modell"]} · {_kurz(m)}'})
     return selector.SelectSelector(
         selector.SelectSelectorConfig(options=optionen, mode="dropdown"))
 
@@ -133,6 +134,7 @@ def schema_zaehler(p):
         _opt("Netz Bezug (nur bei getrennten Sensoren)", p): _ent(device_class="power"),
         _opt("Netz Einspeisung (nur bei getrennten Sensoren)", p): _ent(device_class="power"),
         _opt("Hausverbrauch", p): _ent(device_class="power"),
+        _opt("Max. Netzeinspeisung in kW", p): _num(0.05, 100, 0.05, "kW"),
     })
 
 

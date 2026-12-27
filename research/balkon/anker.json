@@ -1,0 +1,130 @@
+[
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "Solarbank 1 E1600 (A17C0)",
+    "chemie": "LFP",
+    "kapazitaet_nominal_kwh": 1.6,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 0.8,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0~55 °C, Entladen -20~55 °C",
+    "ems_schnittstelle": "App/Cloud (Bluetooth + WLAN 2.4 GHz), kein Modbus; 0W-Schalter für Mikrowechselrichter-Drittanbieter",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.top-photovoltaik.at/stromspeicher/anker/anker-solix-solarbank-1-e1600-solarstromspeicher-16-kwh/",
+      "https://alpha-solar.shop/anker-solix-solarbank-1-e1600-asx16001.1"
+    ],
+    "anmerkung": "1. Generation (EOL, Nachfolger Solarbank 2/3). DC-gekoppelter Speicher (MC4, 11-60 V) für externen Mikrowechselrichter, kein integrierter Wechselrichter — 800 W beziehen sich auf DC Ein-/Ausgang. Aufgabe nannte 'Solarbank 1 Pro/Pro XL': ein Modell mit diesem exakten Namen existiert nicht, das 1.-Gen-Produkt heißt Solarbank 1 E1600. Erweiterbar durch zweite Einheit (3.2 kWh)."
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "Solarbank 2 E1600 Pro (A17C1)",
+    "chemie": "LFP",
+    "kapazitaet_nominal_kwh": 1.6,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 2.0,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis 55 °C (Laden und Entladen, aktive Heizung unter 0 °C)",
+    "ems_schnittstelle": "App/Cloud (Bluetooth + WLAN 2.4 GHz) + Anker Smart Meter (WLAN/BT/RS485), kein offenes Modbus",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.ankersolix.com/de/products/a17c13z1",
+      "https://service.anker.com/de/article-description/Was-sind-die-wichtigsten-Spezifikationen-der-Solarbank-2-E1600-Pro-Plus",
+      "https://shop.retesol.com/media/5f/00/d1/1744284045/102567_A17C1_Datasheet_DE%20%20BKW.pdf"
+    ],
+    "anmerkung": "Integrierter Mikrowechselrichter, max. 800 W AC-Einspeisung (DE-konform), einstellbar in 10-W-Schritten. 4 MPPT, 2400 W PV-Eingang (in DE nur 2000 W PV zulässig). Max. Ladeleistung 2000 W nur mit Erweiterungsakku (solo 1000 W). Notstrom-Ausgang 1000 W. Mit bis zu 5× BP1600 auf 9.6 kWh erweiterbar. Dynamische Überschusssteuerung nur mit Anker Smart Meter (Eigenverbrauchsmodus)."
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "Solarbank 2 E1600 Plus (A17C3)",
+    "chemie": "LFP",
+    "kapazitaet_nominal_kwh": 1.6,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 2.0,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis 55 °C (Laden und Entladen)",
+    "ems_schnittstelle": "App/Cloud (Bluetooth + WLAN 2.4 GHz) + Anker Smart Meter, kein offenes Modbus",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://service.anker.com/de/article-description/Was-sind-die-wichtigsten-Spezifikationen-der-Solarbank-2-E1600-Pro-Plus",
+      "https://www.tornasol.energy/cdn/shop/files/Anker_SOLIX_Solarbank_2_E1600_Pro_Datasheet-EN.pdf?v=9208997572770743535"
+    ],
+    "anmerkung": "Wie 2 Pro, aber 2 MPPT / 1200 W PV-Eingang, kein Notstrom-/Insel-Ausgang. Max. 800 W AC-Einspeisung, 10-W-Raster. Mit bis zu 5× BP1600 auf 9.6 kWh erweiterbar. Aufgabe nannte '2 Pro Plus' — offizielle Modellnamen sind 'Solarbank 2 E1600 Pro' und 'Solarbank 2 E1600 Plus' (zwei getrennte Modelle)."
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "Solarbank 2 E1600 AC (A17C2)",
+    "chemie": "LFP",
+    "kapazitaet_nominal_kwh": 1.6,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis 55 °C",
+    "ems_schnittstelle": "App/Cloud (Bluetooth + WLAN) + Anker Smart Meter, kein offenes Modbus",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.computerbild.de/artikel/cb-Tests-Energie-Anker-Solix-Solarbank-3-Pro-Balkonkraftwerk-Speicher-Test-39604695.html"
+    ],
+    "anmerkung": "Nicht in der Aufgabenliste, aber reales DE-Modell: AC-Kopplung — AC-Buchse nimmt die Leistung eines externen (bestehenden) Mikrowechselrichters auf (max. laut Computerbild-Tabelle 800 W), 2×600 W PV zusätzlich direkt möglich. 1600 Wh, erweiterbar mit BP1600/BP2700. Daten nur aus Sekundärquelle (ComputerBase/ComputerBild), daher B."
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "Solarbank 3 E2700 Pro (A17C5)",
+    "chemie": "LFP",
+    "kapazitaet_nominal_kwh": 2.688,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 1.2,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis 55 °C (Betrieb)",
+    "ems_schnittstelle": "App/Cloud (Bluetooth + WLAN) + Anker Smart Meter, Prognose-Funktion 'Anker Intelligence', dynamische Tarife (Nord Pool); kein offenes Modbus",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.ankersolix.com/de/balkonkraftwerk-mit-speicher/solarbank3-a17c5",
+      "https://de.ankersolix.com/products/a17c5",
+      "https://www.notebookcheck.com/Maechtiges-Balkonkraftwerk-System-mit-KI-Anker-Solix-Solarbank-3-Pro-im-Praxis-Test.1030280.0.html"
+    ],
+    "anmerkung": "Bidirektionaler Wechselrichter: datenblattmäßig max. 1200 W AC-Ein-/Ausgang, DE-Verkaufskonfiguration auf 800 W Einspeisung begrenzt (MSEBG; Handel/Tests listen 800 W Wechselrichter-Ausgangsleistung) — hier konservativ 0.8 kW eingetragen. 4 MPPT, 3600 W PV-Eingang (nur mit mind. 1 BP2700; Basis solo 1800 W Ladeleistung), bis 8 Module. Notstrom 1200 W (mit Zusatzakku), Bypass 2000 W. Mit 5× BP2700 auf 16.128 Wh erweiterbar, abwärtskompatibel zu BP1600. Aufgabe nannte 'Solarbank 3 Pro E1600+': ein DE-Modell 'Solarbank 3 E1600' ist nicht belegbar — Solarbank 3 gibt es als E2700 Pro; 'E1600+' verweist vermutlich auf BP1600-Erweiterbarkeit."
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "SOLIX S2000 (AS220)",
+    "chemie": "LFP",
+    "kapazitaet_nominal_kwh": 2.0,
+    "kapazitaet_nutzbar_kwh": 1.893,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": 1.15,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": 0.775,
+    "temp_bereich": "Laden 0~40 °C, Entladen -20~40 °C",
+    "ems_schnittstelle": "App (WLAN + Bluetooth): Modi Standard/USV, Zeittarif, Eigenverbrauch, Backup; kein Modbus",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.ankersolix.com/de/s2000",
+      "https://solarkasten.de/rezension/anker-solix-s2000/",
+      "https://www.main-balkonkraftwerk.de/powerstations/anker-solix-s2000/"
+    ],
+    "anmerkung": "Tragbare Powerstation, KEIN Balkonkraftwerk-Speicher: keine Netzeinspeisung (Handbuch beschreibt nur Verbraucher-/Bypass-Steckdosen), daher leistung_max_kw=null. AC-Ladung 1150 W (UltraFast per App 1500 W lt. Anker / 1600 W lt. Handbuch), Solar nur XT60i max. 400 W. AC-Dauer 1500 W, Spitze 3000 W, Bypass 2300 W. eta_gemessen 0.775 = Roundtrip aus techtest.org-Messung (2449 Wh rein / ~1893 Wh raus, Mittelwert 1.893 Wh = ~95% nutzbar); Notebookcheck maß ~0.78. Kapazität: Anker nennt 2000 Wh, Handbuch/Listungen teils 2010 Wh. Aufgabe nannte zusätzlich 'S2000H' und 'S3000': keine belegbaren DE-Modelle (Anker hat F3000/C3000, aber kein S2000H/S3000) — nicht aufgenommen."
+  }
+]

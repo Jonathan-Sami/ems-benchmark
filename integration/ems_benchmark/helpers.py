@@ -23,6 +23,7 @@ ZAHLER_KEYS = [
     "Netz Bezug (nur bei getrennten Sensoren)",
     "Netz Einspeisung (nur bei getrennten Sensoren)",
     "Hausverbrauch",
+    "Max. Netzeinspeisung in kW",
 ]
 SPEICHER_KEYS = [
     "Speicher-Modell",

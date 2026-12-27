@@ -1,0 +1,86 @@
+[
+  {
+    "hersteller": "SunLit (SunEnergyXT)",
+    "modell": "BK215 Kopfspeicher",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 2.15,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": 1.6,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden/Entladen -20 bis 40 °C (Heizfunktion unter 5 °C), Lagerung -20 bis 45 °C",
+    "ems_schnittstelle": "Wi-Fi/Bluetooth + SunLit-Solar-/SunEnergyXT-App; Shelly-Integration (Pro 3EM), Home-Assistant-Anbindung vorhanden; kein Modbus am Gerät",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://d1skj1m2vbh93t.cloudfront.net/Balcony+energy+storage/Head+storage+BK215/Technisches+Datenblatt+fu%CC%88r+BK215_2025.pdf",
+      "https://solarscouts.de/mediafiles/Sonstiges/SunLit%20BK215-Technisches%20Datenblatt(DE).pdf",
+      "https://power2live.de/media/79/11/d2/1732698969/SunLit%20Solar_Produktkatalog_2024.pdf"
+    ],
+    "anmerkung": "DC-Kopfspeicher OHNE eigenen Wechselrichter: Ausgänge 2x 33,6-43,2 V/50 A (max. 1920 W DC) speisen externen Mikrowechselrichter (Deye/Hoymiles/APsystems, kompatibel laut Liste) — AC-Einspeisegrenze 800 W kommt vom externen WR, daher leistung_max_kw null. PV-Eingang 2x MPPT je 800 W (10-80 V/20 A, ges. 1600 W). 6000 Zyklen (25 °C, 20-80 % SoC, 0,75C/0,9C, EoL 70 %); älteres Datenblatt nennt 3000+ Zyklen >=80 % — widersprüchlich. Empfohlener max. SoC <=90 %, per App einstellbar -> nutzbare Kapazität nicht spezifiziert. Erweiterbar mit 3x B215 auf 8,6 kWh. Modell seit 2025 abgekündigt, Nachfolger BK215 Plus. Marke SunLit Solar heißt seit Nov. 2025 SunEnergyXT."
+  },
+  {
+    "hersteller": "SunLit (SunEnergyXT)",
+    "modell": "B215 Erweiterungsspeicher",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 2.15,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": 0.8,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden/Entladen -20 bis 40 °C (Heizfunktion unter 5 °C)",
+    "ems_schnittstelle": "keine eigene (nur über Kopfspeicher BK215)",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://d1skj1m2vbh93t.cloudfront.net/Balcony+energy+storage/Head+storage+BK215/Technisches+Datenblatt+fu%CC%88r+BK215_2025.pdf",
+      "https://solarscouts.de/mediafiles/Sonstiges/SunLit%20BK215-Technisches%20Datenblatt(DE).pdf"
+    ],
+    "anmerkung": "Paralleler DC-Erweiterungsspeicher mit 1x MPPT-Eingang (max. 800 W), wird vom BK215-Kopfspeicher mitgesteuert (gleichmäßiges Laden/Entladen)."
+  },
+  {
+    "hersteller": "SunEnergyXT (ehem. SunLit Solar)",
+    "modell": "BK215 Plus Kopfspeicher",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 2.15,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": 1.6,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis 45 °C Betrieb (20-30 °C optimal)",
+    "ems_schnittstelle": "App + Shelly/EcoTracker/bitShake/DTU, Home Assistant",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.sunenergyxt.com/details-speichersysteme-bk215-b215-plus"
+    ],
+    "anmerkung": "Nachfolger BK215 (Serie 1 ausverkauft). Ausgänge 4x 33,6-43,2 V/25 A, Nennleistung 2000 W (ab 2 Speichern 2400 W); Eingang 2x 10-60 V/22 A je 800 W. Wieder DC-System ohne WR -> AC-Limit vom externen WR (z. B. Deye SUN-M 800 W). Mit bidirektionalem WR EV3600 (3,68 kW 1-ph / 11 kW 3-ph, notstromfähig) auch als Haus-/Wallbox-Speicher nutzbar — dann kein BKW mehr. BK215 Plus steuert keine alten B215. Modelle 'BK600', 'BK800', 'BK1200', 'BK2000' sind im SunLit-/SunEnergyXT-Sortiment NICHT auffindbar (Suche Nov/Dez 2026) — vermutlich erfundene/verwechselte Bezeichnungen; nächstliegende reale Produkte: SunEnergyXT 500 (800 W/5 kWh) und 500 PRO (2,4 kW/5 kWh)."
+  },
+  {
+    "hersteller": "SunEnergyXT (ehem. SunLit Solar)",
+    "modell": "SunEnergyXT 500",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 5.0,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "hybrid",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "App; offene Schnittstelle nicht belegt",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.stw-balkon.de/collections/sunlit-speichersysteme",
+      "https://www.stw-balkon.de/blogs/news/sunlit-speicher-ev3600-vergleich"
+    ],
+    "anmerkung": "All-in-One-Balkonspeicher der Nachfolgemarke: 5 kWh / 800 W (500) bzw. 5 kWh / 2400 W (500 PRO), Erweiterung B500 à 5 kWh; AC-Ladefunktion für dynamische Tarife laut Händler. Nur Händlerangaben, kein Datenblatt ausgewertet -> C. 500 PRO überschreitet 800-W-Limit."
+  }
+]

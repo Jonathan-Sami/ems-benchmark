@@ -254,6 +254,14 @@ check("alt devices snake_case-Fallback",
       daemon.run_opts({"Geräte": {"hersteller_hems": "Tibber"}})["devices"]["ems_product"] == "Tibber")
 check("alt devices: leerer String faellt NICHT durch (Charakterisierung)",
       daemon.run_opts({"Geräte": {"HEMS": "", "hersteller_hems": "Tibber"}})["devices"]["ems_product"] == "")
+check("Balkon: Max. Netzeinspeisung als String -> float",
+      daemon.run_opts({"Zähler": {"Max. Netzeinspeisung in kW": "0.8"}})["grid_export_limit_kw"] == 0.8)
+check("Balkon: Max. Netzeinspeisung als float bleibt float",
+      daemon.run_opts({"Zähler": {"Max. Netzeinspeisung in kW": 0.8}})["grid_export_limit_kw"] == 0.8)
+check("Balkon: ohne Feld -> None (kein Limit)",
+      daemon.run_opts({"Zähler": {}})["grid_export_limit_kw"] is None)
+check("Balkon: leerer String -> None",
+      daemon.run_opts({"Zähler": {"Max. Netzeinspeisung in kW": "  "}})["grid_export_limit_kw"] is None)
 
 print()
 if fails:

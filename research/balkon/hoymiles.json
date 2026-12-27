@@ -1,0 +1,132 @@
+[
+  {
+    "hersteller": "Hoymiles",
+    "modell": "HMS-800W-2T",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.967,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C",
+    "ems_schnittstelle": "WLAN integriert (S-Miles Cloud/App); lokale Steuerung per OpenDTU/AhoyDTU (Sub-1G); Modbus RTU/TCP nur über Gateway DTU-Pro-S",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://cdn-reichelt.de/documents/datenblatt/D400/HO_HMS-800W-2T_DB-DE.pdf",
+      "https://www.mikrocontroller.net/attachment/552319/Technical-Note-Modbus-implementation-using-3Gen-DTU-Pro-V1.2.pdf",
+      "https://github.com/tbnobody/OpenDTU/issues/2784"
+    ],
+    "anmerkung": "Mikro-WR für Balkonkraftwerk (Plug-and-Play, Flex-S3/Schuko optional). 2 MPPT, je 320-540+ W Module, max 65 V Eingang. Spitzenwirkungsgrad 96,70 % (MPPT-Nennwirkungsgrad 99,80 %; nachtaktiver Verbrauch <50 mW). Wirkungsgrad als CEC-Spitzenwert — unter DE-Lastprofil typisch niedriger. Leistungsbegrenzung per Modbus-Register 'Limit Active Power' (0xC001, 2-100 %) über DTU-Pro-S bzw. OpenDTU ActivePowerControl — dynamische Null-Einspeise-/Überschusssteuerung möglich; HMS-Firmware >=1.1.12/2.0.4 hat Änderungen bei persistenten Limits (OpenDTU-Issue #2784). 800 VA passt exakt zum DE-Einspeiselimit."
+  },
+  {
+    "hersteller": "Hoymiles",
+    "modell": "HMS-450-1T (HMS-1T-Serie 400/450/500)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.45,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.965,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C",
+    "ems_schnittstelle": "Sub-1G zu DTU bzw. WLAN-Varianten (W-Modelle) zu S-Miles; Modbus über DTU-Pro-S",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://de.enfsolar.com/pv/inverter-datasheet/16096",
+      "https://www.mikrocontroller.net/attachment/552319/Technical-Note-Modbus-implementation-using-3Gen-DTU-Pro-V1.2.pdf"
+    ],
+    "anmerkung": "Kleine 1-MPPT-Variante (HMS-400/450/500-1T, max. AC 0,4/0,45/0,5 kW, Max-Wirkungsgrad 96,5 % laut ENF-Solar-Datenbankeintrag, sekundäre Quelle → B). Eintrag 'HMS-450W-4T' aus dem Auftrag existiert so nicht: 4-MPPT-Modelle beginnen bei HMS-1600-4T; 450 VA gibt es nur als 1T. Für 1 Modul am Balkon."
+  },
+  {
+    "hersteller": "Hoymiles",
+    "modell": "HMS-2000-4T",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 2.0,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.965,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C",
+    "ems_schnittstelle": "Sub-1G zu DTU-Pro-S; Modbus RTU (RS485) / Modbus TCP (Ethernet, Port 502); OpenDTU/AhoyDTU alternativ",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.hoymiles.com/uploadfile/1/202506/2ad290effd.pdf",
+      "https://www.mikrocontroller.net/attachment/552319/Technical-Note-Modbus-implementation-using-3Gen-DTU-Pro-V1.2.pdf",
+      "https://github.com/tbnobody/OpenDTU/issues/2784"
+    ],
+    "anmerkung": "4 MPPT (je 400-670+ W, max 65 V), Nennausgang 2000 VA, Spitzenwirkungsgrad 96,50 %. Kein Steckersolargerät mehr (>800 VA): in DE anzumelden, feste Installation erforderlich; für Balkon-Nur-PV-Betrieb über 800 W nur mit begrenztem Betrieb sinnvoll — Leistung per Modbus auf ≤800 W (bzw. 0 %) begrenzbbar, dann faktisch erdgrenzt. HMS-Firmware ab 1.1.12/2.0.4: persistente Limits nur mit korrektem PowerLimitControlType 0x0003 (OpenDTU)."
+  },
+  {
+    "hersteller": "Hoymiles",
+    "modell": "HMT-2250-6T",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 2.25,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.965,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C",
+    "ems_schnittstelle": "Sub-1G zu DTU-Pro-S; Modbus RTU/TCP; Sunspec WMaxLimPct (Register 40189) für Leistungs-Vorgabe",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://cdn-reichelt.de/documents/datenblatt/D400/HO_HMT-22506T_DS-DE.pdf",
+      "https://www.mikrocontroller.net/attachment/552319/Technical-Note-Modbus-implementation-using-3Gen-DTU-Pro-V1.2.pdf",
+      "https://www.photovoltaikforum.com/thread/266196-anleitung-hoymiles-hmt-hms-und-hm-wechselrichter-mit-dtu-pro-s-nach-9a-steuerbar/"
+    ],
+    "anmerkung": "Dreiphasiger Mikro-WR (3W+N+PE, 230/400 V), 6 Eingänge / 3 MPPT, CEC-Spitzenwirkungsgrad 96,5 %. Für Balkon-Kontext: dreiphasige Einspeisung mit Phasenabgleich (je Phase ≤800 VA gesamt), §9a-Leistungsvorgabe per DTU-Pro-S + Zähler bzw. Modbus dokumentiert (Photovoltaikforum-Anleitung). Auftrag nannte 'HMT 1500/2250/3000': HMT-1500 und HMT-3000 sind in Hoymiles-Datenblättern nicht nachweisbar; reale Baureihen sind HMT-1800/2250-6T und HMT-1600/1800/2000-4T."
+  },
+  {
+    "hersteller": "Hoymiles",
+    "modell": "HMT-1800-6T",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 1.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.965,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C",
+    "ems_schnittstelle": "Sub-1G zu DTU-Pro-S; Modbus RTU/TCP",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://cdn-reichelt.de/documents/datenblatt/D400/HO_HMT-22506T_DS-DE.pdf",
+      "https://pvundso.de/Doku/Hoymiles/HMT/User-Manual_HMT-18002250_EU_DE_V202409.pdf"
+    ],
+    "anmerkung": "Dreiphasig, 6 Eingänge (3 MPPT × 2), Nennausgang 1800 VA, CEC-Spitzenwirkungsgrad 96,5 %, MPPT-Nennwirkungsgrad 99,8 %. Gleiche Steuerbarkeit wie HMT-2250-6T."
+  },
+  {
+    "hersteller": "Hoymiles",
+    "modell": "MI-800",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.967,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C",
+    "ems_schnittstelle": "2,4-GHz-Proprietär-RF zu Hoymiles DTU; Modbus nur über DTU-Pro (Register 0xC001 Limit Active Power, 10-100 % für MI-Serie)",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solartex.cl/tienda/wp-content/uploads/2023/07/MI-600-700-800.pdf",
+      "https://www.mikrocontroller.net/attachment/552319/Technical-Note-Modbus-implementation-using-3Gen-DTU-Pro-V1.2.pdf",
+      "https://hoymiles.com/de/products/microinverter/single-phase"
+    ],
+    "anmerkung": "Ältere 2-in-1-Baureihe (MI-600/700/800), Peak-Wirkungsgrad 96,70 %, CEC-gewichtet 96,50 %, MPPT-Nennwirkungsgrad 99,80 %. Unterstützt 'Zero Export Control' via DTU. MI-Serie wird laut Hoymiles-DE-Seite nur noch als HM-Nachfolger-Kontext geführt (HM-600/700/800 aktuell, CEC-Peak 96,70 %); MI-800 nicht mehr aktiv vermarktet — Beschaffung nur gebraucht/Restposten. Modbus-Limit bei MI-Serie min. 10 % (HM: 2 %)."
+  }
+]

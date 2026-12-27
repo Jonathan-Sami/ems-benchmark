@@ -1,0 +1,67 @@
+[
+  {
+    "hersteller": "Solakon",
+    "modell": "Solakon ONE (WF2000M)",
+    "chemie": "LiFePO4 (LFP)",
+    "kapazitaet_nominal_kwh": 2.11,
+    "kapazitaet_nutzbar_kwh": 1.9,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 3.8,
+    "akkukopplung": "hybrid",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C (Batterieheizung)",
+    "ems_schnittstelle": "WLAN/Bluetooth/LAN/RS485; Solakon App; öffentlich dokumentiertes Modbus-Protokoll (Downloadbereich); Smart Meter optional",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solakon.de/cdn/shop/files/Solakon_ONE_Datenblatt.pdf",
+      "https://www.solakon.de/products/solakon-one",
+      "https://www.solakon.de/pages/downloadbereich",
+      "https://balkon-kraft-werke.de/ratgeber/solakon-one/"
+    ],
+    "anmerkung": "All-in-one-Balkonspeicher (Hardware von Fox ESS, Modell WF2000M; Marke Solakon GmbH, Schwäbisch Hall): 2,11 kWh LFP (35,2 V/60 Ah, 31,9-40,15 V), nutzbar laut heise-Test ~1,9 kWh. 4 MPPT je 1 String, PV gesamt max 2.600 W (10-60 V, 20 A). AC-Ausgang netzgekoppelt 800 W (Nennleistung, balkonkonform), AC-Eingang bidirektional 1.200 VA, EPS/Notstrom 1.200 VA, Bypass bis 2.200 W; Gesamtladung max 3.800 W (PV 2.600 + AC 1.200). Erweiterbar mit 5× WF2000E auf 12,66 kWh. IP65, bodenmontierbar, EN50549/VDE-AR-N 4105 (NA-Schutz-Zertifikat vorhanden). Modbus-Protokoll offiziell veröffentlicht → in Fremd-EMS integrierbar. Round-Trip-Wirkungsgrad im Datenblatt nicht angegeben (null). Sets: onLite (900 W), onBasic (1.000 W), onPower (2.000 W PV) — jeweils mit Marstek MST-MI0800W (früher Growatt NEO/FoxESS/APsystems)."
+  },
+  {
+    "hersteller": "Solakon",
+    "modell": "Solakon ONE Erweiterung (WF2000E)",
+    "chemie": "LiFePO4 (LFP)",
+    "kapazitaet_nominal_kwh": 2.11,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "nur über Hauptspeicher Solakon ONE (WF2000M)",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.solakon.de/cdn/shop/files/Solakon_ONE_Datenblatt.pdf",
+      "https://www.main-balkonkraftwerk.de/speicher/solakon-one/"
+    ],
+    "anmerkung": "Stapelbarer Erweiterungsspeicher 2,11 kWh (24 kg, IP65) ohne eigenen Wechselrichter — max 5 Stück pro ONE (Gesamt 12,66 kWh). Eigene Lade-/Entladedaten nicht separat dokumentiert (Daisy-Stack über den Hauptspeicher)."
+  },
+  {
+    "hersteller": "Solakon (Zukauf: Marstek)",
+    "modell": "Marstek MST-MI0800W (Set-Wechselrichter onLite/onBasic/onPower)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.965,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C",
+    "ems_schnittstelle": "nicht dokumentiert (Solakon-FAQ: Marstek-Gerät ohne offene EMS-Schnittstelle in diesem Kontext)",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://www.solakon.de/collections/wechselrichter",
+      "https://balkon-kraft-werke.de/ratgeber/solakon-firma-herkunft/"
+    ],
+    "anmerkung": "Mikro-WR mit 2 MPPT (je 320-540+ W Module), max. Wirkungsgrad 96,5 %, MPPT-Wirkungsgrad 99,8 %, IP67, galvanische Trennung, NA-Schutz VDE-AR-N 4105 (Zert. U24-0503 nach DIN VDE V 0124-100), Nachtverbrauch <50 mW, 10 Jahre Garantie. Solakon ist Marke/Händler — Wechselrichter wird zugekauft (Stand 12/2026 Marstek; ältere Sets: Growatt NEO, FoxESS, APsystems EZ1 → Datenblatt je Set prüfen!). Steuerbarkeit per Modbus für diese Variante nicht dokumentiert (Marstek-Geräte teils mit Bluetooth-Ökosystem, hier nicht verifiziert → B)."
+  }
+]

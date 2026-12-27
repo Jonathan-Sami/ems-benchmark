@@ -1,0 +1,24 @@
+[
+  {
+    "hersteller": "Vever",
+    "modell": null,
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "steuerbar_dynamisch": null,
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://www.vever.com/en",
+      "https://linkedin.com/company/vever",
+      "https://linkedin.com/company/indevolt"
+    ],
+    "anmerkung": "C-Stub: Für den DE-Markt war keine Vever-Balkon-Speicher-Serie 'SOL' oder 'BK' auffindbar (Suchstand Dez 2026, mehrere Suchanfragen). 'Vever' ist als Marke primär ein französisches Schmuckhaus (vever.com, Paris); ein niederländischer Vever-Kontext (EV-Zubehör) ohne belegbare Balkonkraftwerk-Speicherprodukte. Eine BK-Serie existiert bei Indevolt (Power Genius GmbH, Taufkirchen: 'BK'- und 'SolidFLEX'-Serie) — mögliche Namensverwechslung in der Aufgabenstellung. Keine Daten erfunden; alle Felder null. Bei Bedarf Marke beim Auftraggeber verifizieren (z. B. Vever vs. Indevolt vs. VeStore)."
+  }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "hersteller": "APsystems",
+    "modell": "EZ1-M (EZ1-M-EU 800 W)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.967,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C",
+    "ems_schnittstelle": "WLAN/Bluetooth integriert; lokale HTTP-API am WR (Port 8050, setMaxPower 30-800 W), Home-Assistant-Integration (Sonnenladen/APsystems-EZ1-API); AP EasyPower Cloud",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://global.apsystems.com/wp-content/uploads/2025/04/4306626202_APsystems-Microinverter-EZ1-M-EZ1-H-For-EMEA-Datasheet_-Rev1.1_2024-12-09-BC01.pdf",
+      "https://shop.krannich-solar.com/en-de/product-downloads/0154418/EZ1-M-EU-800W/Datasheet-DE.pdf",
+      "https://sonnenladengmbh.github.io/APsystems-EZ1-API/api/",
+      "https://selbstbau-pv.de/blogs/mikrowechselrichter/ist-eine-nulleinspeisung-oder-zero-export-mit-einem-apsystems-ez1-m-moeglich"
+    ],
+    "anmerkung": "Balkon-/DIY-Mikro-WR (3. Gen, 2 MPPT, je 300-730 Wp, max 60 V/20A je Eingang). Max. Dauer-Ausgangsleistung 799 VA (Werkseinstellung teils 600 VA, per App auf 800 VA hebbar). Wirkungsgrad: Datenblatt Rev1.2 (2023) nennt 96,7 % Peak, ältere DE-Rev1.0 nannte 97,3 % — hier der neuere/konservativere Wert; MPPT-Nennwirkungsgrad 99,5 %, Nachtverbrauch 20 mW. Als einziger Balkon-WR ohne Gateway lokal per API stufenlos 30-800 W steuerbar (Zero-Export möglich; neuere Firmware begrenzt im RAM statt Flash, kein Flash-Verschleiß mehr). Auftragsbezeichnung 'EZ1-M 800B' als eigenes Modell nicht nachweisbar — gemeint ist die 800-W-Version des EZ1-M. Max. 2 Geräte koppelbar; für Balkon-Dach-Mischsets beliebt."
+  },
+  {
+    "hersteller": "APsystems",
+    "modell": "EZ1-H",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.96,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.967,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C",
+    "ems_schnittstelle": "wie EZ1-M: WLAN/Bluetooth, lokale API, AP EasyPower",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://global.apsystems.com/wp-content/uploads/2025/04/4306626202_APsystems-Microinverter-EZ1-M-EZ1-H-For-EMEA-Datasheet_-Rev1.1_2024-12-09-BC01.pdf"
+    ],
+    "anmerkung": "Größere EZ1-Variante mit 960 VA Dauer-Ausgang (410-760 Wp Module je Eingang). Überschreitet das DE-Einspeiselimit von 800 W — für Steckersolar in DE nur gedrosselt bzw. als fest installierte 1-kW-Anlage mit Anmeldung relevant. Gleiche Effizienzdaten wie EZ1-M (Peak 96,7 % Rev1.2)."
+  },
+  {
+    "hersteller": "APsystems",
+    "modell": "DS3-M (DS3-Serie: DS3-S/DS3-L/DS3/DS3-H)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.799,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.973,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C",
+    "ems_schnittstelle": "Verschlüsseltes ZigBee zu ECU-Gateway (ECU-C/ECU-R); ECU-C bietet SunSpec Modbus TCP (Port 502): WMaxLimPct (40189) + WMaxLim_Ena (40193), Regelung aufs ganze Array, Reaktionszeit ~20 s; ECU-B hat Modbus deaktiviert",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://api.solartraders.com/uploads/production/data_sheet/file/41211/data_sheet_ds3_s_emea_de_11-09-2025.pdf",
+      "https://cdn.estg.eu/p/2/f/b/0/2fb0344a776747641a1cb3937e48ad002875512e_APsystems_DS3_series_Datasheet___DE.pdf",
+      "https://github.com/bdecl/apsystems-ecu-sunspec-modbus/blob/main/README.md",
+      "https://global.apsystems.com/wp-content/uploads/2024/03/4271801072_APsystems-Energy-Communication-Unit-ECU-C-User-manual_Rev4.0_2023-08-15.pdf"
+    ],
+    "anmerkung": "Dual-Mikro-WR (2 MPPT), Max. Wirkungsgrad 97,3 %, MPPT 99,5 %, Nachtverbrauch 20 mW. DS3-S=600 VA, DS3-M=799 VA (balkontauglich), DS3-L=730 VA, DS3=880 VA, DS3-H=960 VA. Steuerbarkeit nur über ECU-C (Zero-Export-Funktion mit Zähler/CT eingebaut; SunSpec-Modbus-Limits gelten für das ganze Array, nicht pro WR — gemessen und dokumentiert im GitHub-Register-Map-Projekt; Vorsicht: bei gekoppeltem ELT-Speicher werden Limits verschluckt). Kein Plug-and-Play-Steckernetzkabel ab Werk — eher feste Installation."
+  },
+  {
+    "hersteller": "APsystems",
+    "modell": "QT2 (Referenz für 3-Phasen-Balkon-Setups)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 2.0,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "wr",
+    "eta_rt_datenblatt": 0.97,
+    "eta_gemessen": null,
+    "temp_bereich": "-40 bis +65 °C",
+    "ems_schnittstelle": "ZigBee zu ECU-C; SunSpec Modbus TCP (WMaxLimPct), mit HA-Integration getestet (9× QT2-3, ECU-C Firmware C1.2.26)",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://cdn-reichelt.de/documents/datenblatt/D400/APSYSTEMS_DS3S_DS-DE.pdf",
+      "https://github.com/bdecl/apsystems-ecu-sunspec-modbus/blob/main/README.md"
+    ],
+    "anmerkung": "Dreiphasiger 4-Eingänge-Mikro-WR (2 MPPT), 2000 VA, symmetrischer 3-Phasen-Ausgang (230/400 V), Max-Wirkungsgrad 97 %. Nicht mehr Steckersolargerät im engeren Sinn (>800 W), aber für dreiphasige Balkon-/Haussets mit §9a-Steuerung per ECU-C relevant. Im Auftrag nicht genannt, hier als Kontext zur DS3-Frage 'steuerbar' ergänzt."
+  }
+]

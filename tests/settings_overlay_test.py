@@ -149,6 +149,7 @@ FLOW_EINGABE = {
     "Netz Bezug (nur bei getrennten Sensoren)": "",
     "Netz Einspeisung (nur bei getrennten Sensoren)": None,
     "Hausverbrauch": "sensor.house",
+    "Max. Netzeinspeisung in kW": "0.8",
     "PV Leistung": "sensor.pv",
     "Speichermodell (Hersteller/Modell)": "E3DC S10 E 9.75",
     "Kapazität in kWh": 9.9,

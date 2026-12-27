@@ -1,0 +1,173 @@
+[
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 800 Pro",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 1.92,
+    "kapazitaet_nutzbar_kwh": 1.92,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 1.44,
+    "akkukopplung": "hybrid",
+    "eta_rt_datenblatt": 0.96,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis 55 °C, Entladen -20 bis 55 °C",
+    "ems_schnittstelle": "lokale HTTP-REST-API (zenSDK) + MQTT, offizielle HA-Integration; kein Modbus",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.solocal-energy.de/wp-content/uploads/2025/12/SolarFlow_800_Pro_-DE.pdf",
+      "https://media.selfio.de/downloads/pdf/ZD-SF800%20pro-Broschuere-DE-V01_compressed.pdf",
+      "https://github.com/Zendure/zenSDK",
+      "https://www.smartzone.de/zendure-solarflow-800-pro-im-test-das-zenki-speichersystem/"
+    ],
+    "anmerkung": "96 % = Herstellerangabe 'max. PV-zu-Batterie-Wirkungsgrad am MPP', kein echter DC-DC-RTE. Smartzone-Messung (Juni 2025, nicht geeicht): 1930 Wh nutzbar entnehmbar, 2331 Wh Netzladung => ~17 % RT-Verlust (~83 % RTE); WR-Wirkungsgrad Solar->Netz gemittelt 91 %. Zendure gibt nutzbare statt Brutto-Kapazität an. Max. AC-Eingang 1000 W (AC-Laden), mit Zusatzbatterie max. 2000 W Lade-/Entladeleistung. ZenSDK-Local-API seit EN 18031 standardmäßig aus (Freischaltung über App)."
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 800 Plus",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 1.92,
+    "kapazitaet_nutzbar_kwh": 1.92,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 1.2,
+    "akkukopplung": "hybrid",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis 55 °C, Entladen -20 bis 60 °C",
+    "ems_schnittstelle": "lokale HTTP-REST-API (zenSDK) + MQTT, offizielle HA-Integration; kein Modbus",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://m.media-amazon.com/images/I/C1mG-MwMe0L.pdf",
+      "https://miniminipower.com/cdn/shop/files/Zendure_SolarFlow_800_Plus_Bedienungsanleitung_-_Mehrsprachig.pdf",
+      "https://github.com/Zendure/zenSDK"
+    ],
+    "anmerkung": "Modell ZDSF800PLS. PV-Eingang 1500 W (2x750 W MPPT, 14-55 V). Batterieport: Laden 1200 W / Entladen 800 W. Max. AC-Eingang 1000 W. Erweiterbar mit AB1000/AB2000-Serie auf 11,52 kWh. ZenSDK unterstützt."
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 800 AC / AC+ (Battery 800 AC)",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 1.92,
+    "kapazitaet_nutzbar_kwh": 1.92,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 1.44,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis 55 °C (Betrieb)",
+    "ems_schnittstelle": "Wi-Fi/Bluetooth + Zendure-Cloud/App; HA-Integration; kein Modbus",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://assets01.sdd1.ch/assets/lbwp-cdn/erneuerbar-go/files/1752729724/cn-pves-250223_security_-_ch.pdf",
+      "https://www.oekostromhelden.de/wp-content/themes/oekostromhelden/datasheets/CN-PVES-250221_Security.pdf"
+    ],
+    "anmerkung": "Modell ZDSF800AC ('SolarFlow 800 AC+ Power Station'), VDE-AR-N-4105-zertifiziert, 800 W on-grid. Reine AC-gekoppelte Speicherlösung ohne eigenen PV-MPPT (PV läuft über externen Mikrowechselrichter). Lade-/Entladeleistung 1440 W ohne / 2000 W mit Zusatzbatterie, max. AC-Eingang 1000 W. Für ZenSDK ist 'SolarFlow800' gelistet; ob ZDSF800AC identisch unterstützt, nicht eindeutig belegt."
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 2400 AC+",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 2.4,
+    "kapazitaet_nutzbar_kwh": 2.4,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 2.4,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis 55 °C (Laden 0 bis 55 °C)",
+    "ems_schnittstelle": "lokale HTTP-REST-API (zenSDK) + MQTT, offizielle HA-Integration; kein Modbus",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.zendure.de/products/zendure-solarflow-2400-ac-plus",
+      "https://www.e-tec.at/xstorage/1/Produktdatenbl%C3%A4tter/ZD-SF2400-AC-ZY-EN-V01.pdf",
+      "https://github.com/Zendure/zenSDK"
+    ],
+    "anmerkung": "Modell ZDSF2400AC+. Nenn-AC-Ausgang 800 W Standard (DE-Marktkonfiguration; per Freischaltung 'Premium' 2400 W, dann kein reines Balkonkraftwerk mehr). Max. AC-Eingang 3200 W => Ladeleistung bis 2,4 kW (Batterie-Port 2400 W). AC-gekoppelt, kein PV-MPPT am Gerät; Erweiterung nur mit AB3000L (5x2,88 kWh, gesamt 16,8 kWh). Smart-Meter/CT-Erkennung für Überschussladen."
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "AB1000 / AB1000S (Zusatzbatterie)",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 0.96,
+    "kapazitaet_nutzbar_kwh": 0.96,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": 0.8,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis 55 °C, Entladen -20 bis 60 °C",
+    "ems_schnittstelle": "keine (nur über Host-Gerät)",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://139708663.fs1.hubspotusercontent-eu1.net/hubfs/139708663/Fiches%20techniques/ZENDURE/Zendure%20Solarflow%20Series%20Datasheet_ZD-CPSC-EN-V002.pdf"
+    ],
+    "anmerkung": "Reine DC-Zusatzbatterie (48 V, 20 Ah), Eingang 800 W / Ausgang 1200 W, kein eigener Wechselrichter -> leistung_max_kw null. 3000 Zyklen (DOD>=80 %). AB1000S Nachfolger mit gleicher Kapazität."
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "AB2000 / AB2000S (Zusatzbatterie)",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 1.92,
+    "kapazitaet_nutzbar_kwh": 1.92,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": 1.2,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis 55 °C (AB2000S/S mit Selbstheizung ab -20 °C), Entladen -20 bis 60 °C",
+    "ems_schnittstelle": "keine (nur über Host-Gerät)",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://139708663.fs1.hubspotusercontent-eu1.net/hubfs/139708663/Fiches%20techniques/ZENDURE/Zendure%20Solarflow%20Series%20Datasheet_ZD-CPSC-EN-V002.pdf",
+      "https://www.akkuman.de/shop/zendure-AB2000X-vs-AB2000-unterschiede-kompatibilitaet-2026"
+    ],
+    "anmerkung": "48 V / 40 Ah, Ein-/Ausgang je 1200 W. AB2000/AB2000S 2026 ausgelaufen, Nachfolger AB2000X/AB2000L."
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "AB2000X (Zusatzbatterie)",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 1.92,
+    "kapazitaet_nutzbar_kwh": 1.92,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": 1.68,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis 55 °C (Selbstheizung ab -20 °C), Entladen -20 bis 60 °C",
+    "ems_schnittstelle": "keine (nur über Host-Gerät)",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.pv-tec.at/xstorage/3/default_uploads/Zendure_Add-on_Battery_AB2000X.pdf",
+      "https://b2b.offgridtec.com/media/product_attachements/Zendure_AB2000X_UserManual.pdf"
+    ],
+    "anmerkung": "48 V / 40 Ah. Max. Ein-/Ausgang 1680 W (ein Modul) bzw. 1920 W (ab zwei Modulen), bis 6 Stück stapelbar (11,52 kWh). 6000 Zyklen, Aerosol-Feuerlöschsystem."
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "AB3000L (Zusatzbatterie)",
+    "chemie": "LiFePO4",
+    "kapazitaet_nominal_kwh": 2.88,
+    "kapazitaet_nutzbar_kwh": 2.88,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": 1.68,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis 55 °C (Selbstheizung -20 bis 0 °C), Entladen -20 bis 60 °C",
+    "ems_schnittstelle": "keine (nur über Host-Gerät)",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.zendure.de/products/zendure-solarflow-2400-ac-plus",
+      "https://www.e-tec.at/xstorage/1/Produktdatenbl%C3%A4tter/ZD-SF2400-AC-ZY-EN-V01.pdf"
+    ],
+    "anmerkung": "48 V / 60 Ah = 2880 Wh, 6000 Zyklen, 1680 W (ein Modul) / 1920 W (mehrere). Nur kompatibel mit SolarFlow 2400 Pro / 2400 AC+ (nicht AB-Serie-Hosts). Ein Modell 'AB3600' war nicht auffindbar — vermutlich Verwechslung mit AB3000L; AB2000L ist der AB2000X-Nachfolger (ebenfalls 1,92 kWh)."
+  }
+]

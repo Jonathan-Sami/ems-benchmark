@@ -1,0 +1,108 @@
+[
+  {
+    "hersteller": "BLUETTI",
+    "modell": "Balco 260 (Balco 260-800)",
+    "chemie": "LiFePO4 (LFP)",
+    "kapazitaet_nominal_kwh": 2.56,
+    "kapazitaet_nutzbar_kwh": 2.48,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": 1.2,
+    "akkukopplung": "hybrid",
+    "eta_rt_datenblatt": 0.895,
+    "eta_gemessen": null,
+    "temp_bereich": "-20 bis +55 °C",
+    "ems_schnittstelle": "WLAN/Bluetooth + BLUETTI App; Zero-Feed-In-Regelung über BLUETTI S Meter / Shelly 3EM Pro / Everhome Eco Tracker; Home-Assistant-kompatibel; Zeitfenster-/Dynamic-Pricing-Modi (AI-EMS)",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://s4.bluettipower.com/b2b-optimization/Balco%20260%20Datasheet%20en%20V1.0.pdf",
+      "https://s4.bluettipower.com/bluetti_lgf/support/2026/07/69ded012-5399-47f9-a465-7ec07d4f71e9.pdf",
+      "https://www.bluetti.com/products/balco-260"
+    ],
+    "anmerkung": "Echtes All-in-one-Balkonkraftwerk mit Speicher: 2.560 Wh LFP (25,6 V/100 Ah, 97 % DoD → ~2,48 kWh nutzbar, 6.000 Zyklen auf 80 %), 4 MPPT je 600 W (2.400 W PV gesamt, 15-60 V), bidirektionaler SiC-WR mit 800/1000/1200 VA Netz-Ausgang (Variante -800 = DE-balkonkonform), AC-Ladung max 1.200 VA (Eingang 2.300 VA), Bypass 2.300 VA, Off-Grid 1.200 VA. Wirkungsgrad: Wandlung 96,1 %, Round-Trip PV→BAT→AC 89,5 % (AC→BAT→AC 86,5 %) — RT-Eintrag bezieht sich auf PV-Pfad; Eigenverbrauch 14,5 W. IP65, erweiterbar mit 5× BC260 (je 2.560 Wh) auf 15,36 kWh. Einspeisung per Schuko, MaStR-pflichtig."
+  },
+  {
+    "hersteller": "BLUETTI",
+    "modell": "B300K (Erweiterungsbatterie)",
+    "chemie": "LiFePO4 (LFP)",
+    "kapazitaet_nominal_kwh": 2.7648,
+    "kapazitaet_nutzbar_kwh": 2.49,
+    "leistung_max_kw": 4.0,
+    "ladeleistung_max_kw": 3.0,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0 bis +40 °C, Entladung -20 bis +40 °C",
+    "ems_schnittstelle": "nur über kompatible Powerstation (AC300/AC500/AC200L/AC200MAX/Apex 300) per BLUETTI App; keine eigene EMS-Schnittstelle",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.bluettipower.eu/de/products/b300k-erweiterungsbatterie",
+      "https://s4.bluettipower.com/bluetti/purchasePageBiz/2025/07/B300K%C2%A0User%20Manual%20EN-DE%20%28CA90%29-1753611067349-44b8.pdf"
+    ],
+    "anmerkung": "Reine DC-Erweiterungsbatterie 2.764,8 Wh (51,2 V/54 Ah), ohne Wechselrichter/AC-Steckdosen — Laden nur über AC500/AC300/AC200L/AC200MAX/Apex 300, kein Direktanschluss von PV-Modulen. Erweiterungsport 58,4 VDC max / 90 A; Ladestrom max 60 A, Entladestrom max 70 A → Leistungsansatz ~4 kW Entladung / ~3 kW Ladung am Port (abgeleitet aus U×I, Datenblatt nennt nur Ströme). Nutzbar laut Bluetti-Formel mit 90 % DoD (≈2,49 kWh); System-Round-Trip hängt an der Powerstation (nicht separat angegeben, deshalb null). Auftrag nannte 'B300K/B300K300': 'B300K300' ist kein eigenes Modell — gemeint ist offenbar die B300K in Kombination mit AC300/Apex 300 (z. B. Apex 300 + B300K = 5.529,6 Wh). Für Balkonkraftwerk nur als Speicher-Ausbau des Balco/EnergyFlex-Systems relevant."
+  },
+  {
+    "hersteller": "BLUETTI",
+    "modell": "AC180 / AC180P",
+    "chemie": "LiFePO4 (LFP)",
+    "kapazitaet_nominal_kwh": 1.152,
+    "kapazitaet_nutzbar_kwh": 1.037,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": 1.44,
+    "akkukopplung": "dc",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Ladung 0 bis +40 °C, Entladung -20 bis +40 °C (30-40 °C: max 1.500 W)",
+    "ems_schnittstelle": "Bluetooth + BLUETTI App (Monitoring, Ladelimits); keine Netz-/Einspeise-Regelung",
+    "steuerbar_dynamisch": "nein",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://de.bluettipower.eu/products/bluetti-ac180-tragbare-powerstation",
+      "https://s4.bluettipower.com/bluetti_lgf/support/2025-08-18511b5c-56c0-496e-98a8-6b779dd06344.pdf",
+      "https://1powerstation.de/powerstation-balkonkraftwerk/"
+    ],
+    "anmerkung": "Tragbare Powerstation (1.152 Wh LFP, 3.500+ Zyklen, ~90 % DoD → ~1,04 kWh nutzbar), AC-Ausgang 1.800 W / Surge 2.700 W, Solar-Eingang 500 W (12-60 V, 10 A), AC-Eingang 1.440 W Turbo, Pass-through, USV ≤20 ms, Standby ~15 W. WICHTIG für Balkon-Kontext DE: AC-Ausgang ist NICHT netzgekoppelt — Anleitung verbietet ausdrücklich den Anschluss an das Stromnetz; keine Einspeisefunktion, kein Null-Einspeise-Modus. Als 'Balkonspeicher' nur als DC-PV-Puffer (Modul direkt am Solareingang, Inselbetrieb) oder über den Balco Transfer Hub (siehe separater Eintrag). leistung_max_kw bleibt null, da keine zulässige Netzeinspeisung. Modell inzwischen als eingestellt (discontinued) gekennzeichnet."
+  },
+  {
+    "hersteller": "BLUETTI",
+    "modell": "Balco Transfer Hub",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 0.8,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": "ac",
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "BLUETTI App; Intelligenz bleibt bei der Powerstation; optional S Meter / S1 Smart Plug zur Leistungsoptimierung",
+    "steuerbar_dynamisch": "ja",
+    "datenqualitaet": "B",
+    "quellen": [
+      "https://de.bluettipower.eu/collections/bluetti-energyflex-system"
+    ],
+    "anmerkung": "Netzgekoppelter Controller (800 W netzgekoppelter Ausgang, Schuko), der kompatible Powerstations (AC180, AC200Max/L, Elite 100/200 V2/300/400/320, Apex 300, auch Drittgeräte ≥1.000 W AC-Ausgang) erst zum balkontaughchen Speicher macht: der Hub übernimmt die konforme Netzschnittstelle (Einspeisegrenze 800 W, MaStR-konform), Solarpanels hängen an der Powerstation, nicht am Hub. Auch Netz-Laden über Hub möglich. Eigene Wirkungsgrad-/Temperaturangaben auf Produktseite nicht gefunden (→ B). Passt zum Auftragsschema als 'AC-Koppler'."
+  },
+  {
+    "hersteller": "BLUETTI",
+    "modell": "EverFlex F600 (Produkt nicht nachweisbar)",
+    "chemie": null,
+    "kapazitaet_nominal_kwh": null,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": null,
+    "ladeleistung_max_kw": null,
+    "akkukopplung": null,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": null,
+    "steuerbar_dynamisch": null,
+    "datenqualitaet": "C",
+    "quellen": [
+      "https://de.bluettipower.eu/collections/bluetti-energyflex-system",
+      "https://www.bluettipower.eu/de/products/b300k-erweiterungsbatterie"
+    ],
+    "anmerkung": "RECHERCHEFEHLER im Auftrag (stand selbst mit '?'): Ein BLUETTI-Produkt 'EverFlex F600' ist im offiziellen DE/EU-Sortiment nicht auffindbar (Suche liefert nur PV60F-Solarmodul, AC60 u. ä.). Das Balkon-/DIY-Portfolio heißt EnergyFlex (Balco 260, Balco Transfer Hub, Elite/Apex-Kombis). Nichts erfunden — alle Felder null. Gemeint war vermutlich ein EnergyFlex-/Balco-Produkt oder ein Fabrikat eines anderen Herstellers (Namensverwechslung z. B. mit 'Everhome'/Marstek-Produkten)."
+  }
+]
