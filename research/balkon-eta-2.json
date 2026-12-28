@@ -1,0 +1,110 @@
+[
+  {
+    "hersteller": "Marstek",
+    "modell": "Jupiter C Plus (2,56 kWh + Zusatzakku, 5,12 kWh)",
+    "eta_rt_gemessen": 0.92,
+    "methode": "Redaktionsmessung smartzone (Sept. 2025): Wirkungsgrad des internen Wechselrichters bei 200/400/800 W Einspeisung gemessen → 90/91/93 %, Mittel 92 % (Pfad Akku→AC); Stand-by separat 0,3 W am Schuko-Stecker",
+    "quelle": "https://www.smartzone.de/marstek-jupiter-c-plus-im-test-budget-speicher-ohne-kompromisse/",
+    "datenqualitaet": "B",
+    "anmerkung": "Reiner DC-Speicher (Ladung nur via PV, kein AC-Laden) → Entladepfad ist hier die praxisrelevante Verlustgröße; heise misst Entladepfad >98 % bei 800 W, 88 % bei 100 W, 66 % bei 50 W; Photovoltaikforum-InhaberMessung (Tasmota-Steckdose vs. Akku-Leistung): ~86 % bei hoher Last, Näherung AC ≈ 0,859·Akku − 7 W; F.A.Z.-Tabelle nennt 96 % DC→AC; nutzbare Kapazität 2184 Wh = 85 % der Angabe"
+  },
+  {
+    "hersteller": "Solakon",
+    "modell": "ONE (2,11 kWh)",
+    "eta_rt_gemessen": 0.863,
+    "methode": "Redaktionsmessung F.A.Z. Kaufkompass: Vollladung über Netz (2-Wege-Energiezähler), dann vollständige Entladung ins Hausnetz mit konstant 800 W; η = abgegebene ÷ aufgenommene Energie (AC→DC→AC-Roundtrip)",
+    "quelle": "https://www.faz.net/kaufkompass/test/der-beste-balkonkraftwerkspeicher/",
+    "datenqualitaet": "B",
+    "anmerkung": "Dritte unabhängige AC-Roundtrip-Messung (Bestand: techtest 0,81; energiemagazin 0,897 DC→AC); Notstrom-Pfad (460-W-Last) nur 78 %; Bestwert des 9-Geräte-F.A.Z.-Felds bei Netzeinspeisung"
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "Solarbank 3 E2700 Pro (2,69 kWh)",
+    "eta_rt_gemessen": 0.822,
+    "methode": "Redaktionsmessung F.A.Z. Kaufkompass: AC-Roundtrip — Vollladung aus dem Netz, Entladung ins Hausnetz mit konstant 800 W, 2-Wege-Energiezähler",
+    "quelle": "https://www.faz.net/kaufkompass/test/der-beste-balkonkraftwerkspeicher/",
+    "datenqualitaet": "B",
+    "anmerkung": "Dritte unabhängige Messung (Bestand: energiemagazin 0,82 AC, energienerds 0,80) — sehr gute Bestätigung; Notstrom-Pfad (Schuko-Backup, 460 W) 80,8 %; Notebookcheck unabhängig ~80 % (2651 Wh AC-Ladung vs. 2127 Wh Entladung bei 400 W)"
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "SolarFlow 2400 AC (2,88 kWh)",
+    "eta_rt_gemessen": 0.761,
+    "methode": "Redaktionsmessung F.A.Z. Kaufkompass: Vollladung über AC-Eingang (Messung 2390 W, 2,72 kWh Aufnahme), dann Entladung ins Hausnetz mit konstant 800 W → 2,07 kWh = 76,1 % (AC→DC→AC)",
+    "quelle": "https://www.faz.net/kaufkompass/test/der-beste-balkonkraftwerkspeicher/",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite unabhängige Messung (Bestand: energienerds 0,84 bei 800/800 W); Notstrom-Pfad bei 460 W dagegen 83,5 % (2,27 kWh nutzbar) — die Netz-Synchronisations-/EMS-Verluste dominieren den Roundtrip; F.A.Z. nennt 'geringen Wirkungsgrad bei AC-Einspeisung' als Schwäche"
+  },
+  {
+    "hersteller": "Marstek",
+    "modell": "Venus E 3.0 AC (5,12 kWh)",
+    "eta_rt_gemessen": 0.719,
+    "methode": "Redaktionsmessung F.A.Z. Kaufkompass: Vollladung mit max. 2528 W = 5,92 kWh Aufnahme, dann Netzeinspeisung konstant 800 W → 4,26 kWh = 71,9 % (AC→DC→AC); Notstrom-Pfad separat: 460-W-Dauerlast → 4,93 kWh = 83,3 %",
+    "quelle": "https://www.faz.net/kaufkompass/test/der-beste-balkonkraftwerkspeicher/",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite unabhängige Messung (Bestand: heise Venus E Gen 3.0 0,80 mit geeichtem EASTRON-Zähler); F.A.Z. führt die Differenz auf Regel-/Messverluste der Netz-Synchronisation im Grid-Betrieb zurück; schwächster Einspeisewert des 9-Geräte-Felds"
+  },
+  {
+    "hersteller": "Marstek",
+    "modell": "Venus A (4,24 kWh Testaufbau: Basis + Zusatzakku)",
+    "eta_rt_gemessen": 0.769,
+    "methode": "Redaktionsmessung F.A.Z. Kaufkompass: AC-Ladung mit max. 1203 W = 4,601 kWh Aufnahme, Entladung ins Hausnetz bei 800 W → 3,54 kWh = 76,9 % (AC→DC→AC); Notstrom-Ausgang bei 470 W → 3,37 kWh = 73,3 %",
+    "quelle": "https://www.faz.net/kaufkompass/test/der-beste-balkonkraftwerkspeicher/",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite unabhängige Messung (Bestand: energienerds 0,84 bei 1200 W); F.A.Z. misst im langsameren Ladebetrieb (1,2 kW) und mit anderem Testaufbau — Streuung 0,77–0,84 je nach Lastpunkt"
+  },
+  {
+    "hersteller": "EcoFlow",
+    "modell": "Runhood F2400 (2,4 kWh)",
+    "eta_rt_gemessen": 0.796,
+    "methode": "Redaktionsmessung F.A.Z. Kaufkompass: Vollladung (max. 1825 W, ~90 min), dann netzgekoppelte Einspeisung konstant 800 W, 2-Wege-Energiezähler (AC→DC→AC); Notstrombetrieb bei 460 W separat: 81,3 %",
+    "quelle": "https://www.faz.net/kaufkompass/test/der-beste-balkonkraftwerkspeicher/",
+    "datenqualitaet": "B",
+    "anmerkung": "Erstmessung dieses Modells; Powerstation-Hybrid mit Dauerlüfter im Einspeisebetrieb — F.A.Z. nennt es 'mäßige, für AC-gekoppelte Systeme typische Effizienz'"
+  },
+  {
+    "hersteller": "EcoFlow",
+    "modell": "STREAM AC 5000 (5,02 kWh)",
+    "eta_rt_gemessen": 0.747,
+    "methode": "Inhaber-Test (Kanal Gero D., Aug. 2026): vollständig geladenen Speicher mit konstant 300 W (Haushalts-Grundlast) auf 0 % entladen → 4324 Wh AC; anschließende vollständige Wiederaufladung 5786 Wh AC → 74,7 % AC-Roundtrip; Stand-by separat ~4,8 W",
+    "quelle": "https://www.youtube.com/watch?v=ucSR1P6JAzY",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite unabhängige Messung (Bestand: energienerds 0,80 bei 800/800 W) — zeigt starken Teillast-Einbruch bei 300 W; Vorgänger-Stream-Generation bei gleichem Tester 76,7 %; nicht geeichte Messgeräte, vom Tester als 'praxisnahe Orientierung' gekennzeichnet"
+  },
+  {
+    "hersteller": "Zendure",
+    "modell": "Hyper 2000 + AB2000",
+    "eta_rt_gemessen": 0.805,
+    "methode": "Redaktionsmessung energiemagazin (Vergleichsmessung im Solarbank-3-Pro-Test): bidirektionales AC-Laden und Entladen mit 800 W, Energiebilanz über Zyklus; DC-Pfad separat 84,3 %",
+    "quelle": "https://www.energiemagazin.com/anker-solix-solarbank-3-pro-e2700-balkonkraftwerk-speicher-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Zweite unabhängige AC-Roundtrip-Messung (Bestand: PV&E 0,84 über Shelly-Messsteckdosen); Stand-by nur 1,5 W"
+  },
+  {
+    "hersteller": "Maxxisun",
+    "modell": "Maxxicharge 5.0 mit CCU V2 (5,22 kWh)",
+    "eta_rt_gemessen": 0.852,
+    "methode": "Labormessung energiemagazin: Ladung 50→100 % über Labornetzteil (100 V/10 A, PV-Simulation) = 2,83 kWh DC (DC-Wattmeter), Entladung bei konstant 800 W bis 50 % = 2,41 kWh AC (Steckdosen-Wattmeter)",
+    "quelle": "https://www.energiemagazin.com/maxxisun-maxxicharge-balkonkraftwerk-speicher-test/",
+    "datenqualitaet": "B",
+    "anmerkung": "Dritte unabhängige Messung der Baureihe (Bestand: heise 0,83 AC-Roundtrip, techtest 0,781); Messpfad hier DC→AC (kein AC-Laden gemessen — App erlaubt manuelles AC-Laden nicht); Tester weist ±5 % Toleranz ohne geeichte Geräte aus; hochgerechnete nutzbare Kapazität ~4,8 kWh"
+  },
+  {
+    "hersteller": "Anker SOLIX",
+    "modell": "Solarbank E1600 (1,6 kWh)",
+    "eta_rt_gemessen": 0.885,
+    "methode": "Labormessung energiemagazin: Vollladung über 60-V/20-A-Labornetzteil (PV-Simulation), dann Entladung mit konstant 600 W ins Hausnetz; gemessener Pfad PV-Eingang→Akku→AC-Ausgang inklusive WR-Verlusten (~6 %)",
+    "quelle": "https://www.energiemagazin.com/anker-solix-solarbank-balkonkraftwerk-speicher/",
+    "datenqualitaet": "B",
+    "anmerkung": "Erstmessung der Original-Solarbank in dieser Datei (Bestand enthält erst Solarbank 3/4); Artikel nennt Spanne 'etwa 87 % bis 90 %' — eingetragen ist der Mittelwert, lastabhängig (stark von Einspeiseleistung und Dauer abhängig)"
+  },
+  {
+    "hersteller": "EcoFlow",
+    "modell": "PowerStream + 2-kWh-Akku",
+    "eta_rt_gemessen": 0.845,
+    "methode": "Labormessung energiemagazin (Vergleichsreihe im Solarbank-E1600-Test): 2,2 kWh DC per Labornetzteil in den 2-kWh-Akku geladen (0→100 %), Entladung bis 0 % → 1,86 kWh AC an der Steckdose",
+    "quelle": "https://www.energiemagazin.com/anker-solix-solarbank-balkonkraftwerk-speicher/",
+    "datenqualitaet": "B",
+    "anmerkung": "Artikel nennt 'knapp 85 %'; DC→AC-Pfad, kein AC-Roundtrip; anderes Setup als der im Bestand erfasste DELTA-Pro-3+PowerStream-Verbund (0,76, PV&E)"
+  }
+]

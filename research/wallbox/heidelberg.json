@@ -1,27 +1,28 @@
 [
   {
-    "hersteller": "Heidelberg (Heidelberger Druckmaschinen AG)",
+    "hersteller": "Heidelberg (Heidelberger Druckmaschinen AG / Amperfied GmbH)",
     "modell": "Energy Control 11 kW",
     "leistung_max_kw": 11,
-    "phasen": "1 oder 3",
+    "phasen": "1, 2 oder 3",
     "strom_min_a": 6,
     "strom_max_a": 16,
-    "dynamik": "ja (Modbus RTU über RS485, Sollwert ab 6 A; Community: 0,1-A-Schritte via Gateway)",
+    "dynamik": "ja (Modbus RTU über RS485, Sollwert ab 6 A; Community: 0,1-A-Schritte via Gateway; statisches Lastmanagement im Verbund bis 16 Wallboxen, dynamisches Lastmanagement via Modbus-RTU-Fremdsteuerung/HEMS bzw. Combox Complete)",
     "wirkungsgrad": null,
     "ems_schnittstelle": "Modbus RTU (RS485)",
     "ocpp": false,
     "datenqualitaet": "B",
     "quellen": [
       "https://www.smartfox.at/wp-content/uploads/2022/12/Anleitung-Einbindung-Ansteuerung-Heidelberg-Energy-Control-Ladestationen.pdf",
-      "https://github.com/BorisBrock/HeidelBridge/discussions/13"
+      "https://github.com/BorisBrock/HeidelBridge/discussions/13",
+      "https://shop.e-mobilio.de/cdn/shop/files/Heidelberg_Energy_Control_Datenblatt_24_03.pdf"
     ],
-    "anmerkung": "Keine eingebaute 1-/3-Phasen-Umschaltung (Community: externe Schütz-Lösungen, z. B. heidelberg-1p3p); Drehschalter 2-A-Schritte; Werte <6 A bedeuten Stop; kein OCPP, keine Cloud; Master/Follower-Bus für bis zu 5 Boxen."
+    "anmerkung": "Keine eingebaute 1-/3-Phasen-Umschaltung (Community: externe Schütz-Lösungen, z. B. heidelberg-1p3p); Ladestrom per Bedienung in 2-A-Schritten (6-16 A); Werte <6 A bedeuten Stop; kein OCPP, keine Cloud; Master/Follower-Bus für bis zu 16 Boxen (offizielles Datenblatt: 'statisches oder dynamisches Lastmanagement ab zwei vernetzten Wallboxen')."
   },
   {
-    "hersteller": "Heidelberg (Heidelberger Druckmaschinen AG)",
+    "hersteller": "Heidelberg (Heidelberger Druckmaschinen AG / Amperfied GmbH)",
     "modell": "Energy Control 22 kW",
     "leistung_max_kw": 22,
-    "phasen": "1 oder 3",
+    "phasen": "1, 2 oder 3",
     "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "ja (Modbus RTU über RS485, Sollwert ab 6 A; Community: 0,1-A-Schritte via Gateway)",
@@ -33,6 +34,42 @@
       "https://www.smartfox.at/wp-content/uploads/2022/12/Anleitung-Einbindung-Ansteuerung-Heidelberg-Energy-Control-Ladestationen.pdf",
       "https://github.com/TheTrueRandom/evcc-heidelberg-wallbox-p1p3"
     ],
-    "anmerkung": "Wie 11-kW-Variante mit 32 A; beliebte Budget-Box für evcc-/Überschussladen-Szenarien dank offiziellem Modbus-Registerblatt."
+    "anmerkung": "Wie 11-kW-Variante mit 32 A; beliebte Budget-Box für evcc-/Überschussladen-Szenarien dank offiziellem Modbus-Registerblatt. Achtung: Das aktuelle offizielle Datenblatt (24/03) führt nur die 11-kW-Ausführung (6-16 A); die 22-kW/32-A-Variante ist nur Community-belegt (evcc/Smartfox) — daher Datenqualität B."
+  },
+  {
+    "hersteller": "Heidelberg (Heidelberger Druckmaschinen AG / Amperfied GmbH)",
+    "modell": "Wallbox Home Eco (11 kW)",
+    "leistung_max_kw": 11,
+    "phasen": "1, 2 oder 3",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "nein (keine digitale Schnittstelle; Ladestrom nur manuell in 2-A-Schritten einstellbar; externer potentialfreier Eingang für Freigabe/Sperre bzw. Rundsteuersignal 'netzdienliches Laden' mit max. Ladestrom/Ladesperre)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "keine digitale EMS-Schnittstelle (kein Modbus, kein OCPP); optional externes RFID-Modul/Schlüsselschalter/Rundsteuerempfänger",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://www.amperfied.de/wp-content/uploads/2024/04/24_03_Datenblatt_Home-Eco_all-languages.pdf",
+      "https://shop.solar-pur.de/Datenblatt/Wallbox/HEID.pdf"
+    ],
+    "anmerkung": "Einstiegsmodell ('Plug & Play'): 2,1/3,7/7,2/11 kW per Einstellung, Typ-2-Kabel 3,5/5/7,5 m, Fehlerstromerkennung 6 mA DC nach IEC62955 (kein RCD Typ A nötig), IP54/IK08, TÜV-SÜD-zertifiziert, §14a-konforme Variante verfügbar. Für dynamische PV-Steuerung ungeeignet — dafür ist die Energy Control nötig."
+  },
+  {
+    "hersteller": "Heidelberg (Heidelberger Druckmaschinen AG / Amperfied GmbH)",
+    "modell": "Energy Control Plus (11 kW, §14a)",
+    "leistung_max_kw": 11,
+    "phasen": "1, 2 oder 3",
+    "strom_min_a": 6,
+    "strom_max_a": 16,
+    "dynamik": "ja (Modbus RTU für externe Lastmanagement-Steuerung z. B. HEMS; integriertes statisches Lastmanagement im Verbund von max. 16 Energy-Control-(Plus)-Wallboxen; §14a-EnWG-konforme Steuerbarkeit; für PV-Überschussladen geeignet)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "RS485/Modbus RTU; kein OCPP; optional Rundsteuersignal (max. Ladestrom/reduziertes Laden 6 A bzw. 8 A je Dokumentversion)",
+    "ocpp": false,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://nbg1.your-objectstorage.com/edg-public/media/6f/09/99/1749571353/24_10_Datenblatt_Energy%20Control%20Plus.pdf?ts=1749808223",
+      "https://wallboxcenter.de/wp-content/uploads/2025/02/Heidelberg-Energy-Control-Plus_Datenblatt.pdf"
+    ],
+    "anmerkung": "Nachfolger der Energy Control mit §14a-EnWG-Konformität und deklariertem PV-Überschussladen; Edelstahlfront, Frontbeleuchtung, Ladestrom 6-16 A in 2-A-Schritten, 6 mA-DC-Fehlerstromerkennung, IP54/IK08. Intelligente OCPP-fähige Modelle (connect.home/business/solar, SmarTevo) laufen bei Heidelberg unter der Tochter-Marke Amperfied und sind hier nicht aufgenommen."
   }
 ]

@@ -6,16 +6,17 @@
     "phasen": "1",
     "strom_min_a": 6,
     "strom_max_a": 32,
-    "dynamik": "ja (OCPP 1.6J, OCPP 2.1-Upgrade möglich; dynamisches Lastmanagement via Smart Meter RS485/Modbus RTU oder Controller Modbus TCP)",
+    "dynamik": "ja (OCPP 1.6J, OCPP 2.1-Upgrade möglich; dynamisches Lastmanagement via Smart Meter RS485/Modbus RTU oder Controller Modbus TCP; Solar-/PV-Überschuss-Integration über externes EMS/Lastmanagement, kein autarker PV-Überschuss-Regler ohne Smart Meter)",
     "wirkungsgrad": null,
-    "ems_schnittstelle": "OCPP 1.6J/Modbus RTU (RS485)/Modbus TCP/IP",
+    "ems_schnittstelle": "OCPP 1.6J/Modbus RTU (RS485)/Modbus TCP/IP; Ethernet RJ45 mit Daisy-Chain, WLAN, BLE 5.0, optional 4G; potentialfreier Eingangs-/Ausgangskontakt",
     "ocpp": true,
     "datenqualitaet": "A",
     "quellen": [
       "https://library.e.abb.com/public/1bb1c5a6013b4e7dbef501b0a3e8fdd4/9AKK108468A8419_de_B_ABB%20Terra%20AC%20Wallbox_2026.pdf",
-      "https://library.e.abb.com/public/64282b2d0cc344a59893fed6a3c7b10b/DE_Terra+AC_CEPTB_Betriebsanleitung_Rev_C.pdf"
+      "https://library.e.abb.com/public/64282b2d0cc344a59893fed6a3c7b10b/DE_Terra+AC_CEPTB_Betriebsanleitung_Rev_C.pdf",
+      "https://library.e.abb.com/public/f8dafce2a588495aaaa3ba65e8561b43/9AKK108472A2560_en_Brochure_D_Terra%20AC%20Wallbox.pdf"
     ],
-    "anmerkung": "Einphasige Variante (V2, 2026); AC-Ausgangsstrom 6–32 A laut Betriebsanleitung; ENERGY STAR zertifiziert (Wirkungsgrad nicht in % publiziert)."
+    "anmerkung": "Einphasige Variante der Generation Terra AC 2.0 (Typenzusatz -V2-0, z. B. W7-S-R-V2-0); AC-Ausgangsstrom 6–32 A laut Betriebsanleitung; Standby 4 W; IP55/IK10; ENERGY STAR (Wirkungsgrad nicht in % publiziert). Vormieter Terra AC 1.0 (ohne -V2-) ist zum 01.06.2026 abgekündigt (EOL-Infomarketing EL 2026-23); 2.0-Neuerungen: 50-A-Relais statt 32 A, Modbus TCP/IP + Daisy-Chain jetzt in allen Varianten, aktive Belüftung."
   },
   {
     "hersteller": "ABB",
@@ -24,16 +25,17 @@
     "phasen": "1 oder 3",
     "strom_min_a": 6,
     "strom_max_a": 16,
-    "dynamik": "ja (OCPP 1.6J, OCPP 2.1-Upgrade möglich; dynamisches Lastmanagement via Smart Meter RS485/Modbus RTU oder Controller Modbus TCP)",
+    "dynamik": "ja (OCPP 1.6J, OCPP 2.1-Upgrade möglich; dynamisches Lastmanagement via Smart Meter RS485/Modbus RTU oder Controller Modbus TCP; Solar-/PV-Überschuss-Integration über externes EMS/Lastmanagement)",
     "wirkungsgrad": null,
-    "ems_schnittstelle": "OCPP 1.6J/Modbus RTU (RS485)/Modbus TCP/IP",
+    "ems_schnittstelle": "OCPP 1.6J/Modbus RTU (RS485)/Modbus TCP/IP; Ethernet RJ45 mit Daisy-Chain, WLAN, BLE 5.0, optional 4G; potentialfreier Eingangs-/Ausgangskontakt",
     "ocpp": true,
     "datenqualitaet": "A",
     "quellen": [
       "https://library.e.abb.com/public/1bb1c5a6013b4e7dbef501b0a3e8fdd4/9AKK108468A8419_de_B_ABB%20Terra%20AC%20Wallbox_2026.pdf",
-      "https://library.e.abb.com/public/64282b2d0cc344a59893fed6a3c7b10b/DE_Terra+AC_CEPTB_Betriebsanleitung_Rev_C.pdf"
+      "https://library.e.abb.com/public/64282b2d0cc344a59893fed6a3c7b10b/DE_Terra+AC_CEPTB_Betriebsanleitung_Rev_C.pdf",
+      "https://library.e.abb.com/public/f8dafce2a588495aaaa3ba65e8561b43/9AKK108472A2560_en_Brochure_D_Terra%20AC%20Wallbox.pdf"
     ],
-    "anmerkung": "Dreiphasiger Anschluss (16 A), einphasiger Betrieb möglich; AC-Ausgangsstrom 6–16 A."
+    "anmerkung": "Dreiphasiger Anschluss (16 A), einphasiger Betrieb möglich; AC-Ausgangsstrom 6–16 A. Generation Terra AC 2.0 (Typenzusatz -V2-0, z. B. W11-G5-R-V2-0); Nachfolger der abgekündigten Terra AC 1.0 (EOL 01.06.2026)."
   },
   {
     "hersteller": "ABB",
@@ -42,15 +44,35 @@
     "phasen": "1 oder 3",
     "strom_min_a": 6,
     "strom_max_a": 32,
-    "dynamik": "ja (OCPP 1.6J, OCPP 2.1-Upgrade möglich; dynamisches Lastmanagement via Smart Meter RS485/Modbus RTU oder Controller Modbus TCP)",
+    "dynamik": "ja (OCPP 1.6J, OCPP 2.1-Upgrade möglich; dynamisches Lastmanagement via Smart Meter RS485/Modbus RTU oder Controller Modbus TCP; Solar-/PV-Überschuss-Integration über externes EMS/Lastmanagement)",
     "wirkungsgrad": null,
-    "ems_schnittstelle": "OCPP 1.6J/Modbus RTU (RS485)/Modbus TCP/IP",
+    "ems_schnittstelle": "OCPP 1.6J/Modbus RTU (RS485)/Modbus TCP/IP; Ethernet RJ45 mit Daisy-Chain, WLAN, BLE 5.0, optional 4G; potentialfreier Eingangs-/Ausgangskontakt",
     "ocpp": true,
     "datenqualitaet": "A",
     "quellen": [
       "https://library.e.abb.com/public/1bb1c5a6013b4e7dbef501b0a3e8fdd4/9AKK108468A8419_de_B_ABB%20Terra%20AC%20Wallbox_2026.pdf",
-      "https://library.e.abb.com/public/64282b2d0cc344a59893fed6a3c7b10b/DE_Terra+AC_CEPTB_Betriebsanleitung_Rev_C.pdf"
+      "https://library.e.abb.com/public/64282b2d0cc344a59893fed6a3c7b10b/DE_Terra+AC_CEPTB_Betriebsanleitung_Rev_C.pdf",
+      "https://library.e.abb.com/public/f8dafce2a588495aaaa3ba65e8561b43/9AKK108472A2560_en_Brochure_D_Terra%20AC%20Wallbox.pdf"
     ],
-    "anmerkung": "AC-Ausgangsstrom 6–32 A; Modbus TCP/IP bei eichrechtskonformen (PTB-)Varianten; einphasig max 7,4 kW."
+    "anmerkung": "AC-Ausgangsstrom 6–32 A; einphasig max 7,4 kW, zweiphasig 7,4/14,8 kW, dreiphasig 11/22 kW (Broschüre Rev. 04.2026); Modbus TCP/IP bei eichrechtskonformen (PTB-)Varianten. Generation Terra AC 2.0 (Typenzusatz -V2-0); Nachfolger der abgekündigten Terra AC 1.0 (EOL 01.06.2026)."
+  },
+  {
+    "hersteller": "ABB",
+    "modell": "Terra AC 2.0 MID / eichrechtskonform (W7/W11/W22 mit Display)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (wie Terra AC 2.0: OCPP 1.6J mit Dual-Uplink zu ABB-Backend und Drittanbieter-OCPP, OCPP-2.x-Upgrade; dynamisches Lastmanagement RS485/Modbus RTU bzw. Modbus TCP/IP; MID-Zähler liefert Abrechnungsdaten für externes EMS)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "OCPP 1.6J (Dual-Uplink)/Modbus RTU (RS485)/Modbus TCP/IP; Display-Variante mit MID- und Eichrecht-zertifiziertem Energiezähler (Klasse B, Strommessbereich 0,25–5(32) A); Daisy-Chain-Ethernet in allen MID-Varianten",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://library.e.abb.com/public/aa65ea5874414dbbac9e46250e1bc9e3/9AKK108472A2654_en_A_Terra%20AC%202.0%20User%20manual.pdf",
+      "https://library.e.abb.com/public/bd6a072b60b84e49ba00c0e267342cf0/Infomarketing%20EL%202026-23.pdf",
+      "https://new.abb.com/ev-charging/terra-ac-wallbox"
+    ],
+    "anmerkung": "MID-/Eichrecht-Varianten (Typencode-A7 = 'M'/'P', nur mit Display) der Terra-AC-2.0-Familie, als W7 (7,4 kW/1-ph 32 A), W11 (11 kW/3-ph 16 A) und W22 (22 kW/3-ph 32 A) bestellbar; Betrieb bis +55 °C (ggf. Derating); Terra-1.0-MID-Codes laufen bis Q4 2026 aus, 2.0-MID-Codes ab Q4 2026 verfügbar. ABB führt zusätzlich 'Terra AC 2.0+' (Home/Workplace/Public, eigene Installations-/User-Manuals) — eigene Datenblatt-Spezifikation hier nicht verifiziert, daher nicht als separater Eintrag."
   }
 ]

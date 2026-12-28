@@ -1,0 +1,137 @@
+[
+  {
+    "hersteller": "KACO",
+    "modell": "blueplanet + BYD Battery-Box Premium HVS (10-kW-Klasse)",
+    "eta_rt_gemessen": 0.954,
+    "methode": "Labormessung durch unabhängige Prüfinstitute (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2023); SPI (10 kW) als gemessene Gesamtsystemeffizienz aus Laborkennlinien + Jahressimulation",
+    "quelle": "https://www.photovoltaikforum.com/core/article/108-der-gro%C3%9Fe-speichervergleich-die-ergebnisse-im-%C3%BCberblick-teil-2/",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 95,4 % (geteilter Platz 2 hinter RCT 96,4 %); BAT2AC-Umwandlungswirkungsgrad >97 % (Bestwert-Gruppe 2023, PV-Forum Teil 1); SiC-Leistungshalbleiter"
+  },
+  {
+    "hersteller": "Fronius",
+    "modell": "Primo GEN24 6.0 Plus + BYD Battery-Box Premium HVS 7.7",
+    "eta_rt_gemessen": 0.926,
+    "methode": "Labormessung durch unabhängige Prüfinstitute (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2023); SPI (5 kW) als gemessene Gesamtsystemeffizienz",
+    "quelle": "https://www.photovoltaikforum.com/core/article/108-der-gro%C3%9Fe-speichervergleich-die-ergebnisse-im-%C3%BCberblick-teil-2/",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 92,6 % (Platz 1 5-kW-Klasse 2023, geteilt mit RCT Power DC 6.0); Fronius bestätigt dieselbe Kombination 2024 erneut mit SPI 92,6 % (fronius.com); anderes Gerät als die im Bestand erfassten Symo-GEN24-Systeme"
+  },
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE + BYD Battery-Box (HVS)",
+    "eta_rt_gemessen": 0.922,
+    "methode": "Labormessung durch unabhängige Prüfinstitute (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2023); SPI (5 kW) als gemessene Gesamtsystemeffizienz",
+    "quelle": "https://www.photovoltaikforum.com/core/article/108-der-gro%C3%9Fe-speichervergleich-die-ergebnisse-im-%C3%BCberblick-teil-2/",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 92,2 % (Platz 3 5-kW-Klasse 2023); ältere Gerätegeneration als die im Bestand erfassten PLENTICORE-G3-Systeme"
+  },
+  {
+    "hersteller": "Viessmann",
+    "modell": "Vitocharge VX3 (5-kW-System, HTW-SPI 2023)",
+    "eta_rt_gemessen": 0.92,
+    "methode": "Labormessung durch unabhängige Prüfinstitute (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2023); SPI (5 kW) als gemessene Gesamtsystemeffizienz",
+    "quelle": "https://www.photovoltaikforum.com/core/article/108-der-gro%C3%9Fe-speichervergleich-die-ergebnisse-im-%C3%BCberblick-teil-2/",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 92,0 % (Platz 4 5-kW-Klasse 2023); Batteriezulieferer im Artikel nicht benannt (Vitocharge nutzt BYD-HVS-Module)"
+  },
+  {
+    "hersteller": "GoodWe",
+    "modell": "GW10K-ET-20 + LX F16.0-H-20",
+    "eta_rt_gemessen": 0.949,
+    "methode": "Labormessung durch unabhängige Prüfinstitute (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2024); SPI (10 kW) als gemessene Gesamtsystemeffizienz, In-House-Kombination aus Hybridwechselrichter und eigene Batterie",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-Stromspeicher-Inspektion-2024.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 94,9 % (Platz 4 10-kW-Klasse 2024, Bild 40); nutzbare Kapazität 15,5 kWh; anderes System als der im Bestand erfasste GoodWe GW10K-ET + BYD HVS (Inhaber-Messung) und die AC-Steckdosen-Athena"
+  },
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE plus G2 10 + BYD Battery-Box Premium HVS 12.8",
+    "eta_rt_gemessen": 0.949,
+    "methode": "Labormessung durch unabhängige Prüfinstitute (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2024); SPI (10 kW) als gemessene Gesamtsystemeffizienz",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-Stromspeicher-Inspektion-2024.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 94,9 % (10-kW-Klasse 2024); HTW-Befund: hohe Batteriespannung der HVS 12.8 (+130 V vs. Dyness/Pylontech) senkt Umwandlungsverluste um 0,3 Prozentpunkte und erhöht Lade-/Entladeleistung um 1,7 kW; G2-Generation, nicht zu verwechseln mit den G3-Einträgen im Bestand"
+  },
+  {
+    "hersteller": "Hypontech",
+    "modell": "HHT-12000 + HBP-H15",
+    "eta_rt_gemessen": 0.944,
+    "methode": "Labormessung durch unabhängige Prüfinstitute (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2024); SPI (10 kW) als gemessene Gesamtsystemeffizienz",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-Stromspeicher-Inspektion-2024.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 94,4 % (10-kW-Klasse 2024); Newcomer im Testfeld 2024"
+  },
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE plus G2 10 + Pylontech Force H2",
+    "eta_rt_gemessen": 0.944,
+    "methode": "Labormessung durch unabhängige Prüfinstitute (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2024); SPI (10 kW) als gemessene Gesamtsystemeffizienz",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-Stromspeicher-Inspektion-2024.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 94,4 % (10-kW-Klasse 2024); identischer Wechselrichter zum BYD-System (94,9 %) — Differenz über Batteriespannung/Dimensionierung erklärt"
+  },
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE BI G2 10/26 + BYD Battery-Box Premium HVS 12.8",
+    "eta_rt_gemessen": 0.943,
+    "methode": "Labormessung durch unabhängige Prüfinstitute (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2024); SPI (10 kW) als gemessene Gesamtsystemeffizienz",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-Stromspeicher-Inspektion-2024.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 94,3 % (10-kW-Klasse 2024); Batterie-integrierte Variante (BI) des PLENTICORE plus G2 10"
+  },
+  {
+    "hersteller": "Kostal",
+    "modell": "PLENTICORE plus G2 10 + Dyness Tower T14",
+    "eta_rt_gemessen": 0.942,
+    "methode": "Labormessung durch unabhängige Prüfinstitute (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2024); SPI (10 kW) als gemessene Gesamtsystemeffizienz",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-Stromspeicher-Inspektion-2024.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 94,2 % (10-kW-Klasse 2024); 13,5 kWh, Effizienzklasse B; drittes Beispiel derselben WR-Plattform mit anderer HV-Batterie — zeigt den Batteriespannungs-Effekt (BYD 94,9 / Pylontech 94,4 / Dyness 94,2)"
+  },
+  {
+    "hersteller": "GoodWe",
+    "modell": "GW10K-ET + BYD Battery-Box Premium HVS 12.8",
+    "eta_rt_gemessen": 0.941,
+    "methode": "Labormessung durch unabhängige Prüfinstitute (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2024); SPI (10 kW) als gemessene Gesamtsystemeffizienz",
+    "quelle": "https://solar.htw-berlin.de/wp-content/uploads/HTW-Stromspeicher-Inspektion-2024.pdf",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 94,1 % (10-kW-Klasse 2024); 12,2 kWh nutzbar; ergänzt die Inhaber-Messung desselben Hybridwechselrichters im Bestand (0,924, andere Batterie/andere Messgröße)"
+  },
+  {
+    "hersteller": "Fox ESS",
+    "modell": "H3-10.0-Smart + ECS2900-H6",
+    "eta_rt_gemessen": 0.948,
+    "methode": "Labormessung durch unabhängige Prüfinstitute (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2025); SPI (10 kW) als gemessene Gesamtsystemeffizienz",
+    "quelle": "https://solar.htw-berlin.de/studien/stromspeicher-inspektion-2025/",
+    "datenqualitaet": "B",
+    "anmerkung": "SPI 94,8 % — bestes 2025er Ergebnis unter den 'bestplatzierten Geräten' außerhalb der Testsieger-Gruppe; anderes System als der im Bestand erfasste Fox ESS PQ-H3-Ultra-10.0 (SPI 97,0 % / 2026)"
+  },
+  {
+    "hersteller": "sonnen",
+    "modell": "sonnenBatterie 10 (HTW-Test 2022)",
+    "eta_rt_gemessen": 0.891,
+    "methode": "Labormessung durch unabhängige Prüfinstitute (Effizienzleitfaden, HTW Stromspeicher-Inspektion 2022); SPI als gemessene Gesamtsystemeffizienz (verlustbasierter Effizienzindex inkl. Stand-by/Regelung)",
+    "quelle": "https://www.pv-magazine.de/2022-03-21/htw-stromspeicher-inspektion-2022-testsieger-kommen-erneut-von-rct-power-und-fronius/",
+    "datenqualitaet": "B",
+    "anmerkung": "Schlusslicht SPI 2022: 'am wenigsten effizientes System 89,1 %' und 'sonnenBatterie 10 wies die geringsten Werte auf, nur Effizienzklasse D' — Verknüpfung beider Aussagen desselben Artikels; AC-gekoppeltes System; zweite Messung einer sonnen-Batterie (Bestand: sonnenBatterie SPI 88,6 % / 2019)"
+  },
+  {
+    "hersteller": "E3/DC",
+    "modell": "S10 E Pro + 13 kWh (48 V)",
+    "eta_rt_gemessen": 0.918,
+    "methode": "Inhaber-Messung: Jahresbilanz DC-seitige PV-Produktion (Portal) vs. AC-seitiger Verbrauch (externer Zähler, sekündliche Modbus-Aufzeichnung via iobroker gegenläufig zum Zähler plausibilisiert); Gesamtverlust Vorjahr 1285 kWh = 8,16 % → Gesamtsystemwirkungsgrad ~91,8 %",
+    "quelle": "https://www.photovoltaikforum.com/thread/186984-e3-dc-speicher-und-die-tats%C3%A4chliche-effizienz-reale-werte/?pageNo=9",
+    "datenqualitaet": "C",
+    "anmerkung": "Systemwirkungsgrad PV→AC über das Jahr (SPI-Charakter), kein reiner Lade-/Entladezyklus; reine Speicherverluste laut Portalwerten nur 3–4 %; Einzelstichprobe im Thread: 744 W Ladeleistung + 812 W PV-Rest → 712 W AC = 92,7 % Momentwert; anderes System als die beiden E3DC-Einträge im Bestand"
+  },
+  {
+    "hersteller": "SMA",
+    "modell": "10-kW-Hybridwechselrichter + BYD Battery-Box Premium HVS 10.2",
+    "eta_rt_gemessen": 0.836,
+    "methode": "Inhaber-Auswertung Sunny Portal über 8 Monate (April–November): 1289 kWh Batterieladung vs. 1078 kWh Entnahme = 83,6 % AC-seitig (inkl. Wechselrichter-Wandlungsverluste); Wechselrichter-interne DC-Zähler separat: ~91,4 %",
+    "quelle": "https://www.youtube.com/watch?v=8V5OjZNRgEc",
+    "datenqualitaet": "C",
+    "anmerkung": "Saisonale Streuung: April–Juni deutlich unter 80 % (nur 5,1 kWh Batterie, kleine Entnahmeeinheiten), ab August >80 %, Oktober >91 % (nach Kapazitätsverdopplung auf 10,2 kWh + Firmware-Update); zeigt Teillast-/Jahreszeit-Effekt wie HTW-Teillastbefunde; anderes System als die SMA-Einträge im Bestand (Smart Energy 5.0 / Sunny Boy Storage)"
+  }
+]

@@ -1,6 +1,6 @@
 [
   {
-    "hersteller": "EVBox (EnBW-A1/Siemens-JV, Amsterdam)",
+    "hersteller": "EVBox (EVA/EV Aftersales, Amsterdam; AC-Geschäft von ENGIE abgewickelt)",
     "modell": "Elvi 11 kW",
     "leistung_max_kw": 11,
     "phasen": "wählbar 1- oder 3-phasig (16 A)",
@@ -8,31 +8,33 @@
     "strom_max_a": 16,
     "dynamik": "ja (OCPP 1.5s/1.6J Smart Charging; RS485-Schnittstelle für lokales dynamisches Lastmanagement/Solar-Integration 'EVBox Smart Charging'; kein lokales Modbus TCP/HTTP dokumentiert)",
     "wirkungsgrad": null,
-    "ems_schnittstelle": "OCPP 1.5s/1.6J / RS485 (EVBox Smart Charging)",
+    "ems_schnittstelle": "OCPP 1.5s/1.6J / RS485 (EVBox Smart Charging); WLAN 2,4/5 GHz, Bluetooth 4.0, optional 3G/4G; seit Everon-Abschaltung auf Drittanbieter-OCPP-Backend angewiesen",
     "ocpp": true,
     "datenqualitaet": "A",
     "quellen": [
       "https://help.evaftersales.com/sfc/servlet.shepherd/version/download/068aa00000GqZ3i",
-      "https://evaftersales.com/ev-chargers/elvi"
+      "https://evaftersales.com/ev-chargers/elvi",
+      "https://evcharger.wiki/images/0/09/EVBox_Elvi_Technical_Specification_Sheet.pdf"
     ],
-    "anmerkung": "Heim-Wallbox (Nachfolgerin von Pulsar/Pulsar plus), festes Kabel oder Typ-2-Dose, RFID/Autostart, optional MID-Zähler, WLAN/BT/3G-4G; Mindestladestrom im Datenblatt nicht angegeben. Hinweis: 'Pulsar plus' ist zugleich ein Produkt von Wallbox Chargers (Barcelona) und dort bereits in wallbox.json erfasst — die gleichnamige EVBox-Pulsar-plus-Linie ist Legacy und nicht mehr dokumentiert."
+    "anmerkung": "Heim-Wallbox (Generation 4, Nachfolgerin von Pulsar/Pulsar plus), festes Kabel oder Typ-2-Dose, RFID/Autostart, optional MID-Zähler im Wall-Dock, IP55/IK10, Betrieb -25…+45 °C; Mindestladestrom im Datenblatt nicht angegeben. WICHTIG (Stand Ende 2026): ENGIE hat das EVBox-AC-Geschäft abgewickelt — AC-Ladegeräte seit 15.12.2024 nicht mehr bestellbar, eigenes Back Office 'Everon' zum 01.12.2025 abgeschaltet, Accounts zum 31.01.2026 beendet; Garantie/Support durch EVBox B.V. nur bis 31.12.2027. Betrieb weiter via Offline-Autostart oder Migration auf Drittanbieter-OCPP-Backends (z. B. Monta, PUMP, evcc; Firmware G4P0425B0425v0). Namensverwechslung: 'Pulsar plus' ist zugleich ein Produkt von Wallbox Chargers (Barcelona) und dort bereits in wallbox.json erfasst — die gleichnamige EVBox-Pulsar-plus-Linie ist Legacy."
   },
   {
-    "hersteller": "EVBox (EnBW-A1/Siemens-JV, Amsterdam)",
+    "hersteller": "EVBox (EVA/EV Aftersales, Amsterdam; AC-Geschäft von ENGIE abgewickelt)",
     "modell": "Elvi 22 kW",
     "leistung_max_kw": 22,
     "phasen": "wählbar 1- oder 3-phasig (32 A)",
     "strom_min_a": null,
     "strom_max_a": 32,
-    "dynamik": "ja (OCPP 1.5s/1.6J; RS485 für dynamisches Lastmanagement/Solar-Integration)",
+    "dynamik": "ja (OCPP 1.5s/1.6J; RS485 für dynamisches Lastmanagement/Solar-Integration 'EVBox Smart Charging')",
     "wirkungsgrad": null,
-    "ems_schnittstelle": "OCPP 1.5s/1.6J / RS485",
+    "ems_schnittstelle": "OCPP 1.5s/1.6J / RS485; WLAN 2,4/5 GHz, Bluetooth 4.0, optional 4G LTE; seit Everon-Abschaltung auf Drittanbieter-OCPP-Backend angewiesen",
     "ocpp": true,
     "datenqualitaet": "A",
     "quellen": [
       "https://help.evaftersales.com/sfc/servlet.shepherd/version/download/068aa00000GqZ3i",
-      "https://evaftersales.com/ev-chargers/elvi"
+      "https://evaftersales.com/ev-chargers/elvi",
+      "https://evcharger.wiki/images/0/09/EVBox_Elvi_Technical_Specification_Sheet.pdf"
     ],
-    "anmerkung": "Wie Elvi 11 kW mit 32 A (3-ph); 7,4-kW-Variante (1-ph 32 A) ebenfalls verfügbar; IP55/IK10."
+    "anmerkung": "Wie Elvi 11 kW mit 32 A (3-ph); 7,4-kW-Variante (1-ph 32 A) ebenfalls verfügbar; Hub-Satelliten-Verbund bis 11 Ladpunkte (869-MHz-Funk); IP55/IK10. Gleiche Marktlage wie Elvi 11 kW: AC-Sortiment abverkauft, Everon-Back-Office seit 01.12.2025 offline, nur OCPP-Migration hält die Box voll funktionsfähig. Kein Produkt 'Elvi One Home/Pro' dokumentiert (Suche Nov 2026: nur 'Elvi', Generationen 3/4); EVBox-Generation-5-Modelle heißen Livo/Liviqo (Klasse-A-Zähler ohne MID, kein Offline-Modus). 'Pulsar Max' ist ein Produkt von Wallbox Chargers (Barcelona), nicht von EVBox — dort bereits in wallbox.json erfasst."
   }
 ]

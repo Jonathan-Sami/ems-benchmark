@@ -1,79 +1,212 @@
 [
   {
     "hersteller": "Canadian Solar (EP Cube / Eternalplanet)",
-    "modell": "EP Cube 3-phasig 10 kWh (HEU2-T12G1 + 2× B2-5G)",
+    "modell": "EP Cube 3-phasig 10 kWh (HEU2-T12G1 + 2× B2-5G, EP Cube2 IEC-T-10G)",
     "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
     "kapazitaet_nominal_kwh": 10.0,
     "kapazitaet_nutzbar_kwh": null,
     "leistung_max_kw": 5.0,
     "ladeleistung_max_kw": 5.0,
-    "eta_rt_datenblatt": null,
+    "eta_rt_datenblatt": 0.94,
     "eta_gemessen": null,
     "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C",
-    "ems_schnittstelle": "integriertes Energiemanagement, EP Cube App (WLAN), 3PH-Meter am Netzanschlusspunkt; keine offene Dritt-EMS-Schnittstelle dokumentiert",
-    "datenqualitaet": "B",
+    "ems_schnittstelle": "Kommunikationsschnittstelle laut Datenblatt: WLAN, RS485, CAN, IO, Ethernet, API; EP Cube App (WLAN), 3PH-Meter am Netzanschlusspunkt; offenes Dritt-EMS-Registerprotokoll nicht öffentlich dokumentiert",
+    "datenqualitaet": "A",
     "quellen": [
+      "https://s3.epcube.com/official/202611/0C8F5AA54F399000/EP%20Cube_Datasheet_3PH_DE_V2.8.pdf",
+      "https://s3.epcube.com/official/202610/0C6EFCD06CF99000/EP%20Cube_User%20Manual_3PH_EN_V1.2.pdf",
       "https://pvkomplett.com/products/canadian-solar-ep-cube-3-phasig-speichersystem-10-40-kwh",
-      "https://pvkomplett.com/products/canadian-solar-ep-cube-batteriemodul-b2-5g-5-kwh",
-      "https://www.csisolar.com/residential-energy-storage/"
+      "https://pvkomplett.com/products/canadian-solar-ep-cube-batteriemodul-b2-5g-5-kwh"
     ],
-    "anmerkung": "Canadian Solar HEIMSPEICHER heißt EP Cube (Marke von Eternalplanet Energy Co./Canadian Solar, DE-Markteinführung Intersolar 2023). AUFTRAGS-HINWEIS: Die im Auftrag genannte Serie 'eStore CSE-LR 4.8/9.6/14.4/19.2' war in drei Suchläufen nicht als Canadian-Solar-Produkt verifizierbar — 'eStore' ist eine Heimspeicher-Linie von Alpha ESS (anderes Unternehmen), 'e-STORAGE/SolBank' ist Canadian Solars Utility-Scale-Tochter (Container ab 277 kWh); ein Heimspeicher 'CSE-LR' existiert nach Aktenstand nicht. EP-Cube-Daten aus Händler-Datenblatttranskription (V2.8): Module B2-5G à 5 kWh/51,2 V (Spannungsbereich 43,2–58,4 V), nutzbare Kapazität vom Hersteller nicht ausgewiesen → null (Händler kne-systemhaus.de nennt 4,6 kWh nutzbar je Modul); Dauerleistung nur aus Batterie 5 kW bei 2 Modulen; WR-seitig bis 12 kVA; IP67 (Module gestapelt), IP65 (WR); Ersatzstrom optional via Smart Gateway (<20 ms); Garantie 10 J. (WR) bzw. bis 15 J. (Batterie ab Installation 07/2026); Datenqualität B, da Datenblattinhalte über Händlerseiten transkribiert"
+    "anmerkung": "Canadian Solar HEIMSPEICHER heißt EP Cube (Marke von Eternalplanet Energy Co./Canadian Solar, DE-Markteinführung Intersolar 2023). AUFTRAGS-HINWEIS: Die im Auftrag genannte Serie 'eStore CSE-LR 4.8/9.6/14.4/19.2' war in drei Suchläufen nicht als Canadian-Solar-Produkt verifizierbar — 'eStore' ist eine Heimspeicher-Linie von Alpha ESS (anderes Unternehmen), 'e-STORAGE/SolBank' ist Canadian Solars Utility-Scale-Tochter (Container ab 277 kWh); ein Heimspeicher 'CSE-LR' existiert nach Aktenstand nicht. Offizielles DE-Datenblatt V2.8 (Nov. 2026) direkt ausgewertet: Module B2-5G2 à 5 kWh/51,2 V (Spannungsbereich 43,2–58,4 V, Nennstrom 50 A, 2,5 kW Lade-/Entladeleistung je Modul), nutzbare Kapazität vom Hersteller nicht ausgewiesen → null (Händler kne-systemhaus.de nennt 4,6 kWh nutzbar je Modul); Dauerleistung nur aus Batterie 5 kW bei 2 Modulen, WR-seitig (Batterie+PV) 8/10/12 kVA je Konfiguration; PV-seitig 4 MPPT, max. 24 kWp/1000 V DC; IP67 (Module gestapelt), IP65 (WR); Ersatzstrom optional via Smart Gateway (<20 ms, 12 kVA); Garantie WR 10 J., Batterie >60 % Kapazität bis 15 J. bzw. 4,8 MWh/kWh Durchsatz; Parallelschaltung max. 5 Einheiten, Kapazitätsdifferenz Master/Slave ±5 kWh; Round-Trip 94 % (Modul-Ebene, offizielles 3PH-User-Manual V1.2; System-RT AC/AC nicht ausgewiesen); Datenqualität A nach Abgleich mit Hersteller-Datenblatt"
   },
   {
     "hersteller": "Canadian Solar (EP Cube / Eternalplanet)",
-    "modell": "EP Cube 3-phasig 15 kWh (3× B2-5G)",
+    "modell": "EP Cube 3-phasig 15 kWh (EP Cube2 IEC-T-15G, 3× B2-5G)",
     "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
     "kapazitaet_nominal_kwh": 15.0,
     "kapazitaet_nutzbar_kwh": null,
     "leistung_max_kw": 7.0,
     "ladeleistung_max_kw": 7.0,
-    "eta_rt_datenblatt": null,
+    "eta_rt_datenblatt": 0.94,
     "eta_gemessen": null,
     "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C",
-    "ems_schnittstelle": "EP Cube App, 3PH-Meter; Modbus/REST nicht öffentlich dokumentiert",
-    "datenqualitaet": "B",
+    "ems_schnittstelle": "Kommunikationsschnittstelle laut Datenblatt: WLAN, RS485, CAN, IO, Ethernet, API; EP Cube App",
+    "datenqualitaet": "A",
     "quellen": [
-      "https://pvkomplett.com/products/canadian-solar-ep-cube-3-phasig-speichersystem-10-40-kwh",
-      "https://sollis.de/produkt-kategorie/speichersysteme/canadian-solar-speichersysteme/"
+      "https://s3.epcube.com/official/202611/0C8F5AA54F399000/EP%20Cube_Datasheet_3PH_DE_V2.8.pdf",
+      "https://s3.epcube.com/official/202610/0C6EFCD06CF99000/EP%20Cube_User%20Manual_3PH_EN_V1.2.pdf",
+      "https://pvkomplett.com/products/canadian-solar-ep-cube-3-phasig-speichersystem-10-40-kwh"
     ],
-    "anmerkung": "3 Module B2-5G à 5 kWh; Batterie-Dauerleistung 7 kW; Systemgewicht 177 kg; Nennspannung der Modulserie 51,2 V (Reihenschaltung); Round-Trip-Wirkungsgrad nicht dokumentiert → null"
+    "anmerkung": "3 Module B2-5G à 5 kWh; Batterie-Dauerleistung 7 kW (WR-seitig Batterie+PV bis 12 kVA konfigurierbar); Systemgewicht 177 kg, Einzelner Turm 600×1302×285 mm; Nennspannung der Modulserie 51,2 V (Reihenschaltung); Round-Trip 94 % auf Modul-Ebene laut offiziellem 3PH-User-Manual V1.2 (System-RT nicht ausgewiesen)"
   },
   {
     "hersteller": "Canadian Solar (EP Cube / Eternalplanet)",
-    "modell": "EP Cube 3-phasig 20 kWh (4× B2-5G)",
+    "modell": "EP Cube 3-phasig 20 kWh (EP Cube2 IEC-T-20G, 4× B2-5G)",
     "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
     "kapazitaet_nominal_kwh": 20.0,
     "kapazitaet_nutzbar_kwh": null,
     "leistung_max_kw": 10.0,
     "ladeleistung_max_kw": 10.0,
-    "eta_rt_datenblatt": null,
+    "eta_rt_datenblatt": 0.94,
     "eta_gemessen": null,
     "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C",
-    "ems_schnittstelle": "EP Cube App, 3PH-Meter",
-    "datenqualitaet": "B",
+    "ems_schnittstelle": "Kommunikationsschnittstelle laut Datenblatt: WLAN, RS485, CAN, IO, Ethernet, API; EP Cube App",
+    "datenqualitaet": "A",
     "quellen": [
-      "https://pvkomplett.com/products/canadian-solar-ep-cube-3-phasig-speichersystem-10-40-kwh",
+      "https://s3.epcube.com/official/202611/0C8F5AA54F399000/EP%20Cube_Datasheet_3PH_DE_V2.8.pdf",
+      "https://s3.epcube.com/official/202610/0C6EFCD06CF99000/EP%20Cube_User%20Manual_3PH_EN_V1.2.pdf",
       "https://www.woba-solar.de/products/canadian-solar-ep-cube-set-ep-cube2-iect"
     ],
-    "anmerkung": "4 Module = 20 kWh nominal; Batterie-Dauerleistung 10 kW; ein Turm auf Base Single (max. 4 Module pro Turm); Systemgewicht 219 kg"
+    "anmerkung": "4 Module = 20 kWh nominal; Batterie-Dauerleistung 10 kW; ein Turm auf Base Single (max. 4 Module pro Turm); Systemgewicht 219 kg, Turm 600×1568×285 mm; Round-Trip 94 % (Modul-Ebene, offizielles 3PH-User-Manual V1.2)"
   },
   {
     "hersteller": "Canadian Solar (EP Cube / Eternalplanet)",
-    "modell": "EP Cube 3-phasig 25 kWh (5× B2-5G)",
+    "modell": "EP Cube 3-phasig 25 kWh (EP Cube2 IEC-T-25G, 5× B2-5G)",
     "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
     "kapazitaet_nominal_kwh": 25.0,
     "kapazitaet_nutzbar_kwh": null,
     "leistung_max_kw": 12.0,
     "ladeleistung_max_kw": 12.0,
-    "eta_rt_datenblatt": null,
+    "eta_rt_datenblatt": 0.94,
     "eta_gemessen": null,
     "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C",
-    "ems_schnittstelle": "EP Cube App, 3PH-Meter",
-    "datenqualitaet": "B",
+    "ems_schnittstelle": "Kommunikationsschnittstelle laut Datenblatt: WLAN, RS485, CAN, IO, Ethernet, API; EP Cube App",
+    "datenqualitaet": "A",
     "quellen": [
-      "https://pvkomplett.com/products/canadian-solar-ep-cube-3-phasig-speichersystem-10-40-kwh",
+      "https://s3.epcube.com/official/202611/0C8F5AA54F399000/EP%20Cube_Datasheet_3PH_DE_V2.8.pdf",
+      "https://s3.epcube.com/official/202610/0C6EFCD06CF99000/EP%20Cube_User%20Manual_3PH_EN_V1.2.pdf",
       "https://www.woba-solar.de/products/canadian-solar-ep-cube-set-ep-cube2-iect"
     ],
-    "anmerkung": "5 Module = 25 kWh nominal, ab hier zwei Türme auf Base Double; Batterie-Dauerleistung 12 kW (WR-seitig max. 12 kVA); max. 8 Module (40 kWh) je Gerät, bis 200 kWh mit 5 parallelen EP Cube; Nachrüstung von Modulen innerhalb 2 J. möglich"
+    "anmerkung": "5 Module = 25 kWh nominal, ab hier zwei Türme auf langer Basis (1300×1302×285 mm, Systemgewicht 273 kg); Batterie-Dauerleistung 12 kW (WR-seitig max. 12 kVA); max. 8 Module (40 kWh) je Gerät, bis 200 kWh mit 5 parallelen EP Cube (Kapazitätsdifferenz Master/Slave ±5 kWh); Round-Trip 94 % (Modul-Ebene, offizielles 3PH-User-Manual V1.2)"
+  },
+  {
+    "hersteller": "Canadian Solar (EP Cube / Eternalplanet)",
+    "modell": "EP Cube 3-phasig 30 kWh (EP Cube2 IEC-T-30G, 6× B2-5G)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 30.0,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 12.0,
+    "ladeleistung_max_kw": 12.0,
+    "eta_rt_datenblatt": 0.94,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C",
+    "ems_schnittstelle": "Kommunikationsschnittstelle laut Datenblatt: WLAN, RS485, CAN, IO, Ethernet, API; EP Cube App",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://s3.epcube.com/official/202610/0C6EFCD06CF99000/EP%20Cube_User%20Manual_3PH_EN_V1.2.pdf",
+      "https://s3.epcube.com/official/202611/0C8F5AA54F399000/EP%20Cube_Datasheet_3PH_DE_V2.8.pdf"
+    ],
+    "anmerkung": "Modellreihe EP Cube2 IEC-T-30G laut offiziellem 3PH-User-Manual V1.2 (Modellliste T-10G bis T-40G); Datenblatt V2.8 weist die Leistungsspalte '12 kW nur aus Akku' für 5 bis max. 8 Module aus, daher 12 kW auch hier; zwei Türme auf langer Basis; nutzbare Kapazität nicht ausgewiesen → null; Round-Trip 94 % (Modul-Ebene, User-Manual)"
+  },
+  {
+    "hersteller": "Canadian Solar (EP Cube / Eternalplanet)",
+    "modell": "EP Cube 3-phasig 35 kWh (EP Cube2 IEC-T-35G, 7× B2-5G)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 35.0,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 12.0,
+    "ladeleistung_max_kw": 12.0,
+    "eta_rt_datenblatt": 0.94,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C",
+    "ems_schnittstelle": "Kommunikationsschnittstelle laut Datenblatt: WLAN, RS485, CAN, IO, Ethernet, API; EP Cube App",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://s3.epcube.com/official/202610/0C6EFCD06CF99000/EP%20Cube_User%20Manual_3PH_EN_V1.2.pdf",
+      "https://s3.epcube.com/official/202611/0C8F5AA54F399000/EP%20Cube_Datasheet_3PH_DE_V2.8.pdf"
+    ],
+    "anmerkung": "Modellreihe EP Cube2 IEC-T-35G laut offiziellem 3PH-User-Manual V1.2; Leistung wie bei 25 kWh durch WR-Limit gedeckelt (12 kW nur aus Akku, 12 kVA Batterie+PV); zwei Türme auf langer Basis; nutzbare Kapazität nicht ausgewiesen → null; Round-Trip 94 % (Modul-Ebene, User-Manual)"
+  },
+  {
+    "hersteller": "Canadian Solar (EP Cube / Eternalplanet)",
+    "modell": "EP Cube 3-phasig 40 kWh (EP Cube2 IEC-T-40G, 8× B2-5G)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 40.0,
+    "kapazitaet_nutzbar_kwh": null,
+    "leistung_max_kw": 12.0,
+    "ladeleistung_max_kw": 12.0,
+    "eta_rt_datenblatt": 0.94,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C",
+    "ems_schnittstelle": "Kommunikationsschnittstelle laut Datenblatt: WLAN, RS485, CAN, IO, Ethernet, API; EP Cube App",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://s3.epcube.com/official/202610/0C6EFCD06CF99000/EP%20Cube_User%20Manual_3PH_EN_V1.2.pdf",
+      "https://s3.epcube.com/official/202611/0C8F5AA54F399000/EP%20Cube_Datasheet_3PH_DE_V2.8.pdf"
+    ],
+    "anmerkung": "Maximalausbau eines dreiphasigen EP Cube: 8 Module = 40 kWh (Datenblatt V2.8: 'bis zu 8 Packs / bis zu 40 kWh'); Batterie-Dauerleistung bleibt 12 kW (WR-Limit 12 kVA Batterie+PV); zwei Türme auf langer Basis; bis 200 kWh mit 5 parallelen Einheiten; nutzbare Kapazität nicht ausgewiesen → null; Round-Trip 94 % (Modul-Ebene, User-Manual)"
+  },
+  {
+    "hersteller": "Canadian Solar (EP Cube / Eternalplanet)",
+    "modell": "EP Cube 1-phasig 5 kWh (HES-EU2-S7-05G, 1× B2-5G)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 5.0,
+    "kapazitaet_nutzbar_kwh": 5.0,
+    "leistung_max_kw": 2.5,
+    "ladeleistung_max_kw": 2.5,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (empfohlene Betriebstemperatur 0 bis +30 °C)",
+    "ems_schnittstelle": "EP Cube App (WLAN); Notstrom/Backup im einphasigen System integriert (kein Smart Gateway nötig)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://s3.epcube.com/official/202610/0C6EF6B518799000/EP%20Cube_Datasheet_1PH_5kWh_DE_V1.8.pdf"
+    ],
+    "anmerkung": "Kleinstkonfiguration der einphasigen EU-Linie (Datenblatt 1PH DE V1.8, Juni 2026): 1 Modul B2-5G à 5 kWh/51,2 V; maximale Dauerleistung nur aus Akku 2,5 kW (Datenblatt unterscheidet Lade-/Entladeleistung nicht → gleicher Wert); WR-seitig (Batterie+PV) 3–7,6 kVA je nach Netzvorgabe; Backup 7,6 kVA, Umschaltzeit <30 ms, integriert; DOD 100 % laut Datenblatt → nutzbar = nominal (Datenblatt empfiehlt bei Einzelmodul-Einbau min. 15 % reservierten SOC; Inselbetrieb hält min. 10 % SOC); System 600×842×243 mm, 82 kg; PV-seitig 2 MPPT, max. 10 kWp/600 V; Kapazitätsgarantie bis 15 J. oder 6.000 Zyklen; Round-Trip im 1PH-Datenblatt nicht ausgewiesen → null (Modul-Wert 94 % laut 3PH-User-Manual)"
+  },
+  {
+    "hersteller": "Canadian Solar (EP Cube / Eternalplanet)",
+    "modell": "EP Cube 1-phasig 10 kWh (HES-EU2-S7-10G, 2× B2-5G)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 10.0,
+    "kapazitaet_nutzbar_kwh": 10.0,
+    "leistung_max_kw": 5.0,
+    "ladeleistung_max_kw": 5.0,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (empfohlene Betriebstemperatur 0 bis +30 °C)",
+    "ems_schnittstelle": "EP Cube App (WLAN); Backup im einphasigen System integriert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://s3.epcube.com/official/202610/0C6EF6B518799000/EP%20Cube_Datasheet_1PH_5kWh_DE_V1.8.pdf"
+    ],
+    "anmerkung": "Einphasige EU-Linie 230 V (Datenblatt 1PH DE V1.8): 2 Module B2-5G; maximale Dauerleistung nur aus Akku 5 kW (Lade-/Entladeleistung nicht getrennt ausgewiesen); WR-seitig (Batterie+PV) 3–7,6 kVA je Netzvorgabe; Backup 7,6 kVA <30 ms integriert; DOD 100 % → nutzbar = nominal (Inselbetrieb hält min. 10 % SOC); System 600×1111×243 mm, 122 kg; 2 MPPT, max. 10 kWp PV; Kapazitätsgarantie bis 15 J./6.000 Zyklen"
+  },
+  {
+    "hersteller": "Canadian Solar (EP Cube / Eternalplanet)",
+    "modell": "EP Cube 1-phasig 15 kWh (HES-EU2-S7-15G, 3× B2-5G)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 15.0,
+    "kapazitaet_nutzbar_kwh": 15.0,
+    "leistung_max_kw": 7.6,
+    "ladeleistung_max_kw": 7.6,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (empfohlene Betriebstemperatur 0 bis +30 °C)",
+    "ems_schnittstelle": "EP Cube App (WLAN); Backup im einphasigen System integriert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://s3.epcube.com/official/202610/0C6EF6B518799000/EP%20Cube_Datasheet_1PH_5kWh_DE_V1.8.pdf"
+    ],
+    "anmerkung": "Einphasige EU-Linie 230 V (Datenblatt 1PH DE V1.8): 3 Module B2-5G; maximale Dauerleistung nur aus Akku 7,6 kW (Lade-/Entladeleistung nicht getrennt ausgewiesen); WR-seitig (Batterie+PV) 3–7,6 kVA je Netzvorgabe (6 kW für CEI 0-21, 4,6 kW für NRS 097-2-1, 7,3 kW für G99); Backup 7,6 kVA <30 ms integriert; DOD 100 % → nutzbar = nominal (Inselbetrieb hält min. 10 % SOC); System 600×1378×243 mm, 164 kg; 2 MPPT, max. 10 kWp PV; Kapazitätsgarantie bis 15 J./6.000 Zyklen"
+  },
+  {
+    "hersteller": "Canadian Solar (EP Cube / Eternalplanet)",
+    "modell": "EP Cube 1-phasig 20 kWh (HES-EU2-S7-20G, 4× B2-5G)",
+    "chemie": "Lithium-Eisen-Phosphat (LFP, kobaltfrei)",
+    "kapazitaet_nominal_kwh": 20.0,
+    "kapazitaet_nutzbar_kwh": 20.0,
+    "leistung_max_kw": 7.6,
+    "ladeleistung_max_kw": 7.6,
+    "eta_rt_datenblatt": null,
+    "eta_gemessen": null,
+    "temp_bereich": "Laden 0 bis +50 °C, Entladen -20 bis +50 °C (empfohlene Betriebstemperatur 0 bis +30 °C)",
+    "ems_schnittstelle": "EP Cube App (WLAN); Backup im einphasigen System integriert",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://s3.epcube.com/official/202610/0C6EF6B518799000/EP%20Cube_Datasheet_1PH_5kWh_DE_V1.8.pdf"
+    ],
+    "anmerkung": "Maximalausbau der einphasigen EU-Linie (Datenblatt 1PH DE V1.8): 4 Module B2-5G = 20 kWh; maximale Dauerleistung nur aus Akku 7,6 kW (wie 15-kWh-Stufe, Lade-/Entladeleistung nicht getrennt ausgewiesen); WR-seitig (Batterie+PV) 3–7,6 kVA je Netzvorgabe; Backup 7,6 kVA <30 ms integriert; DOD 100 % → nutzbar = nominal (Inselbetrieb hält min. 10 % SOC); System 600×1645×243 mm, 206 kg; 2 MPPT, max. 10 kWp PV; Kapazitätsgarantie bis 15 J./6.000 Zyklen; einphasig max. 20 kWh je Gerät (dreiphasig bis 40 kWh)"
   }
 ]

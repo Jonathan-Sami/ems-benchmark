@@ -16,7 +16,7 @@
       "https://wallboxcenter.de/wp-content/uploads/2023/08/KEBA-KeContact-P30-Modbus.pdf",
       "https://www.swm.de/dam/doc/mobilitaet/kecontact-p30-technische-daten.pdf"
     ],
-    "anmerkung": "Varianten 4,2/7,4/11/22 kW; Stromlimit per DIP-Switch 8–32 A; Mindestladestrom 6 A/Phase (Konfigurationshandbuch); Master/Slave bis 16 Geräte; §14a über Schaltkontakt X1."
+    "anmerkung": "Varianten 4,2/7,4/11/22 kW; Stromlimit per DIP-Switch 8–32 A; Mindestladestrom 6 A/Phase (Konfigurationshandbuch); Master/Slave bis 16 Geräte; §14a über Schaltkontakt X1. Native Lademodi 'PV-Überschuss' und 'PV-Überschuss mit garantierter Beladung' ab Werk (App/Portal); automatische Phasenumschaltung nur mit optionalen KeContact S10 Phase Switching Device."
   },
   {
     "hersteller": "KEBA",
@@ -36,6 +36,46 @@
       "https://www.swm.de/dam/doc/mobilitaet/kecontact-p30-technische-daten.pdf",
       "https://www.solarmarkt.ch/herstimg/95-Elektromobilitaet/Keba_Ladesysteme/MA_DE_Keba_P30_x-series_Konfigurationshandbuch_4.20.pdf"
     ],
-    "anmerkung": "Top-Serie mit Display, WLAN, optionalem LTE; externe Zähler via Modbus TCP; aktive EMS-Anbindung (Stromvorgabe je Phase); MID-/eichrechtskonforme Zähler optional."
+    "anmerkung": "Top-Serie mit Display, WLAN, optionalem LTE; externe Zähler via Modbus TCP; aktive EMS-Anbindung (Stromvorgabe je Phase); MID-/eichrechtskonforme Zähler optional; aktive Lastüberwachung als Standalone-Master und PV-Überschuss-Laden dokumentiert (FENECON-Integrationsanleitung); §14a-konform über potentialfreien Kontakt X1, Modbus TCP oder OCPP."
+  },
+  {
+    "hersteller": "KEBA",
+    "modell": "KeContact P30 Green Edition (a-/c-/x-series)",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3 (Nennstrom konfigurierbar 1- oder 3-phasig)",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (baugleich mit c-/x-series: native PV-Überschuss-Lademodi, dynamische Ladestrom-Vorgabe über Modbus TCP Register 5004 bzw. OCPP; dynamische Hausanschlussüberwachung mit externem Zähler via Modbus TCP)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "UDP/Modbus TCP; OCPP (c-series: Ethernet/LAN als Satellit im Ladecluster; x-series: WLAN/optionales LTE, ISO 15118 hardware-ready); Freigabe-Eingang X1 (potentialfreier Kontakt)",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://incharge.vattenfall.de/media/ybbeauup/technisches-datenblatt-keba-kecontact-green-edition.pdf",
+      "https://media.w-f.ch/asset_external/downloads/lieferanten/keba/datenbl%C3%A4tter/p30_a-series_greenedition_buchse_dbde.pdf",
+      "https://solar-distribution.baywa-re.at/out/media/09_-_KEBA_KC_P30_x-series_Green_Edition_ISO_15118_ready_KeContactP30TechnicalData_dbde.pdf",
+      "https://kiosk.ibc-solar.de/document/download/68177565/1aa81-11496-97289-78e62-a0bc3-296ae-3c4da-4e0d9"
+    ],
+    "anmerkung": "Keine eigene Technik-Serie, sondern die CO₂-neutral produzierte Variante der KeContact P30 (seit April 2022 klimaneutrale Produktion aller Wallboxen) — identische EMS-Fähigkeiten der jeweiligen Basis-Serie. Datenblatt nennt konfigurierbare Nennströme 10/13/16/20/25/32 A (1- oder 3-phasig); 6 A sind der dynamischen Regelung per Modbus/OCPP vorbehalten. Varianten 7,4 kW (1p) / 22 kW (3p), MID-Zähler optional, IP54/IK10, Eigenverbrauch Leerlauf 3 W (a-/c-series) bzw. 4 W (x-series), RDC-DD 6 mA integriert."
+  },
+  {
+    "hersteller": "KEBA",
+    "modell": "KeContact P40 / P40 Pro",
+    "leistung_max_kw": 22,
+    "phasen": "1 oder 3 (integrierte Phasenabschaltung 3ph→1ph für PV-Laden, automatische Phasenumschaltung 1p↔3p)",
+    "strom_min_a": 6,
+    "strom_max_a": 32,
+    "dynamik": "ja (PV-optimiertes Laden ab Werk, externer Energiezähler erforderlich; dynamische Hausanschlussüberwachung; Stromlimit per Service-Taste 6/8/10/16/20/32 A, per App frei 6–32 A in 1-A-Schritten)",
+    "wirkungsgrad": null,
+    "ems_schnittstelle": "Modbus TCP (lokal), RS485/Modbus-RTU-kompatibler Anschluss für externen Zähler, OCPP 2.0.1 (Feature-Set OCPP 1.6), REST API, Bluetooth/WLAN/Ethernet, ISO 15118 ready (Pro), Eingänge X1a/X1b + Ausgang X2; §14a-konform",
+    "ocpp": true,
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://oe-ag.de/wp-content/uploads/2026/09/KEBA-KeContact-P40-P40-Pro-Technische-Daten-DE-2.pdf",
+      "https://www.keba.com/de/news/emobility/keba-launcht-kecontact-p40-und-p40-pro",
+      "https://www.solarmarkt.ch/herstimg/95-Elektromobilitaet/Keba_Ladesysteme/IB_DE_Keba_P40_P40Pro.pdf",
+      "https://docs.fenecon.de/de/fems/fems-app/emobility/write-access/keba/App_KEBA_P30_xSeries.html"
+    ],
+    "anmerkung": "Aktuelle Generation (Marktstart Februar 2024), ergänzt/ersetzt die P30-Familie: P40 für Wohnraum (7,4/11 kW), P40 Pro kommerziell (7,4/22 kW). Integrierter Energiezähler optional funktional/MID (Klasse B)/MessEV; RCCB Type A + RDC-DD; Eigenverbrauch 6,4–10,2 W. Wirkungsgrad nicht publiziert. Für die P30 x-series laut FENECON-Doku ab 2027 keine Neuinstallationen mehr zulässig — P40 ist die Empfehlung für Neuanlagen."
   }
 ]

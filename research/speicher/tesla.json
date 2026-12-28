@@ -37,7 +37,7 @@
       "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/Datasheet/en-au/Powerwall-3-Datasheet-AU-EN.pdf",
       "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/InstallManual/BackupGateway/2/de-de/GUID-77BFC6C0-346E-4838-8578-26A5E60C8D83.html"
     ],
-    "anmerkung": "Integrierter Hybrid-Wechselrichter (3 MPPT, 13 kWp PV); nutzbare Energie 13,5 kWh AC garantiert (BOL, 25 °C, 5 kW Lade-/Entladeleistung), AU-Datenblatt nennt zusätzlich Gesamte Energie 14 kWh AC (hier als nominal eingetragen); AC-Dauerleistung DE-Datenblatt 4,6 kW / 4,6 kVA bei 230 V (max. Dauerstrom 20 A; in anderen Märkten konfigurierbar 4–11,04 kW, 15,4 kW nur bei 240 V — nicht DE); Spitze: 185 A Lastanlauf (LRA), max. Ausgangsfehlerstrom 160 A (1 s); Ladeleistung AC 4,6 kW / DC 5 kW (mit bis zu 3 Expansionen AC 4,6 kW / DC 5 kW laut DE-Datenblatt, AU/MT-Datenblatt bis 8 kW); Effizienz Solar→Batterie→Haushalt 89 %, Solar→Haushalt 97,5 % (EU-Methode); bis 4 PW3 + 3 Expansionen (94,5 kWh); IP67 Batterie/IP55 Kabelraum; 10 J. Garantie"
+    "anmerkung": "Integrierter Hybrid-Wechselrichter (3 MPPT, 13 kWp PV); nutzbare Energie 13,5 kWh AC garantiert (BOL, 25 °C, 5 kW Lade-/Entladeleistung), AU-Datenblatt nennt zusätzlich Gesamte Energie 14 kWh AC (hier als nominal eingetragen); AC-Dauerleistung DE-Datenblatt 4,6 kW / 4,6 kVA bei 230 V (max. Dauerstrom 20 A; in anderen Märkten konfigurierbar 4–11,04 kW, 15,4 kW nur bei 240 V — nicht DE); Spitze: 185 A Lastanlauf (LRA), max. Ausgangsfehlerstrom 160 A (1 s); Ladeleistung AC 4,6 kW / DC 5 kW (mit bis zu 3 Expansionen AC 4,6 kW / DC 5 kW laut DE-Datenblatt, AU/MT-Datenblatt bis 8 kW); Effizienz Solar→Batterie→Haushalt 89 %, Solar→Haushalt 97,5 % (EU-Methode); bis 4 PW3 + 3 Expansionen (System laut DE-Datenblatt bis 18,4 kW AC Dauerleistung und 94,5 kWh); IP67 Batterie/IP55 Kabelraum; 10 J. Garantie"
   },
   {
     "hersteller": "Tesla",
@@ -49,13 +49,14 @@
     "ladeleistung_max_kw": null,
     "eta_rt_datenblatt": null,
     "eta_gemessen": null,
-    "temp_bereich": "-20 bis +50 °C",
+    "temp_bereich": "-20 bis +50 °C (Leistung über 40 °C evtl. herabgesetzt; Lagerung −20 bis 30 °C)",
     "ems_schnittstelle": "nur über vorgeschaltete Powerwall 3 (Kabelbaumerweiterung)",
     "datenqualitaet": "A",
     "quellen": [
-      "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/Datasheet/de-de/Powerwall-3-Datasheet-DE.pdf"
+      "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/Datasheet/de-de/Powerwall-3-Datasheet-DE.pdf",
+      "https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/InstallManual/BackupGateway/2/de-de/GUID-4437D18F-8C6F-4782-B475-6AC3C9FF56B5.html"
     ],
-    "anmerkung": "Reine Batterie-Erweiterung ohne Wechselrichter (Spannungsbereich 52–92 V DC), nutzbare Energie 13,5 kWh je Expansion, nur stapelbar hinter Powerwall 3 (max. 3), IP67; Lade-/Entladeleistung über die Wechselrichter der übergeordneten PW3-Einheiten (System: mit Expansionen bis 8 kW Ladeleistung laut AU/MT-Datenblatt)"
+    "anmerkung": "Modellnummer 1807000-xx-y; reine Batterie-Erweiterung ohne Wechselrichter (Spannungsbereich 52–92 V DC), DE-Datenblatt/Installationshandbuch weisen nur 13,5 kWh nutzbare Kapazität aus (keine nominale DC-Kapazität publiziert → null); nur stapelbar hinter Powerwall 3 (max. 3, nur Bodenaufstellung, parallel geschaltet, nicht vor-Ort-wartbar), IP67, Verschmutzungsgrad PD3; 1105 × 609 × 168 mm, 110 kg (ohne Glasfront/Halterung) bzw. 118,5 kg komplett; Zertifikate IEC 62619, IEC 62933-5-2, EN IEC 61000-6-1/-3; Lade-/Entladeleistung über die Wechselrichter der übergeordneten PW3-Einheiten (System: mit Expansionen bis 8 kW Ladeleistung laut AU/MT-Datenblatt)"
   },
   {
     "hersteller": "Tesla",
