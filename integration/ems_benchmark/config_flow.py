@@ -134,7 +134,6 @@ def schema_zaehler(p):
         _opt("Netz Bezug (nur bei getrennten Sensoren)", p): _ent(device_class="power"),
         _opt("Netz Einspeisung (nur bei getrennten Sensoren)", p): _ent(device_class="power"),
         _opt("Hausverbrauch", p): _ent(device_class="power"),
-        _opt("Max. Netzeinspeisung in kW", p): _num(0.05, 100, 0.05, "kW"),
     })
 
 
@@ -146,14 +145,14 @@ def schema_pv(p):
 
 def schema_speicher(p):
     return vol.Schema({
-        _opt("Speichermodell (Hersteller/Modell)", p):
-            _sel_modelle(SPEICHER_MODELLE, "Eigene Angabe (manuell)"),
+        _req("Speichermodell (Hersteller/Modell)", p):
+            _sel_modelle(SPEICHER_MODELLE, "Anderer Speicher (Standard: 1 C)"),
         # v1.3.0: Kapazität ist optional — der Benchmark misst sie aus dem
         # Betrieb (capcalib, v0.24.0). Ein getragener Wert ist Startschätzung
         # und Anker, bis die Messung gueltig ist.
+        # v1.6.0: Lade-/Entladeleistung kommen aus dem Kennfeld; ohne Kennfeld
+        # gilt die Standardannahme 1 C (Leistung = Kapazität).
         _opt("Kapazität in kWh", p): _num(0.1, 10000, 0.1, "kWh"),
-        _req("Ladeleistung in kW", p): _num(0, 1000, 0.1, "kW"),
-        _req("Entladeleistung in kW", p): _num(0, 1000, 0.1, "kW"),
         _req("Wirkungsgrad in %", p): _num(1, 100, 1, "%"),
         _req("Ladezustand in % (Sensor)", p): _ent(device_class="battery"),
     })
@@ -169,17 +168,15 @@ def schema_waermepumpe(p):
     })
 
 
-def schema_wallbox(p, mit_leistungen=True):
-    schema = {
-        _opt("Wallboxmodell (Hersteller/Modell)", p):
-            _sel_modelle(WALLBOX_MODELLE, "Eigene Angabe (manuell)"),
+def schema_wallbox(p):
+    # v1.6.0: Leistungs-Grenzen kommen immer aus dem Kennfeld (Mindeststrom ×
+    # Phasenfaktor, Höchstleistung); ohne Kennfeld Standard 6 A einphasig / 11 kW.
+    return vol.Schema({
+        _req("Wallboxmodell (Hersteller/Modell)", p):
+            _sel_modelle(WALLBOX_MODELLE, "Andere Wallbox (Standard: 6 A / 11 kW)"),
         _opt("Sensor (Wallbox)", p): _ent(device_class="power"),
         _opt("Auto anwesend (Binärsensor)", p): _ent(domain="binary_sensor"),
-    }
-    if mit_leistungen:
-        schema[_opt("Mindestleistung in kW", p, default=1.0)] = _num(0, 100, 0.1, "kW")
-        schema[_opt("Höchstleistung in kW", p, default=11.0)] = _num(0, 100, 0.1, "kW")
-    return vol.Schema(schema)
+    })
 
 
 def schema_tarif(p):
@@ -197,8 +194,6 @@ def schema_teilen(p):
     return vol.Schema({
         vol.Required("Teile einen Index pro Tag, mach den Vergleich für alle genauer",
                      default=bool(p.get(SHARE_KEY, False))): selector.BooleanSelector(),
-        vol.Required("MQTT Sensoren",
-                     default=bool(p.get("MQTT Sensoren", False))): selector.BooleanSelector(),
     })
 
 
@@ -296,15 +291,25 @@ class _Schritte:
         """True wenn ein Modell neu übernommen wurde (Formular erneut zeigen)."""
         model = str(user_input.get("Speichermodell (Hersteller/Modell)") or "")
         rec = SPEICHER_INDEX.get(model)
-        if not rec or model == self._speicher_adopted:
+        if not rec:
+            # v1.6.0: "Anderer Speicher" — Standardannahme 1 C statt Abfrage.
+            if model != self._speicher_adopted:
+                self._speicher_adopted = model
+                kap = float(self._collected.get("Kapazität in kWh") or 0) or 5.0
+                self._collected["Ladeleistung in kW"] = round(kap, 1)
+                self._collected["Entladeleistung in kW"] = round(kap, 1)
+                self._speicher_note = ("Anderer Speicher: Lade-/Entladeleistung "
+                                       "mit 1 C angenommen.")
+                return True
+            return False
+        if model == self._speicher_adopted:
             return False
         self._speicher_adopted = model
         if rec.get("kapazitaet_kwh"):
             self._collected["Kapazität in kWh"] = rec["kapazitaet_kwh"]
-        if rec.get("leistung_kw"):
-            self._collected["Entladeleistung in kW"] = rec["leistung_kw"]
-        if rec.get("ladeleistung_kw"):
-            self._collected["Ladeleistung in kW"] = rec["ladeleistung_kw"]
+        kap = rec.get("kapazitaet_kwh") or float(self._collected.get("Kapazität in kWh") or 0) or 5.0
+        self._collected["Entladeleistung in kW"] = rec.get("leistung_kw") or round(float(kap), 1)
+        self._collected["Ladeleistung in kW"] = rec.get("ladeleistung_kw") or round(float(kap), 1)
         eta = rec.get("eta_gemessen") or rec.get("eta_rt")
         if eta:
             self._collected["Wirkungsgrad in %"] = round(eta * 100)
@@ -313,21 +318,27 @@ class _Schritte:
 
     def _uebernahme_wallbox(self, user_input) -> "bool":
         model = str(user_input.get("Wallboxmodell (Hersteller/Modell)") or "")
-        rec = WALLBOX_INDEX.get(model)
-        if not rec or model == self._wallbox_adopted:
+        if model == self._wallbox_adopted:
             return False
         self._wallbox_adopted = model
-        if rec.get("leistung_kw"):
-            self._collected["Höchstleistung in kW"] = rec["leistung_kw"]
+        rec = WALLBOX_INDEX.get(model)
+        if not rec:
+            # v1.6.0: "Andere Wallbox" — IEC-Standard statt Abfrage.
+            self._collected["Mindestleistung in kW"] = 1.4
+            self._collected["Höchstleistung in kW"] = 11.0
+            self._wallbox_note = ("Andere Wallbox: 6 A einphasig bis 11 kW "
+                                  "als Standard angenommen.")
+            return True
+        self._collected["Höchstleistung in kW"] = rec.get("leistung_kw") or 11.0
         a = rec.get("strom_min_a")
+        # Phasenfaktor: nur echte 3-Phasig-Festlegung (auch "3 (400 V)" u. ä.)
+        # hebt den Mindeststrom auf 4,1 kW; alles mit 1-Phasig-Option bleibt 1,4 kW.
+        faktor = 0.69 if str(rec.get("phasen") or "").strip().startswith("3") else 0.23
+        self._wallbox_note = rec["hinweis"]
         if not a:
-            # IEC-61851-1-Minimum: AC-Ladewandlung regelt nie unter 6 A.
             a = 6
             self._wallbox_note += " (Mindeststrom nicht dokumentiert — IEC-Minimum 6 A angenommen)"
-        if a:
-            faktor = 0.69 if str(rec.get("phasen") or "").strip() == "3" else 0.23
-            self._collected["Mindestleistung in kW"] = round(float(a) * faktor, 1)
-        self._wallbox_note = rec["hinweis"]
+        self._collected["Mindestleistung in kW"] = round(float(a) * faktor, 1)
         return True
 
     async def async_step_speicher(self, user_input=None):
@@ -369,25 +380,18 @@ class _Schritte:
         return await self.async_step_tarif()
 
     async def async_step_wallbox_uebernommen(self, user_input=None):
-        # Kennfeld-Modell gewählt: Leistungs-Grenzen kommen aus dem Kennfeld,
-        # die Felder fliegen aus der Konfiguration raus.
+        # v1.6.0: Grenzen kommen immer aus dem Kennfeld bzw. Standard —
+        # das Formular zeigt nur die Übernahme-Bestätigung.
         if user_input is None:
             return self.async_show_form(
                 step_id="wallbox_uebernommen",
-                data_schema=schema_wallbox(self._prefill(), mit_leistungen=False),
+                data_schema=schema_wallbox(self._prefill()),
                 description_placeholders={"uebernommen": self._wallbox_note})
         self._collected.update(user_input)
-        model = str(user_input.get("Wallboxmodell (Hersteller/Modell)") or "")
-        if not WALLBOX_INDEX.get(model):
-            # Wechsel auf manuelle Angabe: Grenzen doch noch abfragen.
-            self._collected.pop("Mindestleistung in kW", None)
-            self._collected.pop("Höchstleistung in kW", None)
-            self._wallbox_adopted = None
-            return await self.async_step_wallbox()
         if self._uebernahme_wallbox(user_input):
             return self.async_show_form(
                 step_id="wallbox_uebernommen",
-                data_schema=schema_wallbox(self._prefill(), mit_leistungen=False),
+                data_schema=schema_wallbox(self._prefill()),
                 description_placeholders={"uebernommen": self._wallbox_note})
         return await self.async_step_tarif()
 
