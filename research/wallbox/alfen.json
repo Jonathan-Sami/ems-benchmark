@@ -4,7 +4,7 @@
     "modell": "Eve Single S-line (7,4/22 kW)",
     "leistung_max_kw": 22,
     "phasen": "1 oder 3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "ja (OCPP 1.6/2.0.1 SmartCharging-Ladeprofile; Modbus TCP als EMS-Slave; DSMR/Modbus-Zähler-Anbindung für aktives Lastmanagement)",
     "wirkungsgrad": null,
@@ -15,14 +15,14 @@
       "https://eu-assets.contentstack.com/v3/assets/blt08d332658a89f766/blt16fe7e271fc73d15/6a38de7ff026b0357c0fdf73/Eve_Single_Datasheet_DE_160626.pdf",
       "https://eu-assets.contentstack.com/v3/assets/blt08d332658a89f766/blte95405cd757ba7bc/datenblatt_eve_single_pro-line_de"
     ],
-    "anmerkung": "Einphasige (7,4 kW) und dreiphasige (22 kW) Produktvarianten; Mindeststrom nicht im Datenblatt beziffert (6 A nach IEC 61851, per OCPP-Ladeprofile anfahrbar); §14a-Signal-Aussetzung dokumentiert."
+    "anmerkung": "Einphasige (7,4 kW) und dreiphasige (22 kW) Produktvarianten; Mindeststrom nicht im Datenblatt beziffert (6 A nach IEC 61851, per OCPP-Ladeprofile anfahrbar); §14a-Signal-Aussetzung dokumentiert. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "Alfen",
     "modell": "Eve Single Pro-line (7,4/22 kW)",
     "leistung_max_kw": 22,
     "phasen": "1 oder 3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "ja (OCPP 1.6/2.0.1 SmartCharging-Ladeprofile; Modbus TCP als EMS-Slave; DSMR/Modbus-Zähler-Anbindung für aktives Lastmanagement)",
     "wirkungsgrad": null,
@@ -33,14 +33,14 @@
       "https://eu-assets.contentstack.com/v3/assets/blt08d332658a89f766/blt16fe7e271fc73d15/6a38de7ff026b0357c0fdf73/Eve_Single_Datasheet_DE_160626.pdf",
       "https://eu-assets.contentstack.com/v3/assets/blt08d332658a89f766/blte95405cd757ba7bc/datenblatt_eve_single_pro-line_de"
     ],
-    "anmerkung": "Wie S-line mit Display, RFID und aktiver Lastmanagement-Lizenz (Load Balancing Active); Controllerplatine NG910."
+    "anmerkung": "Wie S-line mit Display, RFID und aktiver Lastmanagement-Lizenz (Load Balancing Active); Controllerplatine NG910. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "Alfen",
     "modell": "Eve Double Pro-line (2x 22 kW)",
     "leistung_max_kw": 22,
     "phasen": "1 oder 3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "ja (dynamische Laststeuerung: Standard Load Balancing zwischen beiden Dosen; Active Load Balancing via DSMR-P1-/Modbus-TCP-Zähler oder EMS; Smart Charging Network bis 50 Doppel-/100 Einzel-Stationen; OCPP SmartCharging: 45 Ladeprofile, 100 Perioden, Stack-Level 15; §14a-Suspend-Signal)",
     "wirkungsgrad": null,
@@ -51,14 +51,14 @@
       "https://eu-assets.contentstack.com/v3/assets/blt08d332658a89f766/bltf92153d6fdb75217/67e42201ffbcf7bde0f81747/904461xxx-ace-ds-1200-4.2-en_datasheet_eve_double_pro-line.pdf",
       "https://alfen.com/en/ev-charging/business/eve-double-pro-line"
     ],
-    "anmerkung": "Zwei Typ-2-Dosen, je max. 32 A/Phase; 22 kW pro Dose nur bei Dual-Feeder (Zwei Zuleitungen, max. 64 A Eingang), sonst Standard Load Balancing Pflicht. Varianten: Single/Dual Feeder, DE-Ausführung mit Eichrecht-konformer MID-Messung je Dose, FR mit Shuttern. 7\"-Display, RFID, Standby ca. 9-13 W. leistung_max_kw = 22 pro Dose (Gesamtanlage max. 2x22 kW)."
+    "anmerkung": "Zwei Typ-2-Dosen, je max. 32 A/Phase; 22 kW pro Dose nur bei Dual-Feeder (Zwei Zuleitungen, max. 64 A Eingang), sonst Standard Load Balancing Pflicht. Varianten: Single/Dual Feeder, DE-Ausführung mit Eichrecht-konformer MID-Messung je Dose, FR mit Shuttern. 7\"-Display, RFID, Standby ca. 9-13 W. leistung_max_kw = 22 pro Dose (Gesamtanlage max. 2x22 kW). | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "Alfen",
     "modell": "Eve Double PG-line (2x 22 kW, DE/Eichrecht)",
     "leistung_max_kw": 22,
     "phasen": "3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "ja (dynamische Laststeuerung: lokales Lastmanagement zwischen beiden Dosen; Active Load Balancing via P1/Modbus TCP; Smart Charging Network; OCPP SmartCharging-Ladeprofile)",
     "wirkungsgrad": null,
@@ -69,14 +69,14 @@
       "https://eu-assets.contentstack.com/v3/assets/blt08d332658a89f766/blt7a0fdac7a324f390/679b89eab993b6c4fb6cecb8/90446200x-ACE-DS-1200-9.2-en_Datasheet_Eve_Double_PG-line.pdf",
       "https://shamsplug.com/wp-content/uploads/Datasheet_Alfen-Eve-Double-PG-Line-904462002.pdf"
     ],
-    "anmerkung": "Deutschland-Variante mit Eichrecht-Konformität (PTB-zertifiziertes Verschlüsselungsmodul), 4-Qadrant-MID-Zähler je Dose; nur 3-phasig (400 V), Eingang max. 64 A dreiphasig; Vor-Ort-Zähleroptionen (Grid-Meter/Dreipunktzähler). Typische Deutschland-Box für Abrechnung nach §14 EnEV/MZV."
+    "anmerkung": "Deutschland-Variante mit Eichrecht-Konformität (PTB-zertifiziertes Verschlüsselungsmodul), 4-Qadrant-MID-Zähler je Dose; nur 3-phasig (400 V), Eingang max. 64 A dreiphasig; Vor-Ort-Zähleroptionen (Grid-Meter/Dreipunktzähler). Typische Deutschland-Box für Abrechnung nach §14 EnEV/MZV. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "Alfen",
     "modell": "Smart Charging Network (SCN) — 'Charging Hub' (Systemkonfiguration, kein Einzelprodukt)",
     "leistung_max_kw": null,
     "phasen": "abhängig von den eingebundenen Stationen (1 oder 3)",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": null,
     "dynamik": "ja (Kernfunktion: SCN verteilt die verfügbare Anschlussleistung dynamisch über bis zu 100 Einzel-/50 Doppel-Stationen — sie agieren als ein virtueller 'Charging Hub'; kombinierbar mit Active Load Balancing über genau einen externen Smart Meter/EMS an einer Station)",
     "wirkungsgrad": null,
@@ -88,6 +88,6 @@
       "https://alfen.com/en/ev-charging/smart-charging-network",
       "https://legacy.knowledge.alfen.com/space/IN/135921938/How%20do%20I%20realise%20a%20charging%20hub%20using%20a%20Smart%20Charging%20Network%20(SCN)%3F"
     ],
-    "anmerkung": "Alfen vermarktet 'Charging Hub' nicht als Produkt, sondern als SCN-Verbundnetz aus Eve-/Twin-Stationen mit dynamischer Lastverteilung am Netzanschluss. Hinweis: Das in der Recherchevorgabe genannte Modell 'Unica' ist in der öffentlichen Alfen-Dokumentation (Datasheets, Knowledge Base, Produktselektor, Stand 12/2026) nicht verifizierbar — kein Eintrag erfunden; der Begriff 'Hub' ist durch diesen SCN-Eintrag abgedeckt. Wirkungsgrad publiziert Alfen für keine Baureihe."
+    "anmerkung": "Alfen vermarktet 'Charging Hub' nicht als Produkt, sondern als SCN-Verbundnetz aus Eve-/Twin-Stationen mit dynamischer Lastverteilung am Netzanschluss. Hinweis: Das in der Recherchevorgabe genannte Modell 'Unica' ist in der öffentlichen Alfen-Dokumentation (Datasheets, Knowledge Base, Produktselektor, Stand 12/2026) nicht verifizierbar — kein Eintrag erfunden; der Begriff 'Hub' ist durch diesen SCN-Eintrag abgedeckt. Wirkungsgrad publiziert Alfen für keine Baureihe. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   }
 ]

@@ -40,7 +40,7 @@
     "modell": "Business Pro 2.1 / 3.0 (22 kW)",
     "leistung_max_kw": 22,
     "phasen": "3 (400 V)",
-    "strom_min_a": null,
+    "strom_min_a": 10,
     "strom_max_a": 32,
     "dynamik": "ja, cloudbasiert ('Master'-Ladestation in Dynamic-Power-Solutions-Konfigurationen — dynamisches Lastmanagement mehrerer Ladepunkte über Backend)",
     "wirkungsgrad": null,
@@ -51,6 +51,6 @@
       "https://assets.ctfassets.net/ulfvrpf1itxm/524gR4t8Qwou8CoAggwWYK/56ccd8f5d195dc4c0ad73d58a2678d4c/Catalogue_Price_List_DE_digital.pdf",
       "https://economie.fgov.be/sites/default/files/Files/Energy/Lijst-geregistreerde-stuurbare-laadpalen.pdf"
     ],
-    "anmerkung": "Auftragsname 'EV Advanced/Pro' = Home Advanced + Business Pro. Business Pro 2.1/2.2/3.0: 22 kW/400 V, OCPP 1.6, Master für Dynamic Power Solutions (Lastmanagement-Verbund); Business Lite als Satellite. Mindeststrom im Datenblatt nicht angegeben (daher null). Reine Backend-/OCPP-Steuerung, kein offenes lokales Protokoll — für lokale HEMS-Integration nur über eigenes CSMS mit OCPP nutzbar."
+    "anmerkung": "Auftragsname 'EV Advanced/Pro' = Home Advanced + Business Pro. Business Pro 2.1/2.2/3.0: 22 kW/400 V, OCPP 1.6, Master für Dynamic Power Solutions (Lastmanagement-Verbund); Business Lite als Satellite. Mindeststrom im Datenblatt nicht angegeben (daher null). Reine Backend-/OCPP-Steuerung, kein offenes lokales Protokoll — für lokale HEMS-Integration nur über eigenes CSMS mit OCPP nutzbar. | Min-Strom 10 A laut Handbuch (6 A nur auf Support-Anfrage)."
   }
 ]

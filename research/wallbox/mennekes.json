@@ -4,7 +4,7 @@
     "modell": "AMTRON Professional 22 (C2)",
     "leistung_max_kw": 22,
     "phasen": "3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "ja (OCPP Smart Charging; dynamisches Lastmanagement für bis zu 100 Ladepunkte phasengenau; EMS-Anbindung über Modbus TCP, EEBus und SEMP)",
     "wirkungsgrad": null,
@@ -16,14 +16,14 @@
       "https://www.mennekes.de/emobility/produkt-details/1384202/",
       "https://www.mennekes.de/fileadmin/MEN-Deutschland/emobility/01_documents/04_installer/AN_Vernetzung__Anschluss__Lastmanagement_AMTRON_Professional_v00_2021-03.pdf"
     ],
-    "anmerkung": "Mindeststrom nicht im Datenblatt beziffert (6 A nach IEC 61851); Modbus-Registertabelle auf Anfrage; Blackoutschutz über externen Modbus-Zähler (z. B. Siemens PAC2200); Eichrecht-Varianten verfügbar. Solar-Laden (Überschussladen/Sofortladen) via SEMP an HEMS angebunden, laut Betriebsanleitung FW 5.23.3. Aktuelle Nachfolger im Profi-Segment: AMTRON Professional 7600/7800 und 4Business 760/780 (AFIR/PnC)."
+    "anmerkung": "Mindeststrom nicht im Datenblatt beziffert (6 A nach IEC 61851); Modbus-Registertabelle auf Anfrage; Blackoutschutz über externen Modbus-Zähler (z. B. Siemens PAC2200); Eichrecht-Varianten verfügbar. Solar-Laden (Überschussladen/Sofortladen) via SEMP an HEMS angebunden, laut Betriebsanleitung FW 5.23.3. Aktuelle Nachfolger im Profi-Segment: AMTRON Professional 7600/7800 und 4Business 760/780 (AFIR/PnC). | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "Mennekes",
     "modell": "AMTRON Professional+ 22",
     "leistung_max_kw": 22,
     "phasen": "3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "ja (OCPP Smart Charging; dynamisches Lastmanagement für bis zu 100 Ladepunkte phasengenau; EMS-Anbindung über Modbus TCP, EEBus und SEMP)",
     "wirkungsgrad": null,
@@ -34,7 +34,7 @@
       "https://www.mennekes.de/emobility/produkt-details/1386402/",
       "https://www.mennekes.de/fileadmin/products_media/medien_sge2/betriebsanleitungen/20250303/1030600DS-3_BA-IA_AMTRON-Professional-22-Eichrecht_FW5.23.3_v00_2025-01-13.pdf"
     ],
-    "anmerkung": "Wie Professional 22 mit integrierter Mobilfunk-Anbindung (2G/3G/4G, Micro-SIM); gleiche EMS-Schnittstellen; PnC-Varianten (ISO 15118) erfüllen AFIR-Anforderungen ab 08.01.2026; geeichter MID-Zähler von außen ablesbar."
+    "anmerkung": "Wie Professional 22 mit integrierter Mobilfunk-Anbindung (2G/3G/4G, Micro-SIM); gleiche EMS-Schnittstellen; PnC-Varianten (ISO 15118) erfüllen AFIR-Anforderungen ab 08.01.2026; geeichter MID-Zähler von außen ablesbar. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "Mennekes",

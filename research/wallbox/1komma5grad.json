@@ -4,7 +4,7 @@
     "modell": "1KOMMA5° Wallbox Smart 11 kW",
     "leistung_max_kw": 11,
     "phasen": "umschaltbar (dynamische Phasenumschaltung für PV-Überschuss)",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 16,
     "dynamik": "ja (WiFi- und Modbus-Schnittstelle, vollständig in Heartbeat-AI-Energiemanagement integriert: Ladezeiten-/Preis-/PV-Optimierung, Dynamic Pulse; §14a: Leistung über 4,2 kW laut Kompatibilitätsliste ja)",
     "wirkungsgrad": null,
@@ -15,14 +15,14 @@
       "https://1komma5.com/de/wallbox/",
       "https://1komma5.com/api/storyblok-assets/hb4all-compatibility-list"
     ],
-    "anmerkung": "AC-Wallbox mit festem Typ-2-Kabel, 5 Jahre Garantie; Heartbeat-Kompatibilität (HB1.0/HB2.0/Dynamic Pulse) laut offizieller Kompatibilitätsliste v4.4; kein 22-kW-Betrieb freigeschaltet; eigene Hardware, aber kein offenes Protokoll-Backend (kein OCPP dokumentiert)."
+    "anmerkung": "AC-Wallbox mit festem Typ-2-Kabel, 5 Jahre Garantie; Heartbeat-Kompatibilität (HB1.0/HB2.0/Dynamic Pulse) laut offizieller Kompatibilitätsliste v4.4; kein 22-kW-Betrieb freigeschaltet; eigene Hardware, aber kein offenes Protokoll-Backend (kein OCPP dokumentiert). | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "1KOMMA5° GmbH (Hamburg)",
     "modell": "1KOMMA5° Wallbox Premium 11 kW (Enphase-Basis, bidi-ready)",
     "leistung_max_kw": 11,
     "phasen": "umschaltbar (dynamische Phasenumschaltung)",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 16,
     "dynamik": "ja (Heartbeat-AI-Integration, dynamische Phasenumschaltung, §14a-konform >4,2 kW; bidi-ready nach ISO 15118-20 für V2G/V2H)",
     "wirkungsgrad": null,
@@ -33,6 +33,6 @@
       "https://1komma5.com/de/wallbox/",
       "https://1komma5.com/api/storyblok-assets/hb4all-compatibility-list"
     ],
-    "anmerkung": "Basiert auf Enphase-Technologie (Silicon Valley); MID-Zähler für Dienstwagenabrechnung, Kindersicherung, Kabelvorrichtung; bidirektionales Laden aktiv, sobald Fahrzeuge + Regularik verfügbar; Heartbeat 2.0 + Dynamic Pulse kompatibel."
+    "anmerkung": "Basiert auf Enphase-Technologie (Silicon Valley); MID-Zähler für Dienstwagenabrechnung, Kindersicherung, Kabelvorrichtung; bidirektionales Laden aktiv, sobald Fahrzeuge + Regularik verfügbar; Heartbeat 2.0 + Dynamic Pulse kompatibel. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   }
 ]

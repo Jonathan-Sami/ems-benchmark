@@ -4,7 +4,7 @@
     "modell": "wallbe Eco 2.0",
     "leistung_max_kw": 22,
     "phasen": "3 (Ausführung 1-ph 16 A / 3-ph 16-32 A je Variante)",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "ja (Ethernet + Modbus TCP/RTU RS485 für PV-Anlagen/Gebäudemanagement/HEMS; in Theben-HEMS- und Consolinno-HEMS-Kompatibilitätslisten mit Phasenumschaltung 'nein'; kein OCPP, kein App-Steuerung dokumentiert)",
     "wirkungsgrad": null,
@@ -15,14 +15,14 @@
       "https://ladehero.de/media/8e/80/2f/1584387852/wallbe_Datenblatt-eco_20_DE_web-2.pdf",
       "https://hems.theben.de/storage/2026/08/Kompatibilitaetsliste_2026-09-24_LR.pdf"
     ],
-    "anmerkung": "Einstiegsmodell, Varianten 3,7–22 kW; Autorisierung Ein/Aus-Taster oder optional Schlüsselschalter; RCM-Modul 6 mA DC + Schütz-Klebedetektion; Made in Germany. Hinweis: Die im Auftrag genannte 'PulsarPlus' gehört nicht zu wallbe (Pulsar Plus = Wallbox Chargers, s. wallbox.json)."
+    "anmerkung": "Einstiegsmodell, Varianten 3,7–22 kW; Autorisierung Ein/Aus-Taster oder optional Schlüsselschalter; RCM-Modul 6 mA DC + Schütz-Klebedetektion; Made in Germany. Hinweis: Die im Auftrag genannte 'PulsarPlus' gehört nicht zu wallbe (Pulsar Plus = Wallbox Chargers, s. wallbox.json). | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "wallbe GmbH (Schlangen)",
     "modell": "wallbe Pro / Pro Plus",
     "leistung_max_kw": 22,
     "phasen": "3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "ja (OCPP 1.6JS, LAN/UMTS-Modul, wallbe-Backend; Modbus TCP in HEMS-Kompatibilitätslisten (Consolinno); eichrechtskonforme Abrechnung; Last-/Lademanagement)",
     "wirkungsgrad": null,
@@ -33,14 +33,14 @@
       "https://www.elektrotechnik-korte.de/media/attachments/2020-11-23/wallbe_partner_broschuere_de.pdf",
       "https://cdn.tepto.de/media/69/65/b0/1745927587/Consolinno_Leaflet_HEMS_Kompatible%20Geraete.pdf"
     ],
-    "anmerkung": "1 oder 2 Ladepunkte Typ-2-Dose, 3,7–22 kW; Autorisierung App/RFID; Bezahlsysteme (Plugsurfing, Hubject); IP54, -20 bis +55 °C."
+    "anmerkung": "1 oder 2 Ladepunkte Typ-2-Dose, 3,7–22 kW; Autorisierung App/RFID; Bezahlsysteme (Plugsurfing, Hubject); IP54, -20 bis +55 °C. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "wallbe GmbH (Schlangen)",
     "modell": "wallbe NEO",
     "leistung_max_kw": 22,
     "phasen": "3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "teilweise dokumentiert (NFC-Autorisierung, LCD-User-Guide, wallbe-Backend/Lastmanagement; keine detaillierten EMS-Protokolle im Prospekt)",
     "wirkungsgrad": null,
@@ -50,6 +50,6 @@
     "quellen": [
       "https://www.elektrotechnik-korte.de/media/attachments/2020-11-23/wallbe_partner_broschuere_de.pdf"
     ],
-    "anmerkung": "Smarte Ladestation mit NFC und 2x Typ-2-Steckdose mit LED-Statusanzeige; bis 22 kW/32 A; Protokolle im Prospekt nicht spezifiziert (deshalb ocpp=null)."
+    "anmerkung": "Smarte Ladestation mit NFC und 2x Typ-2-Steckdose mit LED-Statusanzeige; bis 22 kW/32 A; Protokolle im Prospekt nicht spezifiziert (deshalb ocpp=null). | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   }
 ]

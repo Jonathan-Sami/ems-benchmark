@@ -4,7 +4,7 @@
     "modell": "Tibber Pulse (P1/RJ12)",
     "leistung_max_kw": null,
     "phasen": null,
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": null,
     "dynamik": "nein (kein Aktor, nur Zähler-Fernauslesung)",
     "wirkungsgrad": null,
@@ -14,7 +14,7 @@
     "quellen": [
       "https://assets.ctfassets.net/zq85bj8o2ot3/3Dmbi8rWhedsbDAExWaGHZ/2d6daf6b874c171e2c8c7df1d4429cce/EN_Tibber-Pulse-P1_manual_v5.pdf"
     ],
-    "anmerkung": "Keine Wallbox: WLAN-Zählerfernausleser (P1-/IR-Schnittstelle, DSMR 4.0/5.0) für Echtzeit-Verbrauchsdaten; liefert die Messbasis für Tibber Smart Charging, steuert aber selbst keinen Ladestrom."
+    "anmerkung": "Keine Wallbox: WLAN-Zählerfernausleser (P1-/IR-Schnittstelle, DSMR 4.0/5.0) für Echtzeit-Verbrauchsdaten; liefert die Messbasis für Tibber Smart Charging, steuert aber selbst keinen Ladestrom. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "Tibber",

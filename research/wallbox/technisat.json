@@ -4,7 +4,7 @@
     "modell": "TECHNIVOLT 1100",
     "leistung_max_kw": 11,
     "phasen": "1 oder 3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 16,
     "dynamik": "ja (dynamisches Lastmanagement phasengenau; OCPP 1.5/1.6; Modbus TCP; EEBUS; SMA SEMP)",
     "wirkungsgrad": null,
@@ -16,14 +16,14 @@
       "https://www.technisat.de/datasheet?productId=23271&structureId=10003",
       "https://www.technisat.de/media/e5/a2/81/1757956372/MA_DE_TECHNIVOLT_11+22_20220801_2238001000200_web_D1000017891187.pdf"
     ],
-    "anmerkung": "Mindeststrom nicht im Datenblatt beziffert (6 A nach IEC 61851); einphasiger Anschluss konfigurierbar; ältere 'easy'-Serie von TechniSat ist in den aktuellen Unterlagen nicht mehr dokumentiert."
+    "anmerkung": "Mindeststrom nicht im Datenblatt beziffert (6 A nach IEC 61851); einphasiger Anschluss konfigurierbar; ältere 'easy'-Serie von TechniSat ist in den aktuellen Unterlagen nicht mehr dokumentiert. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "TechniSat (TechniVolt)",
     "modell": "TECHNIVOLT 1100 SMART",
     "leistung_max_kw": 11,
     "phasen": "1 oder 3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 16,
     "dynamik": "ja (dynamisches Lastmanagement phasengenau; OCPP 1.5/1.6; Modbus TCP; EEBUS; SMA SEMP)",
     "wirkungsgrad": null,
@@ -35,14 +35,14 @@
       "https://www.technisat.de/datasheet?productId=23271&structureId=10003",
       "https://www.technisat.de/media/e5/a2/81/1757956372/MA_DE_TECHNIVOLT_11+22_20220801_2238001000200_web_D1000017891187.pdf"
     ],
-    "anmerkung": "Wie 1100 mit MID-Zähler (DVH4013, Klasse B) und 4G-Modem."
+    "anmerkung": "Wie 1100 mit MID-Zähler (DVH4013, Klasse B) und 4G-Modem. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "TechniSat (TechniVolt)",
     "modell": "TECHNIVOLT 2200 SMART",
     "leistung_max_kw": 22,
     "phasen": "1 oder 3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "ja (dynamisches Lastmanagement phasengenau; OCPP 1.5/1.6; Modbus TCP; EEBUS; SMA SEMP)",
     "wirkungsgrad": null,
@@ -54,14 +54,14 @@
       "https://www.technisat.de/datasheet?productId=23271&structureId=10003",
       "https://www.technisat.de/media/e5/a2/81/1757956372/MA_DE_TECHNIVOLT_11+22_20220801_2238001000200_web_D1000017891187.pdf"
     ],
-    "anmerkung": "22 kW (auf 11 kW per Software einstellbar), MID-Zähler, RFID."
+    "anmerkung": "22 kW (auf 11 kW per Software einstellbar), MID-Zähler, RFID. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "TechniSat (TechniVolt)",
     "modell": "TECHNIVOLT 2200 SMART PRO",
     "leistung_max_kw": 22,
     "phasen": "1 oder 3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "ja (dynamisches Lastmanagement phasengenau; OCPP 1.5/1.6; Modbus TCP; EEBUS; SMA SEMP)",
     "wirkungsgrad": null,
@@ -71,6 +71,6 @@
     "quellen": [
       "https://www.technisat.de/datasheet?productId=25077&structureId=10003"
     ],
-    "anmerkung": "Eichrechtskonforme Variante mit Abrechnung via MID."
+    "anmerkung": "Eichrechtskonforme Variante mit Abrechnung via MID. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   }
 ]

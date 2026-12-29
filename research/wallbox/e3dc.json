@@ -39,7 +39,7 @@
     "modell": "Wallbox easy connect (22 kW)",
     "leistung_max_kw": 22,
     "phasen": "1 oder 3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "ja (Modbus TCP an S10)",
     "wirkungsgrad": null,
@@ -49,6 +49,6 @@
     "quellen": [
       "https://wohnen-mit-energie.de/data/documents/E3DC_Technisches-Datenblatt_wallbox-easy-connect_2020-02-11-wme.pdf"
     ],
-    "anmerkung": "Einsteiger-Wallbox mit Schlüsselschalter, MID-Zähler (Hutschienenzähler), RCM 6 mA; Vernetzung von bis zu 7 Wallboxen über Modbus TCP."
+    "anmerkung": "Einsteiger-Wallbox mit Schlüsselschalter, MID-Zähler (Hutschienenzähler), RCM 6 mA; Vernetzung von bis zu 7 Wallboxen über Modbus TCP. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   }
 ]

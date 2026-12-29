@@ -320,6 +320,10 @@ class _Schritte:
         if rec.get("leistung_kw"):
             self._collected["Höchstleistung in kW"] = rec["leistung_kw"]
         a = rec.get("strom_min_a")
+        if not a:
+            # IEC-61851-1-Minimum: AC-Ladewandlung regelt nie unter 6 A.
+            a = 6
+            self._wallbox_note += " (Mindeststrom nicht dokumentiert — IEC-Minimum 6 A angenommen)"
         if a:
             faktor = 0.69 if str(rec.get("phasen") or "").strip() == "3" else 0.23
             self._collected["Mindestleistung in kW"] = round(float(a) * faktor, 1)

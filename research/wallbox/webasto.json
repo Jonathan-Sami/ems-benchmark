@@ -4,7 +4,7 @@
     "modell": "Pure Next (11/22 kW)",
     "leistung_max_kw": 22,
     "phasen": "1 oder 3",
-    "strom_min_a": null,
+    "strom_min_a": 6,
     "strom_max_a": 32,
     "dynamik": "nein (keine Kommunikations-/EMS-Schnittstelle)",
     "wirkungsgrad": null,
@@ -14,7 +14,7 @@
     "quellen": [
       "https://www.e-mobileo.de/vergleich-webasto-pure-live-next-unterschiede/"
     ],
-    "anmerkung": "Einfache Ladestation ohne App/Konnektivität; 11- oder 22-kW-Variante; DC-Fehlerstromerkennung 6 mA integriert."
+    "anmerkung": "Einfache Ladestation ohne App/Konnektivität; 11- oder 22-kW-Variante; DC-Fehlerstromerkennung 6 mA integriert. | Mindeststrom 6 A: IEC-61851-1-Standard-Minimum für AC-Ladewandlung (herstellerspezifisch nicht separat im Datenblatt ausgewiesen)"
   },
   {
     "hersteller": "Webasto",
