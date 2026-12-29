@@ -169,15 +169,17 @@ def schema_waermepumpe(p):
     })
 
 
-def schema_wallbox(p):
-    return vol.Schema({
+def schema_wallbox(p, mit_leistungen=True):
+    schema = {
         _opt("Wallboxmodell (Hersteller/Modell)", p):
             _sel_modelle(WALLBOX_MODELLE, "Eigene Angabe (manuell)"),
         _opt("Sensor (Wallbox)", p): _ent(device_class="power"),
         _opt("Auto anwesend (Binärsensor)", p): _ent(domain="binary_sensor"),
-        _opt("Mindestleistung in kW", p, default=1.0): _num(0, 100, 0.1, "kW"),
-        _opt("Höchstleistung in kW", p, default=11.0): _num(0, 100, 0.1, "kW"),
-    })
+    }
+    if mit_leistungen:
+        schema[_opt("Mindestleistung in kW", p, default=1.0)] = _num(0, 100, 0.1, "kW")
+        schema[_opt("Höchstleistung in kW", p, default=11.0)] = _num(0, 100, 0.1, "kW")
+    return vol.Schema(schema)
 
 
 def schema_tarif(p):
@@ -363,16 +365,25 @@ class _Schritte:
         return await self.async_step_tarif()
 
     async def async_step_wallbox_uebernommen(self, user_input=None):
+        # Kennfeld-Modell gewählt: Leistungs-Grenzen kommen aus dem Kennfeld,
+        # die Felder fliegen aus der Konfiguration raus.
         if user_input is None:
             return self.async_show_form(
                 step_id="wallbox_uebernommen",
-                data_schema=schema_wallbox(self._prefill()),
+                data_schema=schema_wallbox(self._prefill(), mit_leistungen=False),
                 description_placeholders={"uebernommen": self._wallbox_note})
         self._collected.update(user_input)
+        model = str(user_input.get("Wallboxmodell (Hersteller/Modell)") or "")
+        if not WALLBOX_INDEX.get(model):
+            # Wechsel auf manuelle Angabe: Grenzen doch noch abfragen.
+            self._collected.pop("Mindestleistung in kW", None)
+            self._collected.pop("Höchstleistung in kW", None)
+            self._wallbox_adopted = None
+            return await self.async_step_wallbox()
         if self._uebernahme_wallbox(user_input):
             return self.async_show_form(
                 step_id="wallbox_uebernommen",
-                data_schema=schema_wallbox(self._prefill()),
+                data_schema=schema_wallbox(self._prefill(), mit_leistungen=False),
                 description_placeholders={"uebernommen": self._wallbox_note})
         return await self.async_step_tarif()
 

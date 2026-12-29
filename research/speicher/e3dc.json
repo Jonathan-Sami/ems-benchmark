@@ -696,5 +696,77 @@
       "https://www.e3dc.com/wp-data/uploads/2026/09/E3DC_Technisches-Datenblatt_S10-SE.pdf"
     ],
     "anmerkung": "Einsteiger-Hauskraftwerk, 8 kW AC-Wechselrichter, 2–4 gestapelte Module, erweiterbar bis 5 Module/2 Türme"
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E All-in-One 2.3",
+    "chemie": "Lithium-Ionen (Panasonic, DCB-Z/DCB-N Module à 2,3 kWh)",
+    "kapazitaet_nominal_kwh": 2.3,
+    "kapazitaet_nutzbar_kwh": 2.3,
+    "leistung_max_kw": 0.75,
+    "ladeleistung_max_kw": 0.75,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Modbus TCP, KNX, RSB (lokal)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://mitzner-energie.de/datenblat/E3DC_TDB_S10E_S10E-B_S10MINI_S10MINI-B.pdf"
+    ],
+    "anmerkung": "All-in-One mit 1 Batteriemodul(n) à 2,3 kWh netto und 750 W (bzw. 1500 W DCB-N) Modulleistung; nutzbare Kapazität bis 92 % + 8 % Eigenreserve. Datenblatt \"Wirkungsgrad bis 98 %\"."
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E All-in-One 4.6",
+    "chemie": "Lithium-Ionen (Panasonic, DCB-Z/DCB-N Module à 2,3 kWh)",
+    "kapazitaet_nominal_kwh": 4.6,
+    "kapazitaet_nutzbar_kwh": 4.6,
+    "leistung_max_kw": 1.5,
+    "ladeleistung_max_kw": 1.5,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Modbus TCP, KNX, RSB (lokal)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://mitzner-energie.de/datenblat/E3DC_TDB_S10E_S10E-B_S10MINI_S10MINI-B.pdf"
+    ],
+    "anmerkung": "All-in-One mit 2 Batteriemodul(n) à 2,3 kWh netto und 750 W (bzw. 1500 W DCB-N) Modulleistung; nutzbare Kapazität bis 92 % + 8 % Eigenreserve. Datenblatt \"Wirkungsgrad bis 98 %\"."
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E All-in-One 6.9",
+    "chemie": "Lithium-Ionen (Panasonic, DCB-Z/DCB-N Module à 2,3 kWh)",
+    "kapazitaet_nominal_kwh": 6.9,
+    "kapazitaet_nutzbar_kwh": 6.9,
+    "leistung_max_kw": 2.25,
+    "ladeleistung_max_kw": 2.25,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Modbus TCP, KNX, RSB (lokal)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://mitzner-energie.de/datenblat/E3DC_TDB_S10E_S10E-B_S10MINI_S10MINI-B.pdf"
+    ],
+    "anmerkung": "All-in-One mit 3 Batteriemodul(n) à 2,3 kWh netto und 750 W (bzw. 1500 W DCB-N) Modulleistung; nutzbare Kapazität bis 92 % + 8 % Eigenreserve. Datenblatt \"Wirkungsgrad bis 98 %\"."
+  },
+  {
+    "hersteller": "E3DC",
+    "modell": "S10 E All-in-One 9.2",
+    "chemie": "Lithium-Ionen (Panasonic, DCB-Z/DCB-N Module à 2,3 kWh)",
+    "kapazitaet_nominal_kwh": 9.2,
+    "kapazitaet_nutzbar_kwh": 9.2,
+    "leistung_max_kw": 3.0,
+    "ladeleistung_max_kw": 3.0,
+    "eta_rt_datenblatt": 0.98,
+    "eta_gemessen": null,
+    "temp_bereich": null,
+    "ems_schnittstelle": "Modbus TCP, KNX, RSB (lokal)",
+    "datenqualitaet": "A",
+    "quellen": [
+      "https://mitzner-energie.de/datenblat/E3DC_TDB_S10E_S10E-B_S10MINI_S10MINI-B.pdf"
+    ],
+    "anmerkung": "All-in-One mit 4 Batteriemodul(n) à 2,3 kWh netto und 750 W (bzw. 1500 W DCB-N) Modulleistung; nutzbare Kapazität bis 92 % + 8 % Eigenreserve. Datenblatt \"Wirkungsgrad bis 98 %\"."
   }
 ]
