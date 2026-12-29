@@ -144,16 +144,13 @@ def schema_pv(p):
 
 
 def schema_speicher(p):
+    # v1.6.1: Kapazität wird gemessen (capcalib: AC-Bilanz × BMS-SOC, C=√(a·b)),
+    # der Wirkungsgrad kommt aus dem Kennfeld (Messung > Datenblatt, sonst 90 %).
+    # Beide Felder sind aus der Konfiguration geflogen; das Kennfeld dient weiter
+    # als Anker/Guard für die Messung.
     return vol.Schema({
         _req("Speichermodell (Hersteller/Modell)", p):
-            _sel_modelle(SPEICHER_MODELLE, "Anderer Speicher (Standard: 1 C)"),
-        # v1.3.0: Kapazität ist optional — der Benchmark misst sie aus dem
-        # Betrieb (capcalib, v0.24.0). Ein getragener Wert ist Startschätzung
-        # und Anker, bis die Messung gueltig ist.
-        # v1.6.0: Lade-/Entladeleistung kommen aus dem Kennfeld; ohne Kennfeld
-        # gilt die Standardannahme 1 C (Leistung = Kapazität).
-        _opt("Kapazität in kWh", p): _num(0.1, 10000, 0.1, "kWh"),
-        _req("Wirkungsgrad in %", p): _num(1, 100, 1, "%"),
+            _sel_modelle(SPEICHER_MODELLE, "Anderer Speicher (Standard: 1 C, 90 %)"),
         _req("Ladezustand in % (Sensor)", p): _ent(device_class="battery"),
     })
 
@@ -295,25 +292,26 @@ class _Schritte:
             # v1.6.0: "Anderer Speicher" — Standardannahme 1 C statt Abfrage.
             if model != self._speicher_adopted:
                 self._speicher_adopted = model
-                kap = float(self._collected.get("Kapazität in kWh") or 0) or 5.0
-                self._collected["Ladeleistung in kW"] = round(kap, 1)
-                self._collected["Entladeleistung in kW"] = round(kap, 1)
-                self._speicher_note = ("Anderer Speicher: Lade-/Entladeleistung "
-                                       "mit 1 C angenommen.")
+                self._collected["Ladeleistung in kW"] = 5.0
+                self._collected["Entladeleistung in kW"] = 5.0
+                self._collected["Wirkungsgrad in %"] = 90
+                self._speicher_note = ("Anderer Speicher: 5 kW Lade-/Entlade-"
+                                       "leistung und 90 % Wirkungsgrad ange-"
+                                       "nommen; Kapazität wird gemessen.")
                 return True
             return False
         if model == self._speicher_adopted:
             return False
         self._speicher_adopted = model
-        if rec.get("kapazitaet_kwh"):
-            self._collected["Kapazität in kWh"] = rec["kapazitaet_kwh"]
-        kap = rec.get("kapazitaet_kwh") or float(self._collected.get("Kapazität in kWh") or 0) or 5.0
+        kap = rec.get("kapazitaet_kwh") or 5.0
+        self._collected["Kapazität in kWh"] = rec.get("kapazitaet_kwh") or 0
         self._collected["Entladeleistung in kW"] = rec.get("leistung_kw") or round(float(kap), 1)
         self._collected["Ladeleistung in kW"] = rec.get("ladeleistung_kw") or round(float(kap), 1)
         eta = rec.get("eta_gemessen") or rec.get("eta_rt")
-        if eta:
-            self._collected["Wirkungsgrad in %"] = round(eta * 100)
+        self._collected["Wirkungsgrad in %"] = round(eta * 100) if eta else 90
         self._speicher_note = rec["hinweis"]
+        if not eta:
+            self._speicher_note += " (kein Wirkungsgrad belegt — 90 % angenommen)"
         return True
 
     def _uebernahme_wallbox(self, user_input) -> "bool":
