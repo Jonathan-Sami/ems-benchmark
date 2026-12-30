@@ -154,7 +154,7 @@ def _run_opts_v6(raw: dict) -> dict:
     tf = raw.get("Tarif") or {}
     res = {
         "10 Sekunden": 10, "10 Sekunden (rechenintensiv)": 10,
-        "1 Minute": 60, "5 Minuten": 300,
+        "30 Sekunden": 30, "1 Minute": 60, "5 Minuten": 300,
     }.get(s(raw.get("Auflösung", raw.get("Aufloesung"))), 60)
     modus = s(tf.get("Einspeisung"))
     fix = tf.get("Feste Vergütung in €/kWh (nur bei Einspeisevergütung)")
@@ -286,7 +286,8 @@ def run_opts(raw: dict) -> dict:
         return dflt
 
     # Auflösung: Auswahl-String (neu) > Sekunden > Minuten deutsch > Minuten alt
-    RES = {"10 Sekunden": 10, "1 Minute": 60, "5 Minuten": 300}
+    RES = {"10 Sekunden": 10, "10 Sekunden (rechenintensiv)": 10,
+           "30 Sekunden": 30, "1 Minute": 60, "5 Minuten": 300}
     raw_res = g("Auflösung", g("Auflösung_in_Sekunden"))
     if isinstance(raw_res, str) and raw_res in RES:
         res = RES[raw_res]

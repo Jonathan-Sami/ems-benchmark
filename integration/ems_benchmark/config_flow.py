@@ -48,7 +48,7 @@ with open(os.path.join(os.path.dirname(__file__), "wallbox_modelle.json"),
 SPEICHER_INDEX = {m["wert"]: m for m in SPEICHER_MODELLE}
 WALLBOX_INDEX = {m["wert"]: m for m in WALLBOX_MODELLE}
 
-AUFLSUNGEN = ["10 Sekunden (rechenintensiv)", "1 Minute", "5 Minuten"]
+AUFLSUNGEN = ["10 Sekunden (rechenintensiv)", "30 Sekunden", "1 Minute"]
 
 
 def _ent(**kw):
